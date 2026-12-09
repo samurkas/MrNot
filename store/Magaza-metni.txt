@@ -1,0 +1,17 @@
+Uygulama adı
+MrNot
+
+Kısa açıklama
+Notlarını düzenle, görevlerini takip et ve ekibinle ortak defter kullan.
+
+Tam açıklama
+MrNot, günün görevlerini ve notlarını tek bir çalışma masasında toplar. Notlarını renk ve etiketlerle düzenle, sık kullandıklarını üste sabitle. Görevlere tarih ve öncelik ver, tamamladıklarını işaretle.
+
+Google hesabınla giriş yaparak normal notlarına ve görevlerine diğer Android cihazlarından ulaşabilirsin. İnternetin yokken de yazabilirsin. Bağlantı geri geldiğinde uygulamayı açtığında değişiklikler hesabına gönderilir.
+
+Özel notlarını cihaz kilidiyle açılan gizli kasada saklayabilirsin. Kasa bu telefonda kalır. Ana ekrana hızlı not ve görev panosu widget’larını ekleyerek defterine daha kısa yoldan ulaşabilirsin.
+
+Misafir olarak başlamak için hesap açman gerekmez. Ekibinle çalışmak istediğinde Google hesabınla giriş yap, bir ekip defteri oluştur ve üyelerini ekle. Defterde paylaşılan notları üyeler okuyabilir, önemli olarak işaretleyebilir ve yorumlayabilir. Anketlerde kişi başına bir oy kullanılır.
+
+Sürüm notları (tr-TR)
+Çalışma masasında sabitlenen ve son düzenlenen notlar artık doğrudan açılan kartlar olarak görünüyor. Ekip defterlerinde ortak not yazabilir, notlara yorum ve önemli işareti bırakabilir, anket açıp oy verebilirsin. Google ile giriş akışı güncellendi ve uygulama paketi küçültüldü.

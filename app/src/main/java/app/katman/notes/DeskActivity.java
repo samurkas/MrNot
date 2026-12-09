@@ -1,0 +1,201 @@
+package app.katman.notes;
+
+import android.app.*;
+import android.appwidget.AppWidgetManager;
+import android.content.*;
+import android.graphics.Color;
+import android.hardware.biometrics.BiometricManager;
+import android.hardware.biometrics.BiometricPrompt;
+import android.net.Uri;
+import android.os.*;
+import android.view.*;
+import android.webkit.*;
+import android.widget.*;
+import java.io.*;
+import java.util.*;
+import org.json.JSONObject;
+
+public final class DeskActivity extends Activity {
+    private static final String ORIGIN="https://katman.invalid/";
+    private WebView web;
+    private DeskStore store;
+    private GoogleLogin google;
+    private boolean ready;
+    private CompactDesk compact;
+    private String pendingAuth="";
+    private CancellationSignal prompt;
+    private final Handler handler=new Handler(Looper.getMainLooper());
+    private final Runnable idleLock=()->{ if(store.opened()) lockNow(); };
+
+    @Override public void onCreate(Bundle saved) {
+        super.onCreate(saved);Cloud.instance.screen=this;
+        store=DeskStore.get(this); store.lock(); google=new GoogleLogin(this);
+        FrameLayout frame=new FrameLayout(this);
+        frame.setBackgroundColor(Color.rgb(19,24,25));
+        setContentView(frame);
+        if(Build.VERSION.SDK_INT>=30) {
+            getWindow().setDecorFitsSystemWindows(false);
+            frame.setOnApplyWindowInsetsListener((v,i)->{
+                android.graphics.Insets a=i.getInsets(WindowInsets.Type.systemBars()|WindowInsets.Type.displayCutout()|WindowInsets.Type.ime());
+                v.setPadding(a.left,a.top,a.right,a.bottom);return WindowInsets.CONSUMED;
+            });
+            frame.requestApplyInsets();
+        }
+        if(Build.VERSION.SDK_INT>=33) getOnBackInvokedDispatcher().registerOnBackInvokedCallback(android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT,this::back);
+        if(compactDevice() || getSharedPreferences("display",MODE_PRIVATE).getBoolean("recovered",false)) {
+            openCompact(frame); return;
+        }
+        try {web=new WebView(this);} catch(RuntimeException unavailable){openCompact(frame);return;}
+        web.setBackgroundColor(Color.rgb(19,24,25));
+        web.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO_EXCLUDE_DESCENDANTS);
+        frame.addView(web,new FrameLayout.LayoutParams(-1,-1));
+        WebSettings s=web.getSettings(); s.setJavaScriptEnabled(true); s.setAllowFileAccess(false); s.setAllowContentAccess(false);
+        s.setDomStorageEnabled(false);s.setCacheMode(WebSettings.LOAD_NO_CACHE);
+        s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);s.setSupportMultipleWindows(false);
+        web.setSaveEnabled(false);web.setOverScrollMode(View.OVER_SCROLL_NEVER);
+        web.setWebViewClient(new WebViewClient(){
+            @Override public boolean shouldOverrideUrlLoading(WebView w,WebResourceRequest r) { return true; }
+            @Override public WebResourceResponse shouldInterceptRequest(WebView w,WebResourceRequest r) {
+                Uri uri=r.getUrl();String p=uri.getPath();
+                if(!"https".equals(uri.getScheme())||!"katman.invalid".equals(uri.getHost())||p==null||!p.matches("/[a-zA-Z0-9_./-]+")||p.contains("..")) return missing();
+                try {
+                    String type=p.endsWith(".html")?"text/html":p.endsWith(".css")?"text/css":p.endsWith(".js")?"application/javascript":p.endsWith(".woff2")?"font/woff2":p.endsWith(".webp")?"image/webp":p.endsWith(".png")?"image/png":"text/plain";
+                    return new WebResourceResponse(type,type.startsWith("text/")||p.endsWith(".js")?"UTF-8":null,200,"OK",Collections.singletonMap("Cache-Control","no-store"),getAssets().open(p.substring(1)));
+                } catch(IOException e) { return missing(); }
+            }
+            private WebResourceResponse missing(){ return new WebResourceResponse("text/plain","UTF-8",404,"Missing",Collections.emptyMap(),new ByteArrayInputStream(new byte[0])); }
+            @Override public boolean onRenderProcessGone(WebView dead,RenderProcessGoneDetail detail) {
+                ready=false; store.lock(); handler.removeCallbacks(idleLock); secure(true);
+                android.view.ViewParent parent=dead.getParent(); if(parent instanceof ViewGroup)((ViewGroup)parent).removeView(dead);
+                dead.destroy(); web=null;
+                getSharedPreferences("display",MODE_PRIVATE).edit().putBoolean("recovered",true).apply();
+                frame.post(()->{if(!isDestroyed()){openCompact(frame);secure(false);}});
+                return true;
+            }
+            @Override public void onPageFinished(WebView w,String url) {
+                if((ORIGIN+"index.html").equals(url)){ready=true;routeIntent();}
+            }
+        });
+        web.addJavascriptInterface(new Bridge(),"Katman"); web.loadUrl(ORIGIN+"index.html");
+    }
+    private boolean compactDevice(){
+        ActivityManager am=(ActivityManager)getSystemService(ACTIVITY_SERVICE);
+        return am.isLowRamDevice()||Runtime.getRuntime().availableProcessors()<=2;
+    }
+    private void openCompact(FrameLayout frame){
+        frame.removeAllViews();compact=new CompactDesk(this,frame);ready=true;routeIntent();
+    }
+    private void back() { if(compact!=null){if(!compact.back())finish();return;} if(ready&&web!=null) web.evaluateJavascript("window.kBack && window.kBack()",r->{ if(!"true".equals(r)) finish(); });else finish(); }
+    // API 26–32 use the legacy callback. API 33+ registers OnBackInvokedDispatcher in onCreate.
+    @android.annotation.SuppressLint("GestureBackNavigation")
+    @Override public void onBackPressed(){back();}
+    @Override public void onUserInteraction(){super.onUserInteraction();if(store!=null&&store.opened()) scheduleLock();}
+    private void scheduleLock(){handler.removeCallbacks(idleLock);handler.postDelayed(idleLock,5*60*1000L);}
+    private void secure(boolean yes){ if(yes)getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_SECURE); }
+    private void lockNow(){store.lock();handler.removeCallbacks(idleLock);event("locked","");}
+    @Override protected void onStop(){ if(store.opened())lockNow();super.onStop();}
+    @Override protected void onDestroy(){if(Cloud.instance.screen==this)Cloud.instance.screen=null;handler.removeCallbacks(idleLock);if(prompt!=null)prompt.cancel();google.close();store.lock();if(web!=null){web.removeJavascriptInterface("Katman");web.destroy();}super.onDestroy();}
+    @Override protected void onResume(){super.onResume();Cloud.instance.bind();if(ready)event("refresh","");}
+    @Override protected void onNewIntent(Intent i){super.onNewIntent(i);setIntent(i);if(ready)routeIntent();}
+    private void routeIntent(){
+        Uri u=getIntent().getData();if(u==null)return;
+        setIntent(new Intent(this,DeskActivity.class));
+        if(!"katman".equals(u.getScheme())||!"desk".equals(u.getAuthority())||u.getPathSegments().isEmpty())return;
+        String action=u.getPathSegments().get(0);
+        if(!Arrays.asList("tasks","notes","note","newTask","newNote").contains(action))return;
+        if(!store.scope().equals(u.getQueryParameter("s"))) { event("error","Bu widget başka bir oturuma ait.");Widgets.refresh(this);return; }
+        try {event("route",new JSONObject().put("action",action).put("id",u.getPathSegments().size()>1?u.getPathSegments().get(1):"").toString());}catch(Exception ignored){}
+    }
+    void event(String name,String message) {
+        if(compact!=null&&!isDestroyed()){compact.event(name,message);return;}
+        if(ready&&web!=null&&!isDestroyed()) web.evaluateJavascript("window.kEvent && window.kEvent("+JSONObject.quote(name)+","+JSONObject.quote(message)+")",null);
+    }
+    private final class Bridge {
+        @JavascriptInterface public boolean compactGraphics(){
+            ActivityManager am=(ActivityManager)getSystemService(ACTIVITY_SERVICE);
+            return am.isLowRamDevice()||Runtime.getRuntime().availableProcessors()<=2||getSharedPreferences("display",MODE_PRIVATE).getBoolean("recovered",false);
+        }
+        @JavascriptInterface public String state() {try{return store.view().toString();}catch(Exception e){return "{\"error\":\"Defter okunamadı. Depolamayı ve cihaz kilidini kontrol et.\"}";}}
+        @JavascriptInterface public String mutate(String op,String args) {
+            try {store.change(op,new JSONObject(args));Widgets.refresh(DeskActivity.this);return "{\"ok\":true}";}
+            catch(Exception e) {String msg=e instanceof IllegalArgumentException||e instanceof IllegalStateException?e.getMessage():"Değişiklik kaydedilemedi. Defterini yeniden açıp dene.";return "{\"error\":"+JSONObject.quote(msg)+"}";}
+        }
+        @JavascriptInterface public void request(String action){runOnUiThread(()->command(action));}
+    }
+    void command(String action) {
+        try {
+            switch(action){
+                case "vault": case "device": authenticate(action);break;
+                case "lock": lockNow();break;
+                case "publicScreen": if(!store.opened()&&pendingAuth.isEmpty())secure(false);break;
+                case "teams":
+                    if (!"google".equals(store.view().optString("kind")) || com.google.firebase.auth.FirebaseAuth.getInstance().getCurrentUser()==null) {
+                        new AlertDialog.Builder(this).setTitle("Ekip defterleri").setMessage("Bir ekip oluşturmak veya davet almak için Google hesabınla giriş yap.").setNegativeButton("Vazgeç",null).setPositiveButton("Google ile giriş",(d,w)->google.start()).show();
+                    } else startActivity(new Intent(this,TeamActivity.class));
+                    break;
+                case "google": google.start();break;
+                case "privacy": case "deletion":
+                    String path=action.equals("privacy")?"gizlilik":"hesap-silme";
+                    startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse("https://mrnot-dd4e8.web.app/"+path)));break;
+                case "eraseLocal":
+                    String scope=store.scope();
+                    new AlertDialog.Builder(this).setTitle("Bu defteri telefondan sil?")
+                        .setMessage("Bu profildeki yerel notlar, görevler, bekleyen değişiklikler ve gizli kasa kalıcı olarak silinir. Bulut hesabını silmek için Hesap silme seçeneğini kullan.")
+                        .setNegativeButton("Vazgeç",null).setPositiveButton("Telefondan sil",(dialog,which)->{
+                            if(!scope.equals(store.scope()))return;
+                            try{Cloud.instance.detach();com.google.firebase.auth.FirebaseAuth.getInstance().signOut();store.eraseLocal(scope);google.clear();Widgets.refresh(this);secure(false);event("session","Yerel defter silindi.");}
+                            catch(Exception ex){event("error","Yerel defter silinemedi.");}
+                        }).show();break;
+                case "signout": Cloud.instance.detach();com.google.firebase.auth.FirebaseAuth.getInstance().signOut();store.connect("guest","guest","Misafir","");Widgets.refresh(this);event("session","Misafir defterin açıldı.");google.clear();break;
+                case "widgetTasks": case "widgetNotes":
+                    AppWidgetManager m=AppWidgetManager.getInstance(this);
+                    boolean sent=m.isRequestPinAppWidgetSupported()&&m.requestPinAppWidget(new ComponentName(this,action.equals("widgetTasks")?TaskWidget.class:NoteWidget.class),null,null);
+                    if(!sent)event("message","Ana ekranda boş bir alana basılı tut. Widget’lar menüsünden MrNot’u seç."); break;
+            }
+        }catch(Exception e){event("error","İşlem tamamlanamadı. Cihaz ayarlarını kontrol edip yeniden dene.");}
+    }
+    private void authenticate(String which) throws Exception {
+        if(!pendingAuth.isEmpty())return;
+        KeyguardManager k=(KeyguardManager)getSystemService(KEYGUARD_SERVICE);
+        if(!k.isDeviceSecure()){event("error","Önce telefonun Ayarlar bölümünden bir ekran kilidi belirle, sonra tekrar dene.");return;}
+        if(which.equals("vault"))store.prepareVault();
+        secure(true);pendingAuth=which;
+        String title=which.equals("vault")?"MrNot kasasını aç":"Cihaz oturumu aç";
+        if(Build.VERSION.SDK_INT>=30){
+            prompt=new CancellationSignal();
+            new BiometricPrompt.Builder(this).setTitle(title).setSubtitle("Telefonunun ekran kilidiyle doğrula.")
+              .setAllowedAuthenticators(BiometricManager.Authenticators.BIOMETRIC_STRONG|BiometricManager.Authenticators.DEVICE_CREDENTIAL)
+              .build().authenticate(prompt,getMainExecutor(),new BiometricPrompt.AuthenticationCallback(){
+                @Override public void onAuthenticationSucceeded(BiometricPrompt.AuthenticationResult ignored){authDone(true);}
+                @Override public void onAuthenticationError(int code,CharSequence msg){authDone(false);}
+              });
+        }else {
+            Intent i=k.createConfirmDeviceCredentialIntent(title,"Telefonunun ekran kilidini kullan.");
+            if(i!=null)startActivityForResult(i,71);else authDone(false);
+        }
+    }
+    @Override protected void onActivityResult(int req,int result,Intent data){super.onActivityResult(req,result,data);if(req==71)authDone(result==RESULT_OK);}
+    private void authDone(boolean success) {
+        String which=pendingAuth;pendingAuth="";prompt=null;
+        if(!success){if(!store.opened())secure(false);event("error","Doğrulama iptal edildi.");return;}
+        try {
+            if(which.equals("vault")){store.unlock();scheduleLock();event("unlocked","");}
+            else if(which.equals("device")){Cloud.instance.detach();com.google.firebase.auth.FirebaseAuth.getInstance().signOut();store.connect("device","local","Cihaz profili","");secure(false);Widgets.refresh(this);event("session","Cihaz defterin açıldı.");}
+        }catch(Exception e){store.lock();secure(false);event("error","Kasa anahtarı açılamadı. Ekran kilidini kontrol et.");}
+    }
+    void googleConnected(JSONObject id) {
+        try {
+            String email=id.optString("email","");
+            store.connect("google",id.getString("sub"),id.optString("name",email.isEmpty()?"Google hesabı":email),email);
+            Cloud.instance.bind();Widgets.refresh(this);secure(false);event("session","Google defterin açıldı.");
+            int count=store.guestImport(false);
+            String targetScope=store.scope();
+            if(count>0)new android.app.AlertDialog.Builder(this).setTitle("Misafir defterini kopyala")
+                .setMessage(count+" not ve görevi "+email+" hesabına kopyalamak ister misin? Misafir defterin ve gizli kasan bu telefonda kalır.")
+                .setNegativeButton("Şimdi değil",null).setPositiveButton("Kopyala",(dialog,w)->{
+                    try{if(targetScope.equals(store.scope())){store.guestImport(true);Widgets.refresh(this);event("refresh","");}}
+                    catch(Exception e){event("error","Kayıtlar kopyalanamadı.");}
+                }).show();
+        }catch(Exception e){event("error","Oturum kaydedilemedi.");}
+    }
+}

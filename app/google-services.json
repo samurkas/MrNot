@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "363410472119",
+    "project_id": "mrnot-dd4e8",
+    "storage_bucket": "mrnot-dd4e8.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:363410472119:android:dac752f0df6789f2b7a132",
+        "android_client_info": {
+          "package_name": "app.katman.notes"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "363410472119-900bcg9f7069bsugv7uvr67o7ie32nhv.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "app.katman.notes",
+            "certificate_hash": "0a452e259a68d307cfbb42f02dd88b5d935c86c0"
+          }
+        },
+        {
+          "client_id": "363410472119-a04j1gf7l9tdhinve888gig1bn2jg9us.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAC9d9Gqwa1gM-E1JoHsfx6QSop33fWRQA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "363410472119-a04j1gf7l9tdhinve888gig1bn2jg9us.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,5 @@
+<resources>
+<color name="ink">#131819</color><color name="mint">#B9F5CE</color>
+<style name="AppTheme" parent="android:style/Theme.Material.NoActionBar">
+<item name="android:windowLightStatusBar">false</item><item name="android:statusBarColor">@color/ink</item><item name="android:navigationBarColor">@color/ink</item><item name="android:windowBackground">@color/ink</item><item name="android:colorAccent">@color/mint</item><item name="android:windowActionModeOverlay">true</item></style>
+<string name="task_desc">Sıradaki üç görevi gör, tamamla ve yeni görev ekle.</string><string name="note_desc">Sabitlenen veya son düzenlenen notu aç ve hızlı not yaz.</string></resources>

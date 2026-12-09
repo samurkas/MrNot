@@ -1,0 +1,19 @@
+# Derleme çıktıları
+build/
+.gradle/
+*.apk
+*.aab
+# Yerel ayarlar
+local.properties
+.idea/
+*.iml
+# İmza anahtarları ve gizli bilgiler
+*.jks
+*.keystore
+*.pem
+key.properties
+admin/serviceAccount*.json
+admin/node_modules/
+# Hosting çıktısı (configure-hosting.cjs üretir)
+public/
+.firebase/

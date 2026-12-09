@@ -1,0 +1,46 @@
+# MrNot 1.3.0 yayına hazırlık
+
+Bu sürüm mevcut MrNot mağaza kaydını günceller. Paket adı `app.katman.notes`, sürüm kodu 6 ve hedef SDK 36'dır. Uygulama Android 8.0 ve üstünü destekler. Testten üretime geçiş iznini Play Console'da alabilirsin.
+
+## 1. Ekip defterlerini etkinleştir
+
+1. Firebase Console'da **MrNot** projesini aç. Proje kimliği `mrnot-dd4e8`.
+2. **Firestore Database → Rules / Kurallar** sekmesini aç. Projedeki mevcut kuralları bir dosyaya kopyala. Bu arşivdeki `firestore.rules` hem kişisel defteri hem ekip kurallarını içerir. Eğer aynı veritabanında başka bir hizmetin kuralları varsa onları da koruyarak birleştir.
+3. Kuralları düzenleyiciye aktar ve **Publish / Yayınla** düğmesine bas. Ekip koleksiyonlarını elle oluşturman gerekmez. Kullanıcı ilk ekibi kurunca Firestore kaydı oluşturur.
+4. Firebase **Authentication → Sign-in method** bölümünde **Google** etkin olmalı. Play Console'da MrNot'un **Uygulama imzalama** sayfasından dağıtım sertifikasının SHA-1 değerini al. Firebase **Proje ayarları → Uygulamalarınız → app.katman.notes** altındaki parmak izlerine ekli olduğunu kontrol et. APK'yı doğrudan kurarak yapılan test için APK imzasının kaydı da gerekir. Güncel Android yapılandırmasında web OAuth istemcisi değiştiyse Firebase'den yeni `google-services.json` al, `app/` altına koy ve yeniden derle.
+
+## 2. Veri açıklamalarını güncelle
+
+Uygulama kişisel kayıtları ile ekip içeriğini ayrı saklar. Mağazanın veri güvenliği beyanını ekip üyeliği, profil adı, ortak notlar, yorumlar, anketler, hesapla ilişkilendirilen oylar ve içerik bildirimlerinin gerçek kullanımıyla karşılaştır. Mağaza metni ve yayın notları `store/Magaza-metni.txt` içinde.
+
+Gizlilik ve hesap silme sayfaları `hosting-template/` altında. Proje kökünde aşağıdaki komuta kullandığın destek e-postasını ekleyerek `public/` dosyalarını üret. Mevcut barındırılan sitenin diğer sayfalarını koruyarak içerikleri ekle ve Firebase Hosting'e dağıt.
+
+    node configure-hosting.cjs DESTEK_EPOSTAN
+
+Mevcut mağaza girişindeki gizlilik ve hesap silme bağlantılarını gizli sekmede aç. Güncellenmiş ekip maddesi ve e-posta bağlantısı görünmeli. Şablonlardaki e-posta alanı kişiselleştirilmeden dağıtılmamalı.
+
+## 3. İki hesapla kısa kabul testi
+
+- Play Console'da mevcut MrNot kaydında bir test sürümü oluştur. 1.3.0 AAB'sini yükle. 1.2.2'de örnek kişisel not yazdığın telefona güncellemeyi Play'den kur. Aynı profilde notu aç. Gizli kasayı önceden kullandıysan cihaz kilidiyle açıp içeriği kontrol et.
+- A ve B iki ayrı Google hesabıyla oturum açsın. İkisi de **Masa → Ekip defterleri** üzerinden ekip kurallarını kabul etsin. A, **Ekip oluştur** ile defteri oluştursun. B, **Üyelik kimliğimi kopyala** ile kimliğini A'ya göndersin. A defterde **Üyeler → Üye ekle** ile B'yi eklesin.
+- A bir ortak not yayımlasın. B uygulamayı yeniden başlatmaya gerek kalmadan notu görsün, bir yorum ve önemli işareti eklesin. A değişiklikleri görsün. İkisi ankette oy versin. B seçimini değiştirdiğinde toplam oy sayısı iki kalmalı.
+- B kendi masasında bir kişisel not oluştursun. A'nın ekip defterinde bu not görünmemeli. A üyeliği kaldırınca B sunucudan yeni ekip içeriği alamamalı. Önceden görülmüş bilgi veya alınmış ekran görüntüleri geri alınamaz.
+- İki cihaz çevrimiçiyken ağ bağlantısını kesip geri getirerek hata ve yeniden deneme davranışını kontrol et. Ekip defterini açarken üyelik sunucudan doğrulanır.
+- Play dağıtımında giriş başarısızsa hangi ekranda, hangi hata mesajıyla durduğunu kaydet. Google sağlayıcısını, Play dağıtım SHA-1 kaydını ve web OAuth istemcisinin doğru projede olduğunu kontrol et.
+
+## 4. Yayın
+
+Mevcut uygulamada **Üretime başvur** etkinse başvuruyu gerçek kapalı test sonuçlarınla gönder. Erişim onaylandıktan ve test sürümü doğrulandıktan sonra aynı paketi üretime yükseltebilirsin. Sürüm kodu 6 Play tarafından zaten başka bir paket için kullanılmışsa kodu artırıp yeniden imzala. Play'e yüklenen dosya AAB, elle kurulum için APK'dır. Play'in dağıtım imzası doğrudan APK imzasından farklı olabilir. Verili test telefonunda uygulamayı kaldırmadan Play üzerinden güncelle.
+
+## Bakım ve yeniden derleme
+
+- Android Studio ve JDK 17 ile proje kökünü aç. SDK 36 ve Build Tools 36.0.0 kullan. Windows'ta `gradlew.bat lintRelease assembleRelease bundleRelease` çalıştır. Android Studio'da **Generate Signed App Bundle or APK** üzerinden kayıtlı yükleme anahtarınla imzala. Anahtarı ve parolasını ayrı sakla.
+- Bildirimler Firestore'da `teams/{ekip}/reports` altında tutulur. Geliştirici bildirimleri inceleyip gerekli moderasyonu yapmalıdır. Üyeler içerik veya yorum menüsünden bildirim gönderebilir ve yazarları bu cihazda engelleyebilir.
+- Hesap silme talepleri için kayıtlı e-postayı doğrula. Yönetici erişimi olan hesapla `admin/` altında `npm install` ardından `node delete-account.cjs inspect UID` çalıştır. Kimliği doğrulanan kullanıcı için `node delete-account.cjs delete UID` hesabı, kişisel bulut verisini, sahibi olduğu ekipleri ve diğer ekiplerdeki katkılarını temizler. Ekip sahibinin hesabı silinirse o ekibin diğer üyelerinin ekip içeriği de silinir. Betik silme kilidini kullanır ve kesinti sonrası aynı UID ile sürdürülebilir. En az iki saat sonra `node delete-account.cjs cleanup UID` çalıştır. Kullanıcının cihazındaki yerel kopya ve gizli kasa için uygulamadaki yerel defter silme adımını açıkla.
+- Kaynak arşivindeki `tests/firestore_emulator.py` yalnızca yerel Firestore emülatörüne gider. Emülatörü 8182 portunda bu kurallarla ve `demo-mrnot` proje kimliğiyle başlattıktan sonra `python tests/firestore_emulator.py` çalıştır.
+
+## Resmî belgeler
+
+- [Play App Signing](https://developer.android.com/studio/publish/app-signing)
+- [Firebase Android Google girişi](https://firebase.google.com/docs/auth/android/google-signin)
+- [Firestore güvenlik kuralları](https://firebase.google.com/docs/firestore/security/get-started)

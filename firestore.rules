@@ -1,0 +1,77 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid}/records/{id} {
+      function owner() {
+        return request.auth != null && request.auth.uid == uid;
+      }
+      function valid(d) {
+        return d.id == id && d.created is int && d.updated is int && d.title is string &&
+          ((d.kind == 'notes' && d.keys().hasOnly(['kind','id','created','updated','title','body','tag','color','pin']) &&
+            d.title.size() <= 140 && d.body is string && d.body.size() <= 160000 &&
+            d.tag is string && d.tag.size() <= 30 && d.color is int && d.color >= 0 && d.color <= 4 && d.pin is bool) ||
+           (d.kind == 'tasks' && d.keys().hasOnly(['kind','id','created','updated','title','day','priority','done','completedAt']) &&
+            d.title.size() <= 180 && d.day is string && d.day.size() <= 10 && d.priority is int &&
+            d.priority >= 0 && d.priority <= 2 && d.done is bool && d.get('completedAt', 0) is int));
+      }
+      allow read, delete: if owner() && !exists(/databases/$(database)/documents/deletionLocks/$(uid));
+      allow create: if owner() && !exists(/databases/$(database)/documents/deletionLocks/$(uid)) && valid(request.resource.data);
+      allow update: if owner() && !exists(/databases/$(database)/documents/deletionLocks/$(uid)) && resource.data.kind == request.resource.data.kind && valid(request.resource.data);
+    }
+    function signed() {
+      return request.auth != null && !exists(/databases/$(database)/documents/deletionLocks/$(request.auth.uid));
+    }
+    match /teams/{teamId} {
+      function teamDoc() { return get(/databases/$(database)/documents/teams/$(teamId)).data; }
+      function member() { return signed() && request.auth.uid in teamDoc().members; }
+      function limited(s, n) { return s is string && s.size() > 0 && s.size() <= n; }
+      function author(d) {
+        return d.author == request.auth.uid && limited(d.by,100) && d.time == request.time;
+      }
+      allow read: if signed() && request.auth.uid in resource.data.members;
+      allow create: if signed() && request.resource.data.keys().hasOnly(['owner','name','members'])
+        && request.resource.data.owner == request.auth.uid && limited(request.resource.data.name,64)
+        && request.resource.data.members == [request.auth.uid];
+      allow update: if signed() && request.auth.uid in resource.data.members
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['members'])
+        && request.resource.data.members is list && request.resource.data.members.size() <= 100
+        && resource.data.owner in request.resource.data.members && (request.auth.uid == resource.data.owner ||
+          request.resource.data.members == resource.data.members.removeAll([request.auth.uid]));
+      match /reports/{report} {
+        allow create: if member() && request.resource.data.keys().hasOnly(['reporter','time','target','reason'])
+          && request.resource.data.reporter == request.auth.uid && request.resource.data.time == request.time
+          && limited(request.resource.data.target,450) && limited(request.resource.data.reason,500);
+      }
+      match /posts/{postId} {
+        function postDoc(){return get(/databases/$(database)/documents/teams/$(teamId)/posts/$(postId)).data;}
+        function option(o,i){return o.size() <= i || limited(o[i],100);}
+        function valid(d){return limited(d.title,140) && d.body is string && d.body.size() <= 16000
+          && d.marked is bool && d.options is list && ((d.type == 'note' && d.options.size() == 0)
+          || (d.type == 'poll' && d.body == '' && d.options.size() >= 2 && d.options.size() <= 4
+            && d.options.toSet().size() == d.options.size() && option(d.options,0) && option(d.options,1)
+            && option(d.options,2) && option(d.options,3)));}
+        allow read: if member();
+        allow create: if member() && author(request.resource.data) && valid(request.resource.data)
+          && request.resource.data.keys().hasOnly(['title','body','marked','by','author','type','time','options']);
+        allow update: if member() && valid(request.resource.data) &&
+          (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['marked'])
+          || (request.auth.uid == resource.data.author && resource.data.type == 'note'
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['title','body'])));
+        allow delete: if member() && (teamDoc().owner == request.auth.uid || request.auth.uid == resource.data.author);
+        match /votes/{uid} {
+          allow read: if member() && postDoc().type == 'poll';
+          allow create,update: if member() && uid == request.auth.uid && postDoc().type == 'poll'
+            && request.resource.data.keys().hasOnly(['choice']) && request.resource.data.choice is int
+            && request.resource.data.choice >= 0 && request.resource.data.choice < postDoc().options.size();
+        }
+        match /comments/{id} {
+          allow read: if member() && exists(/databases/$(database)/documents/teams/$(teamId)/posts/$(postId));
+          allow create: if member() && exists(/databases/$(database)/documents/teams/$(teamId)/posts/$(postId))
+            && author(request.resource.data) && request.resource.data.keys().hasOnly(['author','by','time','text'])
+            && limited(request.resource.data.text,1200);
+          allow delete: if member() && (resource.data.author == request.auth.uid || teamDoc().owner == request.auth.uid);
+        }
+      }
+    }
+  }
+}

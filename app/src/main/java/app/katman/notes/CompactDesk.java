@@ -1,0 +1,113 @@
+package app.katman.notes;
+
+
+import android.app.*;
+import android.content.DialogInterface;
+import android.graphics.*;
+import android.graphics.drawable.GradientDrawable;
+import android.text.InputType;
+import android.view.*;
+import android.widget.*;
+import org.json.*;
+
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.util.*;
+
+final class CompactDesk {
+    private static final int INK=0xff131819,PANEL=0xff223029,FG=0xfff2f3e9,MUTE=0xffb7c6ba,MINT=0xffb9f5ce,DARK=0xff183528;
+    private final DeskActivity a;
+    private final DeskStore db;
+    private final FrameLayout frame;
+    private final Locale tr=new Locale("tr","TR");
+    private final int[] paper={0xffbddbc4,0xffe6c9a5,0xffcecae5,0xffb8d4e2,0xffe9bfb5};
+    private final String[] colors={"Adaçayı","Kum","Leylak","Buz","Mercan"},tags={"Genel","Kişisel","Okul","İş","Fikir"},priorities={"Düşük","Normal","Yüksek"};
+    private String tab="Masa",query="";
+    private JSONObject state;
+    private LinearLayout content;
+    private AlertDialog editor;
+    private Runnable afterUnlock;
+    private boolean sensitive;
+    CompactDesk(DeskActivity a,FrameLayout frame) {this.a=a;this.frame=frame;db=DeskStore.get(a);render();}
+    int dp(float f){return (int)(a.getResources().getDisplayMetrics().density*f+.5f);}
+    void alert(String s){Toast.makeText(a,s,Toast.LENGTH_LONG).show();}
+    GradientDrawable bg(int c,int radius){GradientDrawable g=new GradientDrawable();g.setColor(c);g.setCornerRadius(dp(radius));return g;}
+    LinearLayout col(){LinearLayout l=new LinearLayout(a);l.setOrientation(LinearLayout.VERTICAL);return l;}
+    LinearLayout row(){LinearLayout l=new LinearLayout(a);l.setGravity(Gravity.CENTER_VERTICAL);return l;}
+    void pad(View v,int n){v.setPadding(dp(n),dp(n),dp(n),dp(n));}
+    TextView text(String s,int size,int c,boolean bold){TextView t=new TextView(a);t.setText(s);t.setTextSize(size);t.setTextColor(c);if(bold)t.setTypeface(Typeface.create("sans-serif-medium",Typeface.NORMAL));return t;}
+    void flex(LinearLayout row,View child){row.addView(child,new LinearLayout.LayoutParams(0,-2,1));}
+    TextView button(String s,int color,int fg,Runnable fn){TextView b=text(s,14,fg,true);b.setGravity(Gravity.CENTER);b.setPadding(dp(10),dp(9),dp(10),dp(9));b.setMinHeight(dp(43));b.setBackground(bg(color,12));b.setOnClickListener(v->fn.run());b.setFocusable(true);return b;}
+    void gap(LinearLayout l,int n){l.addView(new View(a),l.getOrientation()==LinearLayout.HORIZONTAL?dp(n):1,l.getOrientation()==LinearLayout.HORIZONTAL?1:dp(n));}
+    void go(String dest){tab=dest;query="";if(!dest.equals("Kasa")&&db.opened())a.command("lock");render();}
+    boolean back(){if(!tab.equals("Masa")){go("Masa");return true;}return false;}
+    void event(String e,String m){
+        if(e.equals("error")||e.equals("message")){afterUnlock=null;alert(m);return;}
+        if(e.equals("unlocked")){Runnable next=afterUnlock;afterUnlock=null;if(next!=null)next.run();else{tab="Kasa";query="";}render();return;}
+        if(e.equals("locked")){if(sensitive&&editor!=null)editor.dismiss();sensitive=false;afterUnlock=null;if(tab.equals("Kasa"))query="";render();a.command("publicScreen");return;}
+        if(e.equals("session")){if(editor!=null)editor.dismiss();tab="Masa";query="";alert(m);a.command("publicScreen");}
+        if(e.equals("route")){try{JSONObject r=new JSONObject(m);String act=r.getString("action");go(act.toLowerCase(Locale.ROOT).contains("task")?"Görevler":"Notlar");if(act.equals("newTask"))task(null);if(act.equals("newNote"))note(null,false);if(act.equals("note")){JSONArray ns=db.publicView().getJSONArray("notes");int i=DeskStore.find(ns,r.getString("id"));if(i>=0)note(ns.getJSONObject(i),false);}}catch(Exception ex){alert("Kayıt açılamadı.");}return;}
+        render();
+    }
+    void render(){
+        try{state=db.view();}catch(Exception ex){alert("Defter okunamadı.");return;}
+        frame.removeAllViews();LinearLayout root=col();root.setBackgroundColor(INK);frame.addView(root,new FrameLayout.LayoutParams(-1,-1));
+        LinearLayout bar=row();bar.setPadding(dp(18),dp(5),dp(12),dp(5));root.addView(bar,-1,dp(56));TextView brand=text("◈  MrNot",17,MINT,true);flex(bar,brand);bar.addView(button("Ara",INK,FG,this::search));gap(bar,4);bar.addView(button("Profil",PANEL,MINT,this::profile));
+        ScrollView scroll=new ScrollView(a);root.addView(scroll,new LinearLayout.LayoutParams(-1,0,1));content=col();pad(content,18);scroll.addView(content);
+        content.addView(text(LocalDate.now().format(DateTimeFormatter.ofPattern("d MMMM EEEE",tr)).toUpperCase(tr),11,MUTE,true));gap(content,5);
+        content.addView(text(tab.equals("Masa")?"Çalışma masam":tab.equals("Kasa")?"Gizli kasa":tab.equals("Görevler")?"Görevlerim":"Not defterim",32,FG,true));gap(content,13);
+        if(!query.isEmpty())content.addView(button("Arama · "+query+"  ×",PANEL,MINT,()->{query="";render();}));
+        if(tab.equals("Masa")){LinearLayout quick=row();content.addView(quick);flex(quick,button("＋  Not yaz",MINT,DARK,()->note(null,false)));gap(quick,8);flex(quick,button("＋  Görev ekle",PANEL,FG,()->task(null)));section("Not defterim");showNotes(false,true);gap(content,12);content.addView(button("Ekip defterleri",PANEL,MINT,()->a.command("teams")));section("Sıradaki görevler");showTasks(true);}
+        else if(tab.equals("Görevler")){content.addView(button("＋  Görev ekle",MINT,DARK,()->task(null)));gap(content,10);showTasks(false);}
+        else if(tab.equals("Notlar")){content.addView(button("＋  Not yaz",MINT,DARK,()->note(null,false)));gap(content,10);showNotes(false,false);}
+        else if(!db.opened()){section("Sana özel notlar");content.addView(text("Kasayı parmak izinle veya telefonunun ekran kilidiyle aç. Gizli notlar bu alanda saklanır.",14,MUTE,false));gap(content,16);content.addView(button("Kasayı aç",MINT,DARK,()->a.command("vault")));}
+        else{LinearLayout buttons=row();content.addView(buttons);flex(buttons,button("Gizli not yaz",MINT,DARK,()->note(null,true)));gap(buttons,7);flex(buttons,button("Kilitle",PANEL,FG,()->a.command("lock")));gap(content,10);showNotes(true,false);}
+        LinearLayout nav=row();nav.setPadding(dp(6),dp(4),dp(6),dp(4));nav.setBackgroundColor(0xff1a211d);root.addView(nav,-1,-2);
+        for(String t:new String[]{"Masa","Notlar","Görevler","Kasa"}){TextView b=button(t,tab.equals(t)?0xff304839:0xff1a211d,tab.equals(t)?MINT:MUTE,()->go(t));flex(nav,b);}
+    }
+    void section(String s){gap(content,18);content.addView(text(s,20,FG,true));gap(content,8);}
+    List<JSONObject> list(String key){List<JSONObject> out=new ArrayList<>();JSONArray arr=state.optJSONArray(key);for(int i=0;i<arr.length();i++)out.add(arr.optJSONObject(i));return out;}
+    boolean matches(String s){return s.toLowerCase(tr).contains(query.toLowerCase(tr));}
+    void showTasks(boolean home){
+        List<JSONObject> ts=list("tasks");ts.sort(Comparator.comparing((JSONObject t)->t.optBoolean("done")).thenComparing(t->t.optString("day").isEmpty()?"9999":t.optString("day")).thenComparing(t->-t.optInt("priority")));
+        int n=0;for(JSONObject t:ts){if((home&&t.optBoolean("done"))||!matches(t.optString("title")))continue;
+            LinearLayout line=row();line.setBackground(bg(PANEL,13));content.addView(line,-1,-2);
+            CheckBox cb=new CheckBox(a);cb.setContentDescription(t.optString("title")+" tamamlandı");cb.setChecked(t.optBoolean("done"));line.addView(cb,dp(48),dp(48));
+            cb.setOnClickListener(v->{try{apply("toggle",new JSONObject().put("id",t.getString("id")).put("done",cb.isChecked()));}catch(Exception ignored){}});
+            TextView body=text(t.optString("title")+"\n"+priorities[t.optInt("priority",1)]+(t.optString("day").isEmpty()?"":" · "+t.optString("day")),14,FG,false);body.setPadding(0,dp(8),dp(9),dp(8));body.setOnClickListener(v->task(t));flex(line,body);gap(content,6);if(++n==3&&home)break;
+        }if(n==0)content.addView(text(query.isEmpty()?"Burada gösterilecek görev yok.":"Eşleşen görev bulunamadı.",14,MUTE,false));
+    }
+    void showNotes(boolean hidden,boolean home){
+        List<JSONObject> ns=list(hidden?"hidden":"notes");ns.sort(Comparator.comparing((JSONObject n)->!n.optBoolean("pin")).thenComparing(n->-n.optLong("updated")));
+        int count=0;for(JSONObject n:ns){if(!matches(n.optString("title")+" "+n.optString("body")+" "+n.optString("tag")))continue;LinearLayout card=col();pad(card,13);card.setBackground(bg(paper[n.optInt("color",0)],13));content.addView(card,-1,-2);
+            card.addView(text(n.optString("tag","Genel")+(n.optBoolean("pin")?"  ·  Sabit":""),11,DARK,true));gap(card,4);String title=n.optString("title"),body=n.optString("body");TextView line=text(title.isEmpty()?body:title,17,DARK,true);line.setMaxLines(2);card.addView(line);if(!title.isEmpty()&&!body.isEmpty()){TextView small=text(body,13,DARK,false);small.setMaxLines(2);card.addView(small);}card.setOnClickListener(v->note(n,hidden));gap(content,7);if(++count==4&&home)break;
+        }if(count==0)content.addView(text(query.isEmpty()?"İlk notun için yeni bir sayfa aç.":"Eşleşen not bulunamadı.",14,MUTE,false));
+    }
+    void search(){EditText q=new EditText(a);q.setSingleLine(true);q.setHint("Ara");q.setText(query);new AlertDialog.Builder(a).setTitle(tab.equals("Kasa")?"Kasada ara":"Defterde ara").setView(q).setNegativeButton("Vazgeç",null).setPositiveButton("Ara",(d,w)->{query=q.getText().toString().trim();render();}).show();}
+    EditText field(LinearLayout l,String hint,String val,boolean many){EditText e=new EditText(a);e.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO);e.setImeOptions(android.view.inputmethod.EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING);e.setHint(hint);e.setText(val);e.setSingleLine(!many);if(many){e.setMinLines(3);e.setGravity(Gravity.TOP);e.setInputType(InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_FLAG_MULTI_LINE);}l.addView(e);return e;}
+    Spinner options(LinearLayout l,String label,String[] values,int sel){l.addView(text(label,12,MUTE,true));Spinner sp=new Spinner(a);ArrayAdapter<String> ad=new ArrayAdapter<>(a,android.R.layout.simple_spinner_dropdown_item,values);sp.setAdapter(ad);sp.setSelection(Math.max(0,sel));l.addView(sp);return sp;}
+    boolean apply(String op,JSONObject args){try{db.change(op,args.put("scope",db.scope()));Widgets.refresh(a);render();return true;}catch(Exception ex){alert(ex.getMessage()==null?"Kayıt tamamlanamadı.":ex.getMessage());return false;}}
+    void del(String op,JSONObject n,boolean secret){new AlertDialog.Builder(a).setTitle("Kayıt silinsin mi?").setNegativeButton("Vazgeç",null).setPositiveButton("Sil",(d,w)->{try{if(apply(op,new JSONObject().put("id",n.getString("id")).put("fromVault",secret))&&editor!=null)editor.dismiss();}catch(Exception ignored){}}).show();}
+    void note(JSONObject n,boolean hidden){
+        boolean existing=n!=null;JSONObject item=existing?n:new JSONObject();sensitive=hidden;ScrollView scroll=new ScrollView(a);LinearLayout form=col();pad(form,14);scroll.addView(form);
+        EditText title=field(form,"Başlık",item.optString("title"),false),body=field(form,"Aklındakini yaz…",item.optString("body"),true);
+        Spinner tag=options(form,"Etiket",tags,Arrays.asList(tags).indexOf(item.optString("tag","Genel"))),color=options(form,"Kâğıt rengi",colors,item.optInt("color"));
+        CheckBox pin=new CheckBox(a);pin.setText("Üste sabitle");pin.setChecked(item.optBoolean("pin"));form.addView(pin);
+        CheckBox secret=new CheckBox(a);secret.setText("Kasada sakla");secret.setChecked(hidden);form.addView(secret);
+        secret.setOnClickListener(v->{if(secret.isChecked()&&!db.opened()){secret.setChecked(false);afterUnlock=()->{secret.setChecked(true);sensitive=true;if(editor!=null)editor.getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);};a.command("vault");}else sensitive=hidden||secret.isChecked();});
+        AlertDialog.Builder b=new AlertDialog.Builder(a).setTitle(hidden?"Gizli not":existing?"Notu düzenle":"Yeni not").setView(scroll).setNegativeButton("Vazgeç",null).setPositiveButton("Kaydet",null);
+        if(existing)b.setNeutralButton("Sil",null);AlertDialog dialog=b.create();editor=dialog;dialog.setOnDismissListener(d->{if(editor==dialog){editor=null;sensitive=false;afterUnlock=null;}});dialog.show();if(hidden)dialog.getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
+        dialog.getButton(DialogInterface.BUTTON_POSITIVE).setOnClickListener(v->{try{JSONObject arg=new JSONObject().put("id",item.optString("id")).put("title",title.getText().toString()).put("body",body.getText().toString()).put("tag",tag.getSelectedItem()).put("color",color.getSelectedItemPosition()).put("pin",pin.isChecked()).put("fromVault",existing&&hidden).put("toVault",secret.isChecked());if(apply("note",arg)){dialog.dismiss();if(secret.isChecked())go("Kasa");else if(hidden)go("Notlar");}}catch(Exception ex){alert("Not kaydedilemedi.");}});
+        if(existing)dialog.getButton(DialogInterface.BUTTON_NEUTRAL).setOnClickListener(v->del("deleteNote",item,hidden));
+    }
+    void task(JSONObject n){
+        boolean exists=n!=null;JSONObject t=exists?n:new JSONObject();LinearLayout form=col();pad(form,14);EditText title=field(form,"Görevin adı",t.optString("title"),false);String[] day={exists?t.optString("day"):LocalDate.now().toString()};
+        Spinner priority=options(form,"Öncelik",priorities,t.optInt("priority",1));TextView calendar=button(day[0].isEmpty()?"Tarih seç":day[0],PANEL,MINT,()->{});form.addView(calendar);calendar.setOnClickListener(v->{LocalDate d=day[0].isEmpty()?LocalDate.now():LocalDate.parse(day[0]);new DatePickerDialog(a,(picker,y,m,dd)->{day[0]=LocalDate.of(y,m+1,dd).toString();calendar.setText(day[0]);},d.getYear(),d.getMonthValue()-1,d.getDayOfMonth()).show();});form.addView(button("Tarihsiz",INK,MUTE,()->{day[0]="";calendar.setText("Tarih seç");}));
+        AlertDialog.Builder b=new AlertDialog.Builder(a).setTitle(exists?"Görevi düzenle":"Yeni görev").setView(form).setNegativeButton("Vazgeç",null).setPositiveButton("Kaydet",null);if(exists)b.setNeutralButton("Sil",null);AlertDialog d=b.show();editor=d;
+        d.getButton(-1).setOnClickListener(v->{try{if(apply("task",new JSONObject().put("id",t.optString("id")).put("title",title.getText().toString()).put("day",day[0]).put("priority",priority.getSelectedItemPosition())))d.dismiss();}catch(Exception ex){alert("Görev kaydedilemedi.");}});if(exists)d.getButton(-3).setOnClickListener(v->del("deleteTask",t,false));
+    }
+    void profile(){
+        String[] entries={"Google ile oturum aç","Cihaz kilidiyle oturum aç","Görev panosu widget’ını ekle","Hızlı not widget’ını ekle","Ekip defterleri","Oturumu kapat","Gizlilik politikası","Hesap silme","Bu defteri telefondan sil"};
+        new AlertDialog.Builder(a).setTitle(state.optString("profile","Misafir")+" · "+state.optString("sync","Bu telefon")).setItems(entries,(d,w)->{switch(w){case 0:a.command("google");break;case 1:a.command("device");break;case 2:a.command("widgetTasks");break;case 3:a.command("widgetNotes");break;case 4:a.command("teams");break;case 5:a.command("signout");break;case 6:a.command("privacy");break;case 7:a.command("deletion");break;case 8:a.command("eraseLocal");break;}}).show();
+    }
+}

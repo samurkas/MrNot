@@ -1,0 +1,80 @@
+package app.katman.notes;
+
+import android.app.Application;
+import android.os.Handler;
+import android.os.Looper;
+import com.google.firebase.auth.*;
+import com.google.firebase.firestore.*;
+import org.json.*;
+import java.util.*;
+
+public final class Cloud extends Application {
+    static Cloud instance;
+    private DeskStore db;
+    private FirebaseFirestore fs;
+    private ListenerRegistration listener;
+    private final Handler main=new Handler(Looper.getMainLooper());
+    private CollectionReference records;
+    private String activeScope="",activeUid="";
+    private int generation, writeSequence;
+    private boolean writing,scheduled;
+    DeskActivity screen;
+    volatile String status="Bu telefon";
+    @Override public void onCreate(){
+        super.onCreate();instance=this;db=DeskStore.get(this);fs=FirebaseFirestore.getInstance();
+        fs.setFirestoreSettings(new FirebaseFirestoreSettings.Builder().setLocalCacheSettings(MemoryCacheSettings.newBuilder().build()).build());
+        FirebaseAuth.getInstance().addAuthStateListener(auth->bind());
+    }
+    static void changed(){Cloud c=instance;if(c!=null)c.main.post(c::drain);}
+    void bind(){
+        FirebaseUser user=FirebaseAuth.getInstance().getCurrentUser();String scope=db.scope(),uid=user==null?"":user.getUid();
+        boolean matches=false;
+        if(user!=null)for(UserInfo p:user.getProviderData())try{
+            if(p.getProviderId().equals("google.com")&&scope.equals(DeskStore.hash("google:"+p.getUid())))matches=true;
+        }catch(Exception ignored){}
+        if(!matches){if(records!=null)detach();return;}
+        if(records!=null&&activeScope.equals(scope)&&activeUid.equals(uid)){drain();return;}
+        detach();activeScope=scope;activeUid=uid;records=fs.collection("users").document(uid).collection("records");
+        try{db.enableSync(scope);}catch(Exception e){status="Yerel defter okunamadı";return;}
+        status="Eşitleniyor";int serial=generation;
+        listener=records.addSnapshotListener(MetadataChanges.INCLUDE,(snap,error)->{
+            if(serial!=generation)return;
+            if(error!=null){status="Bulut erişimi başarısız";refresh();main.postDelayed(()->{if(serial==generation){detach();bind();}},30000);return;}
+            if(snap==null||snap.getMetadata().isFromCache()||snap.getMetadata().hasPendingWrites())return;
+            applySnapshot(snap,serial);
+        });drain();
+    }
+    void detach(){generation++;if(listener!=null)listener.remove();listener=null;records=null;activeScope="";activeUid="";writing=false;scheduled=false;status="Bu telefon";}
+    private void refresh(){Widgets.refresh(this);if(screen!=null)screen.event("refresh","");}
+    private void applySnapshot(QuerySnapshot snap,int serial){
+        if(serial!=generation||!activeScope.equals(db.scope()))return;
+        try{db.mergeServer(activeScope,snap.getDocuments());status=db.pending(activeScope).length()==0?"Eşitlendi":"Gönderim bekliyor";refresh();}
+        catch(Exception e){status="Eşitleme tamamlanamadı";refresh();}
+    }
+    private void drain(){
+        if(records==null||writing||!activeScope.equals(db.scope()))return;
+        try{
+            JSONObject queue=db.pending(activeScope);Iterator<String> it=queue.keys();if(!it.hasNext())return;
+            String id=it.next();JSONObject row=queue.getJSONObject(id);String rev=row.getString("revision");
+            int serial=generation;int sequence=++writeSequence;writing=true;status="Gönderim bekliyor";
+            DocumentReference ref=records.document(id);
+            com.google.android.gms.tasks.Task<Void> write;
+            if(row.optBoolean("deleted"))write=ref.delete();
+            else {
+                JSONObject payload=row.getJSONObject("value");Map<String,Object> fields=new HashMap<>();
+                for(Iterator<String> keys=payload.keys();keys.hasNext();){String k=keys.next();fields.put(k,payload.get(k));}
+                fields.put("kind",row.getString("kind"));write=ref.set(fields);
+            }
+            write.addOnCompleteListener(result->{
+                if(serial!=generation)return;writing=false;
+                try{
+                    if(!result.isSuccessful()){retry(serial);return;}
+                    db.ack(activeScope,id,rev);
+                    if(db.pending(activeScope).length()>0){drain();return;}
+                    records.get(Source.SERVER).addOnSuccessListener(snapshot->{if(serial==generation&&sequence==writeSequence&&!writing)applySnapshot(snapshot,serial);});
+                }catch(Exception e){retry(serial);}
+            });
+        }catch(Exception e){writing=false;retry(generation);}
+    }
+    private void retry(int serial){status="Gönderim bekliyor";refresh();if(scheduled)return;scheduled=true;main.postDelayed(()->{if(serial==generation){scheduled=false;drain();}},30000);}
+}

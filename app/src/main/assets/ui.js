@@ -1,0 +1,500 @@
+"use strict";
+const $ = (s) => document.querySelector(s), main = $("#main"), overlay = $("#overlay");
+const labels = { desk: "Masa", notes: "Notlar", tasks: "Görevler", vault: "Kasa" };
+const tags = ["Genel", "Kişisel", "Okul", "İş", "Fikir"];
+const colors = ["Adaçayı", "Kum", "Leylak", "Buz", "Mercan"];
+const priorities = ["Düşük", "Normal", "Yüksek"];
+let data = { notes: [], tasks: [], hidden: [], scope: "guest", profile: "Misafir", kind: "guest", motion: true, open: false };
+let tab = "desk", modal = "", draft = null, dirty = false, filter = "Tümü", search = "", pending = "", confirmAction = null, returnFromConfirm = null;
+let globalQ = "";
+let toastTimer;
+const date = new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "long", weekday: "long" });
+const esc = (v) => String(v != null ? v : "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const fold = (v) => String(v || "").toLocaleLowerCase("tr-TR").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/ı/g, "i");
+function today(offset = 0) {
+  const d = /* @__PURE__ */ new Date();
+  d.setDate(d.getDate() + offset);
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+function dayLabel(day) {
+  if (!day) return "Tarih yok";
+  if (day === today()) return "Bugün";
+  if (day === today(1)) return "Yarın";
+  return new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "short" }).format(/* @__PURE__ */ new Date(day + "T12:00:00"));
+}
+function edited(time) {
+  return new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "short" }).format(new Date(time || Date.now()));
+}
+function noteTitle(n) {
+  return n.title || n.body.split("\n")[0].slice(0, 65) || "Başlıksız not";
+}
+function count(n) {
+  return '<span class="count">' + String(n).padStart(2, "0") + "</span>";
+}
+function notify(msg) {
+  const t = $("#toast");
+  t.textContent = msg;
+  t.classList.add("toast-visible");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("toast-visible"), msg.length > 70 ? 6100 : 3e3);
+}
+function read() {
+  try {
+    const s = JSON.parse(window.Katman.state());
+    if (s.error) throw new Error(s.error);
+    data = s;
+    document.body.classList.toggle("no-motion", !s.motion);
+    return true;
+  } catch (e) {
+    notify(e.message || "Defter okunamadı.");
+    return false;
+  }
+}
+function command(a) {
+  window.Katman.request(a);
+}
+function mutate(op, args) {
+  try {
+    const result = JSON.parse(window.Katman.mutate(op, JSON.stringify({ ...args, scope: data.scope })));
+    if (result.error) throw new Error(result.error);
+    read();
+    return true;
+  } catch (e) {
+    notify(e.message);
+    return false;
+  }
+}
+function sortedNotes(items) {
+  return items.slice().sort((a, b) => Number(b.pin) - Number(a.pin) || b.updated - a.updated);
+}
+function sortedTasks(items) {
+  return items.slice().sort((a, b) => Number(a.done) - Number(b.done) || (a.day || "9999").localeCompare(b.day || "9999") || b.priority - a.priority || a.created - b.created);
+}
+function header() {
+  const logged = data.kind !== "guest";
+  $("#bar").innerHTML = '<div class="brand">' + logo() + 'MrNot</div><div class="top-actions"><button class="ib" data-a="search" aria-label="Defterde ara">' + ico("search") + '</button><button class="ib avatar" data-a="account" aria-label="Profil ve ayarlar">' + (logged ? esc(data.profile.slice(0, 1).toLocaleUpperCase("tr-TR")) : ico("profile", 19)) + "</button></div>";
+  $("#nav").innerHTML = Object.entries(labels).map(([k, v]) => '<button class="navitem ' + (tab === k ? "current" : "") + '" data-a="go" data-id="' + k + '" ' + (tab === k ? 'aria-current="page"' : "") + '><span class="navicon">' + ico(k, 21) + "</span>" + v + "</button>").join("");
+}
+function head(k, title, action = "") {
+  return '<div class="heading"><div><div class="eyebrow">' + k + "</div><h1>" + title + "</h1></div>" + action + "</div>";
+}
+function plus(a, label) {
+  return '<button class="circle-btn green" aria-label="' + label + '" data-a="' + a + '">' + ico("plus") + "</button>";
+}
+function titleRow(title, section, action) {
+  return '<div class="title-row"><h2>' + title + '</h2><button class="textbtn" data-a="go" data-id="' + section + '">' + action + ico("right", 14) + "</button></div>";
+}
+function taskRow(t) {
+  return '<div class="task-row ' + (t.done ? "finished" : "") + '"><button aria-label="' + esc(t.title) + (t.done ? " görevini geri aç" : " görevini tamamla") + '" aria-pressed="' + t.done + '" class="tick ' + (t.done ? "done" : "") + '" data-a="toggle" data-id="' + esc(t.id) + '"><span class="box">' + (t.done ? ico("check", 14) : "") + '</span></button><button class="task-main" data-a="editTask" data-id="' + esc(t.id) + '"><span class="task-title">' + esc(t.title) + '</span><span class="task-meta"><span class="pri p' + t.priority + '"><i></i>' + priorities[t.priority] + "</span>" + (t.day ? '<span>·</span><span class="' + (!t.done && t.day < today() ? "overdue" : "") + '">' + (t.day < today() && !t.done ? "Gecikti · " : "") + esc(dayLabel(t.day)) + "</span>" : "") + '</span></button><button class="ib row-end" aria-label="Görevi düzenle" data-a="editTask" data-id="' + esc(t.id) + '">' + ico("right", 15) + "</button></div>";
+}
+function paper(n, hidden = false) {
+  return '<button class="paper c' + n.color + '" data-a="' + (hidden ? "editHidden" : "editNote") + '" data-id="' + esc(n.id) + '"><span class="paper-top"><span class="tag">' + esc(n.tag || "Genel") + "</span>" + (n.pin ? ico("pin", 14) : hidden ? ico("vault", 14) : ico("notes", 14)) + "</span><h3>" + esc(noteTitle(n)) + "</h3>" + (n.title && n.body ? "<p>" + esc(n.body.slice(0, 180)) + "</p>" : "") + '<span class="foot">' + esc(edited(n.updated)) + "</span></button>";
+}
+function empty(icon, title, sub, action = "", btn = "") {
+  return '<div class="center-empty">' + ico(icon, 27) + "<h3>" + title + "</h3><p>" + sub + "</p>" + (action ? '<button class="big-cta green" data-a="' + action + '">' + ico("plus", 17) + btn + "</button>" : "") + "</div>";
+}
+function desk() {
+  const notes = sortedNotes(data.notes).slice(0, 6);
+  const tasks = sortedTasks(data.tasks.filter(t => !t.done)).slice(0, 3);
+  const quick = '<div class="quick"><button class="green" data-a="newNote">' + ico("edit",18) + 'Not yaz</button><button class="secondary" data-a="newTask">' + ico("listPlus",18) + 'Görev ekle</button></div>';
+  const sheets = notes.length ? notes.map(n => paper(n)).join("") :
+    '<button class="empty-notes" data-a="newNote"><span class="bubble">' + ico("edit",21) + '</span><span><strong>İlk notunu yaz</strong><small>Notların burada kartlar halinde görünür.</small></span></button>';
+  return head(esc(date.format(new Date())), "Çalışma masam") + quick +
+    titleRow("Not defterim", "notes", "Tümü") + '<div class="notes-grid">' + sheets + '</div>' +
+    '<button class="team-door" data-a="teams"><span class="bubble">' + ico("notes",21) + '</span><span><strong>Ekip defterleri</strong><small>Ortak notlar, yorumlar ve anketler</small></span>' + ico("right",18) + '</button>' +
+    titleRow("Sıradaki görevler", "tasks", "Tümü") +
+    (tasks.length ? tasks.map(taskRow).join("") : '<button class="empty-line" data-a="newTask">' + ico("plus",18) + 'Yeni görev ekle</button>');
+}
+function filterBar(opts) {
+  return '<div class="filters">' + opts.map((f) => '<button class="pill ' + (filter === f ? "on" : "") + '" data-a="filter" data-id="' + esc(f) + '" aria-pressed="' + (filter === f) + '">' + esc(f) + "</button>").join("") + "</div>";
+}
+function searchBox(id, placeholder, value = search) {
+  return '<label class="searchbox">' + ico("search", 18) + '<input id="' + id + '" type="search" autocomplete="off" spellcheck="false" aria-label="' + placeholder + '" placeholder="' + placeholder + '" value="' + esc(value) + '"></label>';
+}
+function listContents() {
+  if (tab === "tasks") {
+    const all = sortedTasks(data.tasks).filter((t) => (filter === "Tümü" || filter === "Bugün" && t.day === today() && !t.done || filter === "Açık" && !t.done || filter === "Biten" && t.done) && fold(t.title).includes(fold(search)));
+    return all.length ? all.map(taskRow).join("") : empty("tasks", data.tasks.length ? "Görev bulunamadı" : "Görev listen hazır", data.tasks.length ? "Başka bir filtre veya arama dene." : "Bir görev ekleyip tarihini ve önceliğini seç.", data.tasks.length ? "" : "newTask", "Görev ekle");
+  }
+  const hidden = tab === "vault";
+  const items = hidden ? data.hidden : data.notes;
+  const ns = sortedNotes(items).filter((n) => (filter === "Tümü" || filter === "Sabit" && n.pin || n.tag === filter) && fold([n.title, n.body, n.tag].join(" ")).includes(fold(search)));
+  return ns.length ? '<div class="notes-grid">' + ns.map((n) => paper(n, hidden)).join("") + "</div>" : empty(hidden ? "vault" : "notes", items.length ? "Not bulunamadı" : hidden ? "Kasan açık" : "İlk sayfan hazır", items.length ? "Başka bir filtre veya arama dene." : hidden ? "Burada yazdığın notlar ekran kilidinle korunur." : "Fikirlerini, ders notlarını ve listelerini burada biriktir.", items.length ? "" : hidden ? "newHidden" : "newNote", hidden ? "Gizli not yaz" : "Not yaz");
+}
+function libraryPage() {
+  if (tab === "vault" && !data.open) return head(ico("shield", 12) + " ÖZEL ALAN", "Gizli kasa") + '<div class="vault-panel"><div class="vault-art"><span>' + ico("vault", 29) + '</span></div><span class="micro">KASA KİLİTLİ</span><h2>Sana özel notlar</h2><p>Kasayı parmak izinle veya telefonunun ekran kilidiyle aç. Gizli notlar ana ekranda ve aramada görünmez.</p><button class="big-cta green" data-a="unlock">' + ico("fingerprint", 19) + "Kasayı aç</button></div>";
+  const task = tab === "tasks", v = tab === "vault";
+  const choices = task ? ["Tümü", "Açık", "Bugün", "Biten"] : ["Tümü", "Sabit", ...new Set((v ? data.hidden : data.notes).map((n) => n.tag).filter(Boolean))];
+  return head(task ? "PLANLAYICI" : v ? ico("unlock", 12) + " KASA AÇIK" : "KİŞİSEL ARŞİV", task ? "Görevlerim" : v ? "Gizli kasa" : "Not defterim", '<div class="inline">' + (v ? '<button class="ib" data-a="lock" aria-label="Kasayı kilitle">' + ico("vault", 19) + "</button>" : "") + plus(task ? "newTask" : v ? "newHidden" : "newNote", task ? "Görev ekle" : "Not yaz") + "</div>") + searchBox("listSearch", task ? "Görevlerde ara" : v ? "Kasada ara" : "Notlarda ara") + filterBar(choices) + '<div id="listContents">' + listContents() + "</div>";
+}
+function render(reset = false) {
+  header();
+  main.innerHTML = '<div class="page">' + (tab === "desk" ? desk() : libraryPage()) + "</div>";
+  if (reset) main.scrollTop = 0;
+}
+function go(k) {
+  if (!labels[k]) return;
+  hide();
+  tab = k;
+  filter = "Tümü";
+  search = "";
+  render(true);
+  if (k !== "vault" && data.open) command("lock");
+}
+function hide() {
+  overlay.hidden = true;
+  overlay.innerHTML = "";
+  modal = "";
+  draft = null;
+  dirty = false;
+  pending = "";
+}
+function sheet(name, title, body, extra = "") {
+  overlay.hidden = false;
+  modal = name;
+  overlay.innerHTML = '<section class="sheet ' + extra + '" role="dialog" aria-modal="true" aria-label="' + esc(title) + '"><div class="grab"></div><div class="sheet-header"><h2>' + title + '</h2><button class="ib" data-a="close" aria-label="Kapat">' + ico("cross", 19) + "</button></div>" + body + "</section>";
+}
+function setting(icon, title, sub, act2, end = "") {
+  return '<button class="setting" data-a="' + act2 + '"><span class="si">' + ico(icon, 18) + '</span><span class="txt"><strong>' + title + "</strong>" + (sub ? "<small>" + sub + "</small>" : "") + "</span>" + (end || ico("right", 16)) + "</button>";
+}
+function account() {
+  const guest = data.kind === "guest";
+  sheet("account", "Profil ve ayarlar", '<div class="splashrow"><span class="ib">' + ico("profile") + "</span><div><h3>" + esc(data.profile) + "</h3><small>" + esc(data.email || (guest ? "Misafir defteri · Bu telefon" : "Ekran kilidiyle açılan yerel defter")) + "</small></div></div>" + ((guest || data.sync === "Bu telefon") ? '<div class="stack-buttons"><button class="google-btn" data-a="google">' + gMark() + 'Google ile oturum aç</button><button class="outline-cta" data-a="device">' + ico("fingerprint", 18) + "Cihaz kilidiyle oturum aç</button></div>" : "") + (data.kind === 'google' ? '<p class="small-info">Eşitleme · ' + esc(data.sync) + '</p>' : '') + '<p class="small-info">Google hesabındaki normal notlar ve görevler eşitlenir. Gizli kasa bu telefonda kalır.</p>' + setting("widget", "Ana ekran widget’ları", "Görev panosu ve hızlı not", "widgets") + setting("vault","Gizlilik politikası","","privacy") + setting("trash","Hesap silme","MrNot hesabını ve bulut kayıtlarını silme talebi","deletion") + setting("trash","Bu defteri telefondan sil","Yerel verileri ve gizli kasayı kaldır","eraseLocal") + (!guest ? setting("logout", "Oturumu kapat", "Misafir defterine dön", "signout") : ""));
+}
+function widgets() {
+  sheet("widgets", "Ana ekran widget’ları", [["widgetTasks", "GÖREV PANOSU", "Sıradaki üç görevini gör. Tamamlamak için göreve dokun."], ["widgetNotes", "HIZLI NOT", "Sabitlenen veya son yazdığın notu aç. + ile yeni bir not yaz."]].map(([a, t, p]) => '<div class="widget-preview"><strong>' + t + "</strong><p>" + p + '</p><button class="big-cta green" data-a="' + a + '">' + ico("plus", 17) + "Ana ekrana ekle</button></div>").join("") + '<p class="small-info">Widget’lara ana ekranda boş bir alana basılı tutarak da ulaşabilirsin.</p>');
+}
+function confirmBox(title, msg, action, back, ok = "Sil") {
+  confirmAction = action;
+  returnFromConfirm = back;
+  sheet("confirm", title, '<p class="place">' + msg + '</p><div class="confirm-actions"><button class="outline-cta" data-a="cancelConfirm">Vazgeç</button><button class="big-cta ' + (ok === "Sil" ? "outline-cta danger" : "green") + '" data-a="accept">' + ok + "</button></div>");
+}
+function readDraft() {
+  if (!draft) return;
+  if (modal === "editNote") {
+    draft.title = $("#nt").value;
+    draft.body = $("#nb").value;
+  } else if (modal === "editTask") {
+    draft.title = $("#tt").value;
+    draft.day = $("#td").value;
+  }
+}
+function editorNote(id = "", secret = false) {
+  var _a;
+  const n = id ? (secret ? data.hidden : data.notes).find((x) => x.id === id) : null;
+  if (id && !n) {
+    notify("Not bulunamadı.");
+    return;
+  }
+  draft = { id, title: (n == null ? void 0 : n.title) || "", body: (n == null ? void 0 : n.body) || "", color: (_a = n == null ? void 0 : n.color) != null ? _a : 0, tag: (n == null ? void 0 : n.tag) || "Genel", pin: !!(n == null ? void 0 : n.pin), fromVault: !!id && secret, toVault: secret };
+  dirty = false;
+  drawNote();
+}
+function drawNote() {
+  modal = "editNote";
+  overlay.hidden = false;
+  const n = draft;
+  overlay.innerHTML = '<section class="sheet editor" role="dialog" aria-modal="true" aria-label="Not düzenleyici"><div class="edbar"><button class="ib" data-a="close" aria-label="Geri">' + ico("back") + '</button><span class="ed-name">' + (n.toVault ? "Gizli not" : n.id ? "Notu düzenle" : "Yeni not") + '</span><button class="save green" data-a="saveNote">' + ico("check", 15) + 'Kaydet</button></div><div class="edcontent"><div class="eyebrow">' + ico(n.toVault ? "vault" : "feather", 13) + (n.toVault ? "KİLİTLİ DEFTER" : "NOT DEFTERİ") + '</div><input id="nt" class="large-field" aria-label="Not başlığı" placeholder="Başlık" maxlength="140" autocomplete="off" value="' + esc(n.title) + '"><textarea id="nb" class="body-field" placeholder="Aklındakini yaz…" aria-label="Not metni" maxlength="160000" autocomplete="off" spellcheck="' + !n.toVault + '">' + esc(n.body) + '</textarea><div class="float-label">Etiket</div><div class="chips">' + tags.map((t) => '<button class="pill ' + (t === n.tag ? "on" : "") + '" data-a="tag" data-id="' + t + '">' + t + "</button>").join("") + '</div><div class="float-label">Kâğıt rengi</div><div class="swatches">' + colors.map((c, i) => '<button class="swatch c' + i + " " + (n.color === i ? "on" : "") + '" aria-label="' + c + '" data-a="swatch" data-id="' + i + '">' + (n.color === i ? ico("check", 17) : "") + "</button>").join("") + "</div>" + setting("pin", "Üste sabitle", "", "pin", '<i class="switch ' + (n.pin ? "on" : "") + '"></i>') + setting("vault", "Kasada sakla", "Erişim için ekran kilidi gerekir.", "secret", '<i class="switch ' + (n.toVault ? "on" : "") + '"></i>') + (n.id ? setting("trash", "Notu sil", "", "deleteNote") : "") + (n.toVault ? '<p class="small-info">Uygulamadan ayrılınca kasa kilitlenir. Çıkmadan önce değişikliklerini kaydet.</p>' : "") + "</div></section>";
+}
+function editorTask(id = "") {
+  var _a;
+  const t = id ? data.tasks.find((x) => x.id === id) : null;
+  if (id && !t) return;
+  draft = { id, title: (t == null ? void 0 : t.title) || "", day: t ? t.day : today(), priority: (_a = t == null ? void 0 : t.priority) != null ? _a : 1 };
+  dirty = false;
+  drawTask();
+}
+function drawTask() {
+  const t = draft;
+  sheet("editTask", t.id ? "Görevi düzenle" : "Yeni görev", '<label class="float-label" for="tt">Görev</label><input id="tt" class="field" placeholder="Ne yapmak istiyorsun?" maxlength="180" value="' + esc(t.title) + '"><span class="float-label">Planlanan gün</span><div class="chips">' + [["Bugün", today()], ["Yarın", today(1)], ["Tarihsiz", ""]].map(([l, v]) => '<button class="pill ' + (t.day === v ? "on" : "") + '" data-a="day" data-id="' + v + '">' + l + "</button>").join("") + '</div><input class="field" type="date" aria-label="Görev tarihi" style="margin-top:8px" id="td" value="' + esc(t.day) + '"><div class="float-label">Öncelik</div><div class="chips">' + priorities.map((v, i) => '<button data-a="priority" data-id="' + i + '" class="pill ' + (i === t.priority ? "on" : "") + '">' + v + "</button>").join("") + '</div><div class="stack-buttons"><button class="big-cta green" data-a="saveTask">' + ico("check", 17) + "Kaydet</button></div>" + (t.id ? setting("trash", "Görevi sil", "", "deleteTask") : ""));
+}
+function globalResults() {
+  const q = fold(globalQ), ns = sortedNotes(data.notes).filter((n) => fold([n.title, n.body, n.tag].join(" ")).includes(q)), ts = sortedTasks(data.tasks).filter((t) => fold(t.title).includes(q));
+  return [...ns.map((n) => ["editNote", n.id, noteTitle(n), "Not"]), ...ts.map((t) => ["editTask", t.id, t.title, "Görev"])].map(([a, id, title, kind]) => '<button class="result" data-a="' + a + '" data-id="' + esc(id) + '">' + ico(kind === "Not" ? "notes" : "tasks", 17) + "<span>" + esc(title) + '</span><small class="push">' + kind + "</small></button>").join("") || '<p class="small-info">' + (q ? "Eşleşen kayıt bulunamadı." : "Notlarını ve görevlerini burada arayabilirsin.") + "</p>";
+}
+function openSearch() {
+  globalQ = "";
+  sheet("search", "Defterde ara", searchBox("globalSearch", "Not veya görev ara", "") + '<div class="inside-list" id="results">' + globalResults() + "</div>");
+  $("#globalSearch").focus();
+}
+function closeRequested() {
+  if (modal === "confirm") {
+    const f = returnFromConfirm;
+    confirmAction = null;
+    returnFromConfirm = null;
+    if (f) f();
+    else hide();
+    return;
+  }
+  if ((modal === "editNote" || modal === "editTask") && dirty) {
+    readDraft();
+    const kind = modal;
+    confirmBox("Değişiklikler kaydedilsin mi?", "Düzenlemeye dönüp kaydedebilir veya değişikliklerden vazgeçebilirsin.", () => {
+      hide();
+      render();
+    }, () => kind === "editNote" ? drawNote() : drawTask(), "Kaydetmeden çık");
+    return;
+  }
+  if (["widgets", "config"].includes(modal)) {
+    account();
+    return;
+  }
+  hide();
+  search = "";
+  render();
+}
+function saveItem(op) {
+  readDraft();
+  if (op === "note" && !draft.title.trim() && !draft.body.trim()) {
+    notify("Bir başlık veya not yaz.");
+    $("#nt").focus();
+    return;
+  }
+  if (op === "task" && !draft.title.trim()) {
+    notify("Görevin adını yaz.");
+    $("#tt").focus();
+    return;
+  }
+  if (mutate(op, draft)) {
+    const secret = op === "note" && draft.toVault, removedFromVault = op === "note" && draft.fromVault && !secret, newItem = !draft.id;
+    hide();
+    if (secret) tab = "vault";
+    else if (removedFromVault) tab = "notes";
+    if (secret || removedFromVault || newItem) {
+      filter = "Tümü";
+      search = "";
+    }
+    render();
+    if (removedFromVault) command("lock");
+    notify(op === "note" ? secret ? "Not kasaya kaydedildi." : "Not kaydedildi." : "Görev kaydedildi.");
+  }
+}
+function deleteItem(op) {
+  readDraft();
+  const note = op === "deleteNote", back = note ? drawNote : drawTask;
+  confirmBox(note ? "Not silinsin mi?" : "Görev silinsin mi?", esc((draft.title || draft.body || "Bu kayıt").slice(0, 90)) + " defterinden silinecek.", () => {
+    if (mutate(op, draft)) {
+      hide();
+      render();
+      notify("Kayıt silindi.");
+    } else back();
+  }, back);
+}
+function act(a, id) {
+  switch (a) {
+    case "privacy": case "deletion": case "eraseLocal": command(a); break;
+    case "go":
+      go(id);
+      break;
+    case "account":
+      account();
+      break;
+    case "search":
+      openSearch();
+      break;
+    case "close":
+      closeRequested();
+      break;
+    case "teams": command("teams"); break;
+    case "filter":
+      filter = id;
+      render();
+      break;
+    case "newNote":
+      editorNote();
+      break;
+    case "editNote":
+      editorNote(id);
+      break;
+    case "editHidden":
+      editorNote(id, true);
+      break;
+    case "newHidden":
+      if (data.open) editorNote("", true);
+      break;
+    case "newTask":
+      editorTask();
+      break;
+    case "editTask":
+      editorTask(id);
+      break;
+    case "toggle":
+      if (mutate("toggle", { id })) {
+        render();
+        const t = data.tasks.find((t2) => t2.id === id);
+        notify((t == null ? void 0 : t.done) ? "Görev tamamlandı." : "Görev tekrar açıldı.");
+      }
+      break;
+    case "tag":
+    case "swatch":
+    case "pin":
+    case "secret": {
+      readDraft();
+      if (a === "secret" && !draft.toVault && !data.open) {
+        pending = "conceal";
+        command("vault");
+        return;
+      }
+      dirty = true;
+      if (a === "tag") draft.tag = id;
+      if (a === "swatch") draft.color = Number(id);
+      if (a === "pin") draft.pin = !draft.pin;
+      if (a === "secret") draft.toVault = !draft.toVault;
+      const y = $(".edcontent").scrollTop;
+      drawNote();
+      $(".edcontent").scrollTop = y;
+      break;
+    }
+    case "priority":
+    case "day":
+      readDraft();
+      dirty = true;
+      if (a === "priority") draft.priority = Number(id);
+      else draft.day = id;
+      drawTask();
+      break;
+    case "saveNote":
+      saveItem("note");
+      break;
+    case "saveTask":
+      saveItem("task");
+      break;
+    case "deleteNote":
+    case "deleteTask":
+      deleteItem(a);
+      break;
+    case "accept": {
+      const f = confirmAction;
+      confirmAction = null;
+      returnFromConfirm = null;
+      if (f) f();
+      break;
+    }
+    case "cancelConfirm":
+      closeRequested();
+      break;
+    case "unlock":
+      pending = "vault";
+      command("vault");
+      break;
+    case "lock":
+      command("lock");
+      break;
+    case "widgets":
+      widgets();
+      break;
+    case "widgetTasks":
+    case "widgetNotes":
+    case "device":
+    case "google":
+      command(a);
+      break;
+    case "signout":
+      confirmBox("Oturum kapatılsın mı?", "Bu hesaba ait notlar telefonda saklanır. Tekrar giriş yaptığında defterin açılır.", () => command("signout"), account, "Oturumu kapat");
+      break;
+  }
+}
+document.addEventListener("click", (e) => {
+  if (e.target === overlay) {
+    closeRequested();
+    return;
+  }
+  const b = e.target.closest("[data-a]");
+  if (b) act(b.dataset.a, b.dataset.id || "");
+});
+document.addEventListener("input", (e) => {
+  if (e.target.id === "listSearch") {
+    search = e.target.value;
+    $("#listContents").innerHTML = listContents();
+  } else if (e.target.id === "globalSearch") {
+    globalQ = e.target.value;
+    $("#results").innerHTML = globalResults();
+  } else if (["nt", "nb", "tt", "td"].includes(e.target.id)) dirty = true;
+});
+window.kBack = () => {
+  if (modal) {
+    closeRequested();
+    return true;
+  }
+  if (tab !== "desk") {
+    go("desk");
+    return true;
+  }
+  return false;
+};
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    e.preventDefault();
+    window.kBack();
+  }
+});
+window.kEvent = (e, msg) => {
+  if (e === "error" || e === "message") {
+    pending = "";
+    notify(msg);
+    return;
+  }
+  if (e === "refresh") {
+    read();
+    if (!modal) render();
+    return;
+  }
+  if (e === "locked") {
+    const sensitive = tab === "vault" || !!(draft && (draft.toVault || draft.fromVault));
+    read();
+    if (sensitive) {
+      confirmAction = null;
+      returnFromConfirm = null;
+      hide();
+      search = "";
+      filter = "Tümü";
+    }
+    render();
+    requestAnimationFrame(() => requestAnimationFrame(() => command("publicScreen")));
+    return;
+  }
+  if (e === "unlocked") {
+    read();
+    if (pending === "conceal" && draft) {
+      draft.toVault = true;
+      dirty = true;
+      pending = "";
+      drawNote();
+    } else {
+      hide();
+      tab = "vault";
+      filter = "Tümü";
+      search = "";
+      render(true);
+    }
+    return;
+  }
+  if (e === "session") {
+    read();
+    go("desk");
+    notify(msg);
+    return;
+  }
+  if (e === "route") {
+    let r;
+    try {
+      r = JSON.parse(msg);
+    } catch (e2) {
+      return;
+    }
+    read();
+    if (r.action === "tasks" || r.action === "notes") go(r.action);
+    else if (r.action === "newTask") {
+      go("tasks");
+      editorTask();
+    } else if (r.action === "newNote") {
+      go("notes");
+      editorNote();
+    } else if (r.action === "note") {
+      go("notes");
+      editorNote(r.id);
+    }
+  }
+};
+read();
+render();
