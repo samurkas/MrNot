@@ -28,15 +28,56 @@ service cloud.firestore {
       function author(d) {
         return d.author == request.auth.uid && limited(d.by,100) && d.time == request.time;
       }
-      allow read: if signed() && request.auth.uid in resource.data.members;
-      allow create: if signed() && request.resource.data.keys().hasOnly(['owner','name','members'])
+      function myEmail() { return request.auth.token.email; }
+      function verified() { return request.auth.token.get('email_verified', false) == true && myEmail() is string; }
+      function emailList(l) { return l is list && l.size() <= 100; }
+      function joinedOf(d) { return d.get('joined', {}); }
+      function invitedOf(d) { return d.get('invited', []); }
+      // Sahip: ad, üyeler ve davetler üzerinde tam yetki; kendisi her zaman üye kalır.
+      function ownerEdit() {
+        let d = request.resource.data; let o = resource.data;
+        return request.auth.uid == o.owner && d.owner == o.owner
+          && d.diff(o).affectedKeys().hasOnly(['name','members','invited','joined'])
+          && limited(d.name,64) && d.members is list && d.members.size() <= 100 && o.owner in d.members
+          && emailList(invitedOf(d)) && joinedOf(d) is map && joinedOf(d).keys().hasOnly(d.members)
+          && joinedOf(d).get(o.owner, '') == joinedOf(o).get(o.owner, '');
+      }
+      // Davetli: kendi doğrulanmış e-postası davet listesindeyse kendini üye yapar.
+      function acceptInvite() {
+        let d = request.resource.data; let o = resource.data;
+        return verified() && myEmail() in invitedOf(o) && !(request.auth.uid in o.members)
+          && d.diff(o).affectedKeys().hasOnly(['members','invited','joined'])
+          && d.members == o.members.concat([request.auth.uid]) && d.members.size() <= 100
+          && d.invited == invitedOf(o).removeAll([myEmail()])
+          && joinedOf(d).diff(joinedOf(o)).affectedKeys() == [request.auth.uid].toSet()
+          && joinedOf(d)[request.auth.uid] == myEmail();
+      }
+      // Davetli daveti reddeder.
+      function declineInvite() {
+        let d = request.resource.data; let o = resource.data;
+        return verified() && myEmail() in invitedOf(o)
+          && d.diff(o).affectedKeys().hasOnly(['invited'])
+          && d.invited == invitedOf(o).removeAll([myEmail()]);
+      }
+      // Üye ekipten ayrılır; sahip ayrılamaz.
+      function leave() {
+        let d = request.resource.data; let o = resource.data;
+        return request.auth.uid in o.members && request.auth.uid != o.owner
+          && d.diff(o).affectedKeys().hasOnly(['members','joined'])
+          && d.members == o.members.removeAll([request.auth.uid])
+          && joinedOf(d).diff(joinedOf(o)).affectedKeys().hasOnly([request.auth.uid])
+          && !(request.auth.uid in joinedOf(d));
+      }
+      allow read: if signed() && (request.auth.uid in resource.data.members
+        || (verified() && myEmail() in invitedOf(resource.data)));
+      allow create: if signed() && verified()
+        && request.resource.data.keys().hasOnly(['owner','name','members','invited','joined'])
         && request.resource.data.owner == request.auth.uid && limited(request.resource.data.name,64)
-        && request.resource.data.members == [request.auth.uid];
-      allow update: if signed() && request.auth.uid in resource.data.members
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['members'])
-        && request.resource.data.members is list && request.resource.data.members.size() <= 100
-        && resource.data.owner in request.resource.data.members && (request.auth.uid == resource.data.owner ||
-          request.resource.data.members == resource.data.members.removeAll([request.auth.uid]));
+        && request.resource.data.members == [request.auth.uid]
+        && emailList(request.resource.data.invited) && !(myEmail() in request.resource.data.invited)
+        && request.resource.data.joined.keys() == [request.auth.uid]
+        && request.resource.data.joined[request.auth.uid] == myEmail();
+      allow update: if signed() && (ownerEdit() || acceptInvite() || declineInvite() || leave());
       match /reports/{report} {
         allow create: if member() && request.resource.data.keys().hasOnly(['reporter','time','target','reason'])
           && request.resource.data.reporter == request.auth.uid && request.resource.data.time == request.time

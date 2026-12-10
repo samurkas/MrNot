@@ -40,10 +40,15 @@ async function run() {
       await db.recursiveDelete(team);
       continue;
     }
-    if ((teamData.get('members') || []).includes(uid)) {
-      const { FieldValue } = require('firebase-admin/firestore');
-      await team.update({members: FieldValue.arrayRemove(uid)});
-    }
+    const { FieldValue } = require('firebase-admin/firestore');
+    const joined = teamData.get('joined') || {};
+    const email = (account && account.email) || joined[uid];
+    const cleanup = {};
+    if ((teamData.get('members') || []).includes(uid)) cleanup.members = FieldValue.arrayRemove(uid);
+    if (uid in joined) cleanup[`joined.${uid}`] = FieldValue.delete();
+    if (email && (teamData.get('invited') || []).includes(email.toLowerCase()))
+      cleanup.invited = FieldValue.arrayRemove(email.toLowerCase());
+    if (Object.keys(cleanup).length) await team.update(cleanup);
     for (const report of (await team.collection('reports').where('reporter','==',uid).get()).docs)
       await report.ref.delete();
     for (const post of await team.collection('posts').listDocuments()) {

@@ -3,8 +3,6 @@ package app.katman.notes;
 import androidx.activity.ComponentActivity;
 import androidx.activity.OnBackPressedCallback;
 import android.app.AlertDialog;
-import android.content.ClipData;
-import android.content.ClipboardManager;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
@@ -16,7 +14,8 @@ import com.google.firebase.auth.*;
 import com.google.firebase.firestore.*;
 import java.util.*;
 
-/** Private, invitation-only notebooks. Personal and vault records never enter these queries. */
+/** Private, invitation-only notebooks. Owners invite members by e-mail; invitees join automatically
+ *  when they sign in with that Google account. Personal and vault records never enter these queries. */
 public final class TeamActivity extends ComponentActivity {
     private static final int BG=0xff131917, PANEL=0xff233029, PAPER=0xffdce8d8,
         FG=0xfff0f5eb, MUTE=0xffb4c6b8, INK=0xff1d3225, MINT=0xffbaf2cd;
@@ -27,7 +26,10 @@ public final class TeamActivity extends ComponentActivity {
     private TextView title;
     private DocumentReference team, post;
     private String teamName="", owner="";
-    private List<String> members=Collections.emptyList();
+    private List<String> members=Collections.emptyList(), invited=Collections.emptyList();
+    private Map<String,String> joined=Collections.emptyMap();
+    private final Set<String> accepting=new HashSet<>();
+    private static final java.util.regex.Pattern EMAIL=java.util.regex.Pattern.compile("[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,}");
     private int generation;
     private FirebaseAuth.AuthStateListener authListener;
     private DocumentSnapshot current;
@@ -83,16 +85,24 @@ public final class TeamActivity extends ComponentActivity {
         int g=generation;frame();
         if(!prefs().getBoolean("accepted",false)) {
             title.setText("Ekip defterleri");feed.removeAllViews();
-            line(feed,"Ekip üyeleri burada yazdığın notları, yorumları ve kullandığın profil adını görebilir. Oylar üye hesabına bağlıdır.",16,FG,false);gap(feed,12);
+            line(feed,"Ekip üyeleri burada yazdığın notları, yorumları, profil adını ve Google e-posta adresini görebilir. Oylar üye hesabına bağlıdır. Bir ekibe e-posta adresinle davet edildiğinde ekip otomatik olarak listende görünür; istediğin zaman ayrılabilirsin.",16,FG,false);gap(feed,12);
             line(feed,"Taciz, tehdit, nefret söylemi, yasa dışı içerik ve izinsiz kişisel bilgi paylaşımı yasaktır. Paylaşım menüsünden içeriği bildirebilir veya yazarını engelleyebilirsin.",15,MUTE,false);gap(feed,16);
             action(feed,"Ekip kurallarını kabul et",()->{prefs().edit().putBoolean("accepted",true).apply();open();});return;
         }
         if(team==null){
+            String mail=myEmail();
             if(!prefs().getStringSet("blocked",Collections.emptySet()).isEmpty())action(toolbar,"Engellenen üyeleri yönet",this::unblock);
-            action(toolbar,"Ekip oluştur",this::createTeam);action(toolbar,"Üyelik kimliğimi kopyala",()->copy(user.getUid()));
+            action(toolbar,"Ekip oluştur",this::createTeam);
+            if(mail.isEmpty()){feed.removeAllViews();line(feed,"Ekip defterleri için Google hesabınla giriş yapmalısın.",15,MUTE,false);return;}
+            line(toolbar,"Seni ekibe eklemek isteyen kişi bu adresi yazmalı: "+mail,13,MUTE,false);gap(toolbar,10);
+            // Davet edildiğin ekiplere otomatik katıl; katıldıktan sonra aşağıdaki üyelik listesinde görünür.
+            listen(db.collection("teams").whereArrayContains("invited",mail),rows->{for(DocumentSnapshot r:rows)acceptInvite(r,mail);});
             listen(db.collection("teams").whereArrayContains("members",user.getUid()),rows->{feed.removeAllViews();
-                if(rows.isEmpty())line(feed,"İlk ekibini oluştur veya üyelik kimliğini ekip yöneticisine gönder.",15,MUTE,false);
-                for(DocumentSnapshot r:rows){LinearLayout c=card(PAPER);line(c,r.getString("name"),20,INK,true);line(c,strings(r,"members").size()+" üye",14,INK,false);c.setOnClickListener(v->{team=r.getReference();open();});}
+                if(rows.isEmpty())line(feed,"Henüz bir ekibin yok. Ekip oluştur ya da ekip yöneticisinden seni "+mail+" adresiyle eklemesini iste.",15,MUTE,false);
+                for(DocumentSnapshot r:rows){LinearLayout c=card(PAPER);line(c,r.getString("name"),20,INK,true);
+                    int waiting=strings(r,"invited").size();
+                    line(c,strings(r,"members").size()+" üye"+(waiting>0?" · "+waiting+" davet bekliyor":"")+(user.getUid().equals(r.getString("owner"))?" · Yönetici sensin":""),14,INK,false);
+                    c.setOnClickListener(v->{team=r.getReference();open();});}
             });return;
         }
         listeners.add(team.addSnapshotListener(MetadataChanges.INCLUDE,(s,e)->{
@@ -102,7 +112,7 @@ public final class TeamActivity extends ComponentActivity {
                 feed.removeAllViews();line(feed,"Üyelik doğrulanıyor. Ekip defterini açmak için internete bağlan.",15,MUTE,false);return;
             }
             if(!s.exists()||!strings(s,"members").contains(user.getUid())){failed();return;}
-            members=strings(s,"members");owner=s.getString("owner");teamName=s.getString("name");title.setText(teamName);toolbar.removeAllViews();
+            members=strings(s,"members");invited=strings(s,"invited");joined=emails(s);owner=s.getString("owner");teamName=s.getString("name");title.setText(teamName);toolbar.removeAllViews();
             if(post==null){action(toolbar,"Ortak not yaz",()->compose(false,null));action(toolbar,"Anket aç",()->compose(true,null));action(toolbar,"Üyeler · "+members.size(),this::manageMembers);}
             if(!confirmedMembership){confirmedMembership=true;if(post==null)watchFeed();else watchPost();}
         }));
@@ -174,17 +184,61 @@ public final class TeamActivity extends ComponentActivity {
         }).show());
     }
     private Map<String,Object> author(){Map<String,Object> m=new HashMap<>();m.put("author",user.getUid());String by=user.getDisplayName();m.put("by",by==null||by.isEmpty()?"Üye":by.substring(0,Math.min(100,by.length())));m.put("time",FieldValue.serverTimestamp());return m;}
-    private void copy(String s){((ClipboardManager)getSystemService(CLIPBOARD_SERVICE)).setPrimaryClip(ClipData.newPlainText("MrNot üyelik kimliği",s));toast("Üyelik kimliğin kopyalandı.");}
-    private void createTeam(){input("Yeni ekip","Ekip adı",64,name->{Map<String,Object> m=new HashMap<>();m.put("name",name);m.put("owner",user.getUid());m.put("members",Collections.singletonList(user.getUid()));write(db.collection("teams").document().set(m));});}
+    private String myEmail(){String e=user.getEmail();return e==null?"":e.trim().toLowerCase(Locale.ROOT);}
+    private Map<String,String> emails(DocumentSnapshot r){Map<String,String> out=new HashMap<>();Object m=r.get("joined");
+        if(m instanceof Map)for(Map.Entry<?,?> e:((Map<?,?>)m).entrySet())if(e.getKey() instanceof String&&e.getValue() instanceof String)out.put((String)e.getKey(),(String)e.getValue());return out;}
+    /** Virgül, boşluk veya satırla ayrılmış adresleri ayıklar; geçersiz olanları hata olarak döndürür. */
+    private List<String> parseEmails(String text,List<String> bad){
+        LinkedHashSet<String> out=new LinkedHashSet<>();
+        for(String part:text.toLowerCase(Locale.ROOT).split("[\\s,;]+")){if(part.isEmpty())continue;if(EMAIL.matcher(part).matches())out.add(part);else bad.add(part);}
+        return new ArrayList<>(out);
+    }
+    private void acceptInvite(DocumentSnapshot r,String mail){
+        if(!accepting.add(r.getId()))return;
+        Map<String,Object> m=new HashMap<>();m.put("members",FieldValue.arrayUnion(user.getUid()));m.put("invited",FieldValue.arrayRemove(mail));m.put("joined."+user.getUid(),mail);
+        r.getReference().update(m).addOnCompleteListener(this,t->{if(t.isSuccessful())toast("\""+r.getString("name")+"\" ekibine katıldın.");else accepting.remove(r.getId());});
+    }
+    private void createTeam(){
+        LinearLayout f=column();EditText name=field(f,"Ekip adı",64,false,"");
+        line(f,"Üyelerin MrNot'a giriş yaptığı Google e-posta adresleri (virgülle veya alt alta). Boş bırakıp sonra da ekleyebilirsin.",13,MUTE,false);
+        EditText list=field(f,"ornek@gmail.com, arkadas@gmail.com",4000,true,"");
+        form("Yeni ekip",f,()->{
+            if(value(name).isEmpty()){name.setError("Ekip adı gir");return false;}
+            List<String> bad=new ArrayList<>();List<String> mails=parseEmails(value(list),bad);mails.remove(myEmail());
+            if(!bad.isEmpty()){list.setError("Geçersiz adres: "+bad.get(0));return false;}
+            if(mails.size()>99){list.setError("En fazla 99 kişi davet edebilirsin.");return false;}
+            Map<String,Object> m=new HashMap<>();m.put("name",value(name));m.put("owner",user.getUid());m.put("members",Collections.singletonList(user.getUid()));
+            m.put("invited",mails);m.put("joined",Collections.singletonMap(user.getUid(),myEmail()));
+            write(db.collection("teams").document().set(m).addOnSuccessListener(this,v->toast(mails.isEmpty()?"Ekip oluşturuldu.":"Ekip oluşturuldu. Davet edilenler giriş yapınca ekibi görecek.")));return false;
+        });
+    }
+    private String label(String uid){String mail=joined.get(uid);String who=mail==null?"Üye":mail;
+        if(uid.equals(user.getUid()))who="Sen ("+(mail==null?myEmail():mail)+")";return uid.equals(owner)?who+" · Yönetici":who;}
+    private void inviteMembers(){
+        LinearLayout f=column();line(f,"Eklemek istediğin kişilerin MrNot'a giriş yaptığı Google e-posta adreslerini yaz. Uygulamayı açtıklarında ekip kendiliğinden görünür.",14,MUTE,false);
+        EditText list=field(f,"ornek@gmail.com, arkadas@gmail.com",4000,true,"");
+        form("E-posta ile üye ekle",f,()->{
+            List<String> bad=new ArrayList<>();List<String> mails=parseEmails(value(list),bad);
+            if(!bad.isEmpty()){list.setError("Geçersiz adres: "+bad.get(0));return false;}
+            mails.removeAll(invited);mails.removeAll(joined.values());
+            if(mails.isEmpty()){list.setError("Yeni bir e-posta adresi gir.");return false;}
+            if(members.size()+invited.size()+mails.size()>100){list.setError("Bir ekipte en fazla 100 kişi olabilir.");return false;}
+            write(team.update("invited",FieldValue.arrayUnion(mails.toArray())).addOnSuccessListener(this,v->toast(mails.size()+" kişi davet edildi.")));return false;
+        });
+    }
     private void manageMembers(){
-        List<String> shownMembers=new ArrayList<>(members);List<String> options=new ArrayList<>();boolean admin=user.getUid().equals(owner);if(admin)options.add("Üye ekle");
-        for(String uid:shownMembers)options.add(uid.equals(user.getUid())?"Sen":uid.equals(owner)?"Yönetici":uid);
-        if(!admin)options.add("Ekipten ayrıl");
-        new AlertDialog.Builder(this).setTitle("Ekip üyeleri").setItems(options.toArray(new String[0]),(d,i)->{
-            if(admin&&i==0){input("Üye ekle","Üyenin kopyaladığı kimlik",128,id->{if(!id.matches("[A-Za-z0-9_-]{10,128}")){toast("Geçerli bir üyelik kimliği gir.");return;}write(team.update("members",FieldValue.arrayUnion(id)));});return;}
-            if(!admin&&i==options.size()-1){DocumentReference ref=team;confirm("Ekipten ayrılmak istiyor musun?",()->write(ref.update("members",FieldValue.arrayRemove(user.getUid())).addOnSuccessListener(v->{team=null;post=null;open();})));return;}
-            String target=shownMembers.get(i-(admin?1:0));if(admin&&!target.equals(owner))confirm("Bu üyenin erişimi kaldırılsın mı?",()->write(team.update("members",FieldValue.arrayRemove(target))));
-        }).setNegativeButton("Kapat",null).show();
+        boolean admin=user.getUid().equals(owner);List<String> options=new ArrayList<>();List<Runnable> actions=new ArrayList<>();
+        if(admin){options.add("+  E-posta ile üye ekle");actions.add(this::inviteMembers);}
+        for(String uid:new ArrayList<>(members)){options.add(label(uid));
+            actions.add(admin&&!uid.equals(owner)?()->confirm(label(uid)+" ekipten çıkarılsın mı?",()->{
+                Map<String,Object> m=new HashMap<>();m.put("members",FieldValue.arrayRemove(uid));m.put("joined."+uid,FieldValue.delete());write(team.update(m));}):null);}
+        for(String mail:new ArrayList<>(invited)){options.add("Davet bekliyor: "+mail);
+            actions.add(admin?()->confirm(mail+" davetini iptal et?",()->write(team.update("invited",FieldValue.arrayRemove(mail)))):null);}
+        if(!admin){options.add("Ekipten ayrıl");DocumentReference ref=team;actions.add(()->confirm("Ekipten ayrılmak istiyor musun?",()->{
+            Map<String,Object> m=new HashMap<>();m.put("members",FieldValue.arrayRemove(user.getUid()));m.put("joined."+user.getUid(),FieldValue.delete());
+            write(ref.update(m).addOnSuccessListener(v->{team=null;post=null;open();}));}));}
+        new AlertDialog.Builder(this).setTitle(teamName+" · üyeler").setItems(options.toArray(new String[0]),(d,i)->{Runnable a=actions.get(i);if(a!=null)a.run();})
+            .setNegativeButton("Kapat",null).show();
     }
     private interface Value{void accept(String s);}
     private EditText field(LinearLayout f,String label,int max,boolean multiline,String value){EditText e=new EditText(this);e.setHint(label);e.setSingleLine(!multiline);e.setMaxLines(multiline?8:1);e.setFilters(new InputFilter[]{new InputFilter.LengthFilter(max)});e.setText(value);f.addView(e,-1,-2);return e;}

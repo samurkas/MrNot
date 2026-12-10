@@ -3,8 +3,9 @@ project='demo-mrnot'
 base='http://127.0.0.1:8182/v1/projects/'+project+'/databases/(default)/documents'
 alice,bob,eve='alice','bob','eve'
 def b64(v):return base64.urlsafe_b64encode(json.dumps(v).encode()).decode().rstrip('=')
+MAIL={alice:'alice@gmail.com',bob:'bob@gmail.com',eve:'eve@gmail.com'}
 def token(uid):
- n=int(time.time());return b64({'alg':'none','typ':'JWT'})+'.'+b64({'aud':project,'iss':'https://securetoken.google.com/'+project,'sub':uid,'user_id':uid,'iat':n,'exp':n+3600,'firebase':{'sign_in_provider':'google.com'}})+'.'
+ n=int(time.time());return b64({'alg':'none','typ':'JWT'})+'.'+b64({'aud':project,'iss':'https://securetoken.google.com/'+project,'sub':uid,'user_id':uid,'iat':n,'exp':n+3600,'email':MAIL[uid],'email_verified':True,'firebase':{'sign_in_provider':'google.com'}})+'.'
 def call(uid,method,url,payload=None,want=200):
  r=req.Request(url,method=method,data=None if payload is None else json.dumps(payload).encode(),headers={'Authorization':'Bearer '+token(uid),'Content-Type':'application/json'})
  try:
@@ -13,6 +14,7 @@ def call(uid,method,url,payload=None,want=200):
  assert status==want,(uid,method,url,status,data[:500],want)
  return json.loads(data or b'{}')
 def val(s):
+ if isinstance(s,dict):return {'mapValue':{'fields':{k:val(v) for k,v in s.items()}}}
  if isinstance(s,list):return {'arrayValue':{'values':[val(x) for x in s]}}
  if isinstance(s,bool):return {'booleanValue':s}
  if isinstance(s,int):return {'integerValue':str(s)}
@@ -23,14 +25,33 @@ def put(uid,path,fields,want=200,clock=False):
  if clock:w['updateTransforms']=[{'fieldPath':'time','setToServerValue':'REQUEST_TIME'}]
  return call(uid,'POST',base+':commit',{'writes':[w]},want)
 t='teams/'+uuid.uuid4().hex;p=t+'/posts/p';n=t+'/posts/n'
-tm={'owner':alice,'name':'Tasarım','members':[alice]}
+# Ekip oluşturma: sahip tek üye, e-postası joined içinde, davetliler e-postayla.
+tm={'owner':alice,'name':'Tasarım','members':[alice],'invited':[MAIL[bob]],'joined':{alice:MAIL[alice]}}
+put(alice,t,{**tm,'joined':{alice:'baska@gmail.com'}},403)          # başkasının e-postasıyla kurulamaz
+put(alice,t,{**tm,'members':[alice,bob]},403)                        # üyeleri doğrudan ekleyerek kurulamaz
 put(alice,t,tm);call(eve,'GET',base+'/'+t,want=403)
-tm['members']=[alice,bob];put(bob,t,tm,403);put(alice,t,tm)
-call(bob,'GET',base+'/'+t)
-def list_teams(uid,scope):
- return call(uid,'POST',base+':runQuery',{'structuredQuery':{'from':[{'collectionId':'teams'}],'where':{'fieldFilter':{'field':{'fieldPath':'members'},'op':'ARRAY_CONTAINS','value':val(scope)}}}},200 if scope==uid else 403)
-assert any(row.get('document',{}).get('name','').endswith(t) for row in list_teams(bob,bob))
-list_teams(eve,bob)
+def q(uid,field,value,want=200):
+ return call(uid,'POST',base+':runQuery',{'structuredQuery':{'from':[{'collectionId':'teams'}],'where':{'fieldFilter':{'field':{'fieldPath':field},'op':'ARRAY_CONTAINS','value':val(value)}}}},want)
+# Davetli, davet sorgusunu görebilir; davet edilmeyen göremez.
+assert any(r.get('document',{}).get('name','').endswith(t) for r in q(bob,'invited',MAIL[bob]))
+q(eve,'invited',MAIL[bob],403)
+call(bob,'GET',base+'/'+t)                                           # davetli ekip adını okuyabilir
+call(bob,'GET',base+'/'+t+'/posts/x',want=403)                       # ama katılmadan içerik okuyamaz
+# Davet edilmeyen kendini ekleyemez.
+put(eve,t,{**tm,'members':[alice,eve],'joined':{alice:MAIL[alice],eve:MAIL[eve]}},403)
+# Davetli yanlış e-postayla veya başkasını ekleyerek katılamaz.
+put(bob,t,{**tm,'members':[alice,bob],'invited':[],'joined':{alice:MAIL[alice],bob:MAIL[eve]}},403)
+put(bob,t,{**tm,'members':[alice,bob,eve],'invited':[],'joined':{alice:MAIL[alice],bob:MAIL[bob]}},403)
+# Davetli kendi e-postasıyla katılır.
+tm={**tm,'members':[alice,bob],'invited':[],'joined':{alice:MAIL[alice],bob:MAIL[bob]}}
+put(bob,t,tm)
+assert any(r.get('document',{}).get('name','').endswith(t) for r in q(bob,'members',bob))
+q(eve,'members',bob,403)
+# Üye, yönetici olmadan başkalarını davet edemez; yönetici davet eder.
+put(bob,t,{**tm,'invited':[MAIL[eve]]},403)
+put(alice,t,{**tm,'invited':[MAIL[eve]]});tm['invited']=[MAIL[eve]]
+# Davetli daveti reddedebilir.
+put(eve,t,{**tm,'invited':[]});tm['invited']=[]
 rep=t+'/reports/r';report={'reporter':bob,'target':'posts/p','reason':'İncelensin'}
 put(bob,rep,report,clock=True);call(bob,'GET',base+'/'+rep,want=403)
 put(eve,t+'/reports/x',{**report,'reporter':eve},403,True)
@@ -46,7 +67,14 @@ call(eve,'GET',base+'/'+n+'/comments/c',want=403)
 call(alice,'GET',base+'/'+n+'/comments/c')
 def patch(uid,path,key,value,want=200):call(uid,'PATCH',base+'/'+path+'?updateMask.fieldPaths='+key,{'fields':{key:val(value)}},want)
 patch(bob,n,'marked',True);patch(bob,n,'body','değişti',403);patch(alice,n,'body','ikinci sürüm')
-call(eve,'GET',base+'/'+p,want=403);tm['members']=[alice];put(alice,t,tm)
+call(eve,'GET',base+'/'+p,want=403)
+put(bob,t,{**tm,'members':[bob],'joined':{bob:MAIL[bob]}},403)       # üye sahibi çıkaramaz
+put(bob,t,{**tm,'members':[alice],'joined':{alice:MAIL[alice]}})     # üye ayrılabilir
+tm={**tm,'members':[alice],'joined':{alice:MAIL[alice]}}
+put(alice,t,{**tm,'invited':[MAIL[bob]]});tm['invited']=[MAIL[bob]]
+put(bob,t,{**tm,'members':[alice,bob],'invited':[],'joined':{alice:MAIL[alice],bob:MAIL[bob]}})
+put(alice,t,{**tm,'invited':[]});tm['invited']=[]                     # yönetici üyeyi çıkarır (ve daveti temizler)
+put(alice,t,tm)
 call(bob,'GET',base+'/'+n,want=403);put(bob,p+'/votes/bob',{'choice':0},403)
 call(eve,'GET',base+'/users/alice/records/n',want=403)
-print('PASS: authenticated team create, invitations, shared note, marking, comments, edit ownership, poll voting and revocation')
+print('PASS: e-posta ile davet, otomatik katılma, reddetme, ayrılma, ortak not, işaret, yorum, düzenleme yetkisi, anket ve üyelik iptali')
