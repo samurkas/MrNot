@@ -11,7 +11,7 @@ Google hesabınla giriş yaparak normal notlarına ve görevlerine diğer Androi
 
 Özel notlarını cihaz kilidiyle açılan gizli kasada saklayabilirsin. Kasa bu telefonda kalır. Ana ekrana hızlı not ve görev panosu widget’larını ekleyerek defterine daha kısa yoldan ulaşabilirsin.
 
-Misafir olarak başlamak için hesap açman gerekmez. Ekibinle çalışmak istediğinde Google hesabınla giriş yap, bir ekip defteri oluştur ve arkadaşlarını Google e-posta adresleriyle davet et. Davet edilenler uygulamayı açtığında ekip kendiliğinden listelerinde görünür. Defterde paylaşılan notları üyeler okuyabilir, önemli olarak işaretleyebilir ve yorumlayabilir. Anketlerde kişi başına bir oy kullanılır.
+Misafir olarak başlamak için hesap açman gerekmez. Ekibinle çalışmak istediğinde Google hesabınla giriş yap, bir ekip defteri oluştur ve arkadaşlarını Google e-posta adresleriyle davet et. Davet edilenler uygulamayı açtığında ekip kendiliğinden listelerinde görünür. Ekipte yeni not veya anket paylaşıldığında üyelere bildirim gelir. Defterde paylaşılan notları üyeler okuyabilir, önemli olarak işaretleyebilir ve yorumlayabilir. Anketlerde kişi başına bir oy kullanılır.
 
 Sürüm notları (tr-TR)
-Ekip defterlerine üye eklemek artık çok kolay: ekibi kurarken veya sonradan arkadaşlarının Google e-posta adreslerini yaz, MrNot'u açtıklarında ekip kendiliğinden görünsün. Üye listesinde herkesin e-posta adresi, bekleyen davetler ve davet iptali yer alıyor. Ortak not, yorum, önemli işareti ve anketler de bu sürümde.
+Ekip defterlerine arkadaşlarını Google e-posta adresleriyle davet et; MrNot'u açtıklarında ekip kendiliğinden görünsün. Ekipte yeni not veya anket paylaşılınca bildirim al. Ekibi kuran kişi artık ekibin adını değiştirebilir veya ekibi silebilir.

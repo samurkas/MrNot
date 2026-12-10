@@ -24,6 +24,7 @@ public final class Cloud extends Application {
         super.onCreate();instance=this;db=DeskStore.get(this);fs=FirebaseFirestore.getInstance();
         fs.setFirestoreSettings(new FirebaseFirestoreSettings.Builder().setLocalCacheSettings(MemoryCacheSettings.newBuilder().build()).build());
         FirebaseAuth.getInstance().addAuthStateListener(auth->bind());
+        TeamNotifyWorker.schedule(this);
     }
     static void changed(){Cloud c=instance;if(c!=null)c.main.post(c::drain);}
     void bind(){

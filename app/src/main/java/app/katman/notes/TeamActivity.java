@@ -47,11 +47,22 @@ public final class TeamActivity extends ComponentActivity {
             team=db.collection("teams").document(saved.getString("team"));
             if(saved.getString("post")!=null)post=team.collection("posts").document(saved.getString("post"));
         }
+        String fromTeam=getIntent().getStringExtra("team");
+        if(saved==null&&fromTeam!=null&&fromTeam.matches("[A-Za-z0-9]{1,64}")){
+            team=db.collection("teams").document(fromTeam);String fromPost=getIntent().getStringExtra("post");
+            if(fromPost!=null&&fromPost.matches("[A-Za-z0-9]{1,64}"))post=team.collection("posts").document(fromPost);
+        }
         authListener=a->{if(a.getCurrentUser()==null||!user.getUid().equals(a.getCurrentUser().getUid()))finish();};
         FirebaseAuth.getInstance().addAuthStateListener(authListener);
     }
     @Override protected void onStart(){super.onStart();if(user!=null)open();}
-    @Override protected void onStop(){clearListeners();super.onStop();}
+    @Override protected void onStop(){clearListeners();if(user!=null&&prefs().getBoolean("accepted",false))TeamNotifyWorker.markSeen(this,user.getUid());super.onStop();}
+    private final androidx.activity.result.ActivityResultLauncher<String> notifyPermission=registerForActivityResult(
+        new androidx.activity.result.contract.ActivityResultContracts.RequestPermission(),granted->{if(!granted)toast("Bildirim izni verilmedi. Android ayarlarından açabilirsin.");});
+    private boolean canNotify(){return android.os.Build.VERSION.SDK_INT<33||checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS)==android.content.pm.PackageManager.PERMISSION_GRANTED;}
+    private void askNotify(){if(!canNotify())notifyPermission.launch(android.Manifest.permission.POST_NOTIFICATIONS);}
+    private void toggleNotify(){boolean on=!TeamNotifyWorker.enabled(this,user.getUid());prefs().edit().putBoolean("notify",on).apply();
+        if(on)askNotify();toast(on?"Yeni not ve anketlerde bildirim alacaksın.":"Ekip bildirimleri kapatıldı.");open();}
     @Override protected void onDestroy(){if(authListener!=null)FirebaseAuth.getInstance().removeAuthStateListener(authListener);super.onDestroy();}
     @Override public void onSaveInstanceState(Bundle b){super.onSaveInstanceState(b);if(user!=null)b.putString("user",user.getUid());if(team!=null)b.putString("team",team.getId());if(post!=null)b.putString("post",post.getId());}
     private void back(){if(post!=null)post=null;else if(team!=null)team=null;else{finish();return;}open();}
@@ -87,12 +98,14 @@ public final class TeamActivity extends ComponentActivity {
             title.setText("Ekip defterleri");feed.removeAllViews();
             line(feed,"Ekip üyeleri burada yazdığın notları, yorumları, profil adını ve Google e-posta adresini görebilir. Oylar üye hesabına bağlıdır. Bir ekibe e-posta adresinle davet edildiğinde ekip otomatik olarak listende görünür; istediğin zaman ayrılabilirsin.",16,FG,false);gap(feed,12);
             line(feed,"Taciz, tehdit, nefret söylemi, yasa dışı içerik ve izinsiz kişisel bilgi paylaşımı yasaktır. Paylaşım menüsünden içeriği bildirebilir veya yazarını engelleyebilirsin.",15,MUTE,false);gap(feed,16);
-            action(feed,"Ekip kurallarını kabul et",()->{prefs().edit().putBoolean("accepted",true).apply();open();});return;
+            action(feed,"Ekip kurallarını kabul et",()->{prefs().edit().putBoolean("accepted",true).apply();TeamNotifyWorker.markSeen(this,user.getUid());askNotify();open();});return;
         }
         if(team==null){
             String mail=myEmail();
             if(!prefs().getStringSet("blocked",Collections.emptySet()).isEmpty())action(toolbar,"Engellenen üyeleri yönet",this::unblock);
             action(toolbar,"Ekip oluştur",this::createTeam);
+            boolean notifyOn=TeamNotifyWorker.enabled(this,user.getUid());
+            action(toolbar,notifyOn&&canNotify()?"Bildirimler açık · kapat":notifyOn?"Bildirim izni ver":"Bildirimler kapalı · aç",()->{if(notifyOn&&!canNotify())askNotify();else toggleNotify();});
             if(mail.isEmpty()){feed.removeAllViews();line(feed,"Ekip defterleri için Google hesabınla giriş yapmalısın.",15,MUTE,false);return;}
             line(toolbar,"Seni ekibe eklemek isteyen kişi bu adresi yazmalı: "+mail,13,MUTE,false);gap(toolbar,10);
             // Davet edildiğin ekiplere otomatik katıl; katıldıktan sonra aşağıdaki üyelik listesinde görünür.
@@ -113,7 +126,8 @@ public final class TeamActivity extends ComponentActivity {
             }
             if(!s.exists()||!strings(s,"members").contains(user.getUid())){failed();return;}
             members=strings(s,"members");invited=strings(s,"invited");joined=emails(s);owner=s.getString("owner");teamName=s.getString("name");title.setText(teamName);toolbar.removeAllViews();
-            if(post==null){action(toolbar,"Ortak not yaz",()->compose(false,null));action(toolbar,"Anket aç",()->compose(true,null));action(toolbar,"Üyeler · "+members.size(),this::manageMembers);}
+            if(post==null){action(toolbar,"Ortak not yaz",()->compose(false,null));action(toolbar,"Anket aç",()->compose(true,null));action(toolbar,"Üyeler · "+members.size(),this::manageMembers);
+                if(user.getUid().equals(owner))action(toolbar,"Ekip ayarları",this::teamSettings);}
             if(!confirmedMembership){confirmedMembership=true;if(post==null)watchFeed();else watchPost();}
         }));
     }
@@ -225,6 +239,32 @@ public final class TeamActivity extends ComponentActivity {
             if(members.size()+invited.size()+mails.size()>100){list.setError("Bir ekipte en fazla 100 kişi olabilir.");return false;}
             write(team.update("invited",FieldValue.arrayUnion(mails.toArray())).addOnSuccessListener(this,v->toast(mails.size()+" kişi davet edildi.")));return false;
         });
+    }
+    private void teamSettings(){
+        new AlertDialog.Builder(this).setTitle(teamName).setItems(new String[]{"Ekip adını değiştir","Ekibi sil"},(d,i)->{
+            if(i==0){LinearLayout f=column();EditText name=field(f,"Ekip adı",64,false,teamName);
+                form("Ekip adını değiştir",f,()->{if(value(name).isEmpty()){name.setError("Ekip adı gir");return false;}
+                    write(team.update("name",value(name)).addOnSuccessListener(this,v->toast("Ekip adı güncellendi.")));return false;});}
+            else confirm("\""+teamName+"\" ekibi ve içindeki tüm notlar, anketler, yorumlar ve oylar herkes için kalıcı olarak silinsin mi? Bu işlem geri alınamaz.",this::deleteTeam);
+        }).setNegativeButton("Kapat",null).show();
+    }
+    /** Önce paylaşımları alt koleksiyonlarıyla siler, en son ekip belgesini siler. */
+    private void deleteTeam(){
+        DocumentReference ref=team;clearListeners();toolbar.removeAllViews();feed.removeAllViews();line(feed,"Ekip siliniyor…",16,FG,false);
+        ref.collection("posts").get(Source.SERVER).continueWithTask(posts->{
+            List<com.google.android.gms.tasks.Task<?>> parts=new ArrayList<>();
+            for(DocumentSnapshot p:posts.getResult().getDocuments()){
+                parts.add(com.google.android.gms.tasks.Tasks.whenAllSuccess(p.getReference().collection("comments").get(Source.SERVER),
+                    isPoll(p)?p.getReference().collection("votes").get(Source.SERVER):com.google.android.gms.tasks.Tasks.forResult(null)).continueWithTask(sub->{
+                    WriteBatch b=db.batch();int n=0;
+                    for(Object r:sub.getResult())if(r instanceof QuerySnapshot)for(DocumentSnapshot d:((QuerySnapshot)r).getDocuments()){b.delete(d.getReference());if(++n>=400){break;}}
+                    b.delete(p.getReference());return b.commit();}));
+            }
+            return com.google.android.gms.tasks.Tasks.whenAll(parts);
+        }).continueWithTask(done->{if(!done.isSuccessful())throw done.getException();return ref.delete();})
+        .addOnCompleteListener(this,t->{if(isDestroyed())return;
+            if(t.isSuccessful()){toast("Ekip silindi.");team=null;post=null;open();}
+            else{toast("Ekip tamamen silinemedi. Bağlantını kontrol edip tekrar dene.");open();}});
     }
     private void manageMembers(){
         boolean admin=user.getUid().equals(owner);List<String> options=new ArrayList<>();List<Runnable> actions=new ArrayList<>();

@@ -2,7 +2,7 @@
 
 Notlarını, görevlerini ve ekip defterlerini tek bir çalışma masasında toplayan Android uygulaması.
 
-**Sürüm:** 1.4.0 (sürüm kodu 7) · **Paket:** `app.katman.notes` · **Android 8.0+** (minSdk 26, targetSdk 36)
+**Sürüm:** 1.5.0 (sürüm kodu 8) · **Paket:** `app.katman.notes` · **Android 8.0+** (minSdk 26, targetSdk 36)
 
 ## Özellikler
 
@@ -19,6 +19,19 @@ Notlarını, görevlerini ve ekip defterlerini tek bir çalışma masasında top
 2. Ekip adını ve arkadaşlarının MrNot'a giriş yaptığı **Google e-posta adreslerini** yaz. Adresleri virgülle ya da alt alta ayırabilirsin. Sonradan **Üyeler → E-posta ile üye ekle** ile de ekleyebilirsin.
 3. Davet edilen kişi aynı e-postayla MrNot'a giriş yapıp **Ekip defterleri**ni açtığında ekip kendiliğinden listesinde görünür. Kod veya kimlik paylaşmak gerekmez.
 4. Yönetici, üye listesinde herkesin e-postasını ve bekleyen davetleri görür. Üye çıkarabilir, davet iptal edebilir. Üyeler istedikleri zaman ekipten ayrılabilir.
+5. Ekibi kuran kişi **Ekip ayarları** ile ekibin adını değiştirebilir ya da ekibi tüm içeriğiyle birlikte silebilir.
+6. Ekipte yeni not veya anket paylaşılınca diğer üyelere **bildirim** gelir.
+
+### Bildirimler hakkında
+
+Firebase ücretsiz (Spark) planda sunucu kodu çalıştırılamadığı için bildirimler sunucusuz çalışır:
+- Telefon, WorkManager ile yaklaşık 15 dakikada bir üyesi olduğu ekiplerdeki yeni paylaşımları kontrol eder.
+- Yeni bir paylaşım varsa yerel bildirim gösterir.
+- Yeni e-posta davetlerini de bu sırada kabul eder.
+- Kendi paylaşımların ve engellediğin üyelerin paylaşımları için bildirim gelmez.
+- Bildirimler ekip ekranından kapatılabilir.
+
+Anlık bildirim istenirse Blaze planında bir Cloud Function ile FCM kullanılabilir.
 
 Güvenlik Firestore kurallarıyla sağlanır:
 - Bir kullanıcı ekibe yalnızca **Google'ın doğruladığı kendi e-postası** davet listesindeyse katılabilir.
@@ -28,6 +41,7 @@ Güvenlik Firestore kurallarıyla sağlanır:
 ## Teknoloji
 
 - Java ve WebView arayüzü (`app/src/main/assets`), yerel ekip ekranları (`TeamActivity.java`)
+- WorkManager ile arka plan ekip bildirimleri (`TeamNotifyWorker.java`)
 - Firebase Authentication (Google ile giriş, Credential Manager)
 - Cloud Firestore ve güvenlik kuralları (`firestore.rules`)
 - Firebase Hosting: gizlilik politikası ve hesap silme sayfaları (`hosting-template/`)
@@ -52,6 +66,7 @@ python tests/firestore_emulator.py
 Test dosyası şunları kontrol eder:
 - e-posta daveti, otomatik katılma, daveti reddetme, ayrılma ve üye çıkarma
 - ortak not, yorum, anket ve yetki sınırları
+- ekip adı değiştirme ve ekip silme
 
 ## Yayın
 

@@ -77,4 +77,18 @@ put(alice,t,{**tm,'invited':[]});tm['invited']=[]                     # yönetic
 put(alice,t,tm)
 call(bob,'GET',base+'/'+n,want=403);put(bob,p+'/votes/bob',{'choice':0},403)
 call(eve,'GET',base+'/users/alice/records/n',want=403)
-print('PASS: e-posta ile davet, otomatik katılma, reddetme, ayrılma, ortak not, işaret, yorum, düzenleme yetkisi, anket ve üyelik iptali')
+
+# Ekip ayarları: yalnızca kurucu adı değiştirir ve ekibi siler.
+t2='teams/'+uuid.uuid4().hex;tm2={'owner':alice,'name':'Silinecek','members':[alice,bob],'invited':[],'joined':{alice:MAIL[alice],bob:MAIL[bob]}}
+put(alice,t2,{**tm2,'members':[alice],'joined':{alice:MAIL[alice]}});put(alice,t2,tm2)
+put(bob,t2,{**tm2,'name':'Bob değiştirdi'},403)
+put(alice,t2,{**tm2,'name':'Yeni ad'});tm2['name']='Yeni ad'
+put(alice,t2+'/posts/a',{'by':'Alice','author':alice,'type':'poll','options':['X','Y'],'title':'?','body':'','marked':False},clock=True)
+put(bob,t2+'/posts/a/votes/bob',{'choice':0})
+call(bob,'DELETE',base+'/'+t2+'/posts/a/votes/bob',want=403)          # üye başkasının oyunu silemez... kendi oyu da silinemez
+call(alice,'DELETE',base+'/'+t2+'/posts/a/votes/bob')                  # kurucu oyları silebilir
+call(alice,'DELETE',base+'/'+t2+'/posts/a')
+call(bob,'DELETE',base+'/'+t2,want=403)                                # üye ekibi silemez
+call(alice,'DELETE',base+'/'+t2)                                       # kurucu siler
+call(bob,'GET',base+'/'+t2,want=403)
+print('PASS: e-posta ile davet, otomatik katılma, reddetme, ayrılma, ortak not, işaret, yorum, düzenleme yetkisi, anket, üyelik iptali, ekip adı değiştirme ve ekip silme')

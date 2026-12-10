@@ -78,6 +78,8 @@ service cloud.firestore {
         && request.resource.data.joined.keys() == [request.auth.uid]
         && request.resource.data.joined[request.auth.uid] == myEmail();
       allow update: if signed() && (ownerEdit() || acceptInvite() || declineInvite() || leave());
+      // Ekibi yalnızca kuran kişi silebilir (uygulama önce paylaşımları, yorumları ve oyları siler).
+      allow delete: if signed() && request.auth.uid == resource.data.owner;
       match /reports/{report} {
         allow create: if member() && request.resource.data.keys().hasOnly(['reporter','time','target','reason'])
           && request.resource.data.reporter == request.auth.uid && request.resource.data.time == request.time
@@ -104,6 +106,7 @@ service cloud.firestore {
           allow create,update: if member() && uid == request.auth.uid && postDoc().type == 'poll'
             && request.resource.data.keys().hasOnly(['choice']) && request.resource.data.choice is int
             && request.resource.data.choice >= 0 && request.resource.data.choice < postDoc().options.size();
+          allow delete: if member() && teamDoc().owner == request.auth.uid;
         }
         match /comments/{id} {
           allow read: if member() && exists(/databases/$(database)/documents/teams/$(teamId)/posts/$(postId));
