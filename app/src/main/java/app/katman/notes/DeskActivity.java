@@ -42,6 +42,7 @@ public final class DeskActivity extends Activity {
             frame.requestApplyInsets();
         }
         if(Build.VERSION.SDK_INT>=33) getOnBackInvokedDispatcher().registerOnBackInvokedCallback(android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT,this::back);
+        frame.postDelayed(()->{if(!isDestroyed())askNotificationsOnce();},1500);
         if(compactDevice() || getSharedPreferences("display",MODE_PRIVATE).getBoolean("recovered",false)) {
             openCompact(frame); return;
         }
@@ -77,6 +78,23 @@ public final class DeskActivity extends Activity {
             }
         });
         web.addJavascriptInterface(new Bridge(),"Katman"); web.loadUrl(ORIGIN+"index.html");
+    }
+    /** Android 13+: günlük plan ve ekip bildirimleri için izni bir kez sor. */
+    private void askNotificationsOnce(){
+        if(Build.VERSION.SDK_INT<33||checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS)==android.content.pm.PackageManager.PERMISSION_GRANTED)return;
+        android.content.SharedPreferences p=getSharedPreferences("display",MODE_PRIVATE);if(p.getBoolean("askedNotify",false))return;
+        p.edit().putBoolean("askedNotify",true).apply();requestPermissions(new String[]{android.Manifest.permission.POST_NOTIFICATIONS},41);
+    }
+    private void dailyReminder(){
+        boolean on=DailyReminder.enabled(this);
+        String[] items=on?new String[]{"Hatırlatma saatini değiştir ("+String.format(java.util.Locale.ROOT,"%02d:%02d",DailyReminder.hour(this),DailyReminder.minute(this))+")","Hatırlatmayı kapat"}:new String[]{"Hatırlatmayı aç"};
+        new AlertDialog.Builder(this).setTitle("Günlük plan hatırlatması").setItems(items,(d,i)->{
+            if(on&&i==1){DailyReminder.update(this,false,DailyReminder.hour(this),DailyReminder.minute(this));android.widget.Toast.makeText(this,"Günlük hatırlatma kapatıldı.",android.widget.Toast.LENGTH_SHORT).show();return;}
+            new android.app.TimePickerDialog(this,(v,h,m)->{DailyReminder.update(this,true,h,m);
+                if(Build.VERSION.SDK_INT>=33&&checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS)!=android.content.pm.PackageManager.PERMISSION_GRANTED)requestPermissions(new String[]{android.Manifest.permission.POST_NOTIFICATIONS},41);
+                android.widget.Toast.makeText(this,String.format(java.util.Locale.ROOT,"Her akşam %02d:%02d'de yarının planı için hatırlatılacaksın.",h,m),android.widget.Toast.LENGTH_LONG).show();
+                if(web!=null&&ready)web.evaluateJavascript("window.kAccount&&window.kAccount()",null);},DailyReminder.hour(this),DailyReminder.minute(this),true).show();
+        }).setNegativeButton("Kapat",null).show();
     }
     private boolean compactDevice(){
         ActivityManager am=(ActivityManager)getSystemService(ACTIVITY_SERVICE);
@@ -121,6 +139,7 @@ public final class DeskActivity extends Activity {
             catch(Exception e) {String msg=e instanceof IllegalArgumentException||e instanceof IllegalStateException?e.getMessage():"Değişiklik kaydedilemedi. Defterini yeniden açıp dene.";return "{\"error\":"+JSONObject.quote(msg)+"}";}
         }
         @JavascriptInterface public void request(String action){runOnUiThread(()->command(action));}
+        @JavascriptInterface public String reminder(){return DailyReminder.label(DeskActivity.this);}
     }
     void command(String action) {
         try {
@@ -134,6 +153,7 @@ public final class DeskActivity extends Activity {
                     } else startActivity(new Intent(this,TeamActivity.class));
                     break;
                 case "google": google.start();break;
+                case "dailyReminder": dailyReminder();break;
                 case "privacy": case "deletion":
                     String path=action.equals("privacy")?"gizlilik":"hesap-silme";
                     startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse("https://mrnot-dd4e8.web.app/"+path)));break;

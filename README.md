@@ -2,7 +2,7 @@
 
 Notlarını, görevlerini ve ekip defterlerini tek bir çalışma masasında toplayan Android uygulaması.
 
-**Sürüm:** 1.5.0 (sürüm kodu 8) · **Paket:** `app.katman.notes` · **Android 8.0+** (minSdk 26, targetSdk 36)
+**Sürüm:** 1.6.0 (sürüm kodu 9) · **Paket:** `app.katman.notes` · **Android 8.0+** (minSdk 26, targetSdk 36)
 
 ## Özellikler
 
@@ -10,6 +10,7 @@ Notlarını, görevlerini ve ekip defterlerini tek bir çalışma masasında top
 - **Çevrimdışı çalışma:** internet yokken yaz, bağlantı gelince Google hesabına eşitlensin.
 - **Gizli kasa:** cihaz kilidiyle açılan, sadece telefonda kalan şifreli notlar.
 - **Ana ekran widget'ları:** hızlı not ve görev panosu.
+- **Günlük plan hatırlatması:** her akşam (varsayılan 21:00) yarınki görevlerini gösteren bildirim. Profil ve ayarlar'dan saati değiştirilebilir veya kapatılabilir.
 - **Misafir modu:** hesap açmadan kullanılabilir.
 - **Ekip defterleri:** ortak not, yorum, önemli işareti ve anket.
 
@@ -41,14 +42,14 @@ Güvenlik Firestore kurallarıyla sağlanır:
 ## Teknoloji
 
 - Java ve WebView arayüzü (`app/src/main/assets`), yerel ekip ekranları (`TeamActivity.java`)
-- WorkManager ile arka plan ekip bildirimleri (`TeamNotifyWorker.java`)
+- WorkManager ile arka plan ekip bildirimleri (`TeamNotifyWorker.java`) ve günlük plan hatırlatması (`DailyReminder.java`)
 - Firebase Authentication (Google ile giriş, Credential Manager)
 - Cloud Firestore ve güvenlik kuralları (`firestore.rules`)
 - Firebase Hosting: gizlilik politikası ve hesap silme sayfaları (`hosting-template/`)
 
 ## Derleme
 
-JDK 17 ve Android SDK 36 gerekir.
+JDK 17+ ve Android SDK 36 gerekir. Android Gradle Plugin 9.5, Gradle 9.9, R8 kod küçültme açık.
 
 ```
 gradlew lintRelease bundleRelease assembleRelease

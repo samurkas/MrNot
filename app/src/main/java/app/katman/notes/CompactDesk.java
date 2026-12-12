@@ -107,7 +107,7 @@ final class CompactDesk {
         d.getButton(-1).setOnClickListener(v->{try{if(apply("task",new JSONObject().put("id",t.optString("id")).put("title",title.getText().toString()).put("day",day[0]).put("priority",priority.getSelectedItemPosition())))d.dismiss();}catch(Exception ex){alert("Görev kaydedilemedi.");}});if(exists)d.getButton(-3).setOnClickListener(v->del("deleteTask",t,false));
     }
     void profile(){
-        String[] entries={"Google ile oturum aç","Cihaz kilidiyle oturum aç","Görev panosu widget’ını ekle","Hızlı not widget’ını ekle","Ekip defterleri","Oturumu kapat","Gizlilik politikası","Hesap silme","Bu defteri telefondan sil"};
-        new AlertDialog.Builder(a).setTitle(state.optString("profile","Misafir")+" · "+state.optString("sync","Bu telefon")).setItems(entries,(d,w)->{switch(w){case 0:a.command("google");break;case 1:a.command("device");break;case 2:a.command("widgetTasks");break;case 3:a.command("widgetNotes");break;case 4:a.command("teams");break;case 5:a.command("signout");break;case 6:a.command("privacy");break;case 7:a.command("deletion");break;case 8:a.command("eraseLocal");break;}}).show();
+        String[] entries={"Google ile oturum aç","Cihaz kilidiyle oturum aç","Görev panosu widget’ını ekle","Hızlı not widget’ını ekle","Ekip defterleri","Günlük plan hatırlatması","Oturumu kapat","Gizlilik politikası","Hesap silme","Bu defteri telefondan sil"};
+        new AlertDialog.Builder(a).setTitle(state.optString("profile","Misafir")+" · "+state.optString("sync","Bu telefon")).setItems(entries,(d,w)->{switch(w){case 0:a.command("google");break;case 1:a.command("device");break;case 2:a.command("widgetTasks");break;case 3:a.command("widgetNotes");break;case 4:a.command("teams");break;case 5:a.command("dailyReminder");break;case 6:a.command("signout");break;case 7:a.command("privacy");break;case 8:a.command("deletion");break;case 9:a.command("eraseLocal");break;}}).show();
     }
 }

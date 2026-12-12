@@ -57,10 +57,11 @@ public final class TeamActivity extends ComponentActivity {
     }
     @Override protected void onStart(){super.onStart();if(user!=null)open();}
     @Override protected void onStop(){clearListeners();if(user!=null&&prefs().getBoolean("accepted",false))TeamNotifyWorker.markSeen(this,user.getUid());super.onStop();}
-    private final androidx.activity.result.ActivityResultLauncher<String> notifyPermission=registerForActivityResult(
-        new androidx.activity.result.contract.ActivityResultContracts.RequestPermission(),granted->{if(!granted)toast("Bildirim izni verilmedi. Android ayarlarından açabilirsin.");});
+    @Override public void onRequestPermissionsResult(int code,String[] perms,int[] results){super.onRequestPermissionsResult(code,perms,results);
+        if(code==42&&(results.length==0||results[0]!=android.content.pm.PackageManager.PERMISSION_GRANTED))toast("Bildirim izni verilmedi. Android ayarlarından açabilirsin.");
+        if(code==42&&team==null)open();}
     private boolean canNotify(){return android.os.Build.VERSION.SDK_INT<33||checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS)==android.content.pm.PackageManager.PERMISSION_GRANTED;}
-    private void askNotify(){if(!canNotify())notifyPermission.launch(android.Manifest.permission.POST_NOTIFICATIONS);}
+    private void askNotify(){if(!canNotify())requestPermissions(new String[]{android.Manifest.permission.POST_NOTIFICATIONS},42);}
     private void toggleNotify(){boolean on=!TeamNotifyWorker.enabled(this,user.getUid());prefs().edit().putBoolean("notify",on).apply();
         if(on)askNotify();toast(on?"Yeni not ve anketlerde bildirim alacaksın.":"Ekip bildirimleri kapatıldı.");open();}
     @Override protected void onDestroy(){if(authListener!=null)FirebaseAuth.getInstance().removeAuthStateListener(authListener);super.onDestroy();}

@@ -25,6 +25,7 @@ public final class Cloud extends Application {
         fs.setFirestoreSettings(new FirebaseFirestoreSettings.Builder().setLocalCacheSettings(MemoryCacheSettings.newBuilder().build()).build());
         FirebaseAuth.getInstance().addAuthStateListener(auth->bind());
         TeamNotifyWorker.schedule(this);
+        DailyReminder.ensure(this);
     }
     static void changed(){Cloud c=instance;if(c!=null)c.main.post(c::drain);}
     void bind(){

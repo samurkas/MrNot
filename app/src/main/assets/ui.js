@@ -159,8 +159,12 @@ function setting(icon, title, sub, act2, end = "") {
 }
 function account() {
   const guest = data.kind === "guest";
-  sheet("account", "Profil ve ayarlar", '<div class="splashrow"><span class="ib">' + ico("profile") + "</span><div><h3>" + esc(data.profile) + "</h3><small>" + esc(data.email || (guest ? "Misafir defteri · Bu telefon" : "Ekran kilidiyle açılan yerel defter")) + "</small></div></div>" + ((guest || data.sync === "Bu telefon") ? '<div class="stack-buttons"><button class="google-btn" data-a="google">' + gMark() + 'Google ile oturum aç</button><button class="outline-cta" data-a="device">' + ico("fingerprint", 18) + "Cihaz kilidiyle oturum aç</button></div>" : "") + (data.kind === 'google' ? '<p class="small-info">Eşitleme · ' + esc(data.sync) + '</p>' : '') + '<p class="small-info">Google hesabındaki normal notlar ve görevler eşitlenir. Gizli kasa bu telefonda kalır.</p>' + setting("widget", "Ana ekran widget’ları", "Görev panosu ve hızlı not", "widgets") + setting("vault","Gizlilik politikası","","privacy") + setting("trash","Hesap silme","MrNot hesabını ve bulut kayıtlarını silme talebi","deletion") + setting("trash","Bu defteri telefondan sil","Yerel verileri ve gizli kasayı kaldır","eraseLocal") + (!guest ? setting("logout", "Oturumu kapat", "Misafir defterine dön", "signout") : ""));
+  sheet("account", "Profil ve ayarlar", '<div class="splashrow"><span class="ib">' + ico("profile") + "</span><div><h3>" + esc(data.profile) + "</h3><small>" + esc(data.email || (guest ? "Misafir defteri · Bu telefon" : "Ekran kilidiyle açılan yerel defter")) + "</small></div></div>" + ((guest || data.sync === "Bu telefon") ? '<div class="stack-buttons"><button class="google-btn" data-a="google">' + gMark() + 'Google ile oturum aç</button><button class="outline-cta" data-a="device">' + ico("fingerprint", 18) + "Cihaz kilidiyle oturum aç</button></div>" : "") + (data.kind === 'google' ? '<p class="small-info">Eşitleme · ' + esc(data.sync) + '</p>' : '') + '<p class="small-info">Google hesabındaki normal notlar ve görevler eşitlenir. Gizli kasa bu telefonda kalır.</p>' + setting("widget", "Ana ekran widget’ları", "Görev panosu ve hızlı not", "widgets") + setting("tasks", "Günlük plan hatırlatması", esc(reminderLabel()), "dailyReminder") + setting("vault","Gizlilik politikası","","privacy") + setting("trash","Hesap silme","MrNot hesabını ve bulut kayıtlarını silme talebi","deletion") + setting("trash","Bu defteri telefondan sil","Yerel verileri ve gizli kasayı kaldır","eraseLocal") + (!guest ? setting("logout", "Oturumu kapat", "Misafir defterine dön", "signout") : ""));
 }
+function reminderLabel() {
+  try { return window.Katman.reminder(); } catch (e) { return ""; }
+}
+window.kAccount = () => { if (modal === "account") account(); };
 function widgets() {
   sheet("widgets", "Ana ekran widget’ları", [["widgetTasks", "GÖREV PANOSU", "Sıradaki üç görevini gör. Tamamlamak için göreve dokun."], ["widgetNotes", "HIZLI NOT", "Sabitlenen veya son yazdığın notu aç. + ile yeni bir not yaz."]].map(([a, t, p]) => '<div class="widget-preview"><strong>' + t + "</strong><p>" + p + '</p><button class="big-cta green" data-a="' + a + '">' + ico("plus", 17) + "Ana ekrana ekle</button></div>").join("") + '<p class="small-info">Widget’lara ana ekranda boş bir alana basılı tutarak da ulaşabilirsin.</p>');
 }
@@ -282,7 +286,7 @@ function deleteItem(op) {
 }
 function act(a, id) {
   switch (a) {
-    case "privacy": case "deletion": case "eraseLocal": command(a); break;
+    case "privacy": case "deletion": case "eraseLocal": case "dailyReminder": command(a); break;
     case "go":
       go(id);
       break;

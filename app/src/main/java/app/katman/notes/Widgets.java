@@ -19,7 +19,7 @@ final class Widgets {
             if(ids.length>0) render(c,man,ids,type==TaskWidget.class);
         }
     }
-    private static PendingIntent launch(Context c,String action,String id,String scope) {
+    static PendingIntent launch(Context c,String action,String id,String scope) {
         Intent i=new Intent(c,DeskActivity.class).setAction("app.katman.OPEN").setFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_CLEAR_TOP)
                 .setData(new Uri.Builder().scheme("katman").authority("desk").appendPath(action).appendPath(id).appendQueryParameter("s",scope).build());
         return PendingIntent.getActivity(c,0,i,FLAGS);
