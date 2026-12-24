@@ -72,12 +72,23 @@ public final class TeamActivity extends ComponentActivity {
     private void pad(View v,int n){int p=dp(n);v.setPadding(p,p,p,p);}
     private GradientDrawable bg(int color,int radius){GradientDrawable b=new GradientDrawable();b.setColor(color);b.setCornerRadius(dp(radius));return b;}
     private TextView line(LinearLayout into,String text,int size,int color,boolean bold){
-        TextView t=new TextView(this);t.setText(text);t.setTextSize(size);t.setTextColor(color);
+        TextView t=new TextView(this);t.setText(text);t.setTextSize(size<20?Math.max(15,size+2):size);t.setTextColor(color);
         if(bold)t.setTypeface(Typeface.create("sans-serif-medium",Typeface.NORMAL));into.addView(t);return t;
     }
     private void gap(LinearLayout into,int n){into.addView(new View(this),1,dp(n));}
     private void action(LinearLayout into,String text,Runnable fn){
-        Button b=new Button(this);b.setAllCaps(false);b.setText(text);b.setTextColor(INK);b.setBackground(bg(MINT,12));b.setMinHeight(dp(46));into.addView(b,-1,-2);b.setOnClickListener(v->fn.run());gap(into,7);
+        Button b=new Button(this);b.setAllCaps(false);b.setText(text);b.setTextSize(18);b.setTextColor(INK);b.setBackground(bg(MINT,15));b.setMinHeight(dp(56));into.addView(b,-1,-2);b.setOnClickListener(v->fn.run());gap(into,10);
+    }
+    /** Ana işlem dışındaki düğmeler: koyu zemin, böylece ekranda tek bir belirgin düğme kalır. */
+    private Button secondary(String text,Runnable fn){
+        Button b=new Button(this);b.setAllCaps(false);b.setText(text);b.setTextSize(16);b.setTextColor(FG);
+        GradientDrawable d=bg(PANEL,15);d.setStroke(dp(1),0xff4d5a52);b.setBackground(d);b.setMinHeight(dp(52));b.setPadding(dp(8),dp(6),dp(8),dp(6));b.setOnClickListener(v->fn.run());return b;
+    }
+    private void secondaryAction(LinearLayout into,String text,Runnable fn){into.addView(secondary(text,fn),-1,-2);gap(into,10);}
+    private void pair(LinearLayout into,Button left,Button right){
+        LinearLayout row=new LinearLayout(this);into.addView(row,-1,-2);
+        LinearLayout.LayoutParams a=new LinearLayout.LayoutParams(0,-1,1),b=new LinearLayout.LayoutParams(0,-1,1);b.leftMargin=dp(10);
+        row.addView(left,a);row.addView(right,b);gap(into,10);
     }
     private LinearLayout card(int color){
         LinearLayout c=column();pad(c,16);c.setBackground(bg(color,16));feed.addView(c,-1,-2);gap(feed,10);return c;
@@ -103,10 +114,10 @@ public final class TeamActivity extends ComponentActivity {
         }
         if(team==null){
             String mail=myEmail();
-            if(!prefs().getStringSet("blocked",Collections.emptySet()).isEmpty())action(toolbar,"Engellenen üyeleri yönet",this::unblock);
             action(toolbar,"Ekip oluştur",this::createTeam);
             boolean notifyOn=TeamNotifyWorker.enabled(this,user.getUid());
-            action(toolbar,notifyOn&&canNotify()?"Bildirimler açık · kapat":notifyOn?"Bildirim izni ver":"Bildirimler kapalı · aç",()->{if(notifyOn&&!canNotify())askNotify();else toggleNotify();});
+            secondaryAction(toolbar,notifyOn&&canNotify()?"Bildirimler açık · kapat":notifyOn?"Bildirim izni ver":"Bildirimler kapalı · aç",()->{if(notifyOn&&!canNotify())askNotify();else toggleNotify();});
+            if(!prefs().getStringSet("blocked",Collections.emptySet()).isEmpty())secondaryAction(toolbar,"Engellenen üyeleri yönet",this::unblock);
             if(mail.isEmpty()){feed.removeAllViews();line(feed,"Ekip defterleri için Google hesabınla giriş yapmalısın.",15,MUTE,false);return;}
             line(toolbar,"Seni ekibe eklemek isteyen kişi bu adresi yazmalı: "+mail,13,MUTE,false);gap(toolbar,10);
             // Davet edildiğin ekiplere otomatik katıl; katıldıktan sonra aşağıdaki üyelik listesinde görünür.
@@ -127,8 +138,8 @@ public final class TeamActivity extends ComponentActivity {
             }
             if(!s.exists()||!strings(s,"members").contains(user.getUid())){failed();return;}
             members=strings(s,"members");invited=strings(s,"invited");joined=emails(s);owner=s.getString("owner");teamName=s.getString("name");title.setText(teamName);toolbar.removeAllViews();
-            if(post==null){action(toolbar,"Ortak not yaz",()->compose(false,null));action(toolbar,"Anket aç",()->compose(true,null));action(toolbar,"Üyeler · "+members.size(),this::manageMembers);
-                if(user.getUid().equals(owner))action(toolbar,"Ekip ayarları",this::teamSettings);}
+            if(post==null){action(toolbar,"Ortak not yaz",()->compose(false,null));pair(toolbar,secondary("Anket aç",()->compose(true,null)),secondary("Üyeler ("+members.size()+")",this::manageMembers));
+                if(user.getUid().equals(owner))secondaryAction(toolbar,"Ekip ayarları",this::teamSettings);}
             if(!confirmedMembership){confirmedMembership=true;if(post==null)watchFeed();else watchPost();}
         }));
     }
@@ -141,7 +152,7 @@ public final class TeamActivity extends ComponentActivity {
         listen(team.collection("posts").orderBy("time",Query.Direction.DESCENDING),rows->{feed.removeAllViews();
             if(rows.isEmpty())line(feed,"Ekibinin ilk notunu veya anketini ekle.",16,MUTE,false);
             for(DocumentSnapshot r:rows){if(blocked(r))continue;LinearLayout c=card(isPoll(r)?0xffe8dbbd:PAPER);
-                line(c,(isPoll(r)?"ANKET":"ORTAK NOT")+(Boolean.TRUE.equals(r.getBoolean("marked"))?"  ·  ÖNEMLİ":""),12,INK,true);
+                line(c,(isPoll(r)?"Anket":"Ortak not")+(Boolean.TRUE.equals(r.getBoolean("marked"))?", önemli":""),12,INK,true);
                 gap(c,5);line(c,r.getString("title"),20,INK,true);
                 if(!isPoll(r)){TextView body=line(c,r.getString("body"),15,INK,false);body.setMaxLines(3);}
                 gap(c,6);line(c,r.getString("by"),13,INK,false);c.setOnClickListener(v->{post=r.getReference();open();});
@@ -164,7 +175,7 @@ public final class TeamActivity extends ComponentActivity {
             for(int i=0;i<options.size();i++){final int choice=i;action(c,(i==mine?"✓  ":"")+options.get(i)+"   ·   "+counts[i]+" oy",()->write(post.collection("votes").document(user.getUid()).set(Collections.singletonMap("choice",choice))));}
         }else{line(c,current.getString("body"),17,INK,false);
             if(user.getUid().equals(current.getString("author"))){gap(c,10);action(c,"Notu düzenle",()->compose(false,current));}}
-        boolean marked=Boolean.TRUE.equals(current.getBoolean("marked"));action(feed,marked?"Önemli işaretini kaldır":"Önemli olarak işaretle",()->write(post.update("marked",!marked)));
+        boolean marked=Boolean.TRUE.equals(current.getBoolean("marked"));secondaryAction(feed,marked?"Önemli işaretini kaldır":"Önemli olarak işaretle",()->write(post.update("marked",!marked)));
         action(feed,"Yorum yaz",()->input("Yorum yaz","Mesajın",1200,text->{Map<String,Object> m=author();m.put("text",text);write(post.collection("comments").document().set(m));}));
         contentActions(c,current,true);
         for(DocumentSnapshot r:comments){if(blocked(r))continue;LinearLayout comment=card(PANEL);line(comment,r.getString("by"),14,MINT,true);line(comment,r.getString("text"),16,FG,false);
@@ -187,8 +198,7 @@ public final class TeamActivity extends ComponentActivity {
         if(!self){menu.add("İçeriği bildir");menu.add("Yazarı engelle");}
         if(isPost && (self||user.getUid().equals(owner)))menu.add("Paylaşımı kaldır");
         if(menu.isEmpty())return;
-        Button more=new Button(this);more.setText("Seçenekler");more.setAllCaps(false);c.addView(more);
-        more.setOnClickListener(v->new AlertDialog.Builder(this).setItems(menu.toArray(new String[0]),(d,i)->{
+        gap(c,8);Button more=secondary("Seçenekler",()->new AlertDialog.Builder(this).setItems(menu.toArray(new String[0]),(d,i)->{
             switch(menu.get(i)){
                 case "İçeriği bildir": input("İçerik bildirimi","Bildirim nedeni",500,reason->{
                     Map<String,Object> m=new HashMap<>();m.put("reporter",user.getUid());m.put("reason",reason);m.put("target",record.getReference().getPath());m.put("time",FieldValue.serverTimestamp());
@@ -196,7 +206,7 @@ public final class TeamActivity extends ComponentActivity {
                 case "Yazarı engelle": confirm("Bu üyenin paylaşımları gizlensin mi?",()->setBlock(record.getString("author"),true));break;
                 default: confirm("Paylaşım ve altındaki konuşma ekipten kaldırılsın mı?",()->{write(record.getReference().delete());post=null;open();});break;
             }
-        }).show());
+        }).show());c.addView(more,-2,-2);
     }
     private Map<String,Object> author(){Map<String,Object> m=new HashMap<>();m.put("author",user.getUid());String by=user.getDisplayName();m.put("by",by==null||by.isEmpty()?"Üye":by.substring(0,Math.min(100,by.length())));m.put("time",FieldValue.serverTimestamp());return m;}
     private String myEmail(){String e=user.getEmail();return e==null?"":e.trim().toLowerCase(Locale.ROOT);}
@@ -282,7 +292,7 @@ public final class TeamActivity extends ComponentActivity {
             .setNegativeButton("Kapat",null).show();
     }
     private interface Value{void accept(String s);}
-    private EditText field(LinearLayout f,String label,int max,boolean multiline,String value){EditText e=new EditText(this);e.setHint(label);e.setSingleLine(!multiline);e.setMaxLines(multiline?8:1);e.setFilters(new InputFilter[]{new InputFilter.LengthFilter(max)});e.setText(value);f.addView(e,-1,-2);return e;}
+    private EditText field(LinearLayout f,String label,int max,boolean multiline,String value){EditText e=new EditText(this);e.setTextSize(18);e.setHint(label);e.setSingleLine(!multiline);e.setMaxLines(multiline?8:1);e.setFilters(new InputFilter[]{new InputFilter.LengthFilter(max)});e.setText(value);f.addView(e,-1,-2);return e;}
     private String value(EditText e){return e.getText().toString().trim();}
     private interface Submit{boolean send();}
     private void form(String heading,LinearLayout f,Submit submit){

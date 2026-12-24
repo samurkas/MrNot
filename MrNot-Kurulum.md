@@ -1,3 +1,3 @@
-# MrNot 1.6.1
+# MrNot 1.7.0
 
-Paket adı `app.katman.notes`, sürüm kodu 10. Kurulum, ekip üyeliği, Firebase ve Google Play adımları [yayın kılavuzunda](YAYIN-KILAVUZU.md).
+Paket adı `app.katman.notes`, sürüm kodu 11. Kurulum, ekip üyeliği, Firebase ve Google Play adımları [yayın kılavuzunda](YAYIN-KILAVUZU.md).

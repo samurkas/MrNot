@@ -1,6 +1,6 @@
-# MrNot 1.6.1 yayına hazırlık
+# MrNot 1.7.0 yayına hazırlık
 
-Bu sürüm mevcut MrNot mağaza kaydını günceller. Paket adı `app.katman.notes`, sürüm kodu 10 ve hedef SDK 36'dır. Uygulama Android 8.0 ve üstünü destekler. Testten üretime geçiş iznini Play Console'da alabilirsin.
+Bu sürüm mevcut MrNot mağaza kaydını günceller. Paket adı `app.katman.notes`, sürüm kodu 11 ve hedef SDK 36'dır. Uygulama Android 8.0 ve üstünü destekler. Testten üretime geçiş iznini Play Console'da alabilirsin.
 
 ## 1. Ekip defterlerini etkinleştir
 
@@ -21,7 +21,7 @@ Mevcut mağaza girişindeki gizlilik ve hesap silme bağlantılarını gizli sek
 
 ## 3. İki hesapla kısa kabul testi
 
-- Play Console'da mevcut MrNot kaydında bir test sürümü oluştur. 1.6.1 AAB'sini yükle. 1.2.2'de örnek kişisel not yazdığın telefona güncellemeyi Play'den kur. Aynı profilde notu aç. Gizli kasayı önceden kullandıysan cihaz kilidiyle açıp içeriği kontrol et.
+- Play Console'da mevcut MrNot kaydında bir test sürümü oluştur. 1.7.0 AAB'sini yükle. 1.2.2'de örnek kişisel not yazdığın telefona güncellemeyi Play'den kur. Aynı profilde notu aç. Gizli kasayı önceden kullandıysan cihaz kilidiyle açıp içeriği kontrol et.
 - A ve B iki ayrı Google hesabıyla oturum açsın. A, **Masa → Ekip defterleri → Ekip oluştur** ile defteri oluştururken B'nin Google e-posta adresini yazsın (veya sonradan **Üyeler → E-posta ile üye ekle**). B, **Ekip defterleri** ekranını açıp kuralları kabul edince ekip kendiliğinden listesinde görünsün. A'nın üye listesinde B'nin e-postası görünmeli; bekleyen davetler "Davet bekliyor" olarak listelenmeli.
 - B bildirim iznini versin. A yeni bir not veya anket paylaşsın; B'nin telefonunda en geç 15-20 dakika içinde bildirim görünmeli ve dokununca paylaşım açılmalı. A, **Ekip ayarları** ile adı değiştirsin; sonra **Ekibi sil** ile silsin. Ekip B'nin listesinden kalkmalı.
 - **Profil ve ayarlar → Günlük plan hatırlatması** ile saati 2 dakika sonrasına ayarla; bildirim gelmeli ve dokununca Görevler açılmalı.
@@ -32,7 +32,7 @@ Mevcut mağaza girişindeki gizlilik ve hesap silme bağlantılarını gizli sek
 
 ## 4. Yayın
 
-Mevcut uygulamada **Üretime başvur** etkinse başvuruyu gerçek kapalı test sonuçlarınla gönder. Erişim onaylandıktan ve test sürümü doğrulandıktan sonra aynı paketi üretime yükseltebilirsin. Sürüm kodu 10 Play tarafından zaten başka bir paket için kullanılmışsa kodu artırıp yeniden imzala. Play'e yüklenen dosya AAB, elle kurulum için APK'dır. Play'in dağıtım imzası doğrudan APK imzasından farklı olabilir. Verili test telefonunda uygulamayı kaldırmadan Play üzerinden güncelle.
+Mevcut uygulamada **Üretime başvur** etkinse başvuruyu gerçek kapalı test sonuçlarınla gönder. Erişim onaylandıktan ve test sürümü doğrulandıktan sonra aynı paketi üretime yükseltebilirsin. Sürüm kodu 11 Play tarafından zaten başka bir paket için kullanılmışsa kodu artırıp yeniden imzala. Play'e yüklenen dosya AAB, elle kurulum için APK'dır. Play'in dağıtım imzası doğrudan APK imzasından farklı olabilir. Verili test telefonunda uygulamayı kaldırmadan Play üzerinden güncelle.
 
 ## Bakım ve yeniden derleme
 
