@@ -1,4 +1,4 @@
-# MrNot 1.7.0 yayına hazırlık
+# MrNot 1.8.0 yayına hazırlık
 
 Bu sürüm mevcut MrNot mağaza kaydını günceller. Paket adı `app.katman.notes`, sürüm kodu 11 ve hedef SDK 36'dır. Uygulama Android 8.0 ve üstünü destekler. Testten üretime geçiş iznini Play Console'da alabilirsin.
 
@@ -21,9 +21,11 @@ Mevcut mağaza girişindeki gizlilik ve hesap silme bağlantılarını gizli sek
 
 ## 3. İki hesapla kısa kabul testi
 
-- Play Console'da mevcut MrNot kaydında bir test sürümü oluştur. 1.7.0 AAB'sini yükle. 1.2.2'de örnek kişisel not yazdığın telefona güncellemeyi Play'den kur. Aynı profilde notu aç. Gizli kasayı önceden kullandıysan cihaz kilidiyle açıp içeriği kontrol et.
+- Play Console'da mevcut MrNot kaydında bir test sürümü oluştur. 1.8.0 AAB'sini yükle. 1.2.2'de örnek kişisel not yazdığın telefona güncellemeyi Play'den kur. Aynı profilde notu aç. Gizli kasayı önceden kullandıysan cihaz kilidiyle açıp içeriği kontrol et.
 - A ve B iki ayrı Google hesabıyla oturum açsın. A, **Masa → Ekip defterleri → Ekip oluştur** ile defteri oluştururken B'nin Google e-posta adresini yazsın (veya sonradan **Üyeler → E-posta ile üye ekle**). B, **Ekip defterleri** ekranını açıp kuralları kabul edince ekip kendiliğinden listesinde görünsün. A'nın üye listesinde B'nin e-postası görünmeli; bekleyen davetler "Davet bekliyor" olarak listelenmeli.
 - B bildirim iznini versin. A yeni bir not veya anket paylaşsın; B'nin telefonunda en geç 15-20 dakika içinde bildirim görünmeli ve dokununca paylaşım açılmalı. A, **Ekip ayarları** ile adı değiştirsin; sonra **Ekibi sil** ile silsin. Ekip B'nin listesinden kalkmalı.
+- **Önce Firestore kurallarını yayınla:** 1.8.0 görevlere `time` alanı ekler. Eski kurallar bu alanı reddeder; kurallar yayınlanmadan saatli görevler Google hesabına eşitlenmez.
+- Bugüne 35 dakika sonrası için saatli bir görev ekle; 5 dakika sonra bildirim gelmeli.
 - **Profil ve ayarlar → Günlük plan hatırlatması** ile saati 2 dakika sonrasına ayarla; bildirim gelmeli ve dokununca Görevler açılmalı.
 - A bir ortak not yayımlasın. B uygulamayı yeniden başlatmaya gerek kalmadan notu görsün, bir yorum ve önemli işareti eklesin. A değişiklikleri görsün. İkisi ankette oy versin. B seçimini değiştirdiğinde toplam oy sayısı iki kalmalı.
 - B kendi masasında bir kişisel not oluştursun. A'nın ekip defterinde bu not görünmemeli. A üyeliği kaldırınca B sunucudan yeni ekip içeriği alamamalı. Önceden görülmüş bilgi veya alınmış ekran görüntüleri geri alınamaz.

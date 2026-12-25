@@ -13,6 +13,7 @@ import java.util.*;
 final class Widgets {
     private static final int FLAGS=PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE;
     static void refresh(Context c) {
+        TaskReminder.refresh(c);
         AppWidgetManager man=AppWidgetManager.getInstance(c);
         for(Class<?> type:new Class<?>[]{TaskWidget.class,NoteWidget.class}) {
             int[] ids=man.getAppWidgetIds(new ComponentName(c,type));
@@ -36,12 +37,13 @@ final class Widgets {
             }
             if(tasks) {
                 list.sort(Comparator.comparing((JSONObject o)->o.optString("day").isEmpty()?"9999":o.optString("day"))
-                  .thenComparing((JSONObject o)->-o.optInt("priority",1)).thenComparingLong(o->o.optLong("created")));
+                  .thenComparing((JSONObject o)->o.optString("time").isEmpty()?"99":o.optString("time")).thenComparing((JSONObject o)->-o.optInt("priority",1)).thenComparingLong(o->o.optLong("created")));
                 int[] rows={R.id.task_0,R.id.task_1,R.id.task_2};
                 for(int i=0;i<rows.length;i++) {
                     int row=rows[i]; v.setViewVisibility(row,i<list.size()||i==0?View.VISIBLE:View.GONE);
                     if(i>=list.size()) {v.setTextViewText(row,"Planın açık. Görev ekle.");v.setOnClickPendingIntent(row,launch(c,"newTask","",scope));continue;}
-                    JSONObject task=list.get(i);String label=task.getString("title"),id=task.getString("id");
+                    JSONObject task=list.get(i);String label=task.getString("title"),id=task.getString("id"),time=task.optString("time");
+                    if(!time.isEmpty()&&java.time.LocalDate.now().toString().equals(task.optString("day")))label=time+"  "+label;
                     v.setTextViewText(row,"▢  "+label);v.setContentDescription(row,label+" görevini tamamla");
                     Uri u=new Uri.Builder().scheme("katman").authority("complete").appendPath(scope).appendPath(id).build();
                     Intent tick=new Intent(c,TaskWidget.class).setAction("app.katman.COMPLETE").setData(u);

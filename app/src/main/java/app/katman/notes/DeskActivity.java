@@ -85,6 +85,31 @@ public final class DeskActivity extends Activity {
         android.content.SharedPreferences p=getSharedPreferences("display",MODE_PRIVATE);if(p.getBoolean("askedNotify",false))return;
         p.edit().putBoolean("askedNotify",true).apply();requestPermissions(new String[]{android.Manifest.permission.POST_NOTIFICATIONS},41);
     }
+    /** Saatli görev kaydedilince bildirimin vaktini söyler, gerekiyorsa izinleri ister. */
+    void taskSaved(JSONObject a){
+        String info=TaskReminder.describe(a.optString("day"),a.optString("time"));if(info.isEmpty()||isDestroyed())return;
+        reminderInfo="Görev kaydedildi. "+info;
+        if(TaskReminder.canNotify(this)){event("message",reminderInfo);askExactOnce();}
+        else if(Build.VERSION.SDK_INT>=33)requestPermissions(new String[]{android.Manifest.permission.POST_NOTIFICATIONS},43);
+        else event("message",NOTIFY_OFF);
+    }
+    private String reminderInfo="";
+    private static final String NOTIFY_OFF="Görev kaydedildi ama bildirimler kapalı. Hatırlatma için telefonun ayarlarından MrNot bildirimlerini aç.";
+    @Override public void onRequestPermissionsResult(int code,String[] names,int[] results){
+        super.onRequestPermissionsResult(code,names,results);TaskReminder.refresh(this);if(code!=43)return;
+        if(TaskReminder.canNotify(this)){event("message",reminderInfo);askExactOnce();}else event("message",NOTIFY_OFF);
+    }
+    private void askExactOnce(){
+        android.content.SharedPreferences p=getSharedPreferences("display",MODE_PRIVATE);
+        if(TaskReminder.canExact(this)||p.getBoolean("askedExact",false))return;
+        p.edit().putBoolean("askedExact",true).apply();
+        new AlertDialog.Builder(this).setTitle("Tam vaktinde hatırlat")
+            .setMessage("Bildirimin görevden tam 30 dakika önce gelmesi için açılan ekranda MrNot’a izin ver. İzin vermezsen bildirimin vakti biraz kayabilir.")
+            .setNegativeButton("Şimdi değil",null).setPositiveButton("İzni aç",(d,w)->{
+                try{startActivity(new Intent(android.provider.Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM,Uri.parse("package:"+getPackageName())));}
+                catch(ActivityNotFoundException e){event("error","İzin ekranı açılamadı.");}
+            }).show();
+    }
     private void dailyReminder(){
         boolean on=DailyReminder.enabled(this);
         String[] items=on?new String[]{"Hatırlatma saatini değiştir ("+String.format(java.util.Locale.ROOT,"%02d:%02d",DailyReminder.hour(this),DailyReminder.minute(this))+")","Hatırlatmayı kapat"}:new String[]{"Hatırlatmayı aç"};
@@ -135,7 +160,7 @@ public final class DeskActivity extends Activity {
         }
         @JavascriptInterface public String state() {try{return store.view().toString();}catch(Exception e){return "{\"error\":\"Defter okunamadı. Depolamayı ve cihaz kilidini kontrol et.\"}";}}
         @JavascriptInterface public String mutate(String op,String args) {
-            try {store.change(op,new JSONObject(args));Widgets.refresh(DeskActivity.this);return "{\"ok\":true}";}
+            try {JSONObject a=new JSONObject(args);store.change(op,a);Widgets.refresh(DeskActivity.this);if(op.equals("task"))runOnUiThread(()->taskSaved(a));return "{\"ok\":true}";}
             catch(Exception e) {String msg=e instanceof IllegalArgumentException||e instanceof IllegalStateException?e.getMessage():"Değişiklik kaydedilemedi. Defterini yeniden açıp dene.";return "{\"error\":"+JSONObject.quote(msg)+"}";}
         }
         @JavascriptInterface public void request(String action){runOnUiThread(()->command(action));}

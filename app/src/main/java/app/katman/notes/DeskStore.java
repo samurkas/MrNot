@@ -201,11 +201,14 @@ final class DeskStore {
                 if(i>=0) from.remove(i);
                 (toVault?vault:notes).put(item); break;
             case "task":
-                String label=limited(a,"title",180),day=limited(a,"day",10);
+                String label=limited(a,"title",180),day=limited(a,"day",10),time=day.isEmpty()?"":limited(a,"time",5);
                 if(label.isEmpty()) throw new IllegalArgumentException("Görevin adını yaz.");
                 if(!day.isEmpty()) java.time.LocalDate.parse(day);
+                if(!time.isEmpty()) java.time.LocalTime.parse(time);
                 item.put("title",label).put("day",day).put("priority",Math.max(0,Math.min(2,a.optInt("priority",1))))
                     .put("done",item.optBoolean("done",false)).put("updated",System.currentTimeMillis());
+                // Saatsiz görevde alan hiç yazılmaz; böylece kayıt eski sürümlerle aynı kalır.
+                if(time.isEmpty()) item.remove("time"); else item.put("time",time);
                 if(i==-1) tasks.put(item); break;
             case "toggle":
                 if(i==-1) throw new IllegalArgumentException("Görev bulunamadı.");

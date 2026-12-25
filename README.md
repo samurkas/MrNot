@@ -2,11 +2,12 @@
 
 Notlarını, görevlerini ve ekip defterlerini tek bir çalışma masasında toplayan Android uygulaması.
 
-**Sürüm:** 1.7.0 (sürüm kodu 11) · **Paket:** `app.katman.notes` · **Android 8.0+** (minSdk 26, targetSdk 36)
+**Sürüm:** 1.8.0 (sürüm kodu 12) · **Paket:** `app.katman.notes` · **Android 8.0+** (minSdk 26, targetSdk 36)
 
 ## Özellikler
 
-- **Notlar ve görevler:** renk, etiket, sabitleme, tarih ve öncelik.
+- **Notlar ve görevler:** renk, etiket, sabitleme, tarih, saat ve öncelik.
+- **Görev hatırlatması:** saati olan görevden 30 dakika önce bildirim. 30 dakikadan az kaldıysa görev saatinde gelir.
 - **Çevrimdışı çalışma:** internet yokken yaz, bağlantı gelince Google hesabına eşitlensin.
 - **Gizli kasa:** cihaz kilidiyle açılan, sadece telefonda kalan şifreli notlar.
 - **Ana ekran widget'ları:** hızlı not ve görev panosu.
@@ -43,6 +44,7 @@ Güvenlik Firestore kurallarıyla sağlanır:
 
 - Java ve WebView arayüzü (`app/src/main/assets`), yerel ekip ekranları (`TeamActivity.java`)
 - WorkManager ile arka plan ekip bildirimleri (`TeamNotifyWorker.java`) ve günlük plan hatırlatması (`DailyReminder.java`)
+- AlarmManager ile saatli görev bildirimi (`TaskReminder.java`); telefonda her an yalnızca sıradaki alarm kuruludur
 - Firebase Authentication (Google ile giriş, Credential Manager)
 - Cloud Firestore ve güvenlik kuralları (`firestore.rules`)
 - Firebase Hosting: gizlilik politikası ve hesap silme sayfaları (`hosting-template/`)

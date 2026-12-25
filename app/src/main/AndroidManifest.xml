@@ -1,6 +1,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
 <uses-permission android:name="android.permission.INTERNET"/>
 <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+<!-- Saatli görevlerin bildirimi. Kullanıcı açar; kısıtlı USE_EXACT_ALARM bilerek kullanılmıyor. -->
+<uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
+<uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
 <!-- WorkManager ön plan hizmeti kullanılmıyor; gereksiz izin ve hizmet kaldırıldı. -->
 <uses-permission android:name="android.permission.FOREGROUND_SERVICE" tools:node="remove"/>
 <application android:enableOnBackInvokedCallback="true" android:name=".Cloud" android:theme="@style/AppTheme" android:allowBackup="false" android:usesCleartextTraffic="false" android:icon="@mipmap/katman" android:label="MrNot" android:supportsRtl="true" android:hardwareAccelerated="true">
@@ -10,5 +13,9 @@
  <activity android:name=".TeamActivity" android:exported="false" android:theme="@style/AppTheme" />
  <receiver android:name=".TaskWidget" android:exported="false" android:label="MrNot · Görev panosu"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/task_widget"/></receiver>
  <receiver android:name=".NoteWidget" android:exported="false" android:label="MrNot · Hızlı not"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/note_widget"/></receiver>
+<receiver android:name=".TaskReminder" android:exported="false"><intent-filter>
+  <action android:name="android.intent.action.BOOT_COMPLETED"/><action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+  <action android:name="android.intent.action.TIME_SET"/><action android:name="android.intent.action.TIMEZONE_CHANGED"/>
+  <action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED"/></intent-filter></receiver>
 <service android:name="androidx.work.impl.foreground.SystemForegroundService" tools:node="remove"/>
 </application></manifest>

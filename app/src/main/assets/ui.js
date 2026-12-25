@@ -62,7 +62,7 @@ function sortedNotes(items) {
   return items.slice().sort((a, b) => Number(b.pin) - Number(a.pin) || b.updated - a.updated);
 }
 function sortedTasks(items) {
-  return items.slice().sort((a, b) => Number(a.done) - Number(b.done) || (a.day || "9999").localeCompare(b.day || "9999") || b.priority - a.priority || a.created - b.created);
+  return items.slice().sort((a, b) => Number(a.done) - Number(b.done) || (a.day || "9999").localeCompare(b.day || "9999") || (a.time || "99").localeCompare(b.time || "99") || b.priority - a.priority || a.created - b.created);
 }
 function header() {
   const logged = data.kind !== "guest";
@@ -81,7 +81,7 @@ function titleRow(title, section, action) {
 function taskRow(t) {
   // Sade satır: yalnızca bilinmesi gereken bilgi yazılır. "Normal" öncelik gösterilmez.
   const late = !t.done && t.day && t.day < today(), meta = [];
-  if (t.day) meta.push('<span class="' + (late ? "overdue" : "") + '">' + (late ? "Gecikti: " : "") + esc(dayLabel(t.day)) + "</span>");
+  if (t.day) meta.push('<span class="' + (late ? "overdue" : "") + '">' + (late ? "Gecikti: " : "") + esc(dayLabel(t.day) + (t.time ? ", " + t.time : "")) + "</span>");
   if (t.priority !== 1 && !t.done) meta.push('<span class="pri p' + t.priority + '"><i></i>' + priorities[t.priority] + " öncelik</span>");
   return '<div class="task-row ' + (t.done ? "finished" : "") + '"><button aria-label="' + esc(t.title) + (t.done ? " görevini geri aç" : " görevini tamamla") + '" aria-pressed="' + t.done + '" class="tick ' + (t.done ? "done" : "") + '" data-a="toggle" data-id="' + esc(t.id) + '"><span class="box">' + (t.done ? ico("check", 19) : "") + '</span></button><button class="task-main" data-a="editTask" data-id="' + esc(t.id) + '"><span class="task-title">' + esc(t.title) + "</span>" + (meta.length ? '<span class="task-meta">' + meta.join("") + "</span>" : "") + "</button></div>";
 }
@@ -182,6 +182,7 @@ function readDraft() {
   } else if (modal === "editTask") {
     draft.title = $("#tt").value;
     draft.day = $("#td").value;
+    draft.time = draft.day && $("#tm") ? $("#tm").value : "";
   }
 }
 function editorNote(id = "", secret = false) {
@@ -209,13 +210,13 @@ function editorTask(id = "") {
   var _a;
   const t = id ? data.tasks.find((x) => x.id === id) : null;
   if (id && !t) return;
-  draft = { id, title: (t == null ? void 0 : t.title) || "", day: t ? t.day : today(), priority: (_a = t == null ? void 0 : t.priority) != null ? _a : 1 };
+  draft = { id, title: (t == null ? void 0 : t.title) || "", day: t ? t.day : today(), time: (t && t.time) || "", priority: (_a = t == null ? void 0 : t.priority) != null ? _a : 1 };
   dirty = false;
   drawTask();
 }
 function drawTask() {
   const t = draft;
-  sheet("editTask", t.id ? "Görevi düzenle" : "Yeni görev", '<label class="float-label" for="tt">Görev</label><input id="tt" class="field" placeholder="Ne yapmak istiyorsun?" maxlength="180" value="' + esc(t.title) + '"><span class="float-label">Planlanan gün</span><div class="chips">' + [["Bugün", today()], ["Yarın", today(1)], ["Tarihsiz", ""]].map(([l, v]) => '<button class="pill ' + (t.day === v ? "on" : "") + '" data-a="day" data-id="' + v + '">' + l + "</button>").join("") + '</div><input class="field" type="date" aria-label="Görev tarihi" style="margin-top:12px" id="td" value="' + esc(t.day) + '"><div class="float-label">Öncelik</div><div class="chips">' + priorities.map((v, i) => '<button data-a="priority" data-id="' + i + '" class="pill ' + (i === t.priority ? "on" : "") + '">' + v + "</button>").join("") + '</div><div class="stack-buttons"><button class="big-cta green" data-a="saveTask">' + ico("check", 17) + "Kaydet</button></div>" + (t.id ? setting("trash", "Görevi sil", "", "deleteTask") : ""));
+  sheet("editTask", t.id ? "Görevi düzenle" : "Yeni görev", '<label class="float-label" for="tt">Görev</label><input id="tt" class="field" placeholder="Ne yapmak istiyorsun?" maxlength="180" value="' + esc(t.title) + '"><span class="float-label">Planlanan gün</span><div class="chips">' + [["Bugün", today()], ["Yarın", today(1)], ["Tarihsiz", ""]].map(([l, v]) => '<button class="pill ' + (t.day === v ? "on" : "") + '" data-a="day" data-id="' + v + '">' + l + "</button>").join("") + '</div><input class="field" type="date" aria-label="Görev tarihi" style="margin-top:12px" id="td" value="' + esc(t.day) + '">' + (t.day ? '<label class="float-label" for="tm">Saat</label><div class="time-row"><input class="field" type="time" id="tm" value="' + esc(t.time) + '">' + (t.time ? '<button class="pill" data-a="noTime">Saati kaldır</button>' : "") + '</div><p class="small-info">Saat seçersen 30 dakika önce bildirim gelir.</p>' : "") + '<div class="float-label">Öncelik</div><div class="chips">' + priorities.map((v, i) => '<button data-a="priority" data-id="' + i + '" class="pill ' + (i === t.priority ? "on" : "") + '">' + v + "</button>").join("") + '</div><div class="stack-buttons"><button class="big-cta green" data-a="saveTask">' + ico("check", 17) + "Kaydet</button></div>" + (t.id ? setting("trash", "Görevi sil", "", "deleteTask") : ""));
 }
 function globalResults() {
   const q = fold(globalQ), ns = sortedNotes(data.notes).filter((n) => fold([n.title, n.body, n.tag].join(" ")).includes(q)), ts = sortedTasks(data.tasks).filter((t) => fold(t.title).includes(q));
@@ -354,11 +355,13 @@ function act(a, id) {
       $(".edcontent").scrollTop = y;
       break;
     }
+    case "noTime":
     case "priority":
     case "day":
       readDraft();
       dirty = true;
       if (a === "priority") draft.priority = Number(id);
+      else if (a === "noTime") draft.time = "";
       else draft.day = id;
       drawTask();
       break;
@@ -427,7 +430,18 @@ document.addEventListener("input", (e) => {
   } else if (e.target.id === "globalSearch") {
     globalQ = e.target.value;
     $("#results").innerHTML = globalResults();
-  } else if (["nt", "nb", "tt", "td"].includes(e.target.id)) dirty = true;
+  } else if (["nt", "nb", "tt", "td", "tm"].includes(e.target.id)) dirty = true;
+});
+// Tarih veya saat ilk kez seçilince ya da silinince saat alanını göster/gizle.
+document.addEventListener("change", (e) => {
+  if (modal !== "editTask" || !["td", "tm"].includes(e.target.id)) return;
+  const had = [!!draft.day, !!draft.time].join();
+  readDraft();
+  if (had !== [!!draft.day, !!draft.time].join()) {
+    const y = $(".sheet").scrollTop;
+    drawTask();
+    $(".sheet").scrollTop = y;
+  }
 });
 window.kBack = () => {
   if (modal) {

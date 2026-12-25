@@ -77,6 +77,10 @@ put(alice,t,{**tm,'invited':[]});tm['invited']=[]                     # yönetic
 put(alice,t,tm)
 call(bob,'GET',base+'/'+n,want=403);put(bob,p+'/votes/bob',{'choice':0},403)
 call(eve,'GET',base+'/users/alice/records/n',want=403)
+# Saatli görev: saat isteğe bağlıdır, biçimi SS:DD olmalıdır.
+rt='users/alice/records/a';task={'kind':'tasks','id':'a','created':1,'updated':2,'title':'x','day':'2026-12-26','priority':1,'done':False}
+put(alice,rt,task);put(alice,rt,{**task,'time':'19:00'});put(alice,rt,task)
+for bad in ('24:00','9:00','',7):put(alice,rt,{**task,'time':bad},403)
 
 # Ekip ayarları: yalnızca kurucu adı değiştirir ve ekibi siler.
 t2='teams/'+uuid.uuid4().hex;tm2={'owner':alice,'name':'Silinecek','members':[alice,bob],'invited':[],'joined':{alice:MAIL[alice],bob:MAIL[bob]}}

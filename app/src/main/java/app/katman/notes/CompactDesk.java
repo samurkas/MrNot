@@ -11,6 +11,7 @@ import android.widget.*;
 import org.json.*;
 
 import java.time.LocalDate;
+import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
 
@@ -69,13 +70,13 @@ final class CompactDesk {
     List<JSONObject> list(String key){List<JSONObject> out=new ArrayList<>();JSONArray arr=state.optJSONArray(key);for(int i=0;i<arr.length();i++)out.add(arr.optJSONObject(i));return out;}
     boolean matches(String s){return s.toLowerCase(tr).contains(query.toLowerCase(tr));}
     void showTasks(boolean home){
-        List<JSONObject> ts=list("tasks");ts.sort(Comparator.comparing((JSONObject t)->t.optBoolean("done")).thenComparing(t->t.optString("day").isEmpty()?"9999":t.optString("day")).thenComparing(t->-t.optInt("priority")));
+        List<JSONObject> ts=list("tasks");ts.sort(Comparator.comparing((JSONObject t)->t.optBoolean("done")).thenComparing(t->t.optString("day").isEmpty()?"9999":t.optString("day")).thenComparing(t->t.optString("time").isEmpty()?"99":t.optString("time")).thenComparing(t->-t.optInt("priority")));
         int n=0;for(JSONObject t:ts){if((home&&t.optBoolean("done"))||!matches(t.optString("title")))continue;
             LinearLayout line=row();line.setBackground(bg(PANEL,13));content.addView(line,-1,-2);
             CheckBox cb=new CheckBox(a);cb.setContentDescription(t.optString("title")+" tamamlandı");cb.setChecked(t.optBoolean("done"));line.addView(cb,dp(56),dp(56));
             cb.setOnClickListener(v->{try{apply("toggle",new JSONObject().put("id",t.getString("id")).put("done",cb.isChecked()));}catch(Exception ignored){}});
             String when=t.optString("day");int pri=t.optInt("priority",1);
-            if(!when.isEmpty())try{when=LocalDate.parse(when).equals(LocalDate.now())?"Bugün":LocalDate.parse(when).format(DateTimeFormatter.ofPattern("d MMMM",tr));}catch(Exception ignored){}
+            if(!when.isEmpty())try{when=LocalDate.parse(when).equals(LocalDate.now())?"Bugün":LocalDate.parse(when).format(DateTimeFormatter.ofPattern("d MMMM",tr));if(!t.optString("time").isEmpty())when+=", "+t.optString("time");}catch(Exception ignored){}
             String meta=when+(pri==1?"":(when.isEmpty()?"":", ")+priorities[pri].toLowerCase(tr)+" öncelik");
             LinearLayout body=col();body.addView(text(t.optString("title"),15,FG,true));if(!meta.isEmpty())body.addView(text(meta,12,MUTE,false));body.setPadding(0,dp(10),dp(9),dp(10));body.setOnClickListener(v->task(t));flex(line,body);gap(content,6);if(++n==3&&home)break;
         }if(n==0)content.addView(text(query.isEmpty()?"Burada gösterilecek görev yok.":"Eşleşen görev bulunamadı.",14,MUTE,false));
@@ -104,10 +105,16 @@ final class CompactDesk {
         if(existing)dialog.getButton(DialogInterface.BUTTON_NEUTRAL).setOnClickListener(v->del("deleteNote",item,hidden));
     }
     void task(JSONObject n){
-        boolean exists=n!=null;JSONObject t=exists?n:new JSONObject();LinearLayout form=col();pad(form,14);EditText title=field(form,"Görevin adı",t.optString("title"),false);String[] day={exists?t.optString("day"):LocalDate.now().toString()};
-        Spinner priority=options(form,"Öncelik",priorities,t.optInt("priority",1));TextView calendar=button(day[0].isEmpty()?"Tarih seç":day[0],PANEL,MINT,()->{});form.addView(calendar);calendar.setOnClickListener(v->{LocalDate d=day[0].isEmpty()?LocalDate.now():LocalDate.parse(day[0]);new DatePickerDialog(a,(picker,y,m,dd)->{day[0]=LocalDate.of(y,m+1,dd).toString();calendar.setText(day[0]);},d.getYear(),d.getMonthValue()-1,d.getDayOfMonth()).show();});form.addView(button("Tarihsiz",INK,MUTE,()->{day[0]="";calendar.setText("Tarih seç");}));
-        AlertDialog.Builder b=new AlertDialog.Builder(a).setTitle(exists?"Görevi düzenle":"Yeni görev").setView(form).setNegativeButton("Vazgeç",null).setPositiveButton("Kaydet",null);if(exists)b.setNeutralButton("Sil",null);AlertDialog d=b.show();editor=d;
-        d.getButton(-1).setOnClickListener(v->{try{if(apply("task",new JSONObject().put("id",t.optString("id")).put("title",title.getText().toString()).put("day",day[0]).put("priority",priority.getSelectedItemPosition())))d.dismiss();}catch(Exception ex){alert("Görev kaydedilemedi.");}});if(exists)d.getButton(-3).setOnClickListener(v->del("deleteTask",t,false));
+        boolean exists=n!=null;JSONObject t=exists?n:new JSONObject();LinearLayout form=col();pad(form,14);ScrollView scroll=new ScrollView(a);scroll.addView(form);EditText title=field(form,"Görevin adı",t.optString("title"),false);String[] day={exists?t.optString("day"):LocalDate.now().toString()},time={t.optString("time")};
+        Spinner priority=options(form,"Öncelik",priorities,t.optInt("priority",1));TextView calendar=button(day[0].isEmpty()?"Tarih seç":day[0],PANEL,MINT,()->{});form.addView(calendar);calendar.setOnClickListener(v->{LocalDate d=day[0].isEmpty()?LocalDate.now():LocalDate.parse(day[0]);new DatePickerDialog(a,(picker,y,m,dd)->{day[0]=LocalDate.of(y,m+1,dd).toString();calendar.setText(day[0]);},d.getYear(),d.getMonthValue()-1,d.getDayOfMonth()).show();});
+        gap(form,8);TextView clock=button("",PANEL,MINT,()->{}),noClock=button("Saati kaldır",INK,MUTE,()->{}),info=text("Saat seçersen 30 dakika önce bildirim gelir.",13,MUTE,false);
+        Runnable showClock=()->{clock.setText(time[0].isEmpty()?"Saat seç":time[0]);noClock.setVisibility(time[0].isEmpty()?View.GONE:View.VISIBLE);};showClock.run();
+        clock.setOnClickListener(v->{int[] at={LocalTime.now().getHour(),0};if(!time[0].isEmpty()){LocalTime l=LocalTime.parse(time[0]);at[0]=l.getHour();at[1]=l.getMinute();}
+            new TimePickerDialog(a,(picker,h,m)->{time[0]=String.format(Locale.ROOT,"%02d:%02d",h,m);if(day[0].isEmpty()){day[0]=LocalDate.now().toString();calendar.setText(day[0]);}showClock.run();},at[0],at[1],true).show();});
+        noClock.setOnClickListener(v->{time[0]="";showClock.run();});
+        form.addView(button("Tarihsiz",INK,MUTE,()->{day[0]="";time[0]="";calendar.setText("Tarih seç");showClock.run();}));form.addView(clock);form.addView(noClock);gap(form,6);form.addView(info);
+        AlertDialog.Builder b=new AlertDialog.Builder(a).setTitle(exists?"Görevi düzenle":"Yeni görev").setView(scroll).setNegativeButton("Vazgeç",null).setPositiveButton("Kaydet",null);if(exists)b.setNeutralButton("Sil",null);AlertDialog d=b.show();editor=d;
+        d.getButton(-1).setOnClickListener(v->{try{JSONObject arg=new JSONObject().put("id",t.optString("id")).put("title",title.getText().toString()).put("day",day[0]).put("time",time[0]).put("priority",priority.getSelectedItemPosition());if(apply("task",arg)){d.dismiss();a.taskSaved(arg);}}catch(Exception ex){alert("Görev kaydedilemedi.");}});if(exists)d.getButton(-3).setOnClickListener(v->del("deleteTask",t,false));
     }
     void profile(){
         String[] entries={"Google ile oturum aç","Cihaz kilidiyle oturum aç","Görev panosu widget’ını ekle","Hızlı not widget’ını ekle","Ekip defterleri","Günlük plan hatırlatması","Oturumu kapat","Gizlilik politikası","Hesap silme","Bu defteri telefondan sil"};
