@@ -55,11 +55,12 @@ public final class TeamNotifyWorker extends Worker {
         Set<String> blocked=p.getStringSet("blocked",Collections.emptySet());
         try{
             String mail=user.getEmail()==null?"":user.getEmail().trim().toLowerCase(Locale.ROOT);
-            if(!mail.isEmpty())for(DocumentSnapshot t:Tasks.await(db.collection("teams").whereArrayContains("invited",mail).get(Source.SERVER),30,TimeUnit.SECONDS).getDocuments()){
+            // Davet kontrolü başarısız olsa da paylaşım bildirimleri gelmeye devam etsin.
+            if(!mail.isEmpty())try{for(DocumentSnapshot t:Tasks.await(db.collection("teams").whereArrayContains("invited",mail).get(Source.SERVER),30,TimeUnit.SECONDS).getDocuments()){
                 Map<String,Object> m=new HashMap<>();m.put("members",FieldValue.arrayUnion(uid));m.put("invited",FieldValue.arrayRemove(mail));m.put("joined."+uid,mail);
                 Tasks.await(t.getReference().update(m),30,TimeUnit.SECONDS);
                 show(c,t.getId(),null,"Yeni ekip: "+t.getString("name"),"Seni bu ekibe ekledi. Ortak notları görmek için dokun.");
-            }
+            }}catch(java.util.concurrent.ExecutionException denied){/* sonraki çalışmada yeniden denenir */}
             Timestamp from=new Timestamp(new Date(since));
             for(DocumentSnapshot t:Tasks.await(db.collection("teams").whereArrayContains("members",uid).get(Source.SERVER),30,TimeUnit.SECONDS).getDocuments()){
                 String team=t.getString("name");

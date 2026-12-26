@@ -18,10 +18,10 @@ Notlarını, görevlerini ve ekip defterlerini tek bir çalışma masasında top
 ## Ekip defterleri nasıl çalışır?
 
 1. Google hesabınla giriş yap ve **Masa → Ekip defterleri → Ekip oluştur** de.
-2. Ekip adını ve arkadaşlarının MrNot'a giriş yaptığı **Google e-posta adreslerini** yaz. Adresleri virgülle ya da alt alta ayırabilirsin. Sonradan **Üyeler → E-posta ile üye ekle** ile de ekleyebilirsin.
+2. Ekip adını ve arkadaşlarının MrNot'a giriş yaptığı **Google e-posta adreslerini** yaz. Adresleri virgülle ya da alt alta ayırabilirsin. Sonradan **Ekibi yönet → Kişi ekle** ile de ekleyebilirsin.
 3. Davet edilen kişi aynı e-postayla MrNot'a giriş yapıp **Ekip defterleri**ni açtığında ekip kendiliğinden listesinde görünür. Kod veya kimlik paylaşmak gerekmez.
 4. Yönetici, üye listesinde herkesin e-postasını ve bekleyen davetleri görür. Üye çıkarabilir, davet iptal edebilir. Üyeler istedikleri zaman ekipten ayrılabilir.
-5. Ekibi kuran kişi **Ekip ayarları** ile ekibin adını değiştirebilir ya da ekibi tüm içeriğiyle birlikte silebilir.
+5. Ekibi kuran kişi **Ekibi yönet** ekranında kişi ekleyip çıkarabilir, ekibin adını değiştirebilir ya da ekibi tüm içeriğiyle birlikte silebilir.
 6. Ekipte yeni not veya anket paylaşılınca diğer üyelere **bildirim** gelir.
 
 ### Bildirimler hakkında

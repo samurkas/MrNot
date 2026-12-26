@@ -34,7 +34,7 @@ public final class TeamActivity extends ComponentActivity {
     private FirebaseAuth.AuthStateListener authListener;
     private DocumentSnapshot current;
     private List<DocumentSnapshot> comments=Collections.emptyList(), votes=Collections.emptyList();
-    private boolean confirmedMembership;
+    private boolean confirmedMembership, managing;
     private AlertDialog editing;
     @Override public void onCreate(Bundle saved) {
         super.onCreate(saved);
@@ -46,6 +46,7 @@ public final class TeamActivity extends ComponentActivity {
         if(saved!=null && user.getUid().equals(saved.getString("user")) && saved.getString("team")!=null) {
             team=db.collection("teams").document(saved.getString("team"));
             if(saved.getString("post")!=null)post=team.collection("posts").document(saved.getString("post"));
+            managing=saved.getBoolean("managing");
         }
         String fromTeam=getIntent().getStringExtra("team");
         if(saved==null&&fromTeam!=null&&fromTeam.matches("[A-Za-z0-9]{1,64}")){
@@ -65,8 +66,8 @@ public final class TeamActivity extends ComponentActivity {
     private void toggleNotify(){boolean on=!TeamNotifyWorker.enabled(this,user.getUid());prefs().edit().putBoolean("notify",on).apply();
         if(on)askNotify();toast(on?"Yeni not ve anketlerde bildirim alacaksın.":"Ekip bildirimleri kapatıldı.");open();}
     @Override protected void onDestroy(){if(authListener!=null)FirebaseAuth.getInstance().removeAuthStateListener(authListener);super.onDestroy();}
-    @Override public void onSaveInstanceState(Bundle b){super.onSaveInstanceState(b);if(user!=null)b.putString("user",user.getUid());if(team!=null)b.putString("team",team.getId());if(post!=null)b.putString("post",post.getId());}
-    private void back(){if(post!=null)post=null;else if(team!=null)team=null;else{finish();return;}open();}
+    @Override public void onSaveInstanceState(Bundle b){super.onSaveInstanceState(b);if(user!=null)b.putString("user",user.getUid());if(team!=null)b.putString("team",team.getId());if(post!=null)b.putString("post",post.getId());b.putBoolean("managing",managing);}
+    private void back(){if(managing)managing=false;else if(post!=null)post=null;else if(team!=null)team=null;else{finish();return;}open();}
     private int dp(int n){return Math.round(getResources().getDisplayMetrics().density*n);}
     private LinearLayout column(){LinearLayout l=new LinearLayout(this);l.setOrientation(LinearLayout.VERTICAL);return l;}
     private void pad(View v,int n){int p=dp(n);v.setPadding(p,p,p,p);}
@@ -97,7 +98,7 @@ public final class TeamActivity extends ComponentActivity {
         LinearLayout root=column();root.setBackgroundColor(BG);setContentView(root);
         if(android.os.Build.VERSION.SDK_INT>=30)root.setOnApplyWindowInsetsListener((v,in)->{android.graphics.Insets i=in.getInsets(android.view.WindowInsets.Type.systemBars()|android.view.WindowInsets.Type.ime());v.setPadding(i.left,i.top,i.right,i.bottom);return in;});
         ScrollView scroll=new ScrollView(this);root.addView(scroll,-1,-1);page=column();pad(page,20);scroll.addView(page);
-        TextView back=line(page,"‹   "+(post!=null?"Ekip defteri":team!=null?"Ekiplerim":"Çalışma masam"),16,MINT,true);
+        TextView back=line(page,"‹   "+(post!=null||managing?"Ekip defteri":team!=null?"Ekiplerim":"Çalışma masam"),16,MINT,true);
         back.setMinHeight(dp(48));back.setGravity(Gravity.CENTER_VERTICAL);back.setOnClickListener(v->back());
         title=line(page,team==null?"Ekip defterleri":"Ekip defteri",30,FG,true);gap(page,16);
         toolbar=column();page.addView(toolbar);feed=column();page.addView(feed);line(feed,"Yükleniyor…",14,MUTE,false);
@@ -121,33 +122,47 @@ public final class TeamActivity extends ComponentActivity {
             if(mail.isEmpty()){feed.removeAllViews();line(feed,"Ekip defterleri için Google hesabınla giriş yapmalısın.",15,MUTE,false);return;}
             line(toolbar,"Seni ekibe eklemek isteyen kişi bu adresi yazmalı: "+mail,13,MUTE,false);gap(toolbar,10);
             // Davet edildiğin ekiplere otomatik katıl; katıldıktan sonra aşağıdaki üyelik listesinde görünür.
-            listen(db.collection("teams").whereArrayContains("invited",mail),rows->{for(DocumentSnapshot r:rows)acceptInvite(r,mail);});
+            // Bu sorgu başarısız olursa yalnızca yeni davet görünmez; ekip listesi çalışmaya devam eder.
+            listeners.add(db.collection("teams").whereArrayContains("invited",mail).addSnapshotListener((s,e)->{
+                if(g!=generation||e!=null||s==null)return;for(DocumentSnapshot r:s.getDocuments())acceptInvite(r,mail);}));
             listen(db.collection("teams").whereArrayContains("members",user.getUid()),rows->{feed.removeAllViews();
                 if(rows.isEmpty())line(feed,"Henüz bir ekibin yok. Ekip oluştur ya da ekip yöneticisinden seni "+mail+" adresiyle eklemesini iste.",15,MUTE,false);
                 for(DocumentSnapshot r:rows){LinearLayout c=card(PAPER);line(c,r.getString("name"),20,INK,true);
                     int waiting=strings(r,"invited").size();
                     line(c,strings(r,"members").size()+" üye"+(waiting>0?" · "+waiting+" davet bekliyor":"")+(user.getUid().equals(r.getString("owner"))?" · Yönetici sensin":""),14,INK,false);
+                    if(user.getUid().equals(r.getString("owner"))){gap(c,10);c.addView(secondary("Ekibi yönet",()->{team=r.getReference();managing=true;open();}),-1,-2);}
                     c.setOnClickListener(v->{team=r.getReference();open();});}
             });return;
         }
         listeners.add(team.addSnapshotListener(MetadataChanges.INCLUDE,(s,e)->{
             if(g!=generation)return;
-            if(e!=null||s==null){failed();return;}
+            if(e!=null||s==null){failed(e);return;}
             if(!confirmedMembership && (s.getMetadata().isFromCache() || s.getMetadata().hasPendingWrites())){
                 feed.removeAllViews();line(feed,"Üyelik doğrulanıyor. Ekip defterini açmak için internete bağlan.",15,MUTE,false);return;
             }
-            if(!s.exists()||!strings(s,"members").contains(user.getUid())){failed();return;}
+            if(!s.exists()||!strings(s,"members").contains(user.getUid())){failed(null);return;}
             members=strings(s,"members");invited=strings(s,"invited");joined=emails(s);owner=s.getString("owner");teamName=s.getString("name");title.setText(teamName);toolbar.removeAllViews();
-            if(post==null){action(toolbar,"Ortak not yaz",()->compose(false,null));pair(toolbar,secondary("Anket aç",()->compose(true,null)),secondary("Üyeler ("+members.size()+")",this::manageMembers));
-                if(user.getUid().equals(owner))secondaryAction(toolbar,"Ekip ayarları",this::teamSettings);}
+            if(managing){confirmedMembership=true;manage();return;}
+            if(post==null){action(toolbar,"Ortak not yaz",()->compose(false,null));
+                pair(toolbar,secondary("Anket aç",()->compose(true,null)),secondary(user.getUid().equals(owner)?"Ekibi yönet":"Üyeler ("+members.size()+")",()->{managing=true;open();}));}
             if(!confirmedMembership){confirmedMembership=true;if(post==null)watchFeed();else watchPost();}
         }));
     }
     private interface Rows{void show(List<DocumentSnapshot> rows);}
     private void listen(Query q,Rows draw){
-        int g=generation;listeners.add(q.addSnapshotListener((s,e)->{if(g!=generation)return;if(e!=null||s==null){failed();return;}draw.show(s.getDocuments());}));
+        int g=generation;listeners.add(q.addSnapshotListener((s,e)->{if(g!=generation)return;if(e!=null||s==null){failed(e);return;}draw.show(s.getDocuments());}));
     }
-    private void failed(){if(editing!=null)editing.dismiss();clearListeners();toolbar.removeAllViews();feed.removeAllViews();line(feed,"Bu ekip alanı açılamadı. Üyeliğini ve bağlantını kontrol et.",16,FG,false);gap(feed,12);action(feed,"Tekrar dene",this::open);}
+    /** Sunucudan gelen hatayı, ne yapılacağını anlatan bir cümleye çevirir; kod, sorunu bildirirken işe yarar. */
+    private String reason(Exception e){
+        if(!(e instanceof FirebaseFirestoreException))return "Bağlantını kontrol edip tekrar dene.";
+        FirebaseFirestoreException.Code code=((FirebaseFirestoreException)e).getCode();
+        switch(code){
+            case PERMISSION_DENIED: case NOT_FOUND: return "Bu işlem için yetkin yok ya da ekip silinmiş. (Hata: "+code+")";
+            case UNAVAILABLE: case DEADLINE_EXCEEDED: return "Sunucuya ulaşılamadı. İnternetini kontrol et. (Hata: "+code+")";
+            default: return "Tekrar dene. (Hata: "+code+")";
+        }
+    }
+    private void failed(Exception e){if(editing!=null)editing.dismiss();clearListeners();toolbar.removeAllViews();feed.removeAllViews();line(feed,"Bu ekip alanı açılamadı. "+(e==null?"Ekip silinmiş ya da ekipten çıkarılmış olabilirsin.":reason(e)),16,FG,false);gap(feed,12);action(feed,"Tekrar dene",this::open);}
     private void watchFeed(){
         listen(team.collection("posts").orderBy("time",Query.Direction.DESCENDING),rows->{feed.removeAllViews();
             if(rows.isEmpty())line(feed,"Ekibinin ilk notunu veya anketini ekle.",16,MUTE,false);
@@ -160,7 +175,7 @@ public final class TeamActivity extends ComponentActivity {
         });
     }
     private void watchPost(){
-        int g=generation;listeners.add(post.addSnapshotListener((s,e)->{if(g!=generation)return;if(e!=null||s==null||!s.exists()){failed();return;}boolean first=current==null;current=s;detail();if(first&&isPoll(s))listen(post.collection("votes"),rows->{votes=rows;detail();});}));
+        int g=generation;listeners.add(post.addSnapshotListener((s,e)->{if(g!=generation)return;if(e!=null||s==null||!s.exists()){failed(e);return;}boolean first=current==null;current=s;detail();if(first&&isPoll(s))listen(post.collection("votes"),rows->{votes=rows;detail();});}));
         listen(post.collection("comments").orderBy("time"),rows->{comments=rows;detail();});
     }
     private boolean isPoll(DocumentSnapshot r){return "poll".equals(r.getString("type"));}
@@ -215,7 +230,8 @@ public final class TeamActivity extends ComponentActivity {
     /** Virgül, boşluk veya satırla ayrılmış adresleri ayıklar; geçersiz olanları hata olarak döndürür. */
     private List<String> parseEmails(String text,List<String> bad){
         LinkedHashSet<String> out=new LinkedHashSet<>();
-        for(String part:text.toLowerCase(Locale.ROOT).split("[\\s,;]+")){if(part.isEmpty())continue;if(EMAIL.matcher(part).matches())out.add(part);else bad.add(part);}
+        // Türkçe klavye baş harfi "İ" yapabilir; e-posta adreslerinde yalnızca "i" vardır.
+        for(String part:text.replace('İ','i').replace('I','i').replace('ı','i').toLowerCase(Locale.ROOT).split("[\\s,;]+")){if(part.isEmpty())continue;if(EMAIL.matcher(part).matches())out.add(part);else bad.add(part);}
         return new ArrayList<>(out);
     }
     private void acceptInvite(DocumentSnapshot r,String mail){
@@ -226,7 +242,7 @@ public final class TeamActivity extends ComponentActivity {
     private void createTeam(){
         LinearLayout f=column();EditText name=field(f,"Ekip adı",64,false,"");
         line(f,"Üyelerin MrNot'a giriş yaptığı Google e-posta adresleri (virgülle veya alt alta). Boş bırakıp sonra da ekleyebilirsin.",13,MUTE,false);
-        EditText list=field(f,"ornek@gmail.com, arkadas@gmail.com",4000,true,"");
+        EditText list=field(f,"ornek@gmail.com, arkadas@gmail.com",4000,true,"");emailInput(list);
         form("Yeni ekip",f,()->{
             if(value(name).isEmpty()){name.setError("Ekip adı gir");return false;}
             List<String> bad=new ArrayList<>();List<String> mails=parseEmails(value(list),bad);mails.remove(myEmail());
@@ -241,23 +257,20 @@ public final class TeamActivity extends ComponentActivity {
         if(uid.equals(user.getUid()))who="Sen ("+(mail==null?myEmail():mail)+")";return uid.equals(owner)?who+" · Yönetici":who;}
     private void inviteMembers(){
         LinearLayout f=column();line(f,"Eklemek istediğin kişilerin MrNot'a giriş yaptığı Google e-posta adreslerini yaz. Uygulamayı açtıklarında ekip kendiliğinden görünür.",14,MUTE,false);
-        EditText list=field(f,"ornek@gmail.com, arkadas@gmail.com",4000,true,"");
-        form("E-posta ile üye ekle",f,()->{
+        EditText list=field(f,"ornek@gmail.com, arkadas@gmail.com",4000,true,"");emailInput(list);
+        form("Kişi ekle",f,()->{
             List<String> bad=new ArrayList<>();List<String> mails=parseEmails(value(list),bad);
             if(!bad.isEmpty()){list.setError("Geçersiz adres: "+bad.get(0));return false;}
-            mails.removeAll(invited);mails.removeAll(joined.values());
-            if(mails.isEmpty()){list.setError("Yeni bir e-posta adresi gir.");return false;}
+            boolean typed=!mails.isEmpty();mails.removeAll(invited);mails.removeAll(joined.values());mails.remove(myEmail());
+            if(mails.isEmpty()){list.setError(typed?"Bu kişi zaten ekipte ya da davet edilmiş.":"Bir e-posta adresi gir.");return false;}
             if(members.size()+invited.size()+mails.size()>100){list.setError("Bir ekipte en fazla 100 kişi olabilir.");return false;}
             write(team.update("invited",FieldValue.arrayUnion(mails.toArray())).addOnSuccessListener(this,v->toast(mails.size()+" kişi davet edildi.")));return false;
         });
     }
-    private void teamSettings(){
-        new AlertDialog.Builder(this).setTitle(teamName).setItems(new String[]{"Ekip adını değiştir","Ekibi sil"},(d,i)->{
-            if(i==0){LinearLayout f=column();EditText name=field(f,"Ekip adı",64,false,teamName);
-                form("Ekip adını değiştir",f,()->{if(value(name).isEmpty()){name.setError("Ekip adı gir");return false;}
-                    write(team.update("name",value(name)).addOnSuccessListener(this,v->toast("Ekip adı güncellendi.")));return false;});}
-            else confirm("\""+teamName+"\" ekibi ve içindeki tüm notlar, anketler, yorumlar ve oylar herkes için kalıcı olarak silinsin mi? Bu işlem geri alınamaz.",this::deleteTeam);
-        }).setNegativeButton("Kapat",null).show();
+    private void renameTeam(){
+        LinearLayout f=column();EditText name=field(f,"Ekip adı",64,false,teamName);
+        form("Ekip adını değiştir",f,()->{if(value(name).isEmpty()){name.setError("Ekip adı gir");return false;}
+            write(team.update("name",value(name)).addOnSuccessListener(this,v->toast("Ekip adı güncellendi.")));return false;});
     }
     /** Önce paylaşımları alt koleksiyonlarıyla siler, en son ekip belgesini siler. */
     private void deleteTeam(){
@@ -274,25 +287,36 @@ public final class TeamActivity extends ComponentActivity {
             return com.google.android.gms.tasks.Tasks.whenAll(parts);
         }).continueWithTask(done->{if(!done.isSuccessful())throw done.getException();return ref.delete();})
         .addOnCompleteListener(this,t->{if(isDestroyed())return;
-            if(t.isSuccessful()){toast("Ekip silindi.");team=null;post=null;open();}
-            else{toast("Ekip tamamen silinemedi. Bağlantını kontrol edip tekrar dene.");open();}});
+            if(t.isSuccessful()){toast("Ekip silindi.");team=null;post=null;managing=false;open();}
+            else{toast("Ekip silinemedi. "+reason(t.getException()));open();}});
     }
-    private void manageMembers(){
-        boolean admin=user.getUid().equals(owner);List<String> options=new ArrayList<>();List<Runnable> actions=new ArrayList<>();
-        if(admin){options.add("+  E-posta ile üye ekle");actions.add(this::inviteMembers);}
-        for(String uid:new ArrayList<>(members)){options.add(label(uid));
-            actions.add(admin&&!uid.equals(owner)?()->confirm(label(uid)+" ekipten çıkarılsın mı?",()->{
-                Map<String,Object> m=new HashMap<>();m.put("members",FieldValue.arrayRemove(uid));m.put("joined."+uid,FieldValue.delete());write(team.update(m));}):null);}
-        for(String mail:new ArrayList<>(invited)){options.add("Davet bekliyor: "+mail);
-            actions.add(admin?()->confirm(mail+" davetini iptal et?",()->write(team.update("invited",FieldValue.arrayRemove(mail)))):null);}
-        if(!admin){options.add("Ekipten ayrıl");DocumentReference ref=team;actions.add(()->confirm("Ekipten ayrılmak istiyor musun?",()->{
-            Map<String,Object> m=new HashMap<>();m.put("members",FieldValue.arrayRemove(user.getUid()));m.put("joined."+user.getUid(),FieldValue.delete());
-            write(ref.update(m).addOnSuccessListener(v->{team=null;post=null;open();}));}));}
-        new AlertDialog.Builder(this).setTitle(teamName+" · üyeler").setItems(options.toArray(new String[0]),(d,i)->{Runnable a=actions.get(i);if(a!=null)a.run();})
-            .setNegativeButton("Kapat",null).show();
+    /** Üyeler ve ekip ayarları tek ekranda; her işlemin kendi düğmesi vardır. */
+    private void manage(){
+        boolean admin=user.getUid().equals(owner);DocumentReference ref=team;feed.removeAllViews();
+        if(admin){action(toolbar,"Kişi ekle",this::inviteMembers);secondaryAction(toolbar,"Ekip adını değiştir",this::renameTeam);}
+        line(feed,"Üyeler ("+members.size()+")",16,FG,true);gap(feed,8);
+        for(String uid:members){LinearLayout c=card(PANEL);line(c,label(uid),15,FG,false);
+            if(admin&&!uid.equals(owner)){gap(c,8);c.addView(secondary("Ekipten çıkar",()->confirm(label(uid)+" ekipten çıkarılsın mı?",()->{
+                Map<String,Object> m=new HashMap<>();m.put("members",FieldValue.arrayRemove(uid));m.put("joined."+uid,FieldValue.delete());
+                write(ref.update(m).addOnSuccessListener(this,v->toast("Kişi ekipten çıkarıldı.")));})),-1,-2);}}
+        if(!invited.isEmpty()){
+            gap(feed,8);line(feed,"Davet bekleyenler ("+invited.size()+")",16,FG,true);
+            line(feed,"Bu kişiler MrNot'ta aynı adresle Google girişi yapıp Ekip defterleri'ni açınca ekibe katılır.",13,MUTE,false);gap(feed,8);
+            for(String mail:invited){LinearLayout c=card(PANEL);line(c,mail,15,FG,false);
+                if(admin){gap(c,8);c.addView(secondary("Daveti iptal et",()->confirm(mail+" daveti iptal edilsin mi?",()->
+                    write(ref.update("invited",FieldValue.arrayRemove(mail)).addOnSuccessListener(this,v->toast("Davet iptal edildi."))))),-1,-2);}}
+        }
+        gap(feed,14);
+        Button leave=secondary(admin?"Ekibi sil":"Ekipten ayrıl",()->{
+            if(admin)confirm("\""+teamName+"\" ekibi ve içindeki tüm notlar, anketler, yorumlar ve oylar herkes için kalıcı olarak silinsin mi? Bu işlem geri alınamaz.",this::deleteTeam);
+            else confirm("Ekipten ayrılmak istiyor musun?",()->{
+                Map<String,Object> m=new HashMap<>();m.put("members",FieldValue.arrayRemove(user.getUid()));m.put("joined."+user.getUid(),FieldValue.delete());
+                write(ref.update(m).addOnSuccessListener(this,v->{toast("Ekipten ayrıldın.");team=null;post=null;managing=false;open();}));});});
+        leave.setTextColor(0xffffb4a2);feed.addView(leave,-1,-2);gap(feed,20);
     }
     private interface Value{void accept(String s);}
     private EditText field(LinearLayout f,String label,int max,boolean multiline,String value){EditText e=new EditText(this);e.setTextSize(18);e.setHint(label);e.setSingleLine(!multiline);e.setMaxLines(multiline?8:1);e.setFilters(new InputFilter[]{new InputFilter.LengthFilter(max)});e.setText(value);f.addView(e,-1,-2);return e;}
+    private void emailInput(EditText e){e.setInputType(android.text.InputType.TYPE_CLASS_TEXT|android.text.InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS|android.text.InputType.TYPE_TEXT_FLAG_MULTI_LINE);}
     private String value(EditText e){return e.getText().toString().trim();}
     private interface Submit{boolean send();}
     private void form(String heading,LinearLayout f,Submit submit){
@@ -326,7 +350,7 @@ public final class TeamActivity extends ComponentActivity {
             if(form!=null&&form.isShowing()){form.getButton(-1).setEnabled(true);form.getButton(-1).setText("Kaydet");}
             Exception e=result.getException();
             toast(e instanceof FirebaseFirestoreException&&((FirebaseFirestoreException)e).getCode()==FirebaseFirestoreException.Code.ABORTED
-                ?"Not değişti. Yazdığın metni kopyalayıp güncel notu aç.":"Kaydedilemedi. Bağlantını ve ekip yetkini kontrol et.");
+                ?"Not değişti. Yazdığın metni kopyalayıp güncel notu aç.":"Kaydedilemedi. "+reason(e));
         });
     }
     private void toast(String msg){Toast.makeText(this,msg,Toast.LENGTH_LONG).show();}

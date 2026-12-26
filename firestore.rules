@@ -70,7 +70,8 @@ service cloud.firestore {
           && !(request.auth.uid in joinedOf(d));
       }
       allow read: if signed() && (request.auth.uid in resource.data.members
-        || (verified() && myEmail() in invitedOf(resource.data)));
+        // Liste sorgusunun koşuluyla aynı biçimde yazılır; sunucu sorguyu ancak böyle onaylar.
+        || (verified() && myEmail() in resource.data.invited));
       allow create: if signed() && verified()
         && request.resource.data.keys().hasOnly(['owner','name','members','invited','joined'])
         && request.resource.data.owner == request.auth.uid && limited(request.resource.data.name,64)

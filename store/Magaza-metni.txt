@@ -17,3 +17,4 @@ Sürüm notları (tr-TR)
 Görevlerine artık saat ekleyebilirsin.
 • Saati olan görevden 30 dakika önce telefonuna bildirim gelir.
 • Aynı günün görevleri saat sırasıyla listelenir.
+• Ekip yönetimi tek ekranda: kişi ekle, çıkar, adı değiştir, ekibi sil.
