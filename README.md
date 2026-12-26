@@ -8,6 +8,7 @@ Notlarını, görevlerini ve ekip defterlerini tek bir çalışma masasında top
 
 - **Notlar ve görevler:** renk, etiket, sabitleme, tarih, saat ve öncelik.
 - **Görev hatırlatması:** saati olan görevden 30 dakika önce bildirim. 30 dakikadan az kaldıysa görev saatinde gelir.
+- **Akıllı öneriler:** görev adına "yarın akşam 7'de Ahmet'le toplantı" yazınca gün ve saat, notlarda etiket önerilir. Dokunmadan hiçbir şey değişmez. Model telefonda çalışır, yazılanlar bunun için hiçbir yere gönderilmez.
 - **Çevrimdışı çalışma:** internet yokken yaz, bağlantı gelince Google hesabına eşitlensin.
 - **Gizli kasa:** cihaz kilidiyle açılan, sadece telefonda kalan şifreli notlar.
 - **Ana ekran widget'ları:** hızlı not ve görev panosu.
@@ -45,6 +46,7 @@ Güvenlik Firestore kurallarıyla sağlanır:
 - Java ve WebView arayüzü (`app/src/main/assets`), yerel ekip ekranları (`TeamActivity.java`)
 - WorkManager ile arka plan ekip bildirimleri (`TeamNotifyWorker.java`) ve günlük plan hatırlatması (`DailyReminder.java`)
 - AlarmManager ile saatli görev bildirimi (`TaskReminder.java`); telefonda her an yalnızca sıradaki alarm kuruludur
+- Akıllı öneriler için telefonda çalışan 4 katmanlı BERT modeli: `SmartTask.java` (saf Java ile çalıştırır), `SmartDate.java` (ifadeyi güne ve saate çevirir), `akilli-gorev.bin` (8 bit ağırlıklar, 12 MB)
 - Firebase Authentication (Google ile giriş, Credential Manager)
 - Cloud Firestore ve güvenlik kuralları (`firestore.rules`)
 - Firebase Hosting: gizlilik politikası ve hesap silme sayfaları (`hosting-template/`)
@@ -70,6 +72,14 @@ Test dosyası şunları kontrol eder:
 - e-posta daveti, otomatik katılma, daveti reddetme, ayrılma ve üye çıkarma
 - ortak not, yorum, anket ve yetki sınırları
 - ekip adı değiştirme ve ekip silme
+
+## Akıllı öneri modeli
+
+- Temel model: [turkish-mini-bert-uncased](https://huggingface.co/ytu-ce-cosmos/turkish-mini-bert-uncased) (ytu-ce-cosmos, MIT)
+- Eğitim verisi: [MASSIVE 1.0](https://github.com/alexa/massive) Türkçe bölümü (Amazon, CC BY 4.0; etiketler bu uygulamaya göre dönüştürüldü) ve bu uygulama için üretilen görev cümleleri
+- Eğitimde kullanılmayan 80 görev cümlesinde: tarih, saat ve kişinin hepsi doğru %88,8 · etiket %77,5 · öncelik %97,5
+- Etiket önerisi yalnızca model %90 ve üzeri emin olduğunda gösterilir.
+- Düşük bellekli telefonlardaki hafif arayüzde öneri yoktur.
 
 ## Yayın
 

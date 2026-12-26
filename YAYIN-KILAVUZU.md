@@ -26,6 +26,7 @@ Mevcut mağaza girişindeki gizlilik ve hesap silme bağlantılarını gizli sek
 - B bildirim iznini versin. A yeni bir not veya anket paylaşsın; B'nin telefonunda en geç 15-20 dakika içinde bildirim görünmeli ve dokununca paylaşım açılmalı. A, **Ekibi yönet** ekranında adı değiştirsin; sonra **Ekibi sil** ile silsin. Ekip B'nin listesinden kalkmalı.
 - **Önce Firestore kurallarını yayınla:** 1.8.0 görevlere `time` alanı ekler. Eski kurallar bu alanı reddeder; kurallar yayınlanmadan saatli görevler Google hesabına eşitlenmez.
 - Bugüne 35 dakika sonrası için saatli bir görev ekle; 5 dakika sonra bildirim gelmeli.
+- Yeni görevde `yarın akşam 7'de toplantı` yaz; **Yarın, 19:00** önerisi çıkmalı, dokununca gün ve saat dolmalı, görev adı "Toplantı" kalmalı.
 - **Profil ve ayarlar → Günlük plan hatırlatması** ile saati 2 dakika sonrasına ayarla; bildirim gelmeli ve dokununca Görevler açılmalı.
 - A bir ortak not yayımlasın. B uygulamayı yeniden başlatmaya gerek kalmadan notu görsün, bir yorum ve önemli işareti eklesin. A değişiklikleri görsün. İkisi ankette oy versin. B seçimini değiştirdiğinde toplam oy sayısı iki kalmalı.
 - B kendi masasında bir kişisel not oluştursun. A'nın ekip defterinde bu not görünmemeli. A üyeliği kaldırınca B sunucudan yeni ekip içeriği alamamalı. Önceden görülmüş bilgi veya alınmış ekran görüntüleri geri alınamaz.

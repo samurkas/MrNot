@@ -137,7 +137,7 @@ public final class DeskActivity extends Activity {
     private void secure(boolean yes){ if(yes)getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_SECURE); }
     private void lockNow(){store.lock();handler.removeCallbacks(idleLock);event("locked","");}
     @Override protected void onStop(){ if(store.opened())lockNow();super.onStop();}
-    @Override protected void onDestroy(){if(Cloud.instance.screen==this)Cloud.instance.screen=null;handler.removeCallbacks(idleLock);if(prompt!=null)prompt.cancel();google.close();store.lock();if(web!=null){web.removeJavascriptInterface("Katman");web.destroy();}super.onDestroy();}
+    @Override protected void onDestroy(){if(Cloud.instance.screen==this)Cloud.instance.screen=null;handler.removeCallbacks(idleLock);if(prompt!=null)prompt.cancel();google.close();store.lock();Smart.release();if(web!=null){web.removeJavascriptInterface("Katman");web.destroy();}super.onDestroy();}
     @Override protected void onResume(){super.onResume();Cloud.instance.bind();if(ready)event("refresh","");}
     @Override protected void onNewIntent(Intent i){super.onNewIntent(i);setIntent(i);if(ready)routeIntent();}
     private void routeIntent(){
@@ -164,6 +164,7 @@ public final class DeskActivity extends Activity {
             catch(Exception e) {String msg=e instanceof IllegalArgumentException||e instanceof IllegalStateException?e.getMessage():"Değişiklik kaydedilemedi. Defterini yeniden açıp dene.";return "{\"error\":"+JSONObject.quote(msg)+"}";}
         }
         @JavascriptInterface public void request(String action){runOnUiThread(()->command(action));}
+        @JavascriptInterface public void suggest(String text,String day,int id){Smart.suggest(DeskActivity.this,text,day,id,json->runOnUiThread(()->event("suggest",json)));}
         @JavascriptInterface public String reminder(){return DailyReminder.label(DeskActivity.this);}
     }
     void command(String action) {
