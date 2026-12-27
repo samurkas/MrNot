@@ -59,7 +59,7 @@ final class GoogleLogin {
             public void onError(GetCredentialException e) {
                 if(e instanceof NoCredentialException) fail("Google hesabı bulunamadı. Telefon ayarlarında bir Google hesabı ekleyip tekrar dene.");
                 else if(e instanceof GetCredentialCancellationException) fail("Google girişi tamamlanmadı. Hesap seçimini yeniden açabilirsin.");
-                else fail("Google girişi açılamadı. Google Play Hizmetleri, cihazdaki Google hesabı ve bu sürümün OAuth kaydı gerekli.");
+                else fail("Google girişi açılamadı. Google Play Hizmetleri, cihazdaki Google hesabı ve bu sürümün OAuth kaydı gerekli. (Hata: "+e.getClass().getSimpleName()+")");
             }
         });
     }

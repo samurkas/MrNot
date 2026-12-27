@@ -56,7 +56,9 @@ public final class TeamActivity extends ComponentActivity {
         authListener=a->{if(a.getCurrentUser()==null||!user.getUid().equals(a.getCurrentUser().getUid()))finish();};
         FirebaseAuth.getInstance().addAuthStateListener(authListener);
     }
-    @Override protected void onStart(){super.onStart();if(user!=null)open();}
+    private boolean reopen;
+    /** Açık bir form varken ekran yenilenmez: başka uygulamadan adres kopyalayıp dönünce yazılanlar durur. */
+    @Override protected void onStart(){super.onStart();if(user==null)return;if(editing!=null&&editing.isShowing())reopen=true;else open();}
     @Override protected void onStop(){clearListeners();if(user!=null&&prefs().getBoolean("accepted",false))TeamNotifyWorker.markSeen(this,user.getUid());super.onStop();}
     @Override public void onRequestPermissionsResult(int code,String[] perms,int[] results){super.onRequestPermissionsResult(code,perms,results);
         if(code==42&&(results.length==0||results[0]!=android.content.pm.PackageManager.PERMISSION_GRANTED))toast("Bildirim izni verilmedi. Android ayarlarından açabilirsin.");
@@ -105,8 +107,8 @@ public final class TeamActivity extends ComponentActivity {
     }
     private void clearListeners(){generation++;for(ListenerRegistration l:listeners)l.remove();listeners.clear();}
     private void open(){
-        clearListeners();if(editing!=null)editing.dismiss();confirmedMembership=false;current=null;members=Collections.emptyList();comments=Collections.emptyList();votes=Collections.emptyList();
-        int g=generation;frame();
+        clearListeners();AlertDialog form=editing;editing=null;if(form!=null)form.dismiss();confirmedMembership=false;current=null;members=Collections.emptyList();comments=Collections.emptyList();votes=Collections.emptyList();
+        int g=generation;reopen=false;frame();
         if(!prefs().getBoolean("accepted",false)) {
             title.setText("Ekip defterleri");feed.removeAllViews();
             line(feed,"Ekip üyeleri burada yazdığın notları, yorumları, profil adını ve Google e-posta adresini görebilir. Oylar üye hesabına bağlıdır. Bir ekibe e-posta adresinle davet edildiğinde ekip otomatik olarak listende görünür; istediğin zaman ayrılabilirsin.",16,FG,false);gap(feed,12);
@@ -120,11 +122,13 @@ public final class TeamActivity extends ComponentActivity {
             secondaryAction(toolbar,notifyOn&&canNotify()?"Bildirimler açık · kapat":notifyOn?"Bildirim izni ver":"Bildirimler kapalı · aç",()->{if(notifyOn&&!canNotify())askNotify();else toggleNotify();});
             if(!prefs().getStringSet("blocked",Collections.emptySet()).isEmpty())secondaryAction(toolbar,"Engellenen üyeleri yönet",this::unblock);
             if(mail.isEmpty()){feed.removeAllViews();line(feed,"Ekip defterleri için Google hesabınla giriş yapmalısın.",15,MUTE,false);return;}
-            line(toolbar,"Seni ekibe eklemek isteyen kişi bu adresi yazmalı: "+mail,13,MUTE,false);gap(toolbar,10);
+            line(toolbar,"Seni ekibe eklemek isteyen kişi bu adresi yazmalı: "+mail,13,MUTE,false);TextView inviteNote=line(toolbar,"",13,0xffffb4a2,false);inviteNote.setVisibility(View.GONE);gap(toolbar,10);
             // Davet edildiğin ekiplere otomatik katıl; katıldıktan sonra aşağıdaki üyelik listesinde görünür.
             // Bu sorgu başarısız olursa yalnızca yeni davet görünmez; ekip listesi çalışmaya devam eder.
             listeners.add(db.collection("teams").whereArrayContains("invited",mail).addSnapshotListener((s,e)->{
-                if(g!=generation||e!=null||s==null)return;for(DocumentSnapshot r:s.getDocuments())acceptInvite(r,mail);}));
+                if(g!=generation)return;
+                if(e!=null||s==null){inviteNote.setText("Yeni davetler şu an denetlenemiyor. "+reason(e));inviteNote.setVisibility(View.VISIBLE);return;}
+                for(DocumentSnapshot r:s.getDocuments())acceptInvite(r,mail);}));
             listen(db.collection("teams").whereArrayContains("members",user.getUid()),rows->{feed.removeAllViews();
                 if(rows.isEmpty())line(feed,"Henüz bir ekibin yok. Ekip oluştur ya da ekip yöneticisinden seni "+mail+" adresiyle eklemesini iste.",15,MUTE,false);
                 for(DocumentSnapshot r:rows){LinearLayout c=card(PAPER);line(c,r.getString("name"),20,INK,true);
@@ -187,21 +191,22 @@ public final class TeamActivity extends ComponentActivity {
         if(isPoll(current)){
             List<String> options=strings(current,"options");int[] counts=new int[options.size()];int mine=-1;
             for(DocumentSnapshot v:votes){Long idx=v.getLong("choice");if(idx!=null&&idx>=0&&idx<counts.length){counts[idx.intValue()]++;if(v.getId().equals(user.getUid()))mine=idx.intValue();}}
-            for(int i=0;i<options.size();i++){final int choice=i;action(c,(i==mine?"✓  ":"")+options.get(i)+"   ·   "+counts[i]+" oy",()->write(post.collection("votes").document(user.getUid()).set(Collections.singletonMap("choice",choice))));}
+            for(int i=0;i<options.size();i++){final int choice=i;action(c,(i==mine?"✓  ":"")+options.get(i)+"   ·   "+counts[i]+" oy",()->write(()->post.collection("votes").document(user.getUid()).set(Collections.singletonMap("choice",choice))));}
         }else{line(c,current.getString("body"),17,INK,false);
             if(user.getUid().equals(current.getString("author"))){gap(c,10);action(c,"Notu düzenle",()->compose(false,current));}}
-        boolean marked=Boolean.TRUE.equals(current.getBoolean("marked"));secondaryAction(feed,marked?"Önemli işaretini kaldır":"Önemli olarak işaretle",()->write(post.update("marked",!marked)));
-        action(feed,"Yorum yaz",()->input("Yorum yaz","Mesajın",1200,text->{Map<String,Object> m=author();m.put("text",text);write(post.collection("comments").document().set(m));}));
+        boolean marked=Boolean.TRUE.equals(current.getBoolean("marked"));secondaryAction(feed,marked?"Önemli işaretini kaldır":"Önemli olarak işaretle",()->write(()->post.update("marked",!marked)));
+        action(feed,"Yorum yaz",()->input("Yorum yaz","Mesajın",1200,text->{Map<String,Object> m=author();m.put("text",text);write(()->post.collection("comments").document().set(m));}));
         contentActions(c,current,true);
         for(DocumentSnapshot r:comments){if(blocked(r))continue;LinearLayout comment=card(PANEL);line(comment,r.getString("by"),14,MINT,true);line(comment,r.getString("text"),16,FG,false);
             contentActions(comment,r,false);
-            if(owner.equals(user.getUid())||user.getUid().equals(r.getString("author")))line(comment,"Yorumu sil",13,MUTE,false).setOnClickListener(v->confirm("Yorum silinsin mi?",()->write(r.getReference().delete())));}
+            if(owner.equals(user.getUid())||user.getUid().equals(r.getString("author")))line(comment,"Yorumu sil",13,MUTE,false).setOnClickListener(v->confirm("Yorum silinsin mi?",()->write(()->r.getReference().delete())));}
     }
     private android.content.SharedPreferences prefs(){return getSharedPreferences("team-options-"+user.getUid(),MODE_PRIVATE);}
     private boolean blocked(DocumentSnapshot r){return prefs().getStringSet("blocked",Collections.emptySet()).contains(r.getString("author"));}
     private void unblock(){
         String[] ids=prefs().getStringSet("blocked",Collections.emptySet()).toArray(new String[0]);
-        new AlertDialog.Builder(this).setTitle("Engelini kaldıracağın üye").setItems(ids,(d,i)->setBlock(ids[i],false)).setNegativeButton("Kapat",null).show();
+        String[] names=new String[ids.length];for(int i=0;i<ids.length;i++)names[i]=prefs().getString("name-"+ids[i],"Üye "+(i+1));
+        new AlertDialog.Builder(this).setTitle("Engelini kaldıracağın üye").setItems(names,(d,i)->setBlock(ids[i],false)).setNegativeButton("Kapat",null).show();
     }
     private void setBlock(String uid,boolean value){
         Set<String> set=new HashSet<>(prefs().getStringSet("blocked",Collections.emptySet()));if(value)set.add(uid);else set.remove(uid);
@@ -217,9 +222,9 @@ public final class TeamActivity extends ComponentActivity {
             switch(menu.get(i)){
                 case "İçeriği bildir": input("İçerik bildirimi","Bildirim nedeni",500,reason->{
                     Map<String,Object> m=new HashMap<>();m.put("reporter",user.getUid());m.put("reason",reason);m.put("target",record.getReference().getPath());m.put("time",FieldValue.serverTimestamp());
-                    write(team.collection("reports").document().set(m).addOnSuccessListener(this,unused->toast("Bildirim incelemeye gönderildi.")));});break;
-                case "Yazarı engelle": confirm("Bu üyenin paylaşımları gizlensin mi?",()->setBlock(record.getString("author"),true));break;
-                default: confirm("Paylaşım ve altındaki konuşma ekipten kaldırılsın mı?",()->{write(record.getReference().delete());post=null;open();});break;
+                    write(()->team.collection("reports").document().set(m).addOnSuccessListener(this,unused->toast("Bildirim incelemeye gönderildi.")));});break;
+                case "Yazarı engelle": confirm("Bu üyenin paylaşımları gizlensin mi?",()->{prefs().edit().putString("name-"+record.getString("author"),record.getString("by")).apply();setBlock(record.getString("author"),true);});break;
+                default: confirm("Paylaşım ve altındaki konuşma ekipten kaldırılsın mı?",()->{write(()->record.getReference().delete());post=null;open();});break;
             }
         }).show());c.addView(more,-2,-2);
     }
@@ -237,7 +242,7 @@ public final class TeamActivity extends ComponentActivity {
     private void acceptInvite(DocumentSnapshot r,String mail){
         if(!accepting.add(r.getId()))return;
         Map<String,Object> m=new HashMap<>();m.put("members",FieldValue.arrayUnion(user.getUid()));m.put("invited",FieldValue.arrayRemove(mail));m.put("joined."+user.getUid(),mail);
-        r.getReference().update(m).addOnCompleteListener(this,t->{if(t.isSuccessful())toast("\""+r.getString("name")+"\" ekibine katıldın.");else accepting.remove(r.getId());});
+        r.getReference().update(m).addOnCompleteListener(this,t->{if(t.isSuccessful())toast("\""+r.getString("name")+"\" ekibine katıldın.");else{accepting.remove(r.getId());toast("\""+r.getString("name")+"\" davetine katılınamadı. "+reason(t.getException()));}});
     }
     private void createTeam(){
         LinearLayout f=column();EditText name=field(f,"Ekip adı",64,false,"");
@@ -250,7 +255,7 @@ public final class TeamActivity extends ComponentActivity {
             if(mails.size()>99){list.setError("En fazla 99 kişi davet edebilirsin.");return false;}
             Map<String,Object> m=new HashMap<>();m.put("name",value(name));m.put("owner",user.getUid());m.put("members",Collections.singletonList(user.getUid()));
             m.put("invited",mails);m.put("joined",Collections.singletonMap(user.getUid(),myEmail()));
-            write(db.collection("teams").document().set(m).addOnSuccessListener(this,v->toast(mails.isEmpty()?"Ekip oluşturuldu.":"Ekip oluşturuldu. Davet edilenler giriş yapınca ekibi görecek.")));return false;
+            write(()->db.collection("teams").document().set(m).addOnSuccessListener(this,v->toast(mails.isEmpty()?"Ekip oluşturuldu.":"Ekip oluşturuldu. Davet edilenler giriş yapınca ekibi görecek.")));return false;
         });
     }
     private String label(String uid){String mail=joined.get(uid);String who=mail==null?"Üye":mail;
@@ -264,13 +269,13 @@ public final class TeamActivity extends ComponentActivity {
             boolean typed=!mails.isEmpty();mails.removeAll(invited);mails.removeAll(joined.values());mails.remove(myEmail());
             if(mails.isEmpty()){list.setError(typed?"Bu kişi zaten ekipte ya da davet edilmiş.":"Bir e-posta adresi gir.");return false;}
             if(members.size()+invited.size()+mails.size()>100){list.setError("Bir ekipte en fazla 100 kişi olabilir.");return false;}
-            write(team.update("invited",FieldValue.arrayUnion(mails.toArray())).addOnSuccessListener(this,v->toast(mails.size()+" kişi davet edildi.")));return false;
+            write(()->team.update("invited",FieldValue.arrayUnion(mails.toArray())).addOnSuccessListener(this,v->toast(mails.size()+" kişi davet edildi.")));return false;
         });
     }
     private void renameTeam(){
         LinearLayout f=column();EditText name=field(f,"Ekip adı",64,false,teamName);
         form("Ekip adını değiştir",f,()->{if(value(name).isEmpty()){name.setError("Ekip adı gir");return false;}
-            write(team.update("name",value(name)).addOnSuccessListener(this,v->toast("Ekip adı güncellendi.")));return false;});
+            write(()->team.update("name",value(name)).addOnSuccessListener(this,v->toast("Ekip adı güncellendi.")));return false;});
     }
     /** Önce paylaşımları alt koleksiyonlarıyla siler, en son ekip belgesini siler. */
     private void deleteTeam(){
@@ -298,20 +303,20 @@ public final class TeamActivity extends ComponentActivity {
         for(String uid:members){LinearLayout c=card(PANEL);line(c,label(uid),15,FG,false);
             if(admin&&!uid.equals(owner)){gap(c,8);c.addView(secondary("Ekipten çıkar",()->confirm(label(uid)+" ekipten çıkarılsın mı?",()->{
                 Map<String,Object> m=new HashMap<>();m.put("members",FieldValue.arrayRemove(uid));m.put("joined."+uid,FieldValue.delete());
-                write(ref.update(m).addOnSuccessListener(this,v->toast("Kişi ekipten çıkarıldı.")));})),-1,-2);}}
+                write(()->ref.update(m).addOnSuccessListener(this,v->toast("Kişi ekipten çıkarıldı.")));})),-1,-2);}}
         if(!invited.isEmpty()){
             gap(feed,8);line(feed,"Davet bekleyenler ("+invited.size()+")",16,FG,true);
             line(feed,"Bu kişiler MrNot'ta aynı adresle Google girişi yapıp Ekip defterleri'ni açınca ekibe katılır.",13,MUTE,false);gap(feed,8);
             for(String mail:invited){LinearLayout c=card(PANEL);line(c,mail,15,FG,false);
                 if(admin){gap(c,8);c.addView(secondary("Daveti iptal et",()->confirm(mail+" daveti iptal edilsin mi?",()->
-                    write(ref.update("invited",FieldValue.arrayRemove(mail)).addOnSuccessListener(this,v->toast("Davet iptal edildi."))))),-1,-2);}}
+                    write(()->ref.update("invited",FieldValue.arrayRemove(mail)).addOnSuccessListener(this,v->toast("Davet iptal edildi."))))),-1,-2);}}
         }
         gap(feed,14);
         Button leave=secondary(admin?"Ekibi sil":"Ekipten ayrıl",()->{
             if(admin)confirm("\""+teamName+"\" ekibi ve içindeki tüm notlar, anketler, yorumlar ve oylar herkes için kalıcı olarak silinsin mi? Bu işlem geri alınamaz.",this::deleteTeam);
             else confirm("Ekipten ayrılmak istiyor musun?",()->{
                 Map<String,Object> m=new HashMap<>();m.put("members",FieldValue.arrayRemove(user.getUid()));m.put("joined."+user.getUid(),FieldValue.delete());
-                write(ref.update(m).addOnSuccessListener(this,v->{toast("Ekipten ayrıldın.");team=null;post=null;managing=false;open();}));});});
+                write(()->ref.update(m).addOnSuccessListener(this,v->{toast("Ekipten ayrıldın.");team=null;post=null;managing=false;open();}));});});
         leave.setTextColor(0xffffb4a2);feed.addView(leave,-1,-2);gap(feed,20);
     }
     private interface Value{void accept(String s);}
@@ -321,7 +326,7 @@ public final class TeamActivity extends ComponentActivity {
     private interface Submit{boolean send();}
     private void form(String heading,LinearLayout f,Submit submit){
         pad(f,16);ScrollView scroll=new ScrollView(this);scroll.addView(f);
-        AlertDialog d=new AlertDialog.Builder(this).setTitle(heading).setView(scroll).setNegativeButton("Vazgeç",null).setPositiveButton("Kaydet",null).create();editing=d;d.setOnDismissListener(dialog->{if(editing==d)editing=null;});d.show();
+        AlertDialog d=new AlertDialog.Builder(this).setTitle(heading).setView(scroll).setNegativeButton("Vazgeç",null).setPositiveButton("Kaydet",null).create();editing=d;d.setCanceledOnTouchOutside(false);d.setOnDismissListener(dialog->{if(editing!=d)return;editing=null;if(reopen&&!isFinishing()&&!isDestroyed())open();});d.show();
         d.getButton(-1).setOnClickListener(v->{if(submit.send())d.dismiss();});
     }
     private void input(String heading,String hint,int max,Value callback){LinearLayout f=column();EditText e=field(f,hint,max,max>128,"");form(heading,f,()->{if(value(e).isEmpty()){e.setError(hint);return false;}callback.accept(value(e));return false;});}
@@ -334,15 +339,22 @@ public final class TeamActivity extends ComponentActivity {
             List<String> choices=new ArrayList<>();for(EditText e:fields)if(!value(e).isEmpty()){if(choices.contains(value(e))){e.setError("Farklı seçenekler gir");return false;}choices.add(value(e));}
             if(poll&&choices.size()<2){fields.get(1).setError("En az iki seçenek gir");return false;}
             String text=body==null?"":value(body),subject=value(name);
-            if(existing!=null){DocumentReference ref=existing.getReference();write(db.runTransaction(tx->{DocumentSnapshot latest=tx.get(ref);
+            if(existing!=null){DocumentReference ref=existing.getReference();write(()->db.runTransaction(tx->{DocumentSnapshot latest=tx.get(ref);
                 if(!Objects.equals(latest.get("title"),existing.get("title"))||!Objects.equals(latest.get("body"),existing.get("body")))throw new FirebaseFirestoreException("Not değişti. Yeniden aç.",FirebaseFirestoreException.Code.ABORTED);
                 tx.update(ref,"title",subject,"body",text);return null;}));}
-            else {Map<String,Object> m=author();m.put("title",subject);m.put("body",text);m.put("type",poll?"poll":"note");m.put("options",choices);m.put("marked",false);write(team.collection("posts").document().set(m));}return false;
+            else {Map<String,Object> m=author();m.put("title",subject);m.put("body",text);m.put("type",poll?"poll":"note");m.put("options",choices);m.put("marked",false);write(()->team.collection("posts").document().set(m));}return false;
         });
     }
     private void confirm(String title,Runnable yes){new AlertDialog.Builder(this).setMessage(title).setNegativeButton("Vazgeç",null).setPositiveButton("Onayla",(d,w)->yes.run()).show();}
-    private void write(com.google.android.gms.tasks.Task<?> task){
-        AlertDialog form=editing;
+    private boolean online(){
+        android.net.ConnectivityManager m=getSystemService(android.net.ConnectivityManager.class);android.net.NetworkCapabilities n=m==null?null:m.getNetworkCapabilities(m.getActiveNetwork());
+        return n!=null&&n.hasCapability(android.net.NetworkCapabilities.NET_CAPABILITY_INTERNET);
+    }
+    /** İnternet yokken gönderim başlatılmaz; yoksa Firestore sonsuza kadar bekler ve form kilitli kalır. */
+    private void write(java.util.function.Supplier<com.google.android.gms.tasks.Task<?>> start){
+        if(!online()){toast("İnternet yok. Bağlanıp yeniden dene, yazdıkların duruyor.");return;}
+        com.google.android.gms.tasks.Task<?> task=start.get();AlertDialog form=editing;
+        page.postDelayed(()->{if(task.isComplete()||isDestroyed()||isFinishing())return;toast("Bağlantı yavaş. İşlem, sunucuya ulaşınca tamamlanacak.");if(form!=null&&form.isShowing())form.dismiss();},15000);
         if(form!=null){form.getButton(-1).setEnabled(false);form.getButton(-1).setText("Gönderiliyor…");}
         task.addOnCompleteListener(result->{
             if(isDestroyed()||isFinishing())return;

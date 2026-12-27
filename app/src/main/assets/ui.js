@@ -166,7 +166,14 @@ function reminderLabel() {
   try { return window.Katman.reminder(); } catch (e) { return ""; }
 }
 // ---------- Akıllı öneriler: model telefonda çalışır, öneri yalnızca dokununca uygulanır ----------
-let smart = null, smartId = 0, smartTimer;
+let smart = null, smartId = 0, smartTimer, smartWait = false;
+function prepareSmart() {
+  smart = null;
+  smartWait = false;
+  smartId++;
+  clearTimeout(smartTimer);
+  try { window.Katman.prepareSuggest(); } catch (e) { /* tarayıcı önizlemesi */ }
+}
 function askSmart(wait = 450) {
   clearTimeout(smartTimer);
   smartTimer = setTimeout(() => {
@@ -176,21 +183,28 @@ function askSmart(wait = 450) {
     smartId++;
     if (text.length < 4 || note && draft.toVault) {
       smart = null;
+      smartWait = false;
       paintSmart();
       return;
     }
-    try { window.Katman.suggest(text, draft.day || "", smartId); } catch (e) { /* model yoksa öneri çıkmaz */ }
+    smartWait = true;
+    paintSmart();
+    try { window.Katman.suggest(text, draft.day || "", smartId); } catch (e) { smartWait = false; paintSmart(); }
   }, wait);
 }
 function paintSmart() {
   const box = $("#smart");
   if (!box) return;
   const out = [], pill = (a, label) => out.push('<button class="pill" data-a="' + a + '">' + esc(label) + "</button>");
+  if (smart && smart.error) {
+    box.innerHTML = "<span>Öneri çalışmadı (" + esc(smart.error) + ")</span>";
+    return;
+  }
   if (smart && modal === "editTask") {
     if (smart.day && (smart.day !== draft.day || smart.time && smart.time !== draft.time)) pill("smartWhen", dayLabel(smart.day) + (smart.time ? ", " + smart.time : ""));
     if (smart.priority !== 1 && smart.prioritySure >= 0.8 && smart.priority !== draft.priority) pill("smartPriority", priorities[smart.priority] + " öncelik");
   } else if (smart && !draft.toVault && !draft.tagPicked && smart.tagSure >= 0.9 && smart.tag !== draft.tag) pill("smartTag", smart.tag);
-  box.innerHTML = out.length ? "<span>Öneri</span>" + out.join("") : "";
+  box.innerHTML = out.length ? "<span>Öneri</span>" + out.join("") : smartWait && modal === "editTask" ? "<span>Öneri aranıyor…</span>" : "";
 }
 window.kAccount = () => { if (modal === "account") account(); };
 function widgets() {
@@ -222,7 +236,7 @@ function editorNote(id = "", secret = false) {
   draft = { id, title: (n == null ? void 0 : n.title) || "", body: (n == null ? void 0 : n.body) || "", color: (_a = n == null ? void 0 : n.color) != null ? _a : 0, tag: (n == null ? void 0 : n.tag) || "Genel", pin: !!(n == null ? void 0 : n.pin), fromVault: !!id && secret, toVault: secret };
   dirty = false;
   more = false;
-  smart = null;
+  prepareSmart();
   drawNote();
 }
 function noteOptions(n) {
@@ -241,7 +255,7 @@ function editorTask(id = "") {
   if (id && !t) return;
   draft = { id, title: (t == null ? void 0 : t.title) || "", day: t ? t.day : today(), time: (t && t.time) || "", priority: (_a = t == null ? void 0 : t.priority) != null ? _a : 1 };
   dirty = false;
-  smart = null;
+  prepareSmart();
   drawTask();
 }
 function drawTask() {
@@ -527,6 +541,7 @@ window.kEvent = (e, msg) => {
     const r = JSON.parse(msg);
     if (r.id === smartId && (modal === "editTask" || modal === "editNote")) {
       readDraft();
+      smartWait = false;
       smart = r;
       paintSmart();
     }
@@ -578,6 +593,11 @@ window.kEvent = (e, msg) => {
     try {
       r = JSON.parse(msg);
     } catch (e2) {
+      return;
+    }
+    // Açık ve kaydedilmemiş yazı varken bildirime ya da widget'a dokunulursa yazı silinmesin.
+    if (dirty && draft) {
+      notify("Önce açık olan kaydı kaydet ya da kapat.");
       return;
     }
     read();

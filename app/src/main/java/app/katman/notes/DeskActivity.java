@@ -43,7 +43,8 @@ public final class DeskActivity extends Activity {
         }
         if(Build.VERSION.SDK_INT>=33) getOnBackInvokedDispatcher().registerOnBackInvokedCallback(android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT,this::back);
         frame.postDelayed(()->{if(!isDestroyed())askNotificationsOnce();},1500);
-        if(compactDevice() || getSharedPreferences("display",MODE_PRIVATE).getBoolean("recovered",false)) {
+        if(saved!=null)setIntent(new Intent(this,DeskActivity.class)); // eski widget isteği yeniden çalışmasın
+        if(compactDevice() || webBroken()) {
             openCompact(frame); return;
         }
         try {web=new WebView(this);} catch(RuntimeException unavailable){openCompact(frame);return;}
@@ -69,8 +70,9 @@ public final class DeskActivity extends Activity {
                 ready=false; store.lock(); handler.removeCallbacks(idleLock); secure(true);
                 android.view.ViewParent parent=dead.getParent(); if(parent instanceof ViewGroup)((ViewGroup)parent).removeView(dead);
                 dead.destroy(); web=null;
-                getSharedPreferences("display",MODE_PRIVATE).edit().putBoolean("recovered",true).apply();
-                frame.post(()->{if(!isDestroyed()){openCompact(frame);secure(false);}});
+                // Android bellek azalınca bu bileşeni kapatabilir; bu bir arıza değildir, ekran yeniden açılır.
+                boolean broken=countCrash(detail.didCrash()?120_000L:20_000L);
+                frame.post(()->{if(isDestroyed())return;secure(false);if(broken)openCompact(frame);else recreate();});
                 return true;
             }
             @Override public void onPageFinished(WebView w,String url) {
@@ -79,6 +81,18 @@ public final class DeskActivity extends Activity {
         });
         web.addJavascriptInterface(new Bridge(),"Katman"); web.loadUrl(ORIGIN+"index.html");
     }
+    /** Art arda iki çökmede hafif arayüze geçilir. Geçiş kalıcı değildir: bir gün sonra ya da güncellemeden sonra yeniden denenir. */
+    private boolean countCrash(long window){
+        android.content.SharedPreferences p=getSharedPreferences("display",MODE_PRIVATE);long now=System.currentTimeMillis();
+        boolean again=now-p.getLong("webCrash",0)<window;
+        android.content.SharedPreferences.Editor e=p.edit().putLong("webCrash",now);
+        if(again)e.putLong("webBrokenAt",now).putLong("webBrokenIn",installed());e.apply();return again;
+    }
+    private boolean webBroken(){
+        android.content.SharedPreferences p=getSharedPreferences("display",MODE_PRIVATE);
+        return p.getLong("webBrokenIn",0)==installed()&&System.currentTimeMillis()-p.getLong("webBrokenAt",0)<24*60*60*1000L;
+    }
+    private long installed(){try{return getPackageManager().getPackageInfo(getPackageName(),0).lastUpdateTime;}catch(Exception e){return -1;}}
     /** Android 13+: günlük plan ve ekip bildirimleri için izni bir kez sor. */
     private void askNotificationsOnce(){
         if(Build.VERSION.SDK_INT<33||checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS)==android.content.pm.PackageManager.PERMISSION_GRANTED)return;
@@ -156,7 +170,7 @@ public final class DeskActivity extends Activity {
     private final class Bridge {
         @JavascriptInterface public boolean compactGraphics(){
             ActivityManager am=(ActivityManager)getSystemService(ACTIVITY_SERVICE);
-            return am.isLowRamDevice()||Runtime.getRuntime().availableProcessors()<=2||getSharedPreferences("display",MODE_PRIVATE).getBoolean("recovered",false);
+            return am.isLowRamDevice()||Runtime.getRuntime().availableProcessors()<=2||webBroken();
         }
         @JavascriptInterface public String state() {try{return store.view().toString();}catch(Exception e){return "{\"error\":\"Defter okunamadı. Depolamayı ve cihaz kilidini kontrol et.\"}";}}
         @JavascriptInterface public String mutate(String op,String args) {
@@ -165,6 +179,7 @@ public final class DeskActivity extends Activity {
         }
         @JavascriptInterface public void request(String action){runOnUiThread(()->command(action));}
         @JavascriptInterface public void suggest(String text,String day,int id){Smart.suggest(DeskActivity.this,text,day,id,json->runOnUiThread(()->event("suggest",json)));}
+        @JavascriptInterface public void prepareSuggest(){Smart.prepare(DeskActivity.this);}
         @JavascriptInterface public String reminder(){return DailyReminder.label(DeskActivity.this);}
     }
     void command(String action) {

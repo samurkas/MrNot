@@ -18,6 +18,7 @@ public final class Cloud extends Application {
     private String activeScope="",activeUid="";
     private int generation, writeSequence;
     private boolean writing,scheduled;
+    private final Set<String> failed=new HashSet<>(); // bu turda gönderilemeyenler; diğer kayıtlar beklemesin
     DeskActivity screen;
     volatile String status="Bu telefon";
     @Override public void onCreate(){
@@ -47,7 +48,7 @@ public final class Cloud extends Application {
             applySnapshot(snap,serial);
         });drain();
     }
-    void detach(){generation++;if(listener!=null)listener.remove();listener=null;records=null;activeScope="";activeUid="";writing=false;scheduled=false;status="Bu telefon";}
+    void detach(){generation++;if(listener!=null)listener.remove();listener=null;records=null;activeScope="";activeUid="";writing=false;scheduled=false;failed.clear();status="Bu telefon";}
     private void refresh(){Widgets.refresh(this);if(screen!=null)screen.event("refresh","");}
     private void applySnapshot(QuerySnapshot snap,int serial){
         if(serial!=generation||!activeScope.equals(db.scope()))return;
@@ -57,8 +58,10 @@ public final class Cloud extends Application {
     private void drain(){
         if(records==null||writing||!activeScope.equals(db.scope()))return;
         try{
-            JSONObject queue=db.pending(activeScope);Iterator<String> it=queue.keys();if(!it.hasNext())return;
-            String id=it.next();JSONObject row=queue.getJSONObject(id);String rev=row.getString("revision");
+            JSONObject queue=db.pending(activeScope);String id=null;
+            for(Iterator<String> it=queue.keys();it.hasNext()&&id==null;){String k=it.next();if(!failed.contains(k+queue.getJSONObject(k).getString("revision")))id=k;}
+            if(id==null){if(queue.length()>0)retry(generation);return;}
+            final String key=id;JSONObject row=queue.getJSONObject(id);String rev=row.getString("revision");
             int serial=generation;int sequence=++writeSequence;writing=true;status="Gönderim bekliyor";
             DocumentReference ref=records.document(id);
             com.google.android.gms.tasks.Task<Void> write;
@@ -71,13 +74,13 @@ public final class Cloud extends Application {
             write.addOnCompleteListener(result->{
                 if(serial!=generation)return;writing=false;
                 try{
-                    if(!result.isSuccessful()){retry(serial);return;}
-                    db.ack(activeScope,id,rev);
+                    if(!result.isSuccessful()){failed.add(key+rev);drain();return;}
+                    db.ack(activeScope,key,rev);
                     if(db.pending(activeScope).length()>0){drain();return;}
                     records.get(Source.SERVER).addOnSuccessListener(snapshot->{if(serial==generation&&sequence==writeSequence&&!writing)applySnapshot(snapshot,serial);});
                 }catch(Exception e){retry(serial);}
             });
         }catch(Exception e){writing=false;retry(generation);}
     }
-    private void retry(int serial){status="Gönderim bekliyor";refresh();if(scheduled)return;scheduled=true;main.postDelayed(()->{if(serial==generation){scheduled=false;drain();}},30000);}
+    private void retry(int serial){status="Gönderim bekliyor";refresh();if(scheduled)return;scheduled=true;main.postDelayed(()->{if(serial==generation){scheduled=false;failed.clear();drain();}},30000);}
 }
