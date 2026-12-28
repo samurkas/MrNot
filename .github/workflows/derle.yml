@@ -23,7 +23,7 @@ jobs:
       - uses: actions/cache@v4
         with: { path: ~/.android/debug.keystore, key: deneme-anahtari-1 }
       - name: SDK 36
-        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0" > /dev/null
+        run: set +o pipefail; yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0" > /dev/null
       - name: Derle
         run: sh ./gradlew --no-daemon --console=plain lintRelease bundleRelease assembleDeneme 2>&1 | tee derle.log
       # Güncelleme denemesi için yayındaki 1.8.0, aynı deneme paketi ve aynı anahtarla.
@@ -68,6 +68,7 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules > /dev/null
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
           B="$ANDROID_HOME/cmdline-tools/latest/bin"; I="system-images;android-35;google_apis;x86_64"
+          set +o pipefail
           yes | "$B/sdkmanager" platform-tools emulator "$I" > /dev/null
           echo no | "$B/avdmanager" create avd -n t -k "$I" -d pixel_6
           "$ANDROID_HOME/emulator/emulator" -avd t -no-window -no-snapshot -no-boot-anim -gpu swiftshader_indirect -cores 4 -memory 4096 -camera-back virtualscene -camera-front none -timezone Europe/Istanbul > emulator.log 2>&1 &
@@ -93,7 +94,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { path: d }
       - run: |
-          cd d && rm -rf eski && echo "${{ github.sha }}" > KAYNAK.txt
+          mkdir -p d && cd d && rm -rf eski && echo "${{ github.sha }}" > KAYNAK.txt
           git init -q -b derleme-ciktisi && git add -A
           git -c user.name="github-actions" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "1.9 deneme derlemesi (${{ github.sha }})"
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" derleme-ciktisi
