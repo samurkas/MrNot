@@ -11,7 +11,7 @@ const ok = (v, what) => { assert.ok(v, what); n++; }, eq = (a, b, what) => { ass
 function app(features = ["voice", "camera", "record"]) {
   const html = fs.readFileSync(A + "index.html", "utf8").replace(/<script.*<\/script>/, "");
   const dom = new JSDOM(html, { url: "https://katman.invalid/index.html", runScripts: "outside-only", pretendToBeVisual: true }), w = dom.window, sent = [], errors = [];
-  w.Katman = { state: () => call("state"), mutate: (op, a) => call(op, a), request: (a) => sent.push(a), reminder: () => "Her akşam 21:00", can: (x) => features.includes(x), noteTasks: (t) => sent.push("noteTasks:" + t) };
+  w.Katman = { state: () => call("state"), mutate: (op, a) => call(op, a), request: (a) => sent.push(a), reminder: () => "Her akşam 21:00", can: (x) => features.includes(x), noteTasks: (t) => sent.push("noteTasks:" + t), prepareSuggest: () => {}, suggest: (t, d, i) => sent.push("suggest:" + i + ":" + t) };
   w.Element.prototype.scrollIntoView = () => {};
   const g = new Proxy({}, { get: (t, k) => t[k] || (() => {}), set: (t, k, v) => { t[k] = v; return true; } });
   w.HTMLCanvasElement.prototype.getContext = () => g;
@@ -23,9 +23,10 @@ function app(features = ["voice", "camera", "record"]) {
   const q = (s) => w.document.querySelector(s), all = (s) => [...w.document.querySelectorAll(s)];
   const tap = (s, i = 0) => { const e = typeof s === "string" ? all(s)[i] : s; assert.ok(e, "düğme yok: " + s); assert.ok(!e.disabled, "düğme kapalı: " + s); e.dispatchEvent(new w.MouseEvent("click", { bubbles: true })); };
   const type = (s, v) => { q(s).value = v; q(s).dispatchEvent(new w.Event("input", { bubbles: true })); };
+  const date = (v) => { type("#td", v); q("#td").dispatchEvent(new w.Event("change", { bubbles: true })); };
   const ev = (e, m) => w.kEvent(e, typeof m === "string" ? m : JSON.stringify(m));
   const js = (code) => vm.runInContext(code, dom.getInternalVMContext());
-  return { w, q, all, tap, type, ev, js, sent, errors, toast: () => q("#toast").textContent, state: () => JSON.parse(call("state")), act: (a, id) => js(`act(${JSON.stringify(a)}, ${JSON.stringify(id || "")})`) };
+  return { w, q, all, tap, type, date, ev, js, sent, errors, toast: () => q("#toast").textContent, state: () => JSON.parse(call("state")), act: (a, id) => js(`act(${JSON.stringify(a)}, ${JSON.stringify(id || "")})`) };
 }
 const iso = (off = 0) => { const d = new Date(); d.setDate(d.getDate() + off); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
 
@@ -40,12 +41,17 @@ async function tasks() {
   p.act("toggle", t.id); eq(p.state().tasks.length, 1, "geri alınca kalkar");
   // tarih kaldırılınca tekrar da kalkar, haftalık etiketi günle değişir
   p.act("editTask", t.id); p.tap('[data-a="day"][data-id=""]'); ok(p.q("#repeatRow").textContent.includes("Tekrar yok"), "tarihsizde tekrar yok");
-  p.tap('[data-a="repeatOpen"]'); p.tap('[data-a="repeat"][data-id="weekly"]'); p.type("#td", "2027-01-05"); ok(p.q("#repeatRow").textContent.includes("Her salı"), "gün adı: " + p.q("#repeatRow").textContent);
-  p.tap('[data-a="repeat"][data-id="monthly"]'); ok(p.q("#repeatRow").textContent.includes("Her ayın 5'i"), "ay günü"); p.tap('[data-a="repeat"][data-id="weekdays"]'); p.type("#td", "2027-01-02"); eq(p.q("#td").value, "2027-01-04", "hafta içi kayar"); 
-  p.tap('[data-a="repeat"][data-id="monthly"]'); p.type("#td", "2027-01-31"); p.tap('[data-a="saveTask"]'); eq(p.state().tasks[0].repeat, "monthly-31", "ayın 31'i saklanır");
+  p.tap('[data-a="repeatOpen"]'); p.tap('[data-a="repeat"][data-id="weekly"]'); p.date("2027-01-05"); ok(p.q("#repeatRow").textContent.includes("Her salı"), "gün adı: " + p.q("#repeatRow").textContent);
+  p.tap('[data-a="repeat"][data-id="monthly"]'); ok(p.q("#repeatRow").textContent.includes("Her ayın 5'i"), "ay günü"); p.tap('[data-a="repeat"][data-id="weekdays"]'); p.date("2027-01-02"); eq(p.q("#td").value, "2027-01-04", "hafta içi kayar"); 
+  p.tap('[data-a="repeat"][data-id="monthly"]'); p.date("2027-01-31"); p.tap('[data-a="saveTask"]'); eq(p.state().tasks[0].repeat, "monthly-31", "ayın 31'i saklanır");
   p.act("editTask", t.id); p.type("#tt", "Kira"); p.tap('[data-a="saveTask"]'); eq([p.state().tasks[0].repeat, p.state().tasks[0].title], ["monthly-31", "Kira"], "başka düzenleme tekrarı bozmaz");
   const names = p.js(`[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31].map((d)=>repeatLabel("monthly-"+String(d).padStart(2,"0"),"2027-01-01").slice(9)).join(" ")`);
   eq(names, "1'i 2'si 3'ü 4'ü 5'i 6'sı 7'si 8'i 9'u 10'u 11'i 12'si 13'ü 14'ü 15'i 16'sı 17'si 18'i 19'u 20'si 21'i 22'si 23'ü 24'ü 25'i 26'sı 27'si 28'i 29'u 30'u 31'i", "Türkçe ekler");
+  // "her salı 19:00" önerisi tek dokunuşla
+  p.act("newTask"); p.type("#tt", "her salı 19:00 spor"); await wait(500); const ask = p.sent.pop().split(":"); eq(ask[0], "suggest", "öneri istenir");
+  p.ev("suggest", { id: Number(ask[1]), day: "2027-01-05", time: "19:00", rest: "Spor", repeat: "weekly", tag: "Kişisel", tagSure: 0, priority: 1, prioritySure: 1 }); ok(p.q("#smart").textContent.includes("Her salı, 19:00"), "öneri yazısı: " + p.q("#smart").textContent); p.tap('[data-a="smartWhen"]');
+  eq([p.q("#tt").value, p.q("#td").value, p.q("#tm").value], ["Spor", "2027-01-05", "19:00"], "hepsi doldu"); ok(!p.q('[data-a="smartWhen"]'), "uygulanan öneri kalkar"); p.tap('[data-a="saveTask"]'); const sp = p.state().tasks.find((x) => x.title === "Spor"); eq([sp.repeat, sp.time], ["weekly", "19:00"], "tekrar ve saat kaydedildi");
+  p.act("toggle", sp.id); ok(p.toast().includes(", 19:00"), "sıradakinin saati söylenir: " + p.toast()); eq(p.state().tasks.filter((x) => x.title === "Spor").map((x) => x.time), ["19:00", "19:00"], "saat sıradakine taşınır"); ok(p.q("#main").textContent.includes(", 19:00"), "listede saat");
   // sesle görev
   p.act("newTask"); p.tap('[data-a="voice"]'); eq(p.sent.pop(), "voice", "konuşma istenir"); p.ev("voice", { text: "yarın toplantı" }); eq(p.q("#tt").value, "yarın toplantı", "söylenen yazılır"); p.ev("voice", { text: "x".repeat(300) }); eq(p.q("#tt").value.length, 180, "sınır aşılmaz");
   eq(p.errors, [], "hata yok"); const bare = app([]); bare.act("newTask"); ok(!bare.q(".mic"), "konuşma hizmeti yoksa düğme yok");
@@ -105,11 +111,11 @@ async function media() {
 
 async function noteTasks() {
   call("reset"); const p = app(["noteTasks"]);
-  p.act("newNote"); p.type("#nb", "Cuma raporu teslim et. Hava güzel. Her salı 19:00 spor"); await wait(1300); const text = p.sent.pop().slice(10); eq(text, p.q("#nb").value, "not modele sorulur");
+  p.act("newNote"); p.type("#nb", "Cuma raporu teslim et. Hava güzel. Her salı 19:00 spor"); await wait(1300); const text = p.sent.filter((x) => x.startsWith("noteTasks:")).pop().slice(10); eq(text, p.q("#nb").value, "not modele sorulur");
   const items = [{ title: "Raporu teslim et", day: "2027-01-01" }, { title: "Spor", day: "2027-01-05", time: "19:00", repeat: "weekly" }];
   p.ev("noteTasks", { text: "eski metin", items }); ok(!p.q('[data-a="found"]'), "eski cevap yok sayılır"); p.ev("noteTasks", { text, items }); ok(p.q("#found").textContent.includes("2 görev bulundu"), "tek satır");
   p.tap('[data-a="found"]'); ok(p.q("#overlay").textContent.includes("Her salı, 19:00"), "tarih anlaşılır"); p.tap('[data-a="foundPick"]', 0); ok(p.q('[data-a="foundSave"]').textContent.includes("1 görevi ekle"), "sayı değişir"); p.tap('[data-a="foundSave"]');
-  const s = p.state(); eq(s.tasks.map((t) => [t.title, t.day, t.repeat]), [["Spor", "2027-01-05", "weekly"]], "yalnız seçilen eklendi"); eq(p.q("#nb").value, text, "not değişmedi"); ok(p.q("#found").textContent.includes("1 görev bulundu"), "kalan durur");
+  const s = p.state(); eq(s.tasks.map((t) => [t.title, t.day, t.time, t.repeat]), [["Spor", "2027-01-05", "19:00", "weekly"]], "yalnız seçilen eklendi"); eq(p.q("#nb").value, text, "not değişmedi"); ok(p.q("#found").textContent.includes("1 görev bulundu"), "kalan durur");
   p.act("saveNote"); p.act("editNote", p.state().notes[0].id); p.ev("noteTasks", { text, items }); ok(p.q("#found").textContent.includes("1 görev bulundu"), "eklenen yeniden önerilmez"); eq(p.errors, [], "hata yok");
 }
 (async () => { for (const t of [tasks, trash, media, noteTasks]) await t(); console.log("GEÇTİ: " + n + " arayüz denetimi (tekrar, çöp kutusu, yedek, ekler, çizim, nottan görev)"); process.exit(0); })().catch((e) => { console.error(e); process.exit(1); });

@@ -218,7 +218,7 @@ public final class StoreTest {
         String old="{\"notes\":[{\"id\":\"n1\",\"created\":1,\"title\":\"Eski\",\"body\":\"b\",\"tag\":\"Okul\",\"color\":1,\"pin\":false,\"updated\":2}],\"tasks\":[{\"id\":\"t1\",\"created\":1,\"title\":\"Eski görev\",\"day\":\"2026-12-01\",\"priority\":1,\"done\":false,\"updated\":2,\"time\":\"19:00\"}],\"cloud\":true,\"outbox\":{},\"importedGuestIds\":{\"g\":true}}";
         write.invoke(db,new JSONObject(old));
         JSONObject v=db.view();eq(v.getJSONArray("notes").getJSONObject(0).toString(),new JSONObject(old).getJSONArray("notes").getJSONObject(0).toString(),"not aynı");eq(v.getJSONArray("trash").length(),0,"çöp boş başlar");
-        db.change("task",arg("id","t1","title","Eski görev","day","2026-12-01"));eq(byTitle("tasks","Eski görev").getString("time"),"19:00","1.8.0'ın saat alanı korunur");
+        db.change("toggle",arg("id","t1"));eq(byTitle("tasks","Eski görev").getString("time"),"19:00","1.8.0'ın saat alanı korunur");
         ok(bookNow().getJSONObject("importedGuestIds").has("g")&&bookNow().getJSONObject("outbox").has("t1"),"diğer alanlar durur");
     }
 

@@ -1,0 +1,144 @@
+Fizik dersi notları
+Kuvvet eşittir kütle çarpı ivme. Cuma raporu teslim et. Laboratuvarda gözlük takmak zorunlu.
+@2027-01-01 | raporu teslim et
+===
+Alışveriş: süt, ekmek, peynir
+yarın akşam 7'de Ahmet'le buluş
+@2026-12-29 19:00 | Ahmet
+===
+Bugün hava çok güzeldi. Parkta iki saat yürüdük. Eve dönünce film izledik.
+===
+Toplantı notları
+- Bütçe onaylandı
+- Sunum 5 ocakta yapılacak
+- Ayşe tasarımı çarşambaya kadar bitirsin
+@2027-01-05 | Sunum
+@2026-12-30 | tasarımı
+===
+Her salı 19:00 spor. Ayakkabıları yıkamayı unutma.
+@2026-12-29 19:00 weekly | spor
+===
+Dün dişçiye gittim, dolgu yaptı. Kontrol için 12 ocak saat 14:30'da tekrar git.
+@2027-01-12 14:30 | git
+===
+Tarif: 2 su bardağı un, 1 çay bardağı şeker, 3 yumurta. 180 derecede 40 dakika pişir.
+===
+Proje fikri: telefonla çalışan sulama sistemi. Nem sensörü lazım. Hocayla perşembe 11'de görüş.
+@2026-12-31 11:00 | görüş
+===
+Matematik vizesi 8 ocakta. Konular: türev, integral, limit.
+@2027-01-08 | vizesi
+===
+Kira her ayın 5'inde yatacak. Elektrik faturasını yarın öde.
+@2027-01-05 monthly-05 | Kira
+@2026-12-29 | faturasını
+===
+Geçen hafta sınavdan 85 aldım. Mehmet 90 aldı. Bir dahaki sınava daha çok çalışacağım.
+===
+Annemi ara. Babamın doğum günü 3 şubat.
+@2027-02-03 | doğum günü
+===
+Kitap özeti: Kahraman 1912 yılında İstanbul'a gelir. Savaş çıkınca köyüne döner.
+===
+İlaçlar: her gün 9'da vitamin al. Doktor sekiz bardak su iç dedi.
+@2026-12-29 09:00 daily | vitamin
+===
+Arabanın muayenesi 20 ocakta bitiyor. Lastikleri değiştir.
+@2027-01-20 | muayenesi
+===
+pzt 9da staj görüşmesi, cv yi unutma
+@2027-01-04 09:00 | staj
+===
+Yarın okul yok. Cuma günkü ders iptal.
+===
+Uçuş bilgileri
+Kalkış 14:05, varış 15:40. Koltuk 12A. Bagaj 15 kilo.
+===
+Haftaya çarşamba 15:00'te robotik takımı toplanıyor. Motor sürücüsünü getir.
+@2027-01-06 15:00 | robotik
+===
+Wifi şifresi masanın altında yazıyor. Modem 2023 model.
+===
+Yarın sabah 8'de otobüs terminalinde ol. Bileti telefona indir.
+@2026-12-29 08:00 | terminalinde
+===
+Sunum provası bugün 17:30'da. Slaytları kısalt.
+@2026-12-28 17:30 | provası
+===
+Film listesi: Yedi, Kış Uykusu, Bir Zamanlar Anadolu'da
+===
+Staj defterini 15 ocağa kadar teslim et. Kaşe gerekiyor.
+@2027-01-15 | Staj defterini
+===
+Mehmet'e 200 lira borcum var. Maaş gelince öde.
+===
+hafta içi her gün 7'de uyan, 20 dakika koş
+@2026-12-29 07:00 weekdays | uyan
+===
+Ev arkadaşı toplantısı: mutfağı cumartesi temizle, çöpü akşamları çıkar.
+@2027-01-02 | mutfağı
+===
+Python notu: liste sıfırdan başlar. for döngüsü range ile kullanılır.
+===
+Kargo 31 aralıkta gelecek, evde ol. Takip numarası kutunun üstünde.
+@2026-12-31 | Kargo
+===
+Ayın 10'unda kredi kartını öde
+@2027-01-10 | kredi kartını
+===
+Geçen cuma konsere gittik. Çok kalabalıktı. Bilet 400 liraydı.
+===
+Ders programı
+Pazartesi 9:00 Fizik
+Salı 13:00 Kimya
+@2027-01-04 09:00 | Fizik
+@2026-12-29 13:00 | Kimya
+===
+Telefon ekranı kırıldı. Servis fiyat verdi, 3500 lira. Perşembe öğleden sonra bırak.
+@2026-12-31 15:00 | bırak
+===
+Rüyamda denizde yüzüyordum. Su çok sıcaktı.
+===
+3 gün sonra kütüphane kitabını iade et
+@2026-12-31 | kitabını
+===
+Yarışma takvimi: başvuru 25 ocakta kapanıyor, final nisan ayında.
+@2027-01-25 | başvuru
+===
+Zeynep'in telefonu: rehberde. Akşam 8'de ara.
+@2026-12-28 20:00 | ara
+===
+Motivasyon: her gün biraz ilerle. Küçük adımlar yeter.
+@2026-12-28 daily | ilerle
+===
+Spor salonu üyeliği 1 şubatta yenilenecek. Aylık 900 lira.
+@2027-02-01 | üyeliği
+===
+Çiçekleri her cumartesi sula. Orkideye az su ver.
+@2027-01-02 weekly | sula
+===
+Çarşamba günü saat 10'da veteriner. Aşı kartını al.
+@2026-12-30 10:00 | veteriner
+===
+Kod notu: port 8080 dolu, 3000 kullan. Sunucu saat 02:00'de yeniden başlıyor.
+===
+Hedefler: İngilizceyi ilerlet, 10 kilo ver, para biriktir.
+===
+bugün akşam 6da annemlere uğra ilaçlarını götür
+@2026-12-28 18:00 | annemlere
+===
+Tez konusu seçimi 22 ocak son gün. Danışmana mail at.
+@2027-01-22 | Tez
+===
+Biletleri cuma akşamına kadar al. İki kişi yan yana olsun.
+@2027-01-01 19:00 | Biletleri
+===
+2025 yılında 12 kitap okudum. En iyisi Kürk Mantolu Madonna.
+===
+Halı saha pazar 21:00, forma getir
+@2027-01-03 21:00 | Halı saha
+===
+Doktor randevusu yarın 13:45. Tahlil sonuçlarını yanına al.
+@2026-12-29 13:45 | randevusu
+===
+Şarkı sözü denemesi: gece uzun, yol uzun, sabah olmuyor.

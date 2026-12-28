@@ -52,13 +52,19 @@ final class NoteTasks {
         return !NOT_NOW.matcher(s).find()&&(NOT_PAST.contains(last)||last.length()<4||!PAST.matcher(last).find());
     }
 
+    /** Günü olmayan cümlede "gece", "yedi" gibi tek bir sözcük saat sayılmaz; rakam ya da "saat" aranır. */
+    private static boolean dated(List<SmartTask.Span> spans){
+        for(SmartTask.Span x:spans)if(x.type.equals("DATE")||x.type.equals("REPEAT")||x.type.equals("TIME")&&x.text.matches("(?iu).*(\\d|saat).*"))return true;
+        return false;
+    }
+
     static JSONArray find(SmartTask model,String text,LocalDateTime now,BooleanSupplier stop) throws Exception {
         JSONArray out=new JSONArray();List<String> seen=new ArrayList<>();
         for(String s:split(text)){
             if(stop.getAsBoolean()||out.length()>=MAX_FOUND)break;
             if(!plan(s))continue;
-            SmartDate.When w=SmartDate.of(s,model.read(s).spans,now,"");
-            if(w.day.isEmpty())continue;
+            List<SmartTask.Span> spans=model.read(s).spans;SmartDate.When w=SmartDate.of(s,spans,now,"");
+            if(w.day.isEmpty()||!dated(spans))continue;
             String title=TAIL.matcher(w.rest.replaceAll("[.!;:,\\s]+$","")).replaceFirst("").trim();
             if(title.length()<3||title.length()>120||!title.matches(".*\\p{L}{2}.*")||seen.contains(title+w.day))continue;
             seen.add(title+w.day);
