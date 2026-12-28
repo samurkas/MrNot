@@ -2,12 +2,18 @@
 
 Notlarını, görevlerini ve ekip defterlerini tek bir çalışma masasında toplayan Android uygulaması.
 
-**Sürüm:** 1.8.0 (sürüm kodu 12) · **Paket:** `app.katman.notes` · **Android 8.0+** (minSdk 26, targetSdk 36)
+**Sürüm:** 1.9.0 (sürüm kodu 13) · **Paket:** `app.katman.notes` · **Android 8.0+** (minSdk 26, targetSdk 36)
 
 ## Özellikler
 
 - **Notlar ve görevler:** renk, etiket, sabitleme, tarih, saat ve öncelik.
-- **Görev hatırlatması:** saati olan görevden 30 dakika önce bildirim. 30 dakikadan az kaldıysa görev saatinde gelir.
+- **Görev hatırlatması:** saati olan görevden 30 dakika önce bildirim. 30 dakikadan az kaldıysa görev saatinde gelir. Bildirimden görevi tamamlayabilir ya da 1 saat erteleyebilirsin.
+- **Tekrarlayan görev:** her gün, hafta içi, her hafta ya da her ay. Tamamlayınca sıradaki görev kendiliğinden eklenir. "Her salı 19:00 spor" yazınca tekrar önerilir.
+- **Notta resim, ses ve çizim:** galeriden ya da kameradan resim, en çok 10 dakikalık ses kaydı, parmak ya da kalemle çizim. Çizimler notla birlikte eşitlenir; resimler ve ses kayıtları yalnızca telefonda ve yedek dosyasında durur.
+- **Konuşarak yazma:** görev ve notlarda telefonun kendi konuşma tanıma hizmeti kullanılır.
+- **Nottan görev:** uzun notun içindeki işler bulunur, seçtiklerin görev olarak eklenir. Not değişmez.
+- **Çöp kutusu:** silinen not ve görevler 30 gün boyunca telefonda bekler, tek dokunuşla geri alınır.
+- **Yedek:** defter, resimler ve ses kayıtları tek bir ZIP dosyasına kaydedilir. Geri yüklerken defterdeki hiçbir kayıt silinmez. Gizli kasa yedeğe girmez.
 - **Akıllı öneriler:** görev adına "yarın akşam 7'de Ahmet'le toplantı" yazınca gün ve saat, notlarda etiket önerilir. Dokunmadan hiçbir şey değişmez. Model telefonda çalışır, yazılanlar bunun için hiçbir yere gönderilmez.
 - **Çevrimdışı çalışma:** internet yokken yaz, bağlantı gelince Google hesabına eşitlensin.
 - **Gizli kasa:** cihaz kilidiyle açılan, sadece telefonda kalan şifreli notlar.
@@ -46,6 +52,8 @@ Güvenlik Firestore kurallarıyla sağlanır:
 - Java ve WebView arayüzü (`app/src/main/assets`), yerel ekip ekranları (`TeamActivity.java`)
 - WorkManager ile arka plan ekip bildirimleri (`TeamNotifyWorker.java`) ve günlük plan hatırlatması (`DailyReminder.java`)
 - AlarmManager ile saatli görev bildirimi (`TaskReminder.java`); telefonda her an yalnızca sıradaki alarm kuruludur
+- Resimler ve ses kayıtları uygulamanın kendi klasöründe AES-GCM ile şifreli durur (`Media.java`); çizimler notun içinde kısa bir yazı olarak saklanır (`Drawing.java`, `draw.js`)
+- Play In-App Review: en az 7 gündür kurulu ve 5 ayrı gün kullanılmış uygulamada, bir görev tamamlandıktan sonra (`Rating.java`)
 - Akıllı öneriler için telefonda çalışan 4 katmanlı BERT modeli: `SmartTask.java` (saf Java ile çalıştırır), `SmartDate.java` (ifadeyi güne ve saate çevirir), `akilli-gorev.bin` (8 bit ağırlıklar, 12 MB)
 - Firebase Authentication (Google ile giriş, Credential Manager)
 - Cloud Firestore ve güvenlik kuralları (`firestore.rules`)
@@ -73,13 +81,31 @@ Test dosyası şunları kontrol eder:
 - ortak not, yorum, anket ve yetki sınırları
 - ekip adı değiştirme ve ekip silme
 
+`tests/firestore_kayitlar.py` aynı emülatörde kişisel kayıtları dener: tekrar, saat, çizim ve eski sürümlerin yazdığı kayıtlar.
+
+## Uygulama mantığını test etme
+
+Bu testler Android SDK istemez, bilgisayardaki Java 17 ile çalışır. `ANDROID_JAR`, Maven Central'daki `org.robolectric:android-all` dosyasıdır.
+
+```
+export ANDROID_JAR=android-all-16-robolectric-13921718.jar CIKTI=derleme-ciktisi
+tests/jvm/calistir.sh                 # defter, çöp kutusu, tekrar, ekler, yedek, eski sürümden geçiş
+tests/jvm/calistir.sh ReminderTest    # bildirim saatleri, erteleme, puan penceresinin zamanlaması
+tests/jvm/calistir.sh NoteTasksTest   # nottan görev bulma, 50 örnek not
+java -cp "$CIKTI:$ANDROID_JAR" app.katman.notes.StoreServer &
+JSDOM=node_modules/jsdom node tests/arayuz.test.cjs   # ekranlar, gerçek defter koduyla
+```
+
+Kamera, mikrofon, dosya seçici, bildirim düğmeleri ve puan penceresi yalnızca gerçek telefonda denenebilir. Adımlar [YAYIN-KILAVUZU.md](YAYIN-KILAVUZU.md) dosyasında.
+
 ## Akıllı öneri modeli
 
 - Temel model: [turkish-mini-bert-uncased](https://huggingface.co/ytu-ce-cosmos/turkish-mini-bert-uncased) (ytu-ce-cosmos, MIT)
 - Eğitim verisi: [MASSIVE 1.0](https://github.com/alexa/massive) Türkçe bölümü (Amazon, CC BY 4.0; etiketler bu uygulamaya göre dönüştürüldü) ve bu uygulama için üretilen görev cümleleri
 - Eğitimde kullanılmayan 80 görev cümlesinde: tarih, saat ve kişinin hepsi doğru %88,8 · etiket %77,5 · öncelik %97,5
 - Etiket önerisi yalnızca model %90 ve üzeri emin olduğunda gösterilir.
-- Düşük bellekli telefonlardaki hafif arayüzde öneri yoktur.
+- Nottan görev bulma: 50 örnek notta önerilerin %95'i gerçekten görev, 37 görevin 37'si bulundu. Örnekleri geliştirme sırasında biz yazdık, gerçek notlarda oran değişebilir.
+- Düşük bellekli telefonlardaki hafif arayüzde nottan görev bulma yoktur. Resim, ses ve çizimler orada açılır ama eklenemez.
 
 ## Yayın
 

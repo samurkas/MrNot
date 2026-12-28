@@ -7,6 +7,10 @@ Notlarını düzenle, görevlerini takip et ve ekibinle ortak defter kullan.
 Tam açıklama
 MrNot, günün görevlerini ve notlarını tek bir çalışma masasında toplar. Notlarını renk ve etiketlerle düzenle, sık kullandıklarını üste sabitle. Görevlere tarih, saat ve öncelik ver, saati gelmeden 30 dakika önce bildirim al, tamamladıklarını işaretle. "Yarın akşam 7'de toplantı" yazdığında gün ve saati uygulama önerir, tek dokunuşla uygularsın.
 
+Notlarına resim, ses kaydı ve kalemle çizim ekleyebilirsin. Yazmak yerine konuşabilir, uzun bir notun içindeki işleri tek tek seçip göreve çevirebilirsin. Her hafta ya da her ay yaptığın işleri tekrarlayan görev olarak kaydet; tamamladığında sıradaki kendiliğinden gelir.
+
+Sildiğin not ve görevler 30 gün çöp kutusunda bekler. Defterini resimleri ve ses kayıtlarıyla birlikte tek dosyaya yedekleyebilir, yeni telefonunda geri yükleyebilirsin. Resimler ve ses kayıtları hesabına gönderilmez, telefonunda ve yedek dosyanda kalır.
+
 Google hesabınla giriş yaparak normal notlarına ve görevlerine diğer Android cihazlarından ulaşabilirsin. İnternetin yokken de yazabilirsin. Bağlantı geri geldiğinde uygulamayı açtığında değişiklikler hesabına gönderilir.
 
 Özel notlarını cihaz kilidiyle açılan gizli kasada saklayabilirsin. Kasa bu telefonda kalır. Ana ekrana hızlı not ve görev panosu widget’larını ekleyerek defterine daha kısa yoldan ulaşabilirsin.
@@ -14,8 +18,12 @@ Google hesabınla giriş yaparak normal notlarına ve görevlerine diğer Androi
 Misafir olarak başlamak için hesap açman gerekmez. Ekibinle çalışmak istediğinde Google hesabınla giriş yap, bir ekip defteri oluştur ve arkadaşlarını Google e-posta adresleriyle davet et. Davet edilenler uygulamayı açtığında ekip kendiliğinden listelerinde görünür. Ekipte yeni not veya anket paylaşıldığında üyelere bildirim gelir. Her akşam yarının planını yapman için hatırlatma alırsın. Defterde paylaşılan notları üyeler okuyabilir, önemli olarak işaretleyebilir ve yorumlayabilir. Anketlerde kişi başına bir oy kullanılır.
 
 Sürüm notları (tr-TR)
-Görevlerine artık saat ekleyebilirsin.
-• Saati olan görevden 30 dakika önce telefonuna bildirim gelir.
-• "Yarın akşam 7'de toplantı" yaz, gün ve saat önerisine dokun.
-• Aynı günün görevleri saat sırasıyla listelenir.
-• Ekip yönetimi tek ekranda: kişi ekle, çıkar, adı değiştir, ekibi sil.
+Notların artık yalnızca yazı değil.
+• Nota resim, ses kaydı ve kalemle çizim ekle.
+• Tekrarlayan görev: her gün, hafta içi, her hafta, her ay.
+• Bildirimden tamamla ya da 1 saat ertele.
+• Konuşarak görev ve not yaz.
+• Uzun nottaki işleri bul, seçtiklerini görev yap.
+• Silinenler 30 gün çöp kutusunda, tek dokunuşla geri gelir.
+• Defterini dosyaya yedekle, yeni telefonda geri yükle.
+Resimler ve sesler telefonunda kalır, hesabına eşitlenmez.

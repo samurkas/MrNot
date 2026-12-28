@@ -1,6 +1,6 @@
-# MrNot 1.8.0 yayına hazırlık
+# MrNot 1.9.0 yayına hazırlık
 
-Bu sürüm mevcut MrNot mağaza kaydını günceller. Paket adı `app.katman.notes`, sürüm kodu 11 ve hedef SDK 36'dır. Uygulama Android 8.0 ve üstünü destekler. Testten üretime geçiş iznini Play Console'da alabilirsin.
+Bu sürüm mevcut MrNot mağaza kaydını günceller. Paket adı `app.katman.notes`, sürüm kodu 13 ve hedef SDK 36'dır. Uygulama Android 8.0 ve üstünü destekler. Testten üretime geçiş iznini Play Console'da alabilirsin.
 
 ## 1. Ekip defterlerini etkinleştir
 
@@ -13,6 +13,8 @@ Bu sürüm mevcut MrNot mağaza kaydını günceller. Paket adı `app.katman.not
 
 Uygulama kişisel kayıtları ile ekip içeriğini ayrı saklar. Mağazanın veri güvenliği beyanını ekip üyeliği, profil adı, ortak notlar, yorumlar, anketler, hesapla ilişkilendirilen oylar ve içerik bildirimlerinin gerçek kullanımıyla karşılaştır. Mağaza metni ve yayın notları `store/Magaza-metni.txt` içinde.
 
+1.9.0 ile gelenler: resimler ve ses kayıtları telefondan çıkmaz; yalnızca kullanıcının kendi kaydettiği yedek dosyasında bulunur. Çizimler notun bir parçası olarak hesaba eşitlenir. Konuşma, telefonun kendi konuşma tanıma hizmetine gider, uygulama yalnızca yazıyı alır. Google'ın [veri güvenliği tanımına](https://support.google.com/googleplay/android-developer/answer/10787469?hl=tr) göre telefondan çıkmayan veri "toplanan veri" sayılmaz; bu yüzden formda **Fotoğraflar** ve **Ses kayıtları** seçilmez. Notlar ve çizimler eşitlendiği için **Diğer kullanıcı tarafından oluşturulan içerik** seçili olmalı. Play Console mikrofon izni için ayrıca açıklama isterse gerekçe: "Kullanıcı düğmeye basınca nota ses kaydı eklemek".
+
 Gizlilik ve hesap silme sayfaları `hosting-template/` altında. Proje kökünde aşağıdaki komuta kullandığın destek e-postasını ekleyerek `public/` dosyalarını üret. Mevcut barındırılan sitenin diğer sayfalarını koruyarak içerikleri ekle ve Firebase Hosting'e dağıt.
 
     node configure-hosting.cjs DESTEK_EPOSTAN
@@ -21,10 +23,10 @@ Mevcut mağaza girişindeki gizlilik ve hesap silme bağlantılarını gizli sek
 
 ## 3. İki hesapla kısa kabul testi
 
-- Play Console'da mevcut MrNot kaydında bir test sürümü oluştur. 1.8.0 AAB'sini yükle. 1.2.2'de örnek kişisel not yazdığın telefona güncellemeyi Play'den kur. Aynı profilde notu aç. Gizli kasayı önceden kullandıysan cihaz kilidiyle açıp içeriği kontrol et.
+- Play Console'da mevcut MrNot kaydında bir test sürümü oluştur. 1.9.0 AAB'sini yükle. Önceki sürümde örnek kişisel not yazdığın telefona güncellemeyi Play'den kur. Aynı profilde notu aç. Gizli kasayı önceden kullandıysan cihaz kilidiyle açıp içeriği kontrol et.
 - A ve B iki ayrı Google hesabıyla oturum açsın. A, **Masa → Ekip defterleri → Ekip oluştur** ile defteri oluştururken B'nin Google e-posta adresini yazsın (veya sonradan **Ekibi yönet → Kişi ekle**). B, **Ekip defterleri** ekranını açıp kuralları kabul edince ekip kendiliğinden listesinde görünsün. A'nın üye listesinde B'nin e-postası görünmeli; bekleyen davetler "Davet bekliyor" olarak listelenmeli.
 - B bildirim iznini versin. A yeni bir not veya anket paylaşsın; B'nin telefonunda en geç 15-20 dakika içinde bildirim görünmeli ve dokununca paylaşım açılmalı. A, **Ekibi yönet** ekranında adı değiştirsin; sonra **Ekibi sil** ile silsin. Ekip B'nin listesinden kalkmalı.
-- **Önce Firestore kurallarını yayınla:** 1.8.0 görevlere `time` alanı ekler. Eski kurallar bu alanı reddeder; kurallar yayınlanmadan saatli görevler Google hesabına eşitlenmez.
+- **Önce Firestore kurallarını yayınla:** 1.9.0 görevlere `repeat`, notlara `draw` alanı ekler. Eski kurallar bu alanları reddeder; kurallar yayınlanmadan tekrarlı görevler ve çizimli notlar Google hesabına eşitlenmez. Yeni kurallar eski sürümlerin kayıtlarını da kabul eder.
 - Bugüne 35 dakika sonrası için saatli bir görev ekle; 5 dakika sonra bildirim gelmeli.
 - Yeni görevde `yarın akşam 7'de toplantı` yaz; **Yarın, 19:00** önerisi çıkmalı, dokununca gün ve saat dolmalı, görev adı "Toplantı" kalmalı.
 - **Profil ve ayarlar → Günlük plan hatırlatması** ile saati 2 dakika sonrasına ayarla; bildirim gelmeli ve dokununca Görevler açılmalı.
@@ -33,16 +35,29 @@ Mevcut mağaza girişindeki gizlilik ve hesap silme bağlantılarını gizli sek
 - İki cihaz çevrimiçiyken ağ bağlantısını kesip geri getirerek hata ve yeniden deneme davranışını kontrol et. Ekip defterini açarken üyelik sunucudan doğrulanır.
 - Play dağıtımında giriş başarısızsa hangi ekranda, hangi hata mesajıyla durduğunu kaydet. Google sağlayıcısını, Play dağıtım SHA-1 kaydını ve web OAuth istemcisinin doğru projede olduğunu kontrol et.
 
+### 1.9.0'da yalnızca telefonda denenebilecekler
+
+- Nota galeriden iki resim, kameradan bir resim ekle, kaydet ve notu yeniden aç. Dik çekilen fotoğraf dik görünmeli.
+- Ses kaydı başlat. İlk seferde mikrofon izni sorulmalı. 10 saniye konuş, bitir, dinle. Kayıt sürerken ana ekrana dön; kayıt nota eklenmiş olmalı.
+- Parmakla ve varsa kalemle çiz, silgiyi ve geri almayı dene, kaydet.
+- Bir notu ve görevi sil, **Profil ve ayarlar → Çöp kutusu** ile geri al.
+- **Yedek al** ile dosyayı İndirilenler'e kaydet. Uygulama verisi silinmiş ikinci bir telefonda **Yedekten geri yükle** ile aç; resimler ve sesler de gelmeli.
+- 35 dakika sonrasına tekrarlı bir görev ekle. Bildirim gelince **Tamamlandı**'ya bas; uygulama açılmadan görev bitmeli, sıradaki görünmeli. Başka bir görevde **1 saat ertele**'yi dene.
+- Yeni görevde ve yeni notta mikrofon düğmesiyle konuş; yazı doğru yere gelmeli.
+- Kasadaki nota resim ekle; ekran kilidinden sonra kasa açılmadan resim görünmemeli.
+- 1.8.0 kurulu telefona güncellemeyi kur; eski notlar, görevler ve kasa yerinde durmalı.
+- Play'in puan penceresi yalnızca Play'den kurulan uygulamada çıkar ve çıkıp çıkmayacağına Play karar verir. Denemek için iç test kanalı ya da Play Console'daki dahili uygulama paylaşımı kullanılır.
+
 ## 4. Yayın
 
-Mevcut uygulamada **Üretime başvur** etkinse başvuruyu gerçek kapalı test sonuçlarınla gönder. Erişim onaylandıktan ve test sürümü doğrulandıktan sonra aynı paketi üretime yükseltebilirsin. Sürüm kodu 11 Play tarafından zaten başka bir paket için kullanılmışsa kodu artırıp yeniden imzala. Play'e yüklenen dosya AAB, elle kurulum için APK'dır. Play'in dağıtım imzası doğrudan APK imzasından farklı olabilir. Verili test telefonunda uygulamayı kaldırmadan Play üzerinden güncelle.
+Mevcut uygulamada **Üretime başvur** etkinse başvuruyu gerçek kapalı test sonuçlarınla gönder. Erişim onaylandıktan ve test sürümü doğrulandıktan sonra aynı paketi üretime yükseltebilirsin. Sürüm kodu 13 Play tarafından zaten başka bir paket için kullanılmışsa kodu artırıp yeniden imzala. Play'e yüklenen dosya AAB, elle kurulum için APK'dır. Play'in dağıtım imzası doğrudan APK imzasından farklı olabilir. Verili test telefonunda uygulamayı kaldırmadan Play üzerinden güncelle.
 
 ## Bakım ve yeniden derleme
 
 - Android Studio ve JDK 17 ile proje kökünü aç. SDK 36 ve Build Tools 36.0.0 kullan. Windows'ta `gradlew.bat lintRelease assembleRelease bundleRelease` çalıştır. Android Studio'da **Generate Signed App Bundle or APK** üzerinden kayıtlı yükleme anahtarınla imzala. Anahtarı ve parolasını ayrı sakla.
-- Bildirimler Firestore'da `teams/{ekip}/reports` altında tutulur. Geliştirici bildirimleri inceleyip gerekli moderasyonu yapmalıdır. Üyeler içerik veya yorum menüsünden bildirim gönderebilir ve yazarları bu cihazda engelleyebilir.
+- Şikâyetler Firestore'da `teams/{ekip}/reports` altında tutulur. Geliştirici bildirimleri inceleyip gerekli moderasyonu yapmalıdır. Üyeler içerik veya yorum menüsünden bildirim gönderebilir ve yazarları bu cihazda engelleyebilir.
 - Hesap silme talepleri için kayıtlı e-postayı doğrula. Yönetici erişimi olan hesapla `admin/` altında `npm install` ardından `node delete-account.cjs inspect UID` çalıştır. Kimliği doğrulanan kullanıcı için `node delete-account.cjs delete UID` hesabı, kişisel bulut verisini, sahibi olduğu ekipleri ve diğer ekiplerdeki katkılarını temizler. Ekip sahibinin hesabı silinirse o ekibin diğer üyelerinin ekip içeriği de silinir. Betik silme kilidini kullanır ve kesinti sonrası aynı UID ile sürdürülebilir. En az iki saat sonra `node delete-account.cjs cleanup UID` çalıştır. Kullanıcının cihazındaki yerel kopya ve gizli kasa için uygulamadaki yerel defter silme adımını açıkla.
-- Kaynak arşivindeki `tests/firestore_emulator.py` yalnızca yerel Firestore emülatörüne gider. Emülatörü 8182 portunda bu kurallarla ve `demo-mrnot` proje kimliğiyle başlattıktan sonra `python tests/firestore_emulator.py` çalıştır.
+- Kaynak arşivindeki `tests/firestore_emulator.py` ve `tests/firestore_kayitlar.py` yalnızca yerel Firestore emülatörüne gider. Emülatörü 8182 portunda bu kurallarla ve `demo-mrnot` proje kimliğiyle başlattıktan sonra `python tests/firestore_emulator.py` çalıştır.
 
 ## Resmî belgeler
 
