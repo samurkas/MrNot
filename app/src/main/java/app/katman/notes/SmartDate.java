@@ -15,8 +15,8 @@ import java.util.regex.Pattern;
 
 /** Modelin bulduğu "haftaya cuma", "akşam 7 buçukta" gibi ifadeleri takvim gününe ve saate çevirir. Emin olamadığında boş döner. */
 final class SmartDate {
-    /** rest: tarih ve saat sözcükleri çıkarılmış görev adı. */
-    static final class When{String day="",time="",rest="";}
+    /** rest: tarih, saat ve tekrar sözcükleri çıkarılmış görev adı. repeat: Repeat sınıfının anladığı değer ya da boş. */
+    static final class When{String day="",time="",rest="",repeat="";}
     private static final String[] MONTHS={"ocak","subat","mart","nisan","mayis","haziran","temmuz","agustos","eylul","ekim","kasim","aralik"},
         DAYS={"pazartesi","sali","carsamba","persembe","cuma","cumartesi","pazar"};
     private static final String[][] SHORT={{"pzt","pts","ptesi","pztesi"},{"sal"},{"crs","car","cars"},{"prs","per","pers"},{"cum"},{"cmt","cts","ctesi"},{"pzr","paz"}};
@@ -37,21 +37,27 @@ final class SmartDate {
     static When of(String text,List<SmartTask.Span> spans,LocalDateTime now,String current){
         When out=new When();LocalDate day=null;LocalTime time=null;List<int[]> used=new ArrayList<>();
         for(SmartTask.Span s:spans)if(s.type.equals("DATE")&&day==null){day=new SmartDate(s.text).day(now.toLocalDate());if(day!=null)used.add(new int[]{s.from,s.to});}
-        LocalDate repeat=null;boolean daily=false;
-        if(day==null)for(SmartTask.Span s:spans)if(s.type.equals("REPEAT")){SmartDate p=new SmartDate(s.text);repeat=p.repeat(now.toLocalDate());daily=!p.weekly();if(repeat==null)return out;break;}
+        LocalDate repeat=null;String every="";
+        for(SmartTask.Span s:spans)if(s.type.equals("REPEAT")){
+            SmartDate p=new SmartDate(s.text);LocalDate first=p.repeat(now.toLocalDate());every=first==null?"":p.every(first);
+            if(day==null){if(first==null)return out;repeat=first;}
+            else if(every.equals("weekly"))every="";                   // "3 ocakta, her salı": hangisi olduğu belirsiz
+            if(!every.isEmpty())used.add(new int[]{s.from,s.to});
+            break;}
         for(int i=0;i<spans.size()&&time==null;i++){SmartTask.Span s=spans.get(i);if(!s.type.equals("TIME"))continue;
             int to=s.to;                                // yan yana iki saat parçası ("akşam" + "7'de") birlikte okunur
             if(i+1<spans.size()&&spans.get(i+1).type.equals("TIME")&&text.substring(to,spans.get(i+1).from).trim().isEmpty())to=spans.get(i+1).to;
             SmartDate p=new SmartDate(text.substring(s.from,to));LocalDateTime later=p.relative(now);
             if(later!=null){time=later.toLocalTime();if(day==null)day=later.toLocalDate();}else time=p.time();
-            if(time!=null){used.add(new int[]{s.from,to});if(day==null&&repeat!=null){day=repeat;if(day.equals(now.toLocalDate())&&!time.isAfter(now.toLocalTime()))day=daily?day.plusDays(1):day.plusWeeks(1);}
+            if(time!=null){used.add(new int[]{s.from,to});if(day==null&&repeat!=null){day=repeat;if(day.equals(now.toLocalDate())&&!time.isAfter(now.toLocalTime()))day=Repeat.after(every.isEmpty()?"weekly":every,day);}
             if(day==null&&later==null){
                 day=current.isEmpty()?now.toLocalDate():LocalDate.parse(current);
                 if(day.equals(now.toLocalDate())&&!time.isAfter(now.toLocalTime()))day=day.plusDays(1);}}
         }
         if(day==null)day=repeat;
         if(day==null||day.isBefore(now.toLocalDate()))return out;
-        out.day=day.toString();if(time!=null)out.time=String.format(Locale.ROOT,"%02d:%02d",time.getHour(),time.getMinute());
+        if(every.startsWith("monthly"))every=Repeat.choose("monthly",day,every,day.toString());
+        out.repeat=every;out.day=day.toString();if(time!=null)out.time=String.format(Locale.ROOT,"%02d:%02d",time.getHour(),time.getMinute());
         used.sort((a,b)->b[0]-a[0]);String rest=text;
         for(int[] u:used){String tail=rest.substring(u[1]);Matcher m=AFTER.matcher(tail);if(m.find())tail=tail.substring(m.end());rest=rest.substring(0,u[0])+" "+tail;}
         rest=rest.replaceAll("\\s+"," ").replaceAll(" ([,.;:!?])","$1").replaceAll("^[\\s,.;:-]+|[\\s,;:-]+$","");
@@ -99,11 +105,29 @@ final class SmartDate {
     }
 
     // ---------- tarih ----------
-    private boolean weekly(){for(String s:t)if(weekday(s.replaceAll("l[ae]ri?$",""))>0)return true;return false;}
-    /** "her salı", "pazartesileri", "her akşam": sıradaki gün. Diğer tekrarlarda (ayda bir gibi) öneri yapılmaz. */
+    private int weekdays(){int n=0;for(String s:t)if(weekday(s.replaceAll("l[ae]ri?$",""))>0)n++;return n;}
+    private boolean workdays(){for(int i=0;i<t.size();i++)if(at(i).startsWith("haftaic")||at(i).equals("hafta")&&at(i+1).startsWith("ic"))return true;return false;}
+    /** "her ayın 15'i", "her ay 1'inde": ayın günü; yalnızca "her ay" ise 0, aylık değilse -1. */
+    private int monthDay(){
+        if(!t.contains("her"))return -1;
+        for(int i=0;i<t.size();i++)if(at(i).equals("ay")||at(i).equals("ayin")){for(int j=i+1;j<t.size();j++){int d=number(j);if(d>0&&d<32)return d;}return 0;}
+        return -1;
+    }
+    /** "her salı", "pazartesileri", "her akşam", "hafta içi her gün", "her ayın 15'i": sıradaki gün. Diğerlerinde (iki haftada bir gibi) öneri yapılmaz. */
     private LocalDate repeat(LocalDate now){
         for(String s:t){int w=weekday(s.replaceAll("l[ae]ri?$",""));if(w>0)return now.with(TemporalAdjusters.nextOrSame(DayOfWeek.of(w)));}
-        return t.size()==2&&at(0).equals("her")&&has("gun","sabah","aksam","gece")?now:null;
+        if(workdays())return Repeat.start("weekdays",now);
+        int d=monthDay();
+        if(d==0)return now;
+        if(d>0){LocalDate x=now.withDayOfMonth(Math.min(d,now.lengthOfMonth()));return x.isBefore(now)?Repeat.after(String.format(Locale.ROOT,"monthly-%02d",d),now):x;}
+        return t.size()==2&&at(0).equals("her")&&has("gun","sabah","aksam","gece","hafta")?now:null;
+    }
+    /** Tekrarın saklanacak değeri. Birden çok gün ("salı ve perşembe") tek göreve sığmaz, o zaman boş. */
+    private String every(LocalDate first){
+        int days=weekdays();if(days>1)return "";if(days==1)return "weekly";
+        if(workdays())return "weekdays";
+        int d=monthDay();if(d>=0)return String.format(Locale.ROOT,"monthly-%02d",d==0?first.getDayOfMonth():d);
+        return has("hafta")?"weekly":"daily";
     }
     private LocalDate day(LocalDate now){
         if(has("gecen","dun","once","evvel"))return null;

@@ -31,12 +31,23 @@ final class Smart {
             try{
                 load(app);
                 SmartTask.Result r=model.read(text);SmartDate.When w=SmartDate.of(text,r.spans,LocalDateTime.now(),day);
-                done.accept(new JSONObject().put("id",id).put("day",w.day).put("time",w.time).put("rest",w.rest).put("tag",r.tag).put("tagSure",r.tagSure)
+                done.accept(new JSONObject().put("id",id).put("day",w.day).put("time",w.time).put("rest",w.rest).put("repeat",w.repeat).put("tag",r.tag).put("tagSure",r.tagSure)
                     .put("priority",Arrays.asList("Düşük","Normal","Yüksek").indexOf(r.priority)).put("prioritySure",r.prioritySure).toString());
             }catch(Exception|LinkageError|OutOfMemoryError e){
                 Log.w("MrNot","öneri",e);if(e instanceof OutOfMemoryError)model=null;
                 done.accept("{\"id\":"+id+",\"error\":"+JSONObject.quote(e.getClass().getSimpleName())+"}");
             }
+        });
+    }
+    private static volatile String reading="";
+    /** Notun içindeki görevleri arar. Sırada daha yeni bir metin varsa eskisi yarıda bırakılır; hata olursa ekrana bir şey çıkmaz. */
+    static void noteTasks(Context c,String text,Consumer<String> done){
+        reading=text;Context app=c.getApplicationContext();
+        IO.execute(()->{
+            if(reading!=text)return;
+            try{load(app);org.json.JSONArray found=NoteTasks.find(model,text,LocalDateTime.now(),()->reading!=text);
+                if(reading==text)done.accept(new JSONObject().put("text",text).put("items",found).toString());
+            }catch(Exception|LinkageError|OutOfMemoryError e){Log.w("MrNot","nottan görev",e);if(e instanceof OutOfMemoryError)model=null;}
         });
     }
     /** Ekran kapanınca modelin belleğini bırakır. */

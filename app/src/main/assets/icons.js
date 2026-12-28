@@ -23,7 +23,17 @@ const paths={
  feather:'<path d="M4 20 15 9m-7 8 5 .1C20 16 20.8 7 20 3.8 12 3 4 7 5.6 15.6L8 17Z"/>',
  notebook:'<rect x="5" y="3" width="15" height="18" rx="2.5"/><path d="M9 3v18M3.5 7H6m-2.5 5H6m-2.5 5H6m6-9h4"/>',
  inbox:'<path d="m4 7 2-3h12l2 3 2 10v3H2v-3L4 7Z"/><path d="M3 14h5l2 3h4l2-3h5"/>',
- type:'<path d="M4 7V4h16v3M12 4v16m-4 0h8"/>',shield:'<path d="m12 3 8 3v5c0 4.5-3 7.8-8 10-5-2.2-8-5.5-8-10V6l8-3Z"/><path d="m8.5 12 2.5 2.5 4.7-5"/>'
+ type:'<path d="M4 7V4h16v3M12 4v16m-4 0h8"/>',shield:'<path d="m12 3 8 3v5c0 4.5-3 7.8-8 10-5-2.2-8-5.5-8-10V6l8-3Z"/><path d="m8.5 12 2.5 2.5 4.7-5"/>',
+ repeat:'<path d="M4 11V9.5A3.5 3.5 0 0 1 7.5 6H20m0 0-3-3m3 3-3 3M20 13v1.5a3.5 3.5 0 0 1-3.5 3.5H4m0 0 3 3m-3-3 3-3"/>',
+ undo:'<path d="M9 5 4 10l5 5M4 10h10a5.5 5.5 0 0 1 0 11h-3"/>',
+ download:'<path d="M12 4v11m-5-5 5 5 5-5M4 20h16"/>',
+ image:'<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.7"/><path d="m4 18 5.5-5.5 4 4 2.5-2.5 4.5 4.5"/>',
+ camera:'<path d="M4 7.5h3.5L9 5h6l1.5 2.5H20a1.5 1.5 0 0 1 1.5 1.5v9.5A1.5 1.5 0 0 1 20 20H4a1.5 1.5 0 0 1-1.5-1.5V9A1.5 1.5 0 0 1 4 7.5Z"/><circle cx="12" cy="13.5" r="3.5"/>',
+ mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3m-3 0h6"/>',
+ speak:'<path d="M4 5h16v11H11l-4 4v-4H4V5Zm4 4h8m-8 3h5"/>',
+ pen:'<path d="m4 20 1.2-4.8L16 4.4a2 2 0 0 1 2.8 0l.8.8a2 2 0 0 1 0 2.8L8.8 18.8 4 20Zm10.5-14 3.5 3.5"/>',
+ eraser:'<path d="m8 19-4.5-4.5a1.5 1.5 0 0 1 0-2L12 4a1.5 1.5 0 0 1 2 0l5.5 5.5a1.5 1.5 0 0 1 0 2L12 19H8Zm-.500-10.5 7.5 7.5M8 19h12"/>',
+ play:'<path d="M7 4.5v15l12-7.5L7 4.5Z"/>', pause:'<path d="M8 5v14M16 5v14"/>'
 };
 function ico(n,s=24){return '<svg aria-hidden="true" class="ico" width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">'+(paths[n]||'')+'</svg>'}
 function logo(){return '<svg aria-hidden="true" width="29" height="30" viewBox="0 0 32 32"><path fill="#609E84" d="M1 20.4 16 12l15 8.4L16 29z"/><path fill="#DFC8A0" d="M1 15.8 16 7.4l15 8.4L16 24.3z"/><path fill="#B9F5CE" d="M1 11.2 16 2.7l15 8.5L16 19.7z"/></svg>'}

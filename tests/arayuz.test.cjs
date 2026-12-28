@@ -1,0 +1,115 @@
+// Arayüzü (ui.js, extras.js, draw.js) sahte bir sayfada, gerçek DeskStore ile dener. Tarayıcı ya da telefon gerekmez.
+// Önce: tests/jvm/calistir.sh StoreServer &   Sonra: JSDOM=/yol/node_modules/jsdom node tests/arayuz.test.cjs
+const { JSDOM } = require(process.env.JSDOM || "jsdom"), fs = require("fs"), path = require("path"), vm = require("vm"), assert = require("assert");
+const { spawnSync } = require("child_process");
+const A = path.join(__dirname, "../app/src/main/assets/");
+const call = (p, body = "") => { const r = spawnSync("curl", ["-s", "--noproxy", "127.0.0.1", "--data-binary", "@-", "http://127.0.0.1:8399/" + p], { input: body || " " }); return r.stdout.toString(); };
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+let n = 0;
+const ok = (v, what) => { assert.ok(v, what); n++; }, eq = (a, b, what) => { assert.strictEqual(JSON.stringify(a), JSON.stringify(b), what); n++; };
+
+function app(features = ["voice", "camera", "record"]) {
+  const html = fs.readFileSync(A + "index.html", "utf8").replace(/<script.*<\/script>/, "");
+  const dom = new JSDOM(html, { url: "https://katman.invalid/index.html", runScripts: "outside-only", pretendToBeVisual: true }), w = dom.window, sent = [], errors = [];
+  w.Katman = { state: () => call("state"), mutate: (op, a) => call(op, a), request: (a) => sent.push(a), reminder: () => "Her akşam 21:00", can: (x) => features.includes(x), noteTasks: (t) => sent.push("noteTasks:" + t) };
+  w.Element.prototype.scrollIntoView = () => {};
+  const g = new Proxy({}, { get: (t, k) => t[k] || (() => {}), set: (t, k, v) => { t[k] = v; return true; } });
+  w.HTMLCanvasElement.prototype.getContext = () => g;
+  w.HTMLCanvasElement.prototype.setPointerCapture = () => {};
+  w.HTMLCanvasElement.prototype.getBoundingClientRect = () => ({ left: 0, top: 0, width: 500, height: 700 });
+  w.Path2D = class { constructor(d) { this.d = d; } };
+  w.addEventListener("error", (e) => errors.push(e.message));
+  for (const f of ["icons.js", "draw.js", "extras.js", "ui.js"]) new vm.Script(fs.readFileSync(A + f, "utf8"), { filename: f }).runInContext(dom.getInternalVMContext());
+  const q = (s) => w.document.querySelector(s), all = (s) => [...w.document.querySelectorAll(s)];
+  const tap = (s, i = 0) => { const e = typeof s === "string" ? all(s)[i] : s; assert.ok(e, "düğme yok: " + s); assert.ok(!e.disabled, "düğme kapalı: " + s); e.dispatchEvent(new w.MouseEvent("click", { bubbles: true })); };
+  const type = (s, v) => { q(s).value = v; q(s).dispatchEvent(new w.Event("input", { bubbles: true })); };
+  const ev = (e, m) => w.kEvent(e, typeof m === "string" ? m : JSON.stringify(m));
+  const js = (code) => vm.runInContext(code, dom.getInternalVMContext());
+  return { w, q, all, tap, type, ev, js, sent, errors, toast: () => q("#toast").textContent, state: () => JSON.parse(call("state")), act: (a, id) => js(`act(${JSON.stringify(a)}, ${JSON.stringify(id || "")})`) };
+}
+const iso = (off = 0) => { const d = new Date(); d.setDate(d.getDate() + off); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+
+async function tasks() {
+  call("reset"); const p = app();
+  p.act("newTask"); p.type("#tt", "Su iç");
+  ok(p.q('[data-a="voice"]'), "görev ekranında mikrofon"); ok(!p.q('[data-a="repeat"]'), "tekrar seçenekleri kapalı başlar");
+  p.tap('[data-a="repeatOpen"]'); eq(p.all('[data-a="repeat"]').length, 5, "beş seçenek"); eq(p.q("#tt").value, "Su iç", "yazı kaybolmaz");
+  p.tap('[data-a="repeat"][data-id="daily"]'); ok(p.q("#repeatRow").textContent.includes("Her gün"), "seçim satırda"); p.tap('[data-a="saveTask"]');
+  let t = p.state().tasks[0]; eq([t.repeat, t.day], ["daily", iso()], "tekrar kaydedildi"); ok(p.q("#main").textContent.includes("Her gün"), "listede görünür");
+  p.tap('[data-a="toggle"]'); ok(p.toast().includes("Sıradaki: Yarın"), "sıradaki söylenir: " + p.toast()); eq(p.state().tasks.length, 2, "sıradaki oluştu");
+  p.act("toggle", t.id); eq(p.state().tasks.length, 1, "geri alınca kalkar");
+  // tarih kaldırılınca tekrar da kalkar, haftalık etiketi günle değişir
+  p.act("editTask", t.id); p.tap('[data-a="day"][data-id=""]'); ok(p.q("#repeatRow").textContent.includes("Tekrar yok"), "tarihsizde tekrar yok");
+  p.tap('[data-a="repeatOpen"]'); p.tap('[data-a="repeat"][data-id="weekly"]'); p.type("#td", "2027-01-05"); ok(p.q("#repeatRow").textContent.includes("Her salı"), "gün adı: " + p.q("#repeatRow").textContent);
+  p.tap('[data-a="repeat"][data-id="monthly"]'); ok(p.q("#repeatRow").textContent.includes("Her ayın 5'i"), "ay günü"); p.tap('[data-a="repeat"][data-id="weekdays"]'); p.type("#td", "2027-01-02"); eq(p.q("#td").value, "2027-01-04", "hafta içi kayar"); 
+  p.tap('[data-a="repeat"][data-id="monthly"]'); p.type("#td", "2027-01-31"); p.tap('[data-a="saveTask"]'); eq(p.state().tasks[0].repeat, "monthly-31", "ayın 31'i saklanır");
+  p.act("editTask", t.id); p.type("#tt", "Kira"); p.tap('[data-a="saveTask"]'); eq([p.state().tasks[0].repeat, p.state().tasks[0].title], ["monthly-31", "Kira"], "başka düzenleme tekrarı bozmaz");
+  const names = p.js(`[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31].map((d)=>repeatLabel("monthly-"+String(d).padStart(2,"0"),"2027-01-01").slice(9)).join(" ")`);
+  eq(names, "1'i 2'si 3'ü 4'ü 5'i 6'sı 7'si 8'i 9'u 10'u 11'i 12'si 13'ü 14'ü 15'i 16'sı 17'si 18'i 19'u 20'si 21'i 22'si 23'ü 24'ü 25'i 26'sı 27'si 28'i 29'u 30'u 31'i", "Türkçe ekler");
+  // sesle görev
+  p.act("newTask"); p.tap('[data-a="voice"]'); eq(p.sent.pop(), "voice", "konuşma istenir"); p.ev("voice", { text: "yarın toplantı" }); eq(p.q("#tt").value, "yarın toplantı", "söylenen yazılır"); p.ev("voice", { text: "x".repeat(300) }); eq(p.q("#tt").value.length, 180, "sınır aşılmaz");
+  eq(p.errors, [], "hata yok"); const bare = app([]); bare.act("newTask"); ok(!bare.q(".mic"), "konuşma hizmeti yoksa düğme yok");
+}
+
+async function trash() {
+  call("reset"); const p = app();
+  p.act("newNote"); p.type("#nt", "Tarif"); p.type("#nb", "un <b>şeker</b>"); p.tap('[data-a="saveNote"]'); const id = p.state().notes[0].id;
+  p.act("editNote", id); p.tap('[data-a="more"]'); p.tap('[data-a="deleteNote"]'); eq(p.state().notes.length, 0, "silindi"); ok(p.toast().includes("çöp kutusuna taşındı"), "ileti");
+  p.tap('#toast [data-a="untrash"]'); eq(p.state().notes[0].body, "un <b>şeker</b>", "iletiden geri alındı"); ok(p.q("#main").textContent.includes("Tarif"), "ekranda");
+  p.act("editNote", id); p.tap('[data-a="more"]'); p.tap('[data-a="deleteNote"]'); p.act("newTask"); p.type("#tt", "<img src=x>"); p.tap('[data-a="saveTask"]'); p.act("editTask", p.state().tasks[0].id); p.tap('[data-a="deleteTask"]');
+  p.act("account"); ok(p.q("#overlay").textContent.includes("2 kayıt"), "ayarlarda sayı"); p.tap('[data-a="trash"]'); eq(p.all(".trash-row").length, 2, "iki satır"); ok(!p.q(".trash-row img"), "başlık kod gibi çalışmaz"); ok(p.q(".trash-row").textContent.includes("30 gün kaldı"), "süre");
+  p.tap('[data-a="untrash"]', 1); eq(p.all(".trash-row").length, 1, "liste yenilenir"); eq(p.state().notes.length, 1, "geri geldi");
+  p.tap('[data-a="emptyTrash"]'); ok(p.q("#overlay").textContent.includes("kalıcı olarak"), "boşaltmadan önce sorar"); p.tap('[data-a="cancelConfirm"]'); eq(p.state().trash.length, 1, "vazgeçince durur"); p.tap('[data-a="emptyTrash"]'); p.tap('[data-a="accept"]'); ok(p.q("#overlay").textContent.includes("boş"), "boş ekran"); eq(p.state().trash.length, 0, "boşaldı");
+  p.tap('[data-a="close"]'); ok(p.q("#overlay").textContent.includes("Profil ve ayarlar"), "geri ayarlara döner"); ok(p.w.kBack(), "geri tuşu kapatır"); ok(p.q("#overlay").hidden, "kapandı");
+  // kasa
+  call("unlock"); p.ev("unlocked", ""); p.tap('[data-a="newHidden"]'); p.type("#nt", "PIN"); p.tap('[data-a="saveNote"]'); p.act("editHidden", p.state().hidden[0].id); p.tap('[data-a="more"]'); p.tap('[data-a="deleteNote"]');
+  eq([p.state().trash.length, p.state().hiddenTrash.length], [0, 1], "kasa çöpü ayrı"); p.tap('[data-a="vaultTrash"]'); ok(p.q("#overlay").textContent.includes("PIN"), "kasa çöpünde");
+  call("lock"); p.ev("locked", ""); ok(p.q("#overlay").hidden && !p.w.document.body.textContent.includes("PIN"), "kilitlenince ekrandan kalkar");
+  p.act("account"); p.tap('[data-a="backupSheet"]'); ok(p.q("#overlay").textContent.includes("Gizli kasa yedeğe girmez") && p.q("#overlay").textContent.includes("şifreli değildir"), "yedek açıklaması"); p.tap('[data-a="backup"]'); eq(p.sent.pop(), "backup", "yedek istenir"); p.tap('[data-a="restoreBackup"]'); eq(p.sent.pop(), "restoreBackup", "geri yükleme istenir");
+  p.ev("restored", { message: "3 not eklendi." }); eq(p.toast(), "3 not eklendi.", "sonuç"); eq(p.errors, [], "hata yok");
+}
+
+function pointer(p, type, x, y, kind = "pen") { const e = new p.w.MouseEvent(type, { bubbles: true, clientX: x, clientY: y, buttons: 1 }); Object.defineProperties(e, { pointerId: { value: 1 }, pointerType: { value: kind } }); p.q("#pad").dispatchEvent(e); }
+function line(p, pts, kind) { pointer(p, "pointerdown", ...pts[0], kind); for (const a of pts.slice(1)) pointer(p, "pointermove", ...a, kind); pointer(p, "pointerup", ...pts[pts.length - 1], kind); }
+
+async function media() {
+  call("reset"); const p = app();
+  p.act("newNote"); eq(p.all('[data-a="add"]').length, 1, "tek ekleme düğmesi"); p.type("#nt", "Gezi"); p.tap('[data-a="add"]'); eq(p.all("#overlay .setting").length, 5, "resim, fotoğraf, ses, çizim, konuşma");
+  p.tap('[data-a="pick"]'); eq(p.sent.pop(), "pick:0:20", "galeri istenir"); p.ev("media", { files: [JSON.parse(call("image", "0")), JSON.parse(call("image", "0"))], failed: 1 });
+  eq(p.q("#nt").value, "Gezi", "başlık korunur"); eq(p.all(".tile img").length, 2, "iki küçük resim"); ok(p.toast().includes("1 resim açılamadı"), "açılamayan söylenir"); ok(/^ek\/[A-Za-z0-9-]+\.k$/.test(p.q(".tile img").getAttribute("src")), "resim adresi");
+  p.tap('[data-a="viewImage"]'); p.tap('[data-a="dropFile"]'); eq(p.all(".tile img").length, 1, "kaldırıldı");
+  p.tap('[data-a="add"]'); p.tap('[data-a="record"]'); eq(p.sent.pop(), "record:0", "kayıt istenir"); p.ev("record", { on: true }); ok(p.q("#recTime"), "kayıt ekranı"); p.tap('[data-a="recordStop"]'); eq(p.sent.pop(), "recordStop"); p.ev("media", { files: [JSON.parse(call("audio", "0"))] });
+  ok(p.q(".sound").textContent.includes("1:05"), "süre"); p.tap('[data-a="play"]'); ok(p.sent.pop().startsWith("play:"), "çal"); const sid = p.q(".play").dataset.id; p.ev("audio", { id: sid, on: true, pos: 3000 }); ok(p.q(".sound").textContent.includes("0:03 / 1:05"), "ilerleme"); p.ev("audio", { id: sid, on: true, pos: 4000 }); ok(p.q(".sound").textContent.includes("0:04"), "ilerler");
+  p.tap('[data-a="add"]'); p.tap('[data-a="record"]'); p.ev("record", { on: true }); p.w.kBack(); eq(p.sent.pop(), "recordCancel", "geri tuşu kaydı bırakır"); ok(p.q("#nt"), "nota döner");
+  // çizim
+  p.tap('[data-a="add"]'); p.tap('[data-a="draw"]'); ok(p.q("#pad"), "çizim ekranı"); p.tap('[data-a="padSave"]'); ok(p.toast().includes("Önce bir şey çiz"), "boş çizim eklenmez");
+  line(p, [[50, 50], [60, 60], [70, 70], [200, 90]]); p.tap('[data-a="padInk"][data-id="2"]'); line(p, [[300, 300], [400, 500]]); line(p, [[10, 10], [480, 690]], "touch"); eq(p.js("pad.strokes.length"), 2, "kalem varken avuç çizmez");
+  line(p, [[100, 600]]); eq(p.js("pad.strokes.length"), 3, "nokta"); p.tap('[data-a="padUndo"]'); eq(p.js("pad.strokes.length"), 2, "geri al"); p.tap('[data-a="padErase"]'); line(p, [[340, 400], [360, 400]]); eq(p.js("pad.strokes.length"), 1, "silgi değdiği çizgiyi siler"); p.tap('[data-a="padUndo"]'); eq(p.js("pad.strokes.length"), 2, "silgi geri alınır");
+  p.w.kBack(); ok(p.q("#overlay").textContent.includes("Çizimden çıkılsın mı"), "çıkarken sorar"); p.tap('[data-a="cancelConfirm"]'); eq(p.js("pad.strokes.length"), 2, "çizim durur"); p.tap('[data-a="padSave"]'); eq(p.all(".tile .drawing path").length, 2, "çizim notta");
+  p.tap('[data-a="saveNote"]'); let s = p.state().notes[0]; eq([s.title, s.files.length, JSON.parse(s.draw)[0].s.length], ["Gezi", 2, 2], "kaydedildi"); ok(p.q(".badges"), "listede işaret"); eq(JSON.parse(s.draw)[0].s[0][0], 0, "renk");
+  p.act("editNote", s.id); eq([p.all(".tile").length, p.all(".sound").length], [2, 1], "yeniden açılınca yerinde"); eq(p.js("draft.draws[0][0].p"), [100, 100, 140, 140, 400, 180], "noktalar aynı, ara nokta atılmış");
+  p.tap('[data-a="viewDraw"]'); p.tap('[data-a="editDraw"]'); line(p, [[20, 20], [30, 90]]); p.tap('[data-a="padSave"]'); p.tap('[data-a="saveNote"]'); eq(JSON.parse(p.state().notes[0].draw)[0].s.length, 3, "çizim düzenlendi");
+  p.act("editNote", s.id); p.w.kBack(); ok(p.q("#overlay").hidden, "değişiklik yoksa sormaz");
+  // yalnızca çizimden oluşan not
+  p.act("newNote"); p.act("draw"); line(p, [[20, 20], [30, 90]]); p.act("padSave"); p.act("saveNote"); eq(p.state().notes.length, 2, "yazısız not olur"); ok(p.q("#main").textContent.includes("Çizim"), "listede adı");
+  // Google hesabında uyarı, eklerin buluta gitmemesi
+  call("google"); p.ev("session", "Açıldı"); p.act("newNote"); p.type("#nb", "x"); p.ev("media", { files: [JSON.parse(call("image", "0"))] }); ok(p.q("#overlay").textContent.includes("hesabına eşitlenmez"), "eşitlenmediği yazar"); p.act("saveNote"); const row = Object.values(JSON.parse(call("pending")))[0]; ok(!("files" in row.value), "kuyrukta ek yok");
+  // kasada konuşarak yazma yok
+  call("unlock"); p.ev("unlocked", ""); p.act("newHidden"); p.tap('[data-a="add"]'); ok(!p.q('#overlay [data-a="voice"]'), "kasada konuşma yok"); ok(p.q("#overlay").textContent.includes("galeride kalabilir"), "kasa uyarısı"); p.tap('[data-a="pick"]'); eq(p.sent.pop(), "pick:1:20", "kasa eki");
+  p.ev("media", { files: [JSON.parse(call("image", "1"))] }); p.type("#nt", "Kimlik"); p.act("saveNote"); eq(p.state().hidden[0].files.length, 1, "kasaya kaydedildi"); eq(p.errors, [], "hata yok");
+  // bozuk çizim ekranı bozmaz
+  for (const bad of ["[", "[{}]", '[{"v":1,"s":[[9,5,"AA"]]}]', '[{"v":1,"s":[[0,5,"!!"]]}]', '[{"v":1,"s":[["\\"><b>",5,"AA"]]}]', '{"a":1}']) ok(p.js("readDrawings(" + JSON.stringify(bad) + ")").every((d) => !d.length), "bozuk çizim: " + bad);
+  // kodlama: rastgele çizgiler aynen döner
+  eq(p.js(`(()=>{let bad=0;for(let k=0;k<300;k++){const a=[];for(let i=0;i<2*(1+k%40);i++)a.push(Math.floor(Math.random()*((i%2?DH:DW)+1)));if(JSON.stringify(unpackPoints(packPoints(a)))!==JSON.stringify(a))bad++;}return bad;})()`), 0, "kodlama kayıpsız");
+}
+
+async function noteTasks() {
+  call("reset"); const p = app(["noteTasks"]);
+  p.act("newNote"); p.type("#nb", "Cuma raporu teslim et. Hava güzel. Her salı 19:00 spor"); await wait(1300); const text = p.sent.pop().slice(10); eq(text, p.q("#nb").value, "not modele sorulur");
+  const items = [{ title: "Raporu teslim et", day: "2027-01-01" }, { title: "Spor", day: "2027-01-05", time: "19:00", repeat: "weekly" }];
+  p.ev("noteTasks", { text: "eski metin", items }); ok(!p.q('[data-a="found"]'), "eski cevap yok sayılır"); p.ev("noteTasks", { text, items }); ok(p.q("#found").textContent.includes("2 görev bulundu"), "tek satır");
+  p.tap('[data-a="found"]'); ok(p.q("#overlay").textContent.includes("Her salı, 19:00"), "tarih anlaşılır"); p.tap('[data-a="foundPick"]', 0); ok(p.q('[data-a="foundSave"]').textContent.includes("1 görevi ekle"), "sayı değişir"); p.tap('[data-a="foundSave"]');
+  const s = p.state(); eq(s.tasks.map((t) => [t.title, t.day, t.repeat]), [["Spor", "2027-01-05", "weekly"]], "yalnız seçilen eklendi"); eq(p.q("#nb").value, text, "not değişmedi"); ok(p.q("#found").textContent.includes("1 görev bulundu"), "kalan durur");
+  p.act("saveNote"); p.act("editNote", p.state().notes[0].id); p.ev("noteTasks", { text, items }); ok(p.q("#found").textContent.includes("1 görev bulundu"), "eklenen yeniden önerilmez"); eq(p.errors, [], "hata yok");
+}
+(async () => { for (const t of [tasks, trash, media, noteTasks]) await t(); console.log("GEÇTİ: " + n + " arayüz denetimi (tekrar, çöp kutusu, yedek, ekler, çizim, nottan görev)"); process.exit(0); })().catch((e) => { console.error(e); process.exit(1); });
