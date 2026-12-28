@@ -181,7 +181,7 @@ final class DeskStore {
     synchronized void eraseLocal(String scope) throws Exception {
         if(!scope.equals(scope())) return;
         lock();
-        save(prefs.edit().remove("book."+scope).remove("vaultkey."+scope)
+        save(prefs.edit().remove("book."+scope).remove("vaultkey."+scope).remove("stash")
                 .putString("session","guest").putString("name","Misafir").putString("email","").putString("kind","guest"));
         media.dropVault(scope);sweep(0);
     }
@@ -240,7 +240,7 @@ final class DeskStore {
                 boolean before=item.optBoolean("done");
                 item.put("done",a.has("done")?a.getBoolean("done"):!before);
                 item.put("completedAt",item.getBoolean("done")?now:0);
-                if(item.getBoolean("done")!=before) advance(b,item,now); break;
+                if(item.getBoolean("done")!=before) advance(b,item,now,a.optString("occurrence")); break;
             case "deleteNote": case "deleteTask":
                 if(i==-1) throw new IllegalArgumentException("Kayıt bulunamadı.");
                 from.remove(i);
@@ -258,10 +258,10 @@ final class DeskStore {
 
     // ---- Tekrarlayan görev ----
     /** Tekrarlı görev tamamlanınca sıradakini ekler; tamamlama geri alınınca el değmemiş sıradakini kaldırır. */
-    private void advance(JSONObject b,JSONObject task,long now) throws Exception {
+    private void advance(JSONObject b,JSONObject task,long now,String occurrence) throws Exception {
         JSONArray tasks=b.getJSONArray("tasks");String id=Repeat.successorId(task.getString("id"));int at=find(tasks,id);
         if(task.getBoolean("done")&&at<0){
-            JSONObject next=Repeat.successor(task,java.time.LocalDateTime.now(),now);if(next==null)return;
+            JSONObject next=Repeat.successor(task,occurrence,java.time.LocalDateTime.now(),now);if(next==null)return;
             tasks.put(next);if(b.optBoolean("cloud"))enqueue(b,"tasks",next,false);
         }else if(!task.getBoolean("done")&&at>=0&&Repeat.untouched(tasks.getJSONObject(at))){
             JSONObject next=tasks.getJSONObject(at);tasks.remove(at);if(b.optBoolean("cloud"))enqueue(b,"tasks",next,true);
@@ -383,6 +383,17 @@ final class DeskStore {
         long limit=System.currentTimeMillis()-age;List<String> all=media.ids(null,limit);
         if(opened())for(String id:media.ids(scope(),limit))if(!all.contains(id))all.add(id);
         release(all);
+    }
+
+    // ---- Yarım kalan yazı ----
+    /** Kamera ya da resim seçici açıkken Android uygulamayı kapatabilir; açık olan not bu sırada burada bekler. Kasadaki not için kullanılmaz. */
+    synchronized void stash(String text) throws Exception {
+        if(text.isEmpty()){if(prefs.contains("stash"))save(prefs.edit().remove("stash"));return;}
+        save(prefs.edit().putString("stash",seal(systemKey("katman.book.v1",false),text.getBytes(StandardCharsets.UTF_8),"stash")));
+    }
+    synchronized String takeStash() throws Exception {
+        String s=prefs.getString("stash","");if(s.isEmpty())return "";
+        stash("");return new String(unseal(systemKey("katman.book.v1",false),s,"stash"),StandardCharsets.UTF_8);
     }
 
     // ---- Yedek ----

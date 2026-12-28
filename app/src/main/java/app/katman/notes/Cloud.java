@@ -29,6 +29,8 @@ public final class Cloud extends Application {
         DailyReminder.ensure(this);
         TaskReminder.refresh(this);
     }
+    /** Bildirimden yapılan değişiklik açık ekranda da görünsün. */
+    static void screenRefresh(){Cloud c=instance;if(c!=null)c.main.post(()->{if(c.screen!=null)c.screen.event("refresh","");});}
     static void changed(){Cloud c=instance;if(c!=null)c.main.post(c::drain);}
     void bind(){
         FirebaseUser user=FirebaseAuth.getInstance().getCurrentUser();String scope=db.scope(),uid=user==null?"":user.getUid();

@@ -74,10 +74,14 @@ final class Repeat {
         return UUID.nameUUIDFromBytes(("mrnot-repeat:"+id).getBytes(StandardCharsets.UTF_8)).toString();
     }
 
-    /** Tamamlanan tekrarlı görevden sıradakini üretir. Tekrar yoksa null döner. */
-    static JSONObject successor(JSONObject task,LocalDateTime now,long millis) throws Exception {
+    /**
+     * Tamamlanan tekrarlı görevden sıradakini üretir. Tekrar yoksa null döner.
+     * occurrence: görev daha sonraki bir günün bildiriminden tamamlandıysa o gün; o günün tekrarı yeniden üretilmez.
+     */
+    static JSONObject successor(JSONObject task,String occurrence,LocalDateTime now,long millis) throws Exception {
         String repeat=task.optString(FIELD,""),day=task.optString("day","");
         if(repeat.isEmpty()||!valid(repeat)||day.isEmpty())return null;
+        if(occurrence.compareTo(day)>0)day=occurrence;
         LocalDate next=next(repeat,LocalDate.parse(day),task.optString(TIME,""),now);
         if(next.getYear()>9999)return null;
         JSONObject fresh=new JSONObject(task.toString());

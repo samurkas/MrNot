@@ -11,7 +11,7 @@ const ok = (v, what) => { assert.ok(v, what); n++; }, eq = (a, b, what) => { ass
 function app(features = ["voice", "camera", "record"]) {
   const html = fs.readFileSync(A + "index.html", "utf8").replace(/<script.*<\/script>/, "");
   const dom = new JSDOM(html, { url: "https://katman.invalid/index.html", runScripts: "outside-only", pretendToBeVisual: true }), w = dom.window, sent = [], errors = [];
-  w.Katman = { state: () => call("state"), mutate: (op, a) => call(op, a), request: (a) => sent.push(a), reminder: () => "Her akşam 21:00", can: (x) => features.includes(x), noteTasks: (t) => sent.push("noteTasks:" + t), prepareSuggest: () => {}, suggest: (t, d, i) => sent.push("suggest:" + i + ":" + t) };
+  w.Katman = { state: () => call("state"), mutate: (op, a) => call(op, a), request: (a) => sent.push(a), reminder: () => "Her akşam 21:00", can: (x) => features.includes(x), stash: (t) => call("stash", t), takeStash: () => call("takeStash"), noteTasks: (t) => sent.push("noteTasks:" + t), prepareSuggest: () => {}, suggest: (t, d, i) => sent.push("suggest:" + i + ":" + t) };
   w.Element.prototype.scrollIntoView = () => {};
   const g = new Proxy({}, { get: (t, k) => t[k] || (() => {}), set: (t, k, v) => { t[k] = v; return true; } });
   w.HTMLCanvasElement.prototype.getContext = () => g;
@@ -109,6 +109,26 @@ async function media() {
   eq(p.js(`(()=>{let bad=0;for(let k=0;k<300;k++){const a=[];for(let i=0;i<2*(1+k%40);i++)a.push(Math.floor(Math.random()*((i%2?DH:DW)+1)));if(JSON.stringify(unpackPoints(packPoints(a)))!==JSON.stringify(a))bad++;}return bad;})()`), 0, "kodlama kayıpsız");
 }
 
+/* Puan penceresi yalnızca boş ekranda çıkabilir. */
+async function idle() {
+  call("reset"); const p = app([]);
+  ok(p.w.kIdle(), "boş ekran"); p.act("newTask"); ok(!p.w.kIdle(), "form açıkken çıkmaz"); p.type("#tt", "Çöp at"); p.act("saveTask");
+  p.q("#toast").classList.remove("toast-visible"); ok(p.w.kIdle(), "kaydedince boş"); p.act("toggle", p.state().tasks[0].id); ok(p.q("#toast").classList.contains("toast-visible") && !p.w.kIdle(), "ileti dururken çıkmaz");
+}
+
+/* Kamera açıkken Android uygulamayı kapatırsa yarım not geri gelir. */
+async function stash() {
+  call("reset"); let p = app(["camera", "voice", "record"]);
+  p.act("newNote"); p.type("#nt", "Gezi"); p.type("#nb", "Uzun yazı"); p.tap('[data-a="add"]'); p.tap('[data-a="camera"]'); eq(p.sent.pop(), "camera:0", "kamera istendi");
+  p = app(["camera", "voice", "record"]); eq([p.q("#nt").value, p.q("#nb").value], ["Gezi", "Uzun yazı"], "kapanınca yarım not geri gelir"); ok(p.js("dirty"), "çıkarken sorar");
+  p.ev("media", { files: [JSON.parse(call("image", "0"))], failed: 0 }); eq(p.all(".tile").length, 1, "fotoğraf geri gelen nota eklenir"); p.act("saveNote"); eq(p.state().notes.map((n) => [n.title, n.files.length]), [["Gezi", 1]], "kaydedildi");
+  p = app(["camera"]); ok(p.q("#overlay").hidden, "ikinci kez gelmez");
+  const id = p.state().notes[0].id; p.act("editNote", id); p.type("#nb", "Değişti"); p.act("add"); p.act("pick"); p.w.kEvent("refresh", ""); p = app([]); ok(p.q("#overlay").hidden, "normal dönüşte saklanan silinir");
+  p = app(["voice"]); p.act("editNote", id); p.type("#nb", "Değişti 2"); p.act("voice"); p = app(["voice"]); p.act("saveNote"); eq(p.state().notes.map((n) => n.body), ["Değişti 2"], "var olan not kopyalanmaz");
+  p.act("newTask"); p.type("#tt", "Fatura"); p.act("voice"); p = app(["voice"]); eq(p.q("#tt").value, "Fatura", "yarım görev de geri gelir"); p.act("voice"); call("google"); p = app(["voice"]); ok(p.q("#overlay").hidden, "başka defterde açılmaz");
+  call("reset"); call("unlock"); p = app(["camera"]); p.act("newHidden"); p.type("#nb", "gizli"); p.act("add"); p.act("camera"); eq(call("takeStash"), "", "kasadaki not saklanmaz"); eq(p.errors, [], "hata yok");
+}
+
 async function noteTasks() {
   call("reset"); const p = app(["noteTasks"]);
   p.act("newNote"); p.type("#nb", "Cuma raporu teslim et. Hava güzel. Her salı 19:00 spor"); await wait(1300); const text = p.sent.filter((x) => x.startsWith("noteTasks:")).pop().slice(10); eq(text, p.q("#nb").value, "not modele sorulur");
@@ -118,4 +138,4 @@ async function noteTasks() {
   const s = p.state(); eq(s.tasks.map((t) => [t.title, t.day, t.time, t.repeat]), [["Spor", "2027-01-05", "19:00", "weekly"]], "yalnız seçilen eklendi"); eq(p.q("#nb").value, text, "not değişmedi"); ok(p.q("#found").textContent.includes("1 görev bulundu"), "kalan durur");
   p.act("saveNote"); p.act("editNote", p.state().notes[0].id); p.ev("noteTasks", { text, items }); ok(p.q("#found").textContent.includes("1 görev bulundu"), "eklenen yeniden önerilmez"); eq(p.errors, [], "hata yok");
 }
-(async () => { for (const t of [tasks, trash, media, noteTasks]) await t(); console.log("GEÇTİ: " + n + " arayüz denetimi (tekrar, çöp kutusu, yedek, ekler, çizim, nottan görev)"); process.exit(0); })().catch((e) => { console.error(e); process.exit(1); });
+(async () => { for (const t of [tasks, trash, media, noteTasks, idle, stash]) await t(); console.log("GEÇTİ: " + n + " arayüz denetimi (tekrar, çöp kutusu, yedek, ekler, çizim, nottan görev)"); process.exit(0); })().catch((e) => { console.error(e); process.exit(1); });

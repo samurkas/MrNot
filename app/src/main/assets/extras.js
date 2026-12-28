@@ -157,6 +157,34 @@ function foundSheet() {
   sheet("found", "Nottaki görevler", found.map((f, i) => '<button class="setting pick-row" data-a="foundPick" data-id="' + i + '" aria-pressed="' + f.on + '"><span class="tick ' + (f.on ? "done" : "") + '"><span class="box">' + (f.on ? ico("check", 19) : "") + '</span></span><span class="txt"><strong>' + esc(f.title) + "</strong><small>" + esc(when(f) || "Tarih yok") + "</small></span></button>").join("") + '<p class="small-info">Notun değişmez, seçtiklerin görevlerine eklenir.</p><div class="stack-buttons"><button class="big-cta green" data-a="foundSave" ' + (n ? "" : "disabled") + ">" + ico("check", 20) + (n ? plural(n, "görevi ekle") : "Görev seç") + "</button></div>");
 }
 
+/** Puan penceresi yalnızca ekranda form, pencere ya da yarım yazı yokken gösterilir. */
+window.kIdle = () => !modal && !dirty && !$("#toast").classList.contains("toast-visible");
+
+/* ---- Yarım kalan yazı ---- */
+/** Telefonun başka bir ekranı açılmadan önce açık yazıyı saklar; Android o sırada uygulamayı kapatırsa geri gelir. */
+function keepDraft() {
+  readDraft();
+  if (!window.Katman.stash || !draft || draft.toVault || draft.fromVault) return;
+  window.Katman.stash(JSON.stringify({ scope: data.scope, task: modal === "editTask", at: Date.now(), draft }));
+}
+function dropKept() {
+  if (window.Katman.stash) window.Katman.stash("");
+}
+function restoreKept() {
+  let k = null;
+  try { k = JSON.parse((window.Katman.takeStash && window.Katman.takeStash()) || "null"); } catch (e) { return; }
+  if (!k || !k.draft || k.scope !== data.scope || Date.now() - k.at > 864e5) return;
+  const d = k.draft;
+  if (d.id && !(k.task ? data.tasks : data.notes).some((x) => x.id === d.id)) d.id = "";
+  go(k.task ? "tasks" : "notes");
+  if (k.task) editorTask(d.id);
+  else editorNote(d.id);
+  draft = d;
+  if (k.task) drawTask();
+  else drawNote();
+  dirty = true;
+}
+
 /* ---- Ortak bağlantılar ---- */
 function extraAct(a, id) {
   if (a.startsWith("pad")) { padAct(a, id); return; }
@@ -192,10 +220,10 @@ function extraAct(a, id) {
       addSheet();
       break;
     case "pick":
-      if (roomForFile()) command("pick" + secretFlag() + ":" + (MAX_FILES - draft.files.length));
+      if (roomForFile()) keepDraft(), command("pick" + secretFlag() + ":" + (MAX_FILES - draft.files.length));
       break;
     case "camera":
-      if (roomForFile()) command("camera" + secretFlag());
+      if (roomForFile()) keepDraft(), command("camera" + secretFlag());
       break;
     case "record":
       if (roomForFile()) {
@@ -209,7 +237,7 @@ function extraAct(a, id) {
       else openPad();
       break;
     case "voice":
-      readDraft();
+      keepDraft();
       command("voice");
       break;
     case "viewImage":

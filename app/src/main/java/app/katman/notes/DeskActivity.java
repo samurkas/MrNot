@@ -20,6 +20,7 @@ public final class DeskActivity extends Activity {
     private WebView web;
     private DeskStore store;
     private GoogleLogin google;
+    private DeskExtras extras;private boolean front;
     private boolean ready;
     private CompactDesk compact;
     private String pendingAuth="";
@@ -29,7 +30,7 @@ public final class DeskActivity extends Activity {
 
     @Override public void onCreate(Bundle saved) {
         super.onCreate(saved);Cloud.instance.screen=this;
-        store=DeskStore.get(this); store.lock(); google=new GoogleLogin(this);
+        store=DeskStore.get(this); store.lock(); google=new GoogleLogin(this);extras=new DeskExtras(this,saved);
         FrameLayout frame=new FrameLayout(this);
         frame.setBackgroundColor(Color.rgb(19,24,25));
         setContentView(frame);
@@ -60,6 +61,10 @@ public final class DeskActivity extends Activity {
             @Override public WebResourceResponse shouldInterceptRequest(WebView w,WebResourceRequest r) {
                 Uri uri=r.getUrl();String p=uri.getPath();
                 if(!"https".equals(uri.getScheme())||!"katman.invalid".equals(uri.getHost())||p==null||!p.matches("/[a-zA-Z0-9_./-]+")||p.contains("..")) return missing();
+                if(p.startsWith("/ek/")) {
+                    InputStream picture=extras.picture(p.substring(4));if(picture==null)return missing();
+                    return new WebResourceResponse("image/jpeg",null,200,"OK",Collections.singletonMap("Cache-Control","no-store"),picture);
+                }
                 try {
                     String type=p.endsWith(".html")?"text/html":p.endsWith(".css")?"text/css":p.endsWith(".js")?"application/javascript":p.endsWith(".woff2")?"font/woff2":p.endsWith(".webp")?"image/webp":p.endsWith(".png")?"image/png":"text/plain";
                     return new WebResourceResponse(type,type.startsWith("text/")||p.endsWith(".js")?"UTF-8":null,200,"OK",Collections.singletonMap("Cache-Control","no-store"),getAssets().open(p.substring(1)));
@@ -76,7 +81,7 @@ public final class DeskActivity extends Activity {
                 return true;
             }
             @Override public void onPageFinished(WebView w,String url) {
-                if((ORIGIN+"index.html").equals(url)){ready=true;routeIntent();}
+                if((ORIGIN+"index.html").equals(url)){ready=true;for(String[] e:late)event(e[0],e[1]);late.clear();routeIntent();}
             }
         });
         web.addJavascriptInterface(new Bridge(),"Katman"); web.loadUrl(ORIGIN+"index.html");
@@ -110,7 +115,9 @@ public final class DeskActivity extends Activity {
     private String reminderInfo="";
     private static final String NOTIFY_OFF="Görev kaydedildi ama bildirimler kapalı. Hatırlatma için telefonun ayarlarından MrNot bildirimlerini aç.";
     @Override public void onRequestPermissionsResult(int code,String[] names,int[] results){
-        super.onRequestPermissionsResult(code,names,results);TaskReminder.refresh(this);if(code!=43)return;
+        super.onRequestPermissionsResult(code,names,results);
+        if(code==DeskExtras.MIC){extras.micAnswer(results.length>0&&results[0]==android.content.pm.PackageManager.PERMISSION_GRANTED);return;}
+        TaskReminder.refresh(this);if(code!=43)return;
         if(TaskReminder.canNotify(this)){event("message",reminderInfo);askExactOnce();}else event("message",NOTIFY_OFF);
     }
     private void askExactOnce(){
@@ -150,9 +157,12 @@ public final class DeskActivity extends Activity {
     private void scheduleLock(){handler.removeCallbacks(idleLock);handler.postDelayed(idleLock,5*60*1000L);}
     private void secure(boolean yes){ if(yes)getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_SECURE); }
     private void lockNow(){store.lock();handler.removeCallbacks(idleLock);event("locked","");}
-    @Override protected void onStop(){ if(store.opened())lockNow();super.onStop();}
-    @Override protected void onDestroy(){if(Cloud.instance.screen==this)Cloud.instance.screen=null;handler.removeCallbacks(idleLock);if(prompt!=null)prompt.cancel();google.close();store.lock();Smart.release();if(web!=null){web.removeJavascriptInterface("Katman");web.destroy();}super.onDestroy();}
-    @Override protected void onResume(){super.onResume();Cloud.instance.bind();if(ready)event("refresh","");}
+    // Kasadaki nota resim seçilirken açılan ekranda kasa iki dakika açık kalır, yoksa yazılan not kaybolurdu.
+    @Override protected void onStop(){ extras.leave();if(store.opened()){if(extras.away()){handler.removeCallbacks(idleLock);handler.postDelayed(idleLock,2*60*1000L);}else lockNow();}super.onStop();}
+    @Override protected void onSaveInstanceState(Bundle out){super.onSaveInstanceState(out);extras.save(out);}
+    @Override protected void onPause(){front=false;super.onPause();}
+    @Override protected void onDestroy(){if(Cloud.instance.screen==this)Cloud.instance.screen=null;handler.removeCallbacks(idleLock);if(prompt!=null)prompt.cancel();google.close();extras.close();store.lock();Smart.release();if(web!=null){web.removeJavascriptInterface("Katman");web.destroy();}super.onDestroy();}
+    @Override protected void onResume(){super.onResume();front=true;Rating.visit(this);Cloud.instance.bind();if(ready)event("refresh","");}
     @Override protected void onNewIntent(Intent i){super.onNewIntent(i);setIntent(i);if(ready)routeIntent();}
     private void routeIntent(){
         Uri u=getIntent().getData();if(u==null)return;
@@ -163,7 +173,16 @@ public final class DeskActivity extends Activity {
         if(!store.scope().equals(u.getQueryParameter("s"))) { event("error","Bu widget başka bir oturuma ait.");Widgets.refresh(this);return; }
         try {event("route",new JSONObject().put("action",action).put("id",u.getPathSegments().size()>1?u.getPathSegments().get(1):"").toString());}catch(Exception ignored){}
     }
+    boolean canVoice(){return extras.can("voice");}
+    /** Ekranda açık bir pencere ya da form yoksa çalıştırır. */
+    void whenIdle(Runnable then){
+        if(web==null||!ready||!front||isFinishing())return;
+        web.evaluateJavascript("!window.kIdle||window.kIdle()",r->{if("true".equals(r)&&front&&!isFinishing())then.run();});
+    }
+    /** Kamera ya da seçici açıkken uygulama kapandıysa sonuç, ekran hazır olmadan gelir. */
+    private final List<String[]> late=new ArrayList<>();
     void event(String name,String message) {
+        if(!ready&&(name.equals("media")||name.equals("voice"))){late.add(new String[]{name,message});return;}
         if(compact!=null&&!isDestroyed()){compact.event(name,message);return;}
         if(ready&&web!=null&&!isDestroyed()) web.evaluateJavascript("window.kEvent && window.kEvent("+JSONObject.quote(name)+","+JSONObject.quote(message)+")",null);
     }
@@ -174,9 +193,18 @@ public final class DeskActivity extends Activity {
         }
         @JavascriptInterface public String state() {try{return store.view().toString();}catch(Exception e){return "{\"error\":\"Defter okunamadı. Depolamayı ve cihaz kilidini kontrol et.\"}";}}
         @JavascriptInterface public String mutate(String op,String args) {
-            try {JSONObject a=new JSONObject(args);store.change(op,a);Widgets.refresh(DeskActivity.this);if(op.equals("task"))runOnUiThread(()->taskSaved(a));return "{\"ok\":true}";}
+            try {JSONObject a=new JSONObject(args);store.change(op,a);Widgets.refresh(DeskActivity.this);if(op.equals("task"))runOnUiThread(()->taskSaved(a));if(op.equals("toggle"))finished(a);return "{\"ok\":true}";}
             catch(Exception e) {String msg=e instanceof IllegalArgumentException||e instanceof IllegalStateException?e.getMessage():"Değişiklik kaydedilemedi. Defterini yeniden açıp dene.";return "{\"error\":"+JSONObject.quote(msg)+"}";}
         }
+        /** Görev tamamlandıysa puan penceresi için uygun an olabilir. */
+        private void finished(JSONObject a) throws Exception {
+            JSONObject b=store.publicView();org.json.JSONArray tasks=b.getJSONArray("tasks");int i=DeskStore.find(tasks,a.optString("id"));
+            if(i>=0&&tasks.getJSONObject(i).optBoolean("done")){int n=tasks.length()+b.getJSONArray("notes").length();runOnUiThread(()->Rating.consider(DeskActivity.this,n));}
+        }
+        @JavascriptInterface public void stash(String text){try{store.stash(text);}catch(Exception e){android.util.Log.w("MrNot","taslak",e);}}
+        @JavascriptInterface public String takeStash(){try{return store.takeStash();}catch(Exception e){return "";}}
+        @JavascriptInterface public boolean can(String what){return extras.can(what);}
+        @JavascriptInterface public void noteTasks(String text){Smart.noteTasks(DeskActivity.this,text,json->runOnUiThread(()->event("noteTasks",json)));}
         @JavascriptInterface public void request(String action){runOnUiThread(()->command(action));}
         @JavascriptInterface public void suggest(String text,String day,int id){Smart.suggest(DeskActivity.this,text,day,id,json->runOnUiThread(()->event("suggest",json)));}
         @JavascriptInterface public void prepareSuggest(){Smart.prepare(DeskActivity.this);}
@@ -201,7 +229,7 @@ public final class DeskActivity extends Activity {
                 case "eraseLocal":
                     String scope=store.scope();
                     new AlertDialog.Builder(this).setTitle("Bu defteri telefondan sil?")
-                        .setMessage("Bu profildeki yerel notlar, görevler, bekleyen değişiklikler ve gizli kasa kalıcı olarak silinir. Bulut hesabını silmek için Hesap silme seçeneğini kullan.")
+                        .setMessage("Bu profildeki yerel notlar, görevler, bekleyen değişiklikler, resimler, ses kayıtları, çöp kutusu ve gizli kasa kalıcı olarak silinir. Resimlerin ve ses kayıtlarının bulutta kopyası yoktur. Bulut hesabını silmek için Hesap silme seçeneğini kullan.")
                         .setNegativeButton("Vazgeç",null).setPositiveButton("Telefondan sil",(dialog,which)->{
                             if(!scope.equals(store.scope()))return;
                             try{Cloud.instance.detach();com.google.firebase.auth.FirebaseAuth.getInstance().signOut();store.eraseLocal(scope);google.clear();Widgets.refresh(this);secure(false);event("session","Yerel defter silindi.");}
@@ -212,6 +240,7 @@ public final class DeskActivity extends Activity {
                     AppWidgetManager m=AppWidgetManager.getInstance(this);
                     boolean sent=m.isRequestPinAppWidgetSupported()&&m.requestPinAppWidget(new ComponentName(this,action.equals("widgetTasks")?TaskWidget.class:NoteWidget.class),null,null);
                     if(!sent)event("message","Ana ekranda boş bir alana basılı tut. Widget’lar menüsünden MrNot’u seç."); break;
+                default: extras.command(action);
             }
         }catch(Exception e){event("error","İşlem tamamlanamadı. Cihaz ayarlarını kontrol edip yeniden dene.");}
     }
@@ -235,7 +264,7 @@ public final class DeskActivity extends Activity {
             if(i!=null)startActivityForResult(i,71);else authDone(false);
         }
     }
-    @Override protected void onActivityResult(int req,int result,Intent data){super.onActivityResult(req,result,data);if(req==71)authDone(result==RESULT_OK);}
+    @Override protected void onActivityResult(int req,int result,Intent data){super.onActivityResult(req,result,data);if(store.opened())scheduleLock();if(extras.result(req,result,data))return;if(req==71)authDone(result==RESULT_OK);}
     private void authDone(boolean success) {
         String which=pendingAuth;pendingAuth="";prompt=null;
         if(!success){if(!store.opened())secure(false);event("error","Doğrulama iptal edildi.");return;}

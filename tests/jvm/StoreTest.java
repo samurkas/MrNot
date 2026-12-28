@@ -39,7 +39,7 @@ public final class StoreTest {
         eq(Repeat.choose("monthly",d("2027-02-20"),"monthly-31","2027-02-28"),"monthly-20","gün değişince yenilenir");
         eq(Repeat.choose("daily",null,"daily","2027-01-01"),"","tarihsiz görev tekrarlanmaz");
         for(String bad:new String[]{"monthly","monthly-0","monthly-32","monthly-00","yearly","DAILY"})ok(!Repeat.valid(bad),"geçersiz "+bad);
-        ok(Repeat.successor(new JSONObject().put("id","x").put("day","9999-12-31").put("repeat","daily"),LocalDateTime.now(),1)==null,"takvim sonu");
+        ok(Repeat.successor(new JSONObject().put("id","x").put("day","9999-12-31").put("repeat","daily"),"",LocalDateTime.now(),1)==null,"takvim sonu");
         long t=System.nanoTime();Repeat.next("daily",d("1990-01-01"),"",at("2026-12-28T10:00"));ok(System.nanoTime()-t<200_000_000L,"çok eski görev hızlı");
     }
 
@@ -106,6 +106,11 @@ public final class StoreTest {
         db.change("toggle",arg("id",task.getString("id")));push();pull();eq(cloud.size(),3,"sıradaki bulutta");eq(list("tasks").length(),2,"sıradaki defterde");
         eq(cloud.get(Repeat.successorId(task.getString("id"))).get("day"),LocalDate.now().plusWeeks(1),"gelecek hafta");
         db.change("toggle",arg("id",task.getString("id")));push();pull();eq(cloud.size(),2,"geri alınca kalkar");
+        // bildirimden tamamlama: işaretlenmemiş eski görevin bugünkü bildirimi, bugünü yeniden üretmez
+        db.change("task",arg("title","İlaç","day",LocalDate.now().minusDays(3).toString(),"time","23:59","repeat","daily"));JSONObject pill=byTitle("tasks","İlaç");
+        db.change("toggle",arg("id",pill.getString("id"),"done",true,"occurrence",LocalDate.now().toString()));db.change("toggle",arg("id",pill.getString("id"),"done",true));push();pull();
+        eq(cloud.get(Repeat.successorId(pill.getString("id"))).get("day"),LocalDate.now().plusDays(1),"bildirimden tamamlama yarını kurar");
+        for(int i=0;i<2;i++)db.change("deleteTask",arg("id",byTitle("tasks","İlaç").getString("id")));push();pull();for(int i=list("trash").length();i>0;i--)db.change("purge",arg("id",list("trash").getJSONObject(0).getString("id")));eq(cloud.size(),2,"temizlendi");
         // silme buluta gider, geri alma yeniden yazar
         db.change("deleteNote",arg("id",n.getString("id")));push();pull();eq(cloud.size(),1,"silme eşitlendi");eq(list("trash").length(),1,"çöp yerelde kaldı");
         db.change("restore",arg("id",n.getString("id")));push();pull();eq(cloud.size(),2,"geri alma eşitlendi");eq(DeskStore.filesOf(byTitle("notes","Bulut")).length(),1,"resmiyle döner");

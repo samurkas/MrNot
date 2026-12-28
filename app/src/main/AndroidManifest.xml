@@ -5,6 +5,14 @@
 <!-- Saatli görevlerin bildirimi. Kullanıcı açar; kısıtlı USE_EXACT_ALARM bilerek kullanılmıyor. -->
 <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
 <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+<!-- Yalnızca nota ses kaydı eklerken, kullanıcı düğmeye basınca istenir. -->
+<uses-permission android:name="android.permission.RECORD_AUDIO"/>
+<uses-feature android:name="android.hardware.microphone" android:required="false"/>
+<uses-feature android:name="android.hardware.camera" android:required="false"/>
+<queries>
+ <intent><action android:name="android.speech.action.RECOGNIZE_SPEECH"/></intent>
+ <intent><action android:name="android.media.action.IMAGE_CAPTURE"/></intent>
+</queries>
 <!-- WorkManager ön plan hizmeti kullanılmıyor; gereksiz izin ve hizmet kaldırıldı. -->
 <uses-permission android:name="android.permission.FOREGROUND_SERVICE" tools:node="remove"/>
 <application android:enableOnBackInvokedCallback="true" android:name=".Cloud" android:theme="@style/AppTheme" android:allowBackup="false" android:usesCleartextTraffic="false" android:icon="@mipmap/katman" android:label="MrNot" android:supportsRtl="true" android:hardwareAccelerated="true">
@@ -18,5 +26,6 @@
   <action android:name="android.intent.action.BOOT_COMPLETED"/><action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
   <action android:name="android.intent.action.TIME_SET"/><action android:name="android.intent.action.TIMEZONE_CHANGED"/>
   <action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED"/></intent-filter></receiver>
+<provider android:name="androidx.core.content.FileProvider" android:authorities="${applicationId}.foto" android:exported="false" android:grantUriPermissions="true"><meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/foto"/></provider>
 <service android:name="androidx.work.impl.foreground.SystemForegroundService" tools:node="remove"/>
 </application></manifest>

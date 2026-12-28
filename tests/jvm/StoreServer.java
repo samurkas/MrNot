@@ -17,6 +17,8 @@ public final class StoreServer {
             try{
                 switch(p){
                     case "state":out=db.view().toString();break;
+                    case "stash":db.stash(in.trim());out="{}";break;
+                    case "takeStash":out=db.takeStash();break;
                     case "reset":reset();out="{}";break;
                     case "unlock":db.unlock();out="{}";break;
                     case "lock":db.lock();out="{}";break;

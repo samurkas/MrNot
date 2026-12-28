@@ -570,6 +570,7 @@ window.kEvent = (e, msg) => {
     return;
   }
   if (e === "refresh") {
+    dropKept();
     read();
     if (!modal) render();
     return;
@@ -638,3 +639,4 @@ window.kEvent = (e, msg) => {
 };
 read();
 render();
+restoreKept();
