@@ -17,3 +17,4 @@ admin/node_modules/
 # Hosting çıktısı (configure-hosting.cjs üretir)
 public/
 .firebase/
+__pycache__/
