@@ -14,7 +14,11 @@ android {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
     }
-    buildTypes { release { minifyEnabled true; shrinkResources true; proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro' } }
+    buildTypes {
+        release { minifyEnabled true; shrinkResources true; proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro' }
+        // Play'deki uygulamanın yanına kurulan deneme sürümü: ayrı paket, ayrı veri. Google ile giriş çalışmaz.
+        deneme { initWith release; applicationIdSuffix '.deneme'; signingConfig signingConfigs.debug; matchingFallbacks = ['release'] }
+    }
 }
 dependencies {
     implementation 'androidx.activity:activity:1.9.1'
