@@ -8,6 +8,8 @@ permissions:
 concurrency:
   group: derle-${{ github.ref }}
   cancel-in-progress: true
+defaults:
+  run: { shell: bash }
 jobs:
   derle:
     runs-on: ubuntu-latest
@@ -23,7 +25,7 @@ jobs:
       - name: SDK 36
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0" > /dev/null
       - name: Derle
-        run: sh ./gradlew --no-daemon --console=plain lintRelease bundleRelease assembleDeneme
+        run: sh ./gradlew --no-daemon --console=plain lintRelease bundleRelease assembleDeneme 2>&1 | tee derle.log
       # Güncelleme denemesi için yayındaki 1.8.0, aynı deneme paketi ve aynı anahtarla.
       - name: 1.8.0 deneme
         run: |
@@ -46,6 +48,7 @@ jobs:
           cp app/build/outputs/bundle/release/*.aab app/build/outputs/apk/deneme/*.apk cikti/ || true
           cp app/build/reports/lint-results-release.* cikti/ || true
           cp app/build/outputs/mapping/release/mapping.txt cikti/ || true
+          cp derle.log cikti/ || true
           ls -l cikti
       - uses: actions/upload-artifact@v4
         if: always()
@@ -73,7 +76,24 @@ jobs:
           A="$ANDROID_HOME/platform-tools/adb"; $A push store/tanitim-1024x500.png /sdcard/Pictures/ornek.png
           $A shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Pictures/ornek.png
       - name: Dolaş
-        run: PATH="$ANDROID_HOME/platform-tools:$PATH" python3 tests/telefon/dene.py eski/1.8.0.apk "$(ls yeni/*.apk)" ekranlar
+        run: PATH="$ANDROID_HOME/platform-tools:$PATH" python3 tests/telefon/dene.py eski/1.8.0.apk "$(ls yeni/*.apk)" ekranlar 2>&1 | tee sonuc.txt
+      - run: mkdir -p ekranlar && cp sonuc.txt emulator.log ekranlar/ || true
+        if: always()
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: ekranlar, path: ekranlar, retention-days: 7 }
+  # Son derlemenin dosyaları tek kayıtlık ayrı bir dalda durur; kod dallarına karışmaz.
+  sakla:
+    needs: [derle, telefon]
+    if: always() && !cancelled()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: d }
+      - run: |
+          cd d && rm -rf eski && echo "${{ github.sha }}" > KAYNAK.txt
+          git init -q -b derleme-ciktisi && git add -A
+          git -c user.name="github-actions" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "1.9 deneme derlemesi (${{ github.sha }})"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" derleme-ciktisi
