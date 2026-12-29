@@ -91,7 +91,7 @@ def draw():
     snap("cizim"); tap("^Ekle$"); see("Çizimi aç")
 def save_note(): tap("^Kaydet"); see("Resimli not"); home(); see("Resimli not"); tap("Resimli not"); see("Resmi aç"); see("Çizimi aç"); see("Ses kaydını çal"); back()
 def find_tasks():
-    home(); tap("^Not yaz"); write("Not metni", "Cuma raporu teslim et. Hava guzel. Yarin saat 15 dis hekimi"); hide(); see("görev bulundu", 30); tap("görev bulundu"); time.sleep(1); snap("bulunan"); tap("görevi? ekle|görev ekle"); tap("^Kaydet"); tap("^Görevler"); time.sleep(1)
+    home(); tap("^Not yaz"); write("Not metni", "Cuma raporu teslim et. Hava guzel. Yarin saat 15 dis hekimi"); hide(); see("görev bulundu", 30); tap("görev bulundu"); time.sleep(1); snap("bulunan"); tap("görevi? ekle|görev ekle"); later(); tap("^Kaydet"); tap("^Görevler"); time.sleep(1)
 def suggest_repeat():
     home(); tap("^Görev ekle"); write("Ne yapmak|^Görev$", "her sali 19:00 spor"); hide(); time.sleep(4); snap("oneri"); n = find("Her salı|salı", 10); assert n, "tekrar önerisi yok"; touch(n); time.sleep(1); see("Her salı"); tap("^Kaydet"); later(); tap("^Görevler"); see("Her salı")
 def toggle_repeat(): tap("görevini tamamla", 10); time.sleep(1.5); snap("tamamlandi")
