@@ -1,0 +1,290 @@
+/home/runner/work/MrNot/MrNot/app/src/main/java/app/katman/notes/Pictures.java:42: Warning: Avoid using android.media.ExifInterface; use androidx.exifinterface.media.ExifInterface instead [ExifInterface]
+            int e=new android.media.ExifInterface(in).getAttributeInt(android.media.ExifInterface.TAG_ORIENTATION,1);turn=e==3?180:e==6?90:e==8?270:0;
+                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/MrNot/MrNot/app/src/main/java/app/katman/notes/Pictures.java:42: Warning: Avoid using android.media.ExifInterface; use androidx.exifinterface.media.ExifInterface instead [ExifInterface]
+            int e=new android.media.ExifInterface(in).getAttributeInt(android.media.ExifInterface.TAG_ORIENTATION,1);turn=e==3?180:e==6?90:e==8?270:0;
+                                                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "ExifInterface":
+   The android.media.ExifInterface implementation has some known security bugs
+   in older versions of Android. There is a new implementation available of
+   this library in the support library, which is preferable.
+
+/home/runner/work/MrNot/MrNot/app/build.gradle:9: Warning: Not targeting the latest versions of Android; compatibility modes apply. Consider testing and updating this version. Consult the android.os.Build.VERSION_CODES javadoc for details. [OldTargetApi]
+        targetSdk 36
+        ~~~~~~~~~~~~
+
+   Explanation for issues of type "OldTargetApi":
+   When your application or sdk runs on a version of Android that is more
+   recent than your targetSdk specifies that it has been tested with, various
+   compatibility modes kick in. This ensures that your application continues
+   to work, but it may look out of place. For example, if the targetSdk is
+   less than 14, your app may get an option button in the UI.
+
+   To fix this issue, set the targetSdk to the highest available value. Then
+   test your app to make sure everything works correctly. You may want to
+   consult the compatibility notes to see what changes apply to each version
+   you are adding support for:
+   https://developer.android.com/reference/android/os/Build.VERSION_CODES.html
+   as well as follow this guide:
+   https://developer.android.com/distribute/best-practices/develop/target-sdk.
+   html
+
+   https://developer.android.com/distribute/best-practices/develop/target-sdk.html
+
+/home/runner/work/MrNot/MrNot/app/src/main/AndroidManifest.xml:18: Warning: Attribute enableOnBackInvokedCallback is only used in API level 33 and higher (current min is 26) [UnusedAttribute]
+<application android:enableOnBackInvokedCallback="true" android:name=".Cloud" android:theme="@style/AppTheme" android:allowBackup="false" android:usesCleartextTraffic="false" android:icon="@mipmap/katman" android:label="MrNot" android:supportsRtl="true" android:hardwareAccelerated="true">
+             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/MrNot/MrNot/app/src/main/res/xml/note_widget.xml:1: Warning: Attribute previewLayout is only used in API level 31 and higher (current min is 26) [UnusedAttribute]
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android" android:initialLayout="@layout/note_widget" android:previewLayout="@layout/note_widget" android:minWidth="180dp" android:minHeight="94dp" android:minResizeWidth="150dp" android:minResizeHeight="84dp" android:targetCellWidth="3" android:targetCellHeight="2" android:updatePeriodMillis="0" android:widgetCategory="home_screen" android:resizeMode="horizontal|vertical" android:description="@string/note_desc"/>
+                                                                                                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/MrNot/MrNot/app/src/main/res/xml/note_widget.xml:1: Warning: Attribute targetCellHeight is only used in API level 31 and higher (current min is 26) [UnusedAttribute]
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android" android:initialLayout="@layout/note_widget" android:previewLayout="@layout/note_widget" android:minWidth="180dp" android:minHeight="94dp" android:minResizeWidth="150dp" android:minResizeHeight="84dp" android:targetCellWidth="3" android:targetCellHeight="2" android:updatePeriodMillis="0" android:widgetCategory="home_screen" android:resizeMode="horizontal|vertical" android:description="@string/note_desc"/>
+                                                                                                                                                                                                                                                                                                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/MrNot/MrNot/app/src/main/res/xml/note_widget.xml:1: Warning: Attribute targetCellWidth is only used in API level 31 and higher (current min is 26) [UnusedAttribute]
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android" android:initialLayout="@layout/note_widget" android:previewLayout="@layout/note_widget" android:minWidth="180dp" android:minHeight="94dp" android:minResizeWidth="150dp" android:minResizeHeight="84dp" android:targetCellWidth="3" android:targetCellHeight="2" android:updatePeriodMillis="0" android:widgetCategory="home_screen" android:resizeMode="horizontal|vertical" android:description="@string/note_desc"/>
+                                                                                                                                                                                                                                                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/MrNot/MrNot/app/src/main/res/xml/task_widget.xml:1: Warning: Attribute previewLayout is only used in API level 31 and higher (current min is 26) [UnusedAttribute]
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android" android:initialLayout="@layout/task_widget" android:previewLayout="@layout/task_widget" android:minWidth="180dp" android:minHeight="115dp" android:minResizeWidth="150dp" android:minResizeHeight="105dp" android:targetCellWidth="3" android:targetCellHeight="2" android:updatePeriodMillis="0" android:widgetCategory="home_screen" android:resizeMode="horizontal|vertical" android:description="@string/task_desc"/>
+                                                                                                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/MrNot/MrNot/app/src/main/res/xml/task_widget.xml:1: Warning: Attribute targetCellHeight is only used in API level 31 and higher (current min is 26) [UnusedAttribute]
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android" android:initialLayout="@layout/task_widget" android:previewLayout="@layout/task_widget" android:minWidth="180dp" android:minHeight="115dp" android:minResizeWidth="150dp" android:minResizeHeight="105dp" android:targetCellWidth="3" android:targetCellHeight="2" android:updatePeriodMillis="0" android:widgetCategory="home_screen" android:resizeMode="horizontal|vertical" android:description="@string/task_desc"/>
+                                                                                                                                                                                                                                                                                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/MrNot/MrNot/app/src/main/res/xml/task_widget.xml:1: Warning: Attribute targetCellWidth is only used in API level 31 and higher (current min is 26) [UnusedAttribute]
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android" android:initialLayout="@layout/task_widget" android:previewLayout="@layout/task_widget" android:minWidth="180dp" android:minHeight="115dp" android:minResizeWidth="150dp" android:minResizeHeight="105dp" android:targetCellWidth="3" android:targetCellHeight="2" android:updatePeriodMillis="0" android:widgetCategory="home_screen" android:resizeMode="horizontal|vertical" android:description="@string/task_desc"/>
+                                                                                                                                                                                                                                                                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "UnusedAttribute":
+   This check finds attributes set in XML files that were introduced in a
+   version newer than the oldest version targeted by your application (with
+   the minSdkVersion attribute).
+
+   This is not an error; the application will simply ignore the attribute.
+   However, if the attribute is important to the appearance or functionality
+   of your application, you should consider finding an alternative way to
+   achieve the same result with only available attributes, and then you can
+   optionally create a copy of the layout in a layout-vNN folder which will be
+   used on API NN or higher where you can take advantage of the newer
+   attribute.
+
+   Note: This check does not only apply to attributes. For example, some tags
+   can be unused too, such as the new <tag> element in layouts introduced in
+   API 21.
+
+/home/runner/work/MrNot/MrNot/app/src/main/AndroidManifest.xml:19: Warning: Redundant label can be removed [RedundantLabel]
+ <activity android:name=".DeskActivity" android:label="MrNot" android:exported="true" android:launchMode="singleTop" android:windowSoftInputMode="adjustResize" android:configChanges="keyboard|keyboardHidden|navigation|uiMode|density|orientation|screenSize|smallestScreenSize|screenLayout">
+                                        ~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "RedundantLabel":
+   When an activity does not have a label attribute, it will use the one from
+   the application tag. Since the application has already specified the same
+   label, the label on this activity can be omitted.
+
+/home/runner/work/MrNot/MrNot/app/build.gradle:4: Warning: A newer version of compileSdk than 36 is available: 37 [GradleDependency]
+    compileSdk 36
+    ~~~~~~~~~~~~~
+/home/runner/work/MrNot/MrNot/app/build.gradle:24: Warning: A newer version of androidx.activity:activity than 1.9.1 is available: 1.13.1 [GradleDependency]
+    implementation 'androidx.activity:activity:1.9.1'
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/MrNot/MrNot/app/build.gradle:25: Warning: A newer version of androidx.core:core than 1.13.1 is available: 1.20.0 [GradleDependency]
+    implementation 'androidx.core:core:1.13.1'
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/MrNot/MrNot/app/build.gradle:27: Warning: A newer version of androidx.work:work-runtime than 2.10.1 is available: 2.12.0 [GradleDependency]
+    implementation 'androidx.work:work-runtime:2.10.1'
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/MrNot/MrNot/app/build.gradle:29: Warning: A newer version of com.google.firebase:firebase-bom than 33.16.0 is available: 35.3.0 [GradleDependency]
+    implementation platform('com.google.firebase:firebase-bom:33.16.0')
+                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/MrNot/MrNot/app/build.gradle:32: Warning: A newer version of androidx.credentials:credentials than 1.5.0 is available: 1.6.0 [GradleDependency]
+    implementation 'androidx.credentials:credentials:1.5.0'
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/MrNot/MrNot/app/build.gradle:33: Warning: A newer version of androidx.credentials:credentials-play-services-auth than 1.5.0 is available: 1.6.0 [GradleDependency]
+    implementation 'androidx.credentials:credentials-play-services-auth:1.5.0'
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/MrNot/MrNot/app/build.gradle:34: Warning: A newer version of com.google.android.libraries.identity.googleid:googleid than 1.1.1 is available: 1.2.1 [GradleDependency]
+    implementation 'com.google.android.libraries.identity.googleid:googleid:1.1.1'
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "GradleDependency":
+   This detector looks for usages of libraries where the version you are using
+   is not the current stable release. Using older versions is fine, and there
+   are cases where you deliberately want to stick with an older version.
+   However, you may simply not be aware that a more recent version is
+   available, and that is what this lint check helps find.
+
+/home/runner/work/MrNot/MrNot/app/build.gradle:28: Warning: A newer version of com.google.guava:guava than 32.1.3-android is available: 33.8.0-android [NewerVersionAvailable]
+    compileOnly 'com.google.guava:guava:32.1.3-android'
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "NewerVersionAvailable":
+   This detector checks with a central repository to see if there are newer
+   versions available for the dependencies used by this project. This is
+   similar to the GradleDependency check, which checks for newer versions
+   available in the Android SDK tools and libraries, but this works with any
+   MavenCentral dependency, and connects to the library every time, which
+   makes it more flexible but also much slower.
+
+/home/runner/work/MrNot/MrNot/app/src/main/java/app/katman/notes/Pictures.java:26: Warning: Use @RequiresApi(28) instead of @TargetApi to propagate the requirement to callers of modern [UseRequiresApi]
+    @android.annotation.TargetApi(28)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "UseRequiresApi":
+   The @TargetApi annotation only suppresses API warnings locally.
+   @RequiresApi on the other hand will propagate the requirement out to any
+   callers of this API, making sure that they either perform API level checks
+   (using for example SDK_INT), or defining @RequiresApi annotations
+   themselves.
+
+   (The @TargetApi annotation predates @RequiresApi, and was introduced as an
+   early way to suppress lint API warnings for a particular API level.
+   Accidentally using @TargetApi can lead to crashes since there is no check
+   that other calls to this method actually check that the call is safe.)
+
+/home/runner/work/MrNot/MrNot/app/src/main/java/app/katman/notes/DeskActivity.java:55: Warning: Using setJavaScriptEnabled can introduce XSS vulnerabilities into your application, review carefully [SetJavaScriptEnabled]
+        WebSettings s=web.getSettings(); s.setJavaScriptEnabled(true); s.setAllowFileAccess(false); s.setAllowContentAccess(false);
+                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "SetJavaScriptEnabled":
+   Your code should not invoke setJavaScriptEnabled if you are not sure that
+   your app really requires JavaScript support.
+
+   https://goo.gle/SetJavaScriptEnabled
+   https://developer.android.com/training/articles/security-tips
+
+/home/runner/work/MrNot/MrNot/app/src/main/AndroidManifest.xml:18: Warning: The attribute android:allowBackup is deprecated from Android 12 and higher and may be removed in future versions. Consider adding the attribute android:dataExtractionRules specifying an @xml resource which configures cloud backups and device transfers on Android 12 and higher. [DataExtractionRules]
+<application android:enableOnBackInvokedCallback="true" android:name=".Cloud" android:theme="@style/AppTheme" android:allowBackup="false" android:usesCleartextTraffic="false" android:icon="@mipmap/katman" android:label="MrNot" android:supportsRtl="true" android:hardwareAccelerated="true">
+                                                                                                                                   ~~~~~
+
+   Explanation for issues of type "DataExtractionRules":
+   Before Android 12, the attributes android:allowBackup and
+   android:fullBackupContent were used to configure all forms of backup,
+   including cloud backups, device-to-device transfers and adb backup.
+
+   In Android 12 and higher, these attributes have been deprecated and will
+   only apply to cloud backups. You should instead use the attribute
+   android:dataExtractionRules, specifying an @xml resource that configures
+   which files to back up, for cloud backups and for device-to-device
+   transfers, separately. If your minSdkVersion supports older versions,
+   you'll still want to specify an android:fullBackupContent resource if the
+   default behavior is not right for your app.
+
+   https://developer.android.com/about/versions/12/backup-restore#xml-changes
+   https://goo.gle/DataExtractionRules
+
+/home/runner/work/MrNot/MrNot/app/src/main/res/mipmap-anydpi-v26: Warning: This folder configuration (v26) is unnecessary; minSdkVersion is 26. Merge all the resources in this folder into mipmap-anydpi. [ObsoleteSdkInt]
+
+   Explanation for issues of type "ObsoleteSdkInt":
+   This check flags version checks that are not necessary, because the
+   minSdkVersion (or surrounding known API level) is already at least as high
+   as the version checked for.
+
+   Similarly, it also looks for resources in -vNN folders, such as values-v14
+   where the version qualifier is less than or equal to the minSdkVersion,
+   where the contents should be merged into the best folder.
+
+/home/runner/work/MrNot/MrNot/app/src/main/res/mipmap-anydpi-v26/katman.xml:1: Warning: The application adaptive icon is missing a monochrome tag [MonochromeLauncherIcon]
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android"><background android:drawable="@color/ink"/><foreground android:drawable="@drawable/mark"/></adaptive-icon>
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "MonochromeLauncherIcon":
+   The system may use the coloring of the user's chosen wallpaper and theme to
+   tint app icons. Providing a <monochrome> layer (which will be used for
+   tinting) for every adaptive icon is strongly recommended, otherwise Android
+   16 QPR 2 and above will simply tint the color version of the icon, which
+   may look unusual. Devices running earlier Android versions will (with no
+   monochrome layer) show the untinted color icon for your app, which will
+   look inconsistent.
+
+/home/runner/work/MrNot/MrNot/app/src/main/java/app/katman/notes/CompactDesk.java:141: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        CheckBox pin=new CheckBox(a);pin.setText("Üste sabitle");pin.setTextSize(17);pin.setMinHeight(dp(48));pin.setChecked(item.optBoolean("pin"));form.addView(pin);
+                                                 ~~~~~~~~~~~~~~
+/home/runner/work/MrNot/MrNot/app/src/main/java/app/katman/notes/CompactDesk.java:142: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        CheckBox secret=new CheckBox(a);secret.setText("Kasada sakla");secret.setTextSize(17);secret.setMinHeight(dp(48));secret.setChecked(hidden);form.addView(secret);
+                                                       ~~~~~~~~~~~~~~
+/home/runner/work/MrNot/MrNot/app/src/main/java/app/katman/notes/CompactDesk.java:160: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        form.addView(button("Tarihsiz",INK,MUTE,()->{day[0]="";time[0]="";calendar.setText("Tarih seç");showClock.run();}));form.addView(clock);form.addView(noClock);gap(form,6);form.addView(info);
+                                                                                           ~~~~~~~~~~~
+/home/runner/work/MrNot/MrNot/app/src/main/java/app/katman/notes/CompactDesk.java:163: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+            if(s.has("error")){hint.setText("Öneri çalışmadı ("+s.optString("error")+")");return;}if(!on)return;
+                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/MrNot/MrNot/app/src/main/java/app/katman/notes/CompactDesk.java:163: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+            if(s.has("error")){hint.setText("Öneri çalışmadı ("+s.optString("error")+")");return;}if(!on)return;
+                                            ~~~~~~~~~~~~~~~~~~~
+/home/runner/work/MrNot/MrNot/app/src/main/java/app/katman/notes/CompactDesk.java:164: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+            hint.setText("Öneri: "+(d.equals(LocalDate.now().toString())?"Bugün":d.equals(LocalDate.now().plusDays(1).toString())?"Yarın":LocalDate.parse(d).format(DateTimeFormatter.ofPattern("d MMMM",tr)))+(h.isEmpty()?"":", "+h));
+                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/MrNot/MrNot/app/src/main/java/app/katman/notes/CompactDesk.java:164: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+            hint.setText("Öneri: "+(d.equals(LocalDate.now().toString())?"Bugün":d.equals(LocalDate.now().plusDays(1).toString())?"Yarın":LocalDate.parse(d).format(DateTimeFormatter.ofPattern("d MMMM",tr)))+(h.isEmpty()?"":", "+h));
+                         ~~~~~~~~~
+/home/runner/work/MrNot/MrNot/app/src/main/java/app/katman/notes/TeamActivity.java:113: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+            title.setText("Ekip defterleri");feed.removeAllViews();
+                          ~~~~~~~~~~~~~~~~~
+/home/runner/work/MrNot/MrNot/app/src/main/java/app/katman/notes/TeamActivity.java:130: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+                if(e!=null||s==null){inviteNote.setText("Yeni davetler şu an denetlenemiyor. "+reason(e));inviteNote.setVisibility(View.VISIBLE);return;}
+                                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/MrNot/MrNot/app/src/main/java/app/katman/notes/TeamActivity.java:130: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+                if(e!=null||s==null){inviteNote.setText("Yeni davetler şu an denetlenemiyor. "+reason(e));inviteNote.setVisibility(View.VISIBLE);return;}
+                                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/MrNot/MrNot/app/src/main/java/app/katman/notes/TeamActivity.java:358: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        if(form!=null){form.getButton(-1).setEnabled(false);form.getButton(-1).setText("Gönderiliyor…");}
+                                                                                       ~~~~~~~~~~~~~~~
+/home/runner/work/MrNot/MrNot/app/src/main/java/app/katman/notes/TeamActivity.java:362: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+            if(form!=null&&form.isShowing()){form.getButton(-1).setEnabled(true);form.getButton(-1).setText("Kaydet");}
+                                                                                                            ~~~~~~~~
+
+   Explanation for issues of type "SetTextI18n":
+   When calling TextView#setText
+   * Never call Number#toString() to format numbers; it will not handle
+   fraction separators and locale-specific digits properly. Consider using
+   String#format with proper format specifications (%d or %f) instead.
+   * Do not pass a string literal (e.g. "Hello") to display text. Hardcoded
+   text can not be properly translated to other languages. Consider using
+   Android resource strings instead.
+   * Do not build messages by concatenating text chunks. Such messages can not
+   be properly translated.
+
+   https://developer.android.com/guide/topics/resources/localization.html
+
+/home/runner/work/MrNot/MrNot/app/src/main/res/layout/note_widget.xml:3: Warning: Hardcoded string "MrNot · Hızlı not", should use @string resource [HardcodedText]
+<TextView android:id="@+id/widget_heading" android:layout_weight="1" android:layout_width="0dp" android:layout_height="wrap_content" android:text="MrNot · Hızlı not" android:textColor="#A6DAB8" android:textSize="14sp" android:textStyle="bold"/>
+                                                                                                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/MrNot/MrNot/app/src/main/res/layout/note_widget.xml:4: Warning: Hardcoded string "+", should use @string resource [HardcodedText]
+<TextView android:id="@+id/widget_add" android:layout_width="48dp" android:layout_height="32dp" android:background="@drawable/widget_action" android:textColor="#193426" android:textSize="24sp" android:text="+" android:gravity="center" android:contentDescription="Not yaz"/></LinearLayout>
+                                                                                                                                                                                                 ~~~~~~~~~~~~~~~~
+/home/runner/work/MrNot/MrNot/app/src/main/res/layout/note_widget.xml:4: Warning: Hardcoded string "Not yaz", should use @string resource [HardcodedText]
+<TextView android:id="@+id/widget_add" android:layout_width="48dp" android:layout_height="32dp" android:background="@drawable/widget_action" android:textColor="#193426" android:textSize="24sp" android:text="+" android:gravity="center" android:contentDescription="Not yaz"/></LinearLayout>
+                                                                                                                                                                                                                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/MrNot/MrNot/app/src/main/res/layout/note_widget.xml:5: Warning: Hardcoded string "Hızlı not", should use @string resource [HardcodedText]
+<TextView android:id="@+id/note_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Hızlı not" android:textSize="18sp" android:textStyle="bold" android:textColor="#FAF5E9" android:ellipsize="end" android:maxLines="1"/><TextView android:id="@+id/note_excerpt" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Yeni bir not yaz" android:textSize="15sp" android:textColor="#C2CFC7" android:ellipsize="end" android:maxLines="2"/>
+                                                                                                                ~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/MrNot/MrNot/app/src/main/res/layout/note_widget.xml:5: Warning: Hardcoded string "Yeni bir not yaz", should use @string resource [HardcodedText]
+<TextView android:id="@+id/note_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Hızlı not" android:textSize="18sp" android:textStyle="bold" android:textColor="#FAF5E9" android:ellipsize="end" android:maxLines="1"/><TextView android:id="@+id/note_excerpt" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Yeni bir not yaz" android:textSize="15sp" android:textColor="#C2CFC7" android:ellipsize="end" android:maxLines="2"/>
+                                                                                                                                                                                                                                                                                                                                                                                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/MrNot/MrNot/app/src/main/res/layout/task_widget.xml:3: Warning: Hardcoded string "MrNot · Görev panosu", should use @string resource [HardcodedText]
+<TextView android:id="@+id/widget_heading" android:layout_weight="1" android:layout_width="0dp" android:layout_height="wrap_content" android:text="MrNot · Görev panosu" android:textColor="#A6DAB8" android:textSize="14sp" android:textStyle="bold"/>
+                                                                                                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/MrNot/MrNot/app/src/main/res/layout/task_widget.xml:4: Warning: Hardcoded string "+", should use @string resource [HardcodedText]
+<TextView android:id="@+id/widget_add" android:layout_width="48dp" android:layout_height="32dp" android:background="@drawable/widget_action" android:textColor="#193426" android:textSize="24sp" android:text="+" android:gravity="center" android:contentDescription="Görev ekle"/></LinearLayout>
+                                                                                                                                                                                                 ~~~~~~~~~~~~~~~~
+/home/runner/work/MrNot/MrNot/app/src/main/res/layout/task_widget.xml:4: Warning: Hardcoded string "Görev ekle", should use @string resource [HardcodedText]
+<TextView android:id="@+id/widget_add" android:layout_width="48dp" android:layout_height="32dp" android:background="@drawable/widget_action" android:textColor="#193426" android:textSize="24sp" android:text="+" android:gravity="center" android:contentDescription="Görev ekle"/></LinearLayout>
+                                                                                                                                                                                                                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/MrNot/MrNot/app/src/main/res/layout/task_widget.xml:5: Warning: Hardcoded string "Görevlerini burada gör", should use @string resource [HardcodedText]
+<TextView android:id="@+id/task_0" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:gravity="center_vertical" android:textColor="#F3F6EF" android:textSize="16sp" android:includeFontPadding="false" android:ellipsize="end" android:singleLine="true" android:text="Görevlerini burada gör"/>
+                                                                                                                                                                                                                                                                                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "HardcodedText":
+   Hardcoding text attributes directly in layout files is bad for several
+   reasons:
+
+   * When creating configuration variations (for example for landscape or
+   portrait) you have to repeat the actual text (and keep it up to date when
+   making changes)
+
+   * The application cannot be translated to other languages by just adding
+   new translations for existing string resources.
+
+   There are quickfixes to automatically extract this hardcoded string into a
+   resource lookup.
+
+0 errors, 46 warnings

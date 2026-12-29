@@ -1,0 +1,2468 @@
+{
+    "$schema" : "https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/schemas/sarif-schema-2.1.0.json",
+    "version" : "2.1.0",
+    "runs" : [
+        {
+            "tool": {
+                "driver": {
+                    "name": "Android Lint",
+                    "fullName": "Android Lint (in gradle)",
+                    "version": "9.5.3",
+                    "semanticVersion": "9.5.3",
+                    "organization": "Google",
+                    "informationUri": "https://developer.android.com/studio/write/lint",
+                    "fullDescription": {
+                        "text": "Static analysis originally for Android source code but now performing general analysis"
+                    },
+                    "language": "en-US",
+                    "rules": [
+                        {
+                            "id": "DataExtractionRules",
+                            "shortDescription": {
+                                "text": "Missing data extraction rules"
+                            },
+                            "fullDescription": {
+                                "text": "Before Android 12, the attributes android:allowBackup and android:fullBackupContent were used to configure all forms of backup, including cloud backups, device-to-device transfers and adb backup.\n\nIn Android 12 and higher, these attributes have been deprecated and will only apply to cloud backups. You should instead use the attribute android:dataExtractionRules, specifying an @xml resource that configures which files to back up, for cloud backups and for device-to-device transfers, separately. If your minSdkVersion supports older versions, you'll still want to specify an android:fullBackupContent resource if the default behavior is not right for your app.",
+                                "markdown": "Before Android 12, the attributes `android:allowBackup` and `android:fullBackupContent` were used to configure all forms of backup, including cloud backups, device-to-device transfers and adb backup.\n\nIn Android 12 and higher, these attributes have been deprecated and will only apply to cloud backups. You should instead use the attribute `android:dataExtractionRules`, specifying an `@xml` resource that configures which files to back up, for cloud backups and for device-to-device transfers, separately. If your `minSdkVersion` supports older versions, you'll still want to specify an `android:fullBackupContent` resource if the default behavior is not right for your app."
+                            },
+                            "defaultConfiguration": {
+                                "level": "warning",
+                                "rank": 80
+                            },
+                            "properties": {
+                                "tags": [
+                                    "Security"
+                                ]
+                            }
+                        },
+                        {
+                            "id": "ExifInterface",
+                            "shortDescription": {
+                                "text": "Using android.media.ExifInterface",
+                                "markdown": "Using `android.media.ExifInterface`"
+                            },
+                            "fullDescription": {
+                                "text": "The android.media.ExifInterface implementation has some known security bugs in older versions of Android. There is a new implementation available of this library in the support library, which is preferable.",
+                                "markdown": "The `android.media.ExifInterface` implementation has some known security bugs in older versions of Android. There is a new implementation available of this library in the support library, which is preferable."
+                            },
+                            "defaultConfiguration": {
+                                "level": "warning",
+                                "rank": 50
+                            },
+                            "properties": {
+                                "tags": [
+                                    "Correctness"
+                                ]
+                            }
+                        },
+                        {
+                            "id": "GradleDependency",
+                            "shortDescription": {
+                                "text": "Obsolete Gradle Dependency"
+                            },
+                            "fullDescription": {
+                                "text": "This detector looks for usages of libraries where the version you are using is not the current stable release. Using older versions is fine, and there are cases where you deliberately want to stick with an older version. However, you may simply not be aware that a more recent version is available, and that is what this lint check helps find."
+                            },
+                            "defaultConfiguration": {
+                                "level": "warning",
+                                "rank": 70
+                            },
+                            "properties": {
+                                "tags": [
+                                    "Correctness"
+                                ]
+                            }
+                        },
+                        {
+                            "id": "HardcodedText",
+                            "shortDescription": {
+                                "text": "Hardcoded text"
+                            },
+                            "fullDescription": {
+                                "text": "Hardcoding text attributes directly in layout files is bad for several reasons:\n\n* When creating configuration variations (for example for landscape or portrait) you have to repeat the actual text (and keep it up to date when making changes)\n\n* The application cannot be translated to other languages by just adding new translations for existing string resources.\n\nThere are quickfixes to automatically extract this hardcoded string into a resource lookup."
+                            },
+                            "defaultConfiguration": {
+                                "level": "warning",
+                                "rank": 60
+                            },
+                            "properties": {
+                                "tags": [
+                                    "Internationalization"
+                                ]
+                            }
+                        },
+                        {
+                            "id": "MonochromeLauncherIcon",
+                            "shortDescription": {
+                                "text": "Monochrome icon is not defined"
+                            },
+                            "fullDescription": {
+                                "text": "The system may use the coloring of the user's chosen wallpaper and theme to tint app icons. Providing a <monochrome> layer (which will be used for tinting) for every adaptive icon is strongly recommended, otherwise Android 16 QPR 2 and above will simply tint the color version of the icon, which may look unusual. Devices running earlier Android versions will (with no monochrome layer) show the untinted color icon for your app, which will look inconsistent.",
+                                "markdown": "The system may use the coloring of the user's chosen wallpaper and theme to tint app icons. Providing a `<monochrome>` layer (which will be used for tinting) for every adaptive icon is strongly recommended, otherwise Android 16 QPR 2 and above will simply tint the color version of the icon, which may look unusual. Devices running earlier Android versions will (with no monochrome layer) show the untinted color icon for your app, which will look inconsistent."
+                            },
+                            "defaultConfiguration": {
+                                "level": "warning",
+                                "rank": 50
+                            },
+                            "properties": {
+                                "tags": [
+                                    "Icons",
+                                    "Usability"
+                                ]
+                            }
+                        },
+                        {
+                            "id": "NewerVersionAvailable",
+                            "shortDescription": {
+                                "text": "Newer Library Versions Available"
+                            },
+                            "fullDescription": {
+                                "text": "This detector checks with a central repository to see if there are newer versions available for the dependencies used by this project. This is similar to the GradleDependency check, which checks for newer versions available in the Android SDK tools and libraries, but this works with any MavenCentral dependency, and connects to the library every time, which makes it more flexible but also much slower.",
+                                "markdown": "This detector checks with a central repository to see if there are newer versions available for the dependencies used by this project. This is similar to the `GradleDependency` check, which checks for newer versions available in the Android SDK tools and libraries, but this works with any MavenCentral dependency, and connects to the library every time, which makes it more flexible but also **much** slower."
+                            },
+                            "defaultConfiguration": {
+                                "level": "warning",
+                                "rank": 70
+                            },
+                            "properties": {
+                                "tags": [
+                                    "Correctness"
+                                ]
+                            }
+                        },
+                        {
+                            "id": "ObsoleteSdkInt",
+                            "shortDescription": {
+                                "text": "Obsolete SDK_INT Version Check"
+                            },
+                            "fullDescription": {
+                                "text": "This check flags version checks that are not necessary, because the minSdkVersion (or surrounding known API level) is already at least as high as the version checked for.\n\nSimilarly, it also looks for resources in -vNN folders, such as values-v14 where the version qualifier is less than or equal to the minSdkVersion, where the contents should be merged into the best folder.",
+                                "markdown": "This check flags version checks that are not necessary, because the `minSdkVersion` (or surrounding known API level) is already at least as high as the version checked for.\n\nSimilarly, it also looks for resources in `-vNN` folders, such as `values-v14` where the version qualifier is less than or equal to the `minSdkVersion`, where the contents should be merged into the best folder."
+                            },
+                            "defaultConfiguration": {
+                                "level": "warning",
+                                "rank": 50
+                            },
+                            "properties": {
+                                "tags": [
+                                    "Performance"
+                                ]
+                            }
+                        },
+                        {
+                            "id": "OldTargetApi",
+                            "shortDescription": {
+                                "text": "Target SDK attribute is not targeting latest version"
+                            },
+                            "fullDescription": {
+                                "text": "When your application or sdk runs on a version of Android that is more recent than your targetSdk specifies that it has been tested with, various compatibility modes kick in. This ensures that your application continues to work, but it may look out of place. For example, if the targetSdk is less than 14, your app may get an option button in the UI.\n\nTo fix this issue, set the targetSdk to the highest available value. Then test your app to make sure everything works correctly. You may want to consult the compatibility notes to see what changes apply to each version you are adding support for: https://developer.android.com/reference/android/os/Build.VERSION_CODES.html as well as follow this guide:\nhttps://developer.android.com/distribute/best-practices/develop/target-sdk.html",
+                                "markdown": "When your application or sdk runs on a version of Android that is more recent than your `targetSdk` specifies that it has been tested with, various compatibility modes kick in. This ensures that your application continues to work, but it may look out of place. For example, if the `targetSdk` is less than 14, your app may get an option button in the UI.\n\nTo fix this issue, set the `targetSdk` to the highest available value. Then test your app to make sure everything works correctly. You may want to consult the compatibility notes to see what changes apply to each version you are adding support for: https://developer.android.com/reference/android/os/Build.VERSION_CODES.html as well as follow this guide:\nhttps://developer.android.com/distribute/best-practices/develop/target-sdk.html"
+                            },
+                            "defaultConfiguration": {
+                                "level": "warning",
+                                "rank": 50
+                            },
+                            "properties": {
+                                "tags": [
+                                    "Correctness"
+                                ]
+                            }
+                        },
+                        {
+                            "id": "RedundantLabel",
+                            "shortDescription": {
+                                "text": "Redundant label on activity"
+                            },
+                            "fullDescription": {
+                                "text": "When an activity does not have a label attribute, it will use the one from the application tag. Since the application has already specified the same label, the label on this activity can be omitted."
+                            },
+                            "defaultConfiguration": {
+                                "level": "warning",
+                                "rank": 60
+                            },
+                            "properties": {
+                                "tags": [
+                                    "Correctness"
+                                ]
+                            }
+                        },
+                        {
+                            "id": "SetJavaScriptEnabled",
+                            "shortDescription": {
+                                "text": "Using setJavaScriptEnabled",
+                                "markdown": "Using `setJavaScriptEnabled`"
+                            },
+                            "fullDescription": {
+                                "text": "Your code should not invoke setJavaScriptEnabled if you are not sure that your app really requires JavaScript support.",
+                                "markdown": "Your code should not invoke `setJavaScriptEnabled` if you are not sure that your app really requires JavaScript support."
+                            },
+                            "defaultConfiguration": {
+                                "level": "warning",
+                                "rank": 50
+                            },
+                            "properties": {
+                                "tags": [
+                                    "Security"
+                                ]
+                            }
+                        },
+                        {
+                            "id": "SetTextI18n",
+                            "shortDescription": {
+                                "text": "TextView Internationalization"
+                            },
+                            "fullDescription": {
+                                "text": "When calling TextView#setText\n* Never call Number#toString() to format numbers; it will not handle fraction separators and locale-specific digits properly. Consider using String#format with proper format specifications (%d or %f) instead.\n* Do not pass a string literal (e.g. \"Hello\") to display text. Hardcoded text can not be properly translated to other languages. Consider using Android resource strings instead.\n* Do not build messages by concatenating text chunks. Such messages can not be properly translated.",
+                                "markdown": "When calling `TextView#setText`\n* Never call `Number#toString()` to format numbers; it will not handle fraction separators and locale-specific digits properly. Consider using `String#format` with proper format specifications (`%d` or `%f`) instead.\n* Do not pass a string literal (e.g. \"Hello\") to display text. Hardcoded text can not be properly translated to other languages. Consider using Android resource strings instead.\n* Do not build messages by concatenating text chunks. Such messages can not be properly translated."
+                            },
+                            "defaultConfiguration": {
+                                "level": "warning",
+                                "rank": 50
+                            },
+                            "properties": {
+                                "tags": [
+                                    "Internationalization"
+                                ]
+                            }
+                        },
+                        {
+                            "id": "UnusedAttribute",
+                            "shortDescription": {
+                                "text": "Attribute unused on older versions"
+                            },
+                            "fullDescription": {
+                                "text": "This check finds attributes set in XML files that were introduced in a version newer than the oldest version targeted by your application (with the minSdkVersion attribute).\n\nThis is not an error; the application will simply ignore the attribute. However, if the attribute is important to the appearance or functionality of your application, you should consider finding an alternative way to achieve the same result with only available attributes, and then you can optionally create a copy of the layout in a layout-vNN folder which will be used on API NN or higher where you can take advantage of the newer attribute.\n\nNote: This check does not only apply to attributes. For example, some tags can be unused too, such as the new <tag> element in layouts introduced in API 21.",
+                                "markdown": "This check finds attributes set in XML files that were introduced in a version newer than the oldest version targeted by your application (with the `minSdkVersion` attribute).\n\nThis is not an error; the application will simply ignore the attribute. However, if the attribute is important to the appearance or functionality of your application, you should consider finding an alternative way to achieve the same result with only available attributes, and then you can optionally create a copy of the layout in a layout-vNN folder which will be used on API NN or higher where you can take advantage of the newer attribute.\n\nNote: This check does not only apply to attributes. For example, some tags can be unused too, such as the new `<tag>` element in layouts introduced in API 21."
+                            },
+                            "defaultConfiguration": {
+                                "level": "warning",
+                                "rank": 50
+                            },
+                            "properties": {
+                                "tags": [
+                                    "Correctness"
+                                ]
+                            }
+                        },
+                        {
+                            "id": "UseRequiresApi",
+                            "shortDescription": {
+                                "text": "Use @RequiresApi instead of @TargetApi",
+                                "markdown": "Use `@RequiresApi` instead of `@TargetApi`"
+                            },
+                            "fullDescription": {
+                                "text": "The @TargetApi annotation only suppresses API warnings locally. @RequiresApi on the other hand will propagate the requirement out to any callers of this API, making sure that they either perform API level checks (using for example SDK_INT), or defining @RequiresApi annotations themselves.\n\n(The @TargetApi annotation predates @RequiresApi, and was introduced as an early way to suppress lint API warnings for a particular API level. Accidentally using @TargetApi can lead to crashes since there is no check that other calls to this method actually check that the call is safe.)",
+                                "markdown": "The `@TargetApi` annotation only *suppresses* API warnings locally. `@RequiresApi` on the other hand will propagate the requirement out to any *callers* of this API, making sure that they either perform API level checks (using for example `SDK_INT`), or defining `@RequiresApi` annotations themselves.\n\n(The `@TargetApi` annotation predates `@RequiresApi`, and was introduced as an early way to *suppress* lint API warnings for a particular API level. Accidentally using `@TargetApi` can lead to crashes since there is no check that other calls to this method actually check that the call is safe.)"
+                            },
+                            "defaultConfiguration": {
+                                "level": "warning",
+                                "rank": 90
+                            },
+                            "properties": {
+                                "tags": [
+                                    "Correctness"
+                                ]
+                            }
+                        }
+                    ]
+                }
+            },
+            "originalUriBaseIds": {
+                "%SRCROOT%": {
+                    "uri": "file:///home/runner/work/MrNot/MrNot/"
+                }
+            },
+            "results": [
+                {
+                    "ruleId": "ExifInterface",
+                    "ruleIndex": 1,
+                    "message": {
+                        "text": "Avoid using android.media.ExifInterface; use androidx.exifinterface.media.ExifInterface instead",
+                        "markdown": "Avoid using `android.media.ExifInterface`; use `androidx.exifinterface.media.ExifInterface` instead"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "app/src/main/java/app/katman/notes/Pictures.java"
+                                },
+                                "region": {
+                                    "startLine": 42,
+                                    "startColumn": 23,
+                                    "endLine": 42,
+                                    "endColumn": 50,
+                                    "charOffset": 2390,
+                                    "charLength": 27,
+                                    "snippet": {
+                                        "text": "android.media.ExifInterface"
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 40,
+                                    "endLine": 45,
+                                    "snippet": {
+                                        "text": "        if(b==null)return null;\n        int turn=0;try(InputStream in=from.openInputStream(uri)){\n            int e=new android.media.ExifInterface(in).getAttributeInt(android.media.ExifInterface.TAG_ORIENTATION,1);turn=e==3?180:e==6?90:e==8?270:0;\n        }catch(Exception none){/* yön bilgisi olmayan dosya */}\n        if(turn==0)return b;\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "5d4085e5a52da09d"
+                    }
+                },
+                {
+                    "ruleId": "ExifInterface",
+                    "ruleIndex": 1,
+                    "message": {
+                        "text": "Avoid using android.media.ExifInterface; use androidx.exifinterface.media.ExifInterface instead",
+                        "markdown": "Avoid using `android.media.ExifInterface`; use `androidx.exifinterface.media.ExifInterface` instead"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "app/src/main/java/app/katman/notes/Pictures.java"
+                                },
+                                "region": {
+                                    "startLine": 42,
+                                    "startColumn": 71,
+                                    "endLine": 42,
+                                    "endColumn": 114,
+                                    "charOffset": 2438,
+                                    "charLength": 43,
+                                    "snippet": {
+                                        "text": "android.media.ExifInterface.TAG_ORIENTATION"
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 40,
+                                    "endLine": 45,
+                                    "snippet": {
+                                        "text": "        if(b==null)return null;\n        int turn=0;try(InputStream in=from.openInputStream(uri)){\n            int e=new android.media.ExifInterface(in).getAttributeInt(android.media.ExifInterface.TAG_ORIENTATION,1);turn=e==3?180:e==6?90:e==8?270:0;\n        }catch(Exception none){/* yön bilgisi olmayan dosya */}\n        if(turn==0)return b;\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "5d4085e5a52da09d"
+                    }
+                },
+                {
+                    "ruleId": "OldTargetApi",
+                    "ruleIndex": 7,
+                    "message": {
+                        "text": "Not targeting the latest versions of Android; compatibility modes apply. Consider testing and updating this version. Consult the android.os.Build.VERSION_CODES javadoc for details.",
+                        "markdown": "Not targeting the latest versions of Android; compatibility modes apply. Consider testing and updating this version. Consult the `android.os.Build.VERSION_CODES` javadoc for details."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "app/build.gradle"
+                                },
+                                "region": {
+                                    "startLine": 9,
+                                    "startColumn": 9,
+                                    "endLine": 9,
+                                    "endColumn": 21,
+                                    "charOffset": 257,
+                                    "charLength": 12,
+                                    "snippet": {
+                                        "text": "targetSdk 36"
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 7,
+                                    "endLine": 12,
+                                    "snippet": {
+                                        "text": "        applicationId 'app.katman.notes'\n        minSdk 26\n        targetSdk 36\n        versionCode 13\n        versionName '1.9.0'\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "fixes": [
+                        {
+                            "description": {
+                                "text": "Update targetSdkVersion to 37"
+                            },
+                            "artifactChanges": [
+                                {
+                                    "artifactLocation": {
+                                        "uriBaseId": "%SRCROOT%",
+                                        "uri": "app/build.gradle"
+                                    },
+                                    "replacements": [
+                                        {
+                                            "deletedRegion": {
+                                                "startLine": 9,
+                                                "startColumn": 19,
+                                                "charOffset": 267,
+                                                "endLine": 9,
+                                                "endColumn": 21,
+                                                "charLength": 2
+                                            },
+                                            "insertedContent": {
+                                                "text": "37"
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "caa4127910634b88"
+                    }
+                },
+                {
+                    "ruleId": "UnusedAttribute",
+                    "ruleIndex": 11,
+                    "message": {
+                        "text": "Attribute enableOnBackInvokedCallback is only used in API level 33 and higher (current min is 26)",
+                        "markdown": "Attribute `enableOnBackInvokedCallback` is only used in API level 33 and higher (current min is 26)"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "app/src/main/AndroidManifest.xml"
+                                },
+                                "region": {
+                                    "startLine": 18,
+                                    "startColumn": 14,
+                                    "endLine": 18,
+                                    "endColumn": 56,
+                                    "charOffset": 1258,
+                                    "charLength": 42,
+                                    "snippet": {
+                                        "text": "android:enableOnBackInvokedCallback=\"true\""
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 16,
+                                    "endLine": 21,
+                                    "snippet": {
+                                        "text": "<!-- WorkManager ön plan hizmeti kullanılmıyor; gereksiz izin ve hizmet kaldırıldı. -->\n<uses-permission android:name=\"android.permission.FOREGROUND_SERVICE\" tools:node=\"remove\"/>\n<application android:enableOnBackInvokedCallback=\"true\" android:name=\".Cloud\" android:theme=\"@style/AppTheme\" android:allowBackup=\"false\" android:usesCleartextTraffic=\"false\" android:icon=\"@mipmap/katman\" android:label=\"MrNot\" android:supportsRtl=\"true\" android:hardwareAccelerated=\"true\">\n <activity android:name=\".DeskActivity\" android:label=\"MrNot\" android:exported=\"true\" android:launchMode=\"singleTop\" android:windowSoftInputMode=\"adjustResize\" android:configChanges=\"keyboard|keyboardHidden|navigation|uiMode|density|orientation|screenSize|smallestScreenSize|screenLayout\">\n  <intent-filter><action android:name=\"android.intent.action.MAIN\"/><category android:name=\"android.intent.category.LAUNCHER\"/></intent-filter>\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "fixes": [
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "6ed4b0bc216b4f3b"
+                    }
+                },
+                {
+                    "ruleId": "UnusedAttribute",
+                    "ruleIndex": 11,
+                    "message": {
+                        "text": "Attribute previewLayout is only used in API level 31 and higher (current min is 26)",
+                        "markdown": "Attribute `previewLayout` is only used in API level 31 and higher (current min is 26)"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "app/src/main/res/xml/note_widget.xml"
+                                },
+                                "region": {
+                                    "startLine": 1,
+                                    "startColumn": 124,
+                                    "endLine": 1,
+                                    "endColumn": 167,
+                                    "charOffset": 123,
+                                    "charLength": 43,
+                                    "snippet": {
+                                        "text": "android:previewLayout=\"@layout/note_widget\""
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 1,
+                                    "endLine": 2,
+                                    "snippet": {
+                                        "text": "<appwidget-provider xmlns:android=\"http://schemas.android.com/apk/res/android\" android:initialLayout=\"@layout/note_widget\" android:previewLayout=\"@layout/note_widget\" android:minWidth=\"180dp\" android:minHeight=\"94dp\" android:minResizeWidth=\"150dp\" android:minResizeHeight=\"84dp\" android:targetCellWidth=\"3\" android:targetCellHeight=\"2\" android:updatePeriodMillis=\"0\" android:widgetCategory=\"home_screen\" android:resizeMode=\"horizontal|vertical\" android:description=\"@string/note_desc\"/>\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "fixes": [
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "818faff8d8ffead7"
+                    }
+                },
+                {
+                    "ruleId": "UnusedAttribute",
+                    "ruleIndex": 11,
+                    "message": {
+                        "text": "Attribute targetCellHeight is only used in API level 31 and higher (current min is 26)",
+                        "markdown": "Attribute `targetCellHeight` is only used in API level 31 and higher (current min is 26)"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "app/src/main/res/xml/note_widget.xml"
+                                },
+                                "region": {
+                                    "startLine": 1,
+                                    "startColumn": 308,
+                                    "endLine": 1,
+                                    "endColumn": 336,
+                                    "charOffset": 307,
+                                    "charLength": 28,
+                                    "snippet": {
+                                        "text": "android:targetCellHeight=\"2\""
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 1,
+                                    "endLine": 2,
+                                    "snippet": {
+                                        "text": "<appwidget-provider xmlns:android=\"http://schemas.android.com/apk/res/android\" android:initialLayout=\"@layout/note_widget\" android:previewLayout=\"@layout/note_widget\" android:minWidth=\"180dp\" android:minHeight=\"94dp\" android:minResizeWidth=\"150dp\" android:minResizeHeight=\"84dp\" android:targetCellWidth=\"3\" android:targetCellHeight=\"2\" android:updatePeriodMillis=\"0\" android:widgetCategory=\"home_screen\" android:resizeMode=\"horizontal|vertical\" android:description=\"@string/note_desc\"/>\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "fixes": [
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "818faff8d8ffead7"
+                    }
+                },
+                {
+                    "ruleId": "UnusedAttribute",
+                    "ruleIndex": 11,
+                    "message": {
+                        "text": "Attribute targetCellWidth is only used in API level 31 and higher (current min is 26)",
+                        "markdown": "Attribute `targetCellWidth` is only used in API level 31 and higher (current min is 26)"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "app/src/main/res/xml/note_widget.xml"
+                                },
+                                "region": {
+                                    "startLine": 1,
+                                    "startColumn": 280,
+                                    "endLine": 1,
+                                    "endColumn": 307,
+                                    "charOffset": 279,
+                                    "charLength": 27,
+                                    "snippet": {
+                                        "text": "android:targetCellWidth=\"3\""
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 1,
+                                    "endLine": 2,
+                                    "snippet": {
+                                        "text": "<appwidget-provider xmlns:android=\"http://schemas.android.com/apk/res/android\" android:initialLayout=\"@layout/note_widget\" android:previewLayout=\"@layout/note_widget\" android:minWidth=\"180dp\" android:minHeight=\"94dp\" android:minResizeWidth=\"150dp\" android:minResizeHeight=\"84dp\" android:targetCellWidth=\"3\" android:targetCellHeight=\"2\" android:updatePeriodMillis=\"0\" android:widgetCategory=\"home_screen\" android:resizeMode=\"horizontal|vertical\" android:description=\"@string/note_desc\"/>\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "fixes": [
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "818faff8d8ffead7"
+                    }
+                },
+                {
+                    "ruleId": "UnusedAttribute",
+                    "ruleIndex": 11,
+                    "message": {
+                        "text": "Attribute previewLayout is only used in API level 31 and higher (current min is 26)",
+                        "markdown": "Attribute `previewLayout` is only used in API level 31 and higher (current min is 26)"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "app/src/main/res/xml/task_widget.xml"
+                                },
+                                "region": {
+                                    "startLine": 1,
+                                    "startColumn": 124,
+                                    "endLine": 1,
+                                    "endColumn": 167,
+                                    "charOffset": 123,
+                                    "charLength": 43,
+                                    "snippet": {
+                                        "text": "android:previewLayout=\"@layout/task_widget\""
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 1,
+                                    "endLine": 2,
+                                    "snippet": {
+                                        "text": "<appwidget-provider xmlns:android=\"http://schemas.android.com/apk/res/android\" android:initialLayout=\"@layout/task_widget\" android:previewLayout=\"@layout/task_widget\" android:minWidth=\"180dp\" android:minHeight=\"115dp\" android:minResizeWidth=\"150dp\" android:minResizeHeight=\"105dp\" android:targetCellWidth=\"3\" android:targetCellHeight=\"2\" android:updatePeriodMillis=\"0\" android:widgetCategory=\"home_screen\" android:resizeMode=\"horizontal|vertical\" android:description=\"@string/task_desc\"/>\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "fixes": [
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "cba9f3f52d81544e"
+                    }
+                },
+                {
+                    "ruleId": "UnusedAttribute",
+                    "ruleIndex": 11,
+                    "message": {
+                        "text": "Attribute targetCellHeight is only used in API level 31 and higher (current min is 26)",
+                        "markdown": "Attribute `targetCellHeight` is only used in API level 31 and higher (current min is 26)"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "app/src/main/res/xml/task_widget.xml"
+                                },
+                                "region": {
+                                    "startLine": 1,
+                                    "startColumn": 310,
+                                    "endLine": 1,
+                                    "endColumn": 338,
+                                    "charOffset": 309,
+                                    "charLength": 28,
+                                    "snippet": {
+                                        "text": "android:targetCellHeight=\"2\""
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 1,
+                                    "endLine": 2,
+                                    "snippet": {
+                                        "text": "<appwidget-provider xmlns:android=\"http://schemas.android.com/apk/res/android\" android:initialLayout=\"@layout/task_widget\" android:previewLayout=\"@layout/task_widget\" android:minWidth=\"180dp\" android:minHeight=\"115dp\" android:minResizeWidth=\"150dp\" android:minResizeHeight=\"105dp\" android:targetCellWidth=\"3\" android:targetCellHeight=\"2\" android:updatePeriodMillis=\"0\" android:widgetCategory=\"home_screen\" android:resizeMode=\"horizontal|vertical\" android:description=\"@string/task_desc\"/>\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "fixes": [
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "cba9f3f52d81544e"
+                    }
+                },
+                {
+                    "ruleId": "UnusedAttribute",
+                    "ruleIndex": 11,
+                    "message": {
+                        "text": "Attribute targetCellWidth is only used in API level 31 and higher (current min is 26)",
+                        "markdown": "Attribute `targetCellWidth` is only used in API level 31 and higher (current min is 26)"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "app/src/main/res/xml/task_widget.xml"
+                                },
+                                "region": {
+                                    "startLine": 1,
+                                    "startColumn": 282,
+                                    "endLine": 1,
+                                    "endColumn": 309,
+                                    "charOffset": 281,
+                                    "charLength": 27,
+                                    "snippet": {
+                                        "text": "android:targetCellWidth=\"3\""
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 1,
+                                    "endLine": 2,
+                                    "snippet": {
+                                        "text": "<appwidget-provider xmlns:android=\"http://schemas.android.com/apk/res/android\" android:initialLayout=\"@layout/task_widget\" android:previewLayout=\"@layout/task_widget\" android:minWidth=\"180dp\" android:minHeight=\"115dp\" android:minResizeWidth=\"150dp\" android:minResizeHeight=\"105dp\" android:targetCellWidth=\"3\" android:targetCellHeight=\"2\" android:updatePeriodMillis=\"0\" android:widgetCategory=\"home_screen\" android:resizeMode=\"horizontal|vertical\" android:description=\"@string/task_desc\"/>\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "fixes": [
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "cba9f3f52d81544e"
+                    }
+                },
+                {
+                    "ruleId": "RedundantLabel",
+                    "ruleIndex": 8,
+                    "message": {
+                        "text": "Redundant label can be removed"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "app/src/main/AndroidManifest.xml"
+                                },
+                                "region": {
+                                    "startLine": 19,
+                                    "startColumn": 41,
+                                    "endLine": 19,
+                                    "endColumn": 62,
+                                    "charOffset": 1575,
+                                    "charLength": 21,
+                                    "snippet": {
+                                        "text": "android:label=\"MrNot\""
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 17,
+                                    "endLine": 22,
+                                    "snippet": {
+                                        "text": "<uses-permission android:name=\"android.permission.FOREGROUND_SERVICE\" tools:node=\"remove\"/>\n<application android:enableOnBackInvokedCallback=\"true\" android:name=\".Cloud\" android:theme=\"@style/AppTheme\" android:allowBackup=\"false\" android:usesCleartextTraffic=\"false\" android:icon=\"@mipmap/katman\" android:label=\"MrNot\" android:supportsRtl=\"true\" android:hardwareAccelerated=\"true\">\n <activity android:name=\".DeskActivity\" android:label=\"MrNot\" android:exported=\"true\" android:launchMode=\"singleTop\" android:windowSoftInputMode=\"adjustResize\" android:configChanges=\"keyboard|keyboardHidden|navigation|uiMode|density|orientation|screenSize|smallestScreenSize|screenLayout\">\n  <intent-filter><action android:name=\"android.intent.action.MAIN\"/><category android:name=\"android.intent.category.LAUNCHER\"/></intent-filter>\n </activity>\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "fixes": [
+                        {
+                            "description": {
+                                "text": "Delete label"
+                            },
+                            "artifactChanges": [
+                                {
+                                    "artifactLocation": {
+                                        "uriBaseId": "%SRCROOT%",
+                                        "uri": "app/src/main/AndroidManifest.xml"
+                                    },
+                                    "replacements": [
+                                        {
+                                            "deletedRegion": {
+                                                "startLine": 19,
+                                                "startColumn": 41,
+                                                "charOffset": 1575,
+                                                "endLine": 19,
+                                                "endColumn": 63,
+                                                "charLength": 22
+                                            },
+                                            "insertedContent": {
+                                                "text": ""
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "cdb7988c45984806"
+                    }
+                },
+                {
+                    "ruleId": "GradleDependency",
+                    "ruleIndex": 2,
+                    "message": {
+                        "text": "A newer version of compileSdk than 36 is available: 37",
+                        "markdown": "A newer version of `compileSdk` than 36 is available: 37"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "app/build.gradle"
+                                },
+                                "region": {
+                                    "startLine": 4,
+                                    "startColumn": 5,
+                                    "endLine": 4,
+                                    "endColumn": 18,
+                                    "charOffset": 125,
+                                    "charLength": 13,
+                                    "snippet": {
+                                        "text": "compileSdk 36"
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 2,
+                                    "endLine": 7,
+                                    "snippet": {
+                                        "text": "android {\n    namespace 'app.katman.notes'\n    compileSdk 36\n    buildToolsVersion '36.0.0'\n    defaultConfig {\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "fixes": [
+                        {
+                            "description": {
+                                "text": "Set compileSdk to 37"
+                            },
+                            "artifactChanges": [
+                                {
+                                    "artifactLocation": {
+                                        "uriBaseId": "%SRCROOT%",
+                                        "uri": "app/build.gradle"
+                                    },
+                                    "replacements": [
+                                        {
+                                            "deletedRegion": {
+                                                "startLine": 4,
+                                                "startColumn": 16,
+                                                "charOffset": 136,
+                                                "endLine": 4,
+                                                "endColumn": 18,
+                                                "charLength": 2
+                                            },
+                                            "insertedContent": {
+                                                "text": "37"
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "dd96b1a18fbef781"
+                    }
+                },
+                {
+                    "ruleId": "GradleDependency",
+                    "ruleIndex": 2,
+                    "message": {
+                        "text": "A newer version of androidx.activity:activity than 1.9.1 is available: 1.13.1"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "app/build.gradle"
+                                },
+                                "region": {
+                                    "startLine": 24,
+                                    "startColumn": 20,
+                                    "endLine": 24,
+                                    "endColumn": 54,
+                                    "charOffset": 918,
+                                    "charLength": 34,
+                                    "snippet": {
+                                        "text": "'androidx.activity:activity:1.9.1'"
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 22,
+                                    "endLine": 27,
+                                    "snippet": {
+                                        "text": "}\ndependencies {\n    implementation 'androidx.activity:activity:1.9.1'\n    implementation 'androidx.core:core:1.13.1'\n    implementation 'com.google.android.play:review:2.0.2'\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "fixes": [
+                        {
+                            "description": {
+                                "text": "Change to 1.13.1"
+                            },
+                            "artifactChanges": [
+                                {
+                                    "artifactLocation": {
+                                        "uriBaseId": "%SRCROOT%",
+                                        "uri": "app/build.gradle"
+                                    },
+                                    "replacements": [
+                                        {
+                                            "deletedRegion": {
+                                                "startLine": 24,
+                                                "startColumn": 48,
+                                                "charOffset": 946,
+                                                "endLine": 24,
+                                                "endColumn": 53,
+                                                "charLength": 5
+                                            },
+                                            "insertedContent": {
+                                                "text": "1.13.1"
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "3ce4081cd3913bfc"
+                    }
+                },
+                {
+                    "ruleId": "GradleDependency",
+                    "ruleIndex": 2,
+                    "message": {
+                        "text": "A newer version of androidx.core:core than 1.13.1 is available: 1.20.0"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "app/build.gradle"
+                                },
+                                "region": {
+                                    "startLine": 25,
+                                    "startColumn": 20,
+                                    "endLine": 25,
+                                    "endColumn": 47,
+                                    "charOffset": 972,
+                                    "charLength": 27,
+                                    "snippet": {
+                                        "text": "'androidx.core:core:1.13.1'"
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 23,
+                                    "endLine": 28,
+                                    "snippet": {
+                                        "text": "dependencies {\n    implementation 'androidx.activity:activity:1.9.1'\n    implementation 'androidx.core:core:1.13.1'\n    implementation 'com.google.android.play:review:2.0.2'\n    implementation 'androidx.work:work-runtime:2.10.1'\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "fixes": [
+                        {
+                            "description": {
+                                "text": "Change to 1.20.0"
+                            },
+                            "artifactChanges": [
+                                {
+                                    "artifactLocation": {
+                                        "uriBaseId": "%SRCROOT%",
+                                        "uri": "app/build.gradle"
+                                    },
+                                    "replacements": [
+                                        {
+                                            "deletedRegion": {
+                                                "startLine": 25,
+                                                "startColumn": 40,
+                                                "charOffset": 992,
+                                                "endLine": 25,
+                                                "endColumn": 46,
+                                                "charLength": 6
+                                            },
+                                            "insertedContent": {
+                                                "text": "1.20.0"
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "3d80cd2883a460c9"
+                    }
+                },
+                {
+                    "ruleId": "GradleDependency",
+                    "ruleIndex": 2,
+                    "message": {
+                        "text": "A newer version of androidx.work:work-runtime than 2.10.1 is available: 2.12.0"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "app/build.gradle"
+                                },
+                                "region": {
+                                    "startLine": 27,
+                                    "startColumn": 20,
+                                    "endLine": 27,
+                                    "endColumn": 55,
+                                    "charOffset": 1077,
+                                    "charLength": 35,
+                                    "snippet": {
+                                        "text": "'androidx.work:work-runtime:2.10.1'"
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 25,
+                                    "endLine": 30,
+                                    "snippet": {
+                                        "text": "    implementation 'androidx.core:core:1.13.1'\n    implementation 'com.google.android.play:review:2.0.2'\n    implementation 'androidx.work:work-runtime:2.10.1'\n    compileOnly 'com.google.guava:guava:32.1.3-android'\n    implementation platform('com.google.firebase:firebase-bom:33.16.0')\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "fixes": [
+                        {
+                            "description": {
+                                "text": "Change to 2.12.0"
+                            },
+                            "artifactChanges": [
+                                {
+                                    "artifactLocation": {
+                                        "uriBaseId": "%SRCROOT%",
+                                        "uri": "app/build.gradle"
+                                    },
+                                    "replacements": [
+                                        {
+                                            "deletedRegion": {
+                                                "startLine": 27,
+                                                "startColumn": 48,
+                                                "charOffset": 1105,
+                                                "endLine": 27,
+                                                "endColumn": 54,
+                                                "charLength": 6
+                                            },
+                                            "insertedContent": {
+                                                "text": "2.12.0"
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "1815e95555d16c6b"
+                    }
+                },
+                {
+                    "ruleId": "GradleDependency",
+                    "ruleIndex": 2,
+                    "message": {
+                        "text": "A newer version of com.google.firebase:firebase-bom than 33.16.0 is available: 35.3.0"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "app/build.gradle"
+                                },
+                                "region": {
+                                    "startLine": 29,
+                                    "startColumn": 29,
+                                    "endLine": 29,
+                                    "endColumn": 71,
+                                    "charOffset": 1197,
+                                    "charLength": 42,
+                                    "snippet": {
+                                        "text": "'com.google.firebase:firebase-bom:33.16.0'"
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 27,
+                                    "endLine": 32,
+                                    "snippet": {
+                                        "text": "    implementation 'androidx.work:work-runtime:2.10.1'\n    compileOnly 'com.google.guava:guava:32.1.3-android'\n    implementation platform('com.google.firebase:firebase-bom:33.16.0')\n    implementation 'com.google.firebase:firebase-auth'\n    implementation 'com.google.firebase:firebase-firestore'\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "fixes": [
+                        {
+                            "description": {
+                                "text": "Change to 35.3.0"
+                            },
+                            "artifactChanges": [
+                                {
+                                    "artifactLocation": {
+                                        "uriBaseId": "%SRCROOT%",
+                                        "uri": "app/build.gradle"
+                                    },
+                                    "replacements": [
+                                        {
+                                            "deletedRegion": {
+                                                "startLine": 29,
+                                                "startColumn": 63,
+                                                "charOffset": 1231,
+                                                "endLine": 29,
+                                                "endColumn": 70,
+                                                "charLength": 7
+                                            },
+                                            "insertedContent": {
+                                                "text": "35.3.0"
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "2511b5d78257d58a"
+                    }
+                },
+                {
+                    "ruleId": "GradleDependency",
+                    "ruleIndex": 2,
+                    "message": {
+                        "text": "A newer version of androidx.credentials:credentials than 1.5.0 is available: 1.6.0"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "app/build.gradle"
+                                },
+                                "region": {
+                                    "startLine": 32,
+                                    "startColumn": 20,
+                                    "endLine": 32,
+                                    "endColumn": 60,
+                                    "charOffset": 1375,
+                                    "charLength": 40,
+                                    "snippet": {
+                                        "text": "'androidx.credentials:credentials:1.5.0'"
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 30,
+                                    "endLine": 35,
+                                    "snippet": {
+                                        "text": "    implementation 'com.google.firebase:firebase-auth'\n    implementation 'com.google.firebase:firebase-firestore'\n    implementation 'androidx.credentials:credentials:1.5.0'\n    implementation 'androidx.credentials:credentials-play-services-auth:1.5.0'\n    implementation 'com.google.android.libraries.identity.googleid:googleid:1.1.1'\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "fixes": [
+                        {
+                            "description": {
+                                "text": "Change to 1.6.0"
+                            },
+                            "artifactChanges": [
+                                {
+                                    "artifactLocation": {
+                                        "uriBaseId": "%SRCROOT%",
+                                        "uri": "app/build.gradle"
+                                    },
+                                    "replacements": [
+                                        {
+                                            "deletedRegion": {
+                                                "startLine": 32,
+                                                "startColumn": 54,
+                                                "charOffset": 1409,
+                                                "endLine": 32,
+                                                "endColumn": 59,
+                                                "charLength": 5
+                                            },
+                                            "insertedContent": {
+                                                "text": "1.6.0"
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "8b7bffbbb027df67"
+                    }
+                },
+                {
+                    "ruleId": "GradleDependency",
+                    "ruleIndex": 2,
+                    "message": {
+                        "text": "A newer version of androidx.credentials:credentials-play-services-auth than 1.5.0 is available: 1.6.0"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "app/build.gradle"
+                                },
+                                "region": {
+                                    "startLine": 33,
+                                    "startColumn": 20,
+                                    "endLine": 33,
+                                    "endColumn": 79,
+                                    "charOffset": 1435,
+                                    "charLength": 59,
+                                    "snippet": {
+                                        "text": "'androidx.credentials:credentials-play-services-auth:1.5.0'"
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 31,
+                                    "endLine": 36,
+                                    "snippet": {
+                                        "text": "    implementation 'com.google.firebase:firebase-firestore'\n    implementation 'androidx.credentials:credentials:1.5.0'\n    implementation 'androidx.credentials:credentials-play-services-auth:1.5.0'\n    implementation 'com.google.android.libraries.identity.googleid:googleid:1.1.1'\n}\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "fixes": [
+                        {
+                            "description": {
+                                "text": "Change to 1.6.0"
+                            },
+                            "artifactChanges": [
+                                {
+                                    "artifactLocation": {
+                                        "uriBaseId": "%SRCROOT%",
+                                        "uri": "app/build.gradle"
+                                    },
+                                    "replacements": [
+                                        {
+                                            "deletedRegion": {
+                                                "startLine": 33,
+                                                "startColumn": 73,
+                                                "charOffset": 1488,
+                                                "endLine": 33,
+                                                "endColumn": 78,
+                                                "charLength": 5
+                                            },
+                                            "insertedContent": {
+                                                "text": "1.6.0"
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "eb70d1dbee37020f"
+                    }
+                },
+                {
+                    "ruleId": "GradleDependency",
+                    "ruleIndex": 2,
+                    "message": {
+                        "text": "A newer version of com.google.android.libraries.identity.googleid:googleid than 1.1.1 is available: 1.2.1"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "app/build.gradle"
+                                },
+                                "region": {
+                                    "startLine": 34,
+                                    "startColumn": 20,
+                                    "endLine": 34,
+                                    "endColumn": 83,
+                                    "charOffset": 1514,
+                                    "charLength": 63,
+                                    "snippet": {
+                                        "text": "'com.google.android.libraries.identity.googleid:googleid:1.1.1'"
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 32,
+                                    "endLine": 36,
+                                    "snippet": {
+                                        "text": "    implementation 'androidx.credentials:credentials:1.5.0'\n    implementation 'androidx.credentials:credentials-play-services-auth:1.5.0'\n    implementation 'com.google.android.libraries.identity.googleid:googleid:1.1.1'\n}\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "fixes": [
+                        {
+                            "description": {
+                                "text": "Change to 1.2.1"
+                            },
+                            "artifactChanges": [
+                                {
+                                    "artifactLocation": {
+                                        "uriBaseId": "%SRCROOT%",
+                                        "uri": "app/build.gradle"
+                                    },
+                                    "replacements": [
+                                        {
+                                            "deletedRegion": {
+                                                "startLine": 34,
+                                                "startColumn": 77,
+                                                "charOffset": 1571,
+                                                "endLine": 34,
+                                                "endColumn": 82,
+                                                "charLength": 5
+                                            },
+                                            "insertedContent": {
+                                                "text": "1.2.1"
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "69b5d4f345cc9980"
+                    }
+                },
+                {
+                    "ruleId": "NewerVersionAvailable",
+                    "ruleIndex": 5,
+                    "message": {
+                        "text": "A newer version of com.google.guava:guava than 32.1.3-android is available: 33.8.0-android"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "app/build.gradle"
+                                },
+                                "region": {
+                                    "startLine": 28,
+                                    "startColumn": 17,
+                                    "endLine": 28,
+                                    "endColumn": 56,
+                                    "charOffset": 1129,
+                                    "charLength": 39,
+                                    "snippet": {
+                                        "text": "'com.google.guava:guava:32.1.3-android'"
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 26,
+                                    "endLine": 31,
+                                    "snippet": {
+                                        "text": "    implementation 'com.google.android.play:review:2.0.2'\n    implementation 'androidx.work:work-runtime:2.10.1'\n    compileOnly 'com.google.guava:guava:32.1.3-android'\n    implementation platform('com.google.firebase:firebase-bom:33.16.0')\n    implementation 'com.google.firebase:firebase-auth'\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "fixes": [
+                        {
+                            "description": {
+                                "text": "Change to 33.8.0-android"
+                            },
+                            "artifactChanges": [
+                                {
+                                    "artifactLocation": {
+                                        "uriBaseId": "%SRCROOT%",
+                                        "uri": "app/build.gradle"
+                                    },
+                                    "replacements": [
+                                        {
+                                            "deletedRegion": {
+                                                "startLine": 28,
+                                                "startColumn": 41,
+                                                "charOffset": 1153,
+                                                "endLine": 28,
+                                                "endColumn": 55,
+                                                "charLength": 14
+                                            },
+                                            "insertedContent": {
+                                                "text": "33.8.0-android"
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "74d3acedc62264b8"
+                    }
+                },
+                {
+                    "ruleId": "UseRequiresApi",
+                    "ruleIndex": 12,
+                    "message": {
+                        "text": "Use @RequiresApi(28) instead of @TargetApi to propagate the requirement to callers of modern",
+                        "markdown": "Use `@RequiresApi(28)` instead of `@TargetApi` to propagate the requirement to callers of `modern`"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "app/src/main/java/app/katman/notes/Pictures.java"
+                                },
+                                "region": {
+                                    "startLine": 26,
+                                    "startColumn": 5,
+                                    "endLine": 26,
+                                    "endColumn": 38,
+                                    "charOffset": 1211,
+                                    "charLength": 33,
+                                    "snippet": {
+                                        "text": "@android.annotation.TargetApi(28)"
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 24,
+                                    "endLine": 29,
+                                    "snippet": {
+                                        "text": "        Bitmap s=scaled(b,SMALL);p.small=jpeg(s,80);if(s!=b)s.recycle();b.recycle();return p;\n    }\n    @android.annotation.TargetApi(28)\n    private static Bitmap modern(ContentResolver from,Uri uri) throws Exception {\n        return ImageDecoder.decodeBitmap(ImageDecoder.createSource(from,uri),(d,info,source)->{\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "fixes": [
+                        {
+                            "description": {
+                                "text": "Replace with @RequiresApi",
+                                "markdown": "Replace with `@RequiresApi`"
+                            },
+                            "artifactChanges": [
+                                {
+                                    "artifactLocation": {
+                                        "uriBaseId": "%SRCROOT%",
+                                        "uri": "app/src/main/java/app/katman/notes/Pictures.java"
+                                    },
+                                    "replacements": [
+                                        {
+                                            "deletedRegion": {
+                                                "startLine": 26,
+                                                "startColumn": 25,
+                                                "charOffset": 1231,
+                                                "endLine": 26,
+                                                "endColumn": 34,
+                                                "charLength": 9
+                                            },
+                                            "insertedContent": {
+                                                "text": "androidx.annotation.RequiresApi"
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "eb21878416162de6"
+                    }
+                },
+                {
+                    "ruleId": "SetJavaScriptEnabled",
+                    "ruleIndex": 9,
+                    "message": {
+                        "text": "Using setJavaScriptEnabled can introduce XSS vulnerabilities into your application, review carefully",
+                        "markdown": "Using `setJavaScriptEnabled` can introduce XSS vulnerabilities into your application, review carefully"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "app/src/main/java/app/katman/notes/DeskActivity.java"
+                                },
+                                "region": {
+                                    "startLine": 55,
+                                    "startColumn": 42,
+                                    "endLine": 55,
+                                    "endColumn": 70,
+                                    "charOffset": 2592,
+                                    "charLength": 28,
+                                    "snippet": {
+                                        "text": "s.setJavaScriptEnabled(true)"
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 53,
+                                    "endLine": 58,
+                                    "snippet": {
+                                        "text": "        web.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO_EXCLUDE_DESCENDANTS);\n        frame.addView(web,new FrameLayout.LayoutParams(-1,-1));\n        WebSettings s=web.getSettings(); s.setJavaScriptEnabled(true); s.setAllowFileAccess(false); s.setAllowContentAccess(false);\n        s.setDomStorageEnabled(false);s.setCacheMode(WebSettings.LOAD_NO_CACHE);\n        s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);s.setSupportMultipleWindows(false);\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "9e0d25cfe32f06be"
+                    }
+                },
+                {
+                    "ruleId": "DataExtractionRules",
+                    "ruleIndex": 0,
+                    "message": {
+                        "text": "The attribute android:allowBackup is deprecated from Android 12 and higher and may be removed in future versions. Consider adding the attribute android:dataExtractionRules specifying an @xml resource which configures cloud backups and device transfers on Android 12 and higher.",
+                        "markdown": "The attribute `android:allowBackup` is deprecated from Android 12 and higher and may be removed in future versions. Consider adding the attribute `android:dataExtractionRules` specifying an `@xml` resource which configures cloud backups and device transfers on Android 12 and higher."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "app/src/main/AndroidManifest.xml"
+                                },
+                                "region": {
+                                    "startLine": 18,
+                                    "startColumn": 132,
+                                    "endLine": 18,
+                                    "endColumn": 137,
+                                    "charOffset": 1376,
+                                    "charLength": 5,
+                                    "snippet": {
+                                        "text": "false"
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 16,
+                                    "endLine": 21,
+                                    "snippet": {
+                                        "text": "<!-- WorkManager ön plan hizmeti kullanılmıyor; gereksiz izin ve hizmet kaldırıldı. -->\n<uses-permission android:name=\"android.permission.FOREGROUND_SERVICE\" tools:node=\"remove\"/>\n<application android:enableOnBackInvokedCallback=\"true\" android:name=\".Cloud\" android:theme=\"@style/AppTheme\" android:allowBackup=\"false\" android:usesCleartextTraffic=\"false\" android:icon=\"@mipmap/katman\" android:label=\"MrNot\" android:supportsRtl=\"true\" android:hardwareAccelerated=\"true\">\n <activity android:name=\".DeskActivity\" android:label=\"MrNot\" android:exported=\"true\" android:launchMode=\"singleTop\" android:windowSoftInputMode=\"adjustResize\" android:configChanges=\"keyboard|keyboardHidden|navigation|uiMode|density|orientation|screenSize|smallestScreenSize|screenLayout\">\n  <intent-filter><action android:name=\"android.intent.action.MAIN\"/><category android:name=\"android.intent.category.LAUNCHER\"/></intent-filter>\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "fixes": [
+                        {
+                            "description": {
+                                "text": "Create data_extraction_rules.xml"
+                            },
+                            "artifactChanges": [
+                                {
+                                    "artifactLocation": {
+                                        "uriBaseId": "%SRCROOT%",
+                                        "uri": "app/src/main/res/xml/data_extraction_rules.xml"
+                                    },
+                                    "replacements": [
+                                        {
+                                            "deletedRegion": {
+                                                "startLine": 1,
+                                                "startColumn": 1,
+                                                "charOffset": 0
+                                            },
+                                            "insertedContent": {
+                                                "text": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<!--\n   Sample data extraction rules file; uncomment and customize as necessary.\n   See https://developer.android.com/about/versions/12/backup-restore#xml-changes\n   for details.\n-->\n<data-extraction-rules>\n    <cloud-backup>\n        <!--\n        TODO: Use <include> and <exclude> to control what is backed up.\n        The domain can be file, database, sharedpref, external or root.\n        Examples:\n\n        <include domain=\"file\" path=\"file_to_include\"/>\n        <exclude domain=\"file\" path=\"file_to_exclude\"/>\n        <include domain=\"file\" path=\"include_folder\"/>\n        <exclude domain=\"file\" path=\"include_folder/file_to_exclude\"/>\n        <exclude domain=\"file\" path=\"exclude_folder\"/>\n        <include domain=\"file\" path=\"exclude_folder/file_to_include\"/>\n\n        <include domain=\"sharedpref\" path=\"include_shared_pref1.xml\"/>\n        <include domain=\"database\" path=\"db_name/file_to_include\"/>\n        <exclude domain=\"database\" path=\"db_name/include_folder/file_to_exclude\"/>\n        <include domain=\"external\" path=\"file_to_include\"/>\n        <exclude domain=\"external\" path=\"file_to_exclude\"/>\n        <include domain=\"root\" path=\"file_to_include\"/>\n        <exclude domain=\"root\" path=\"file_to_exclude\"/>\n        -->\n    </cloud-backup>\n    <!--\n    <device-transfer>\n        <include .../>\n        <exclude .../>\n    </device-transfer>\n    -->\n</data-extraction-rules>"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "artifactLocation": {
+                                        "uriBaseId": "%SRCROOT%",
+                                        "uri": "app/src/main/AndroidManifest.xml"
+                                    },
+                                    "replacements": [
+                                        {
+                                            "deletedRegion": {
+                                                "startLine": 18,
+                                                "startColumn": 14,
+                                                "charOffset": 1258
+                                            },
+                                            "insertedContent": {
+                                                "text": "android:dataExtractionRules=\"@xml/data_extraction_rules\" "
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "6ed4b0bc216b4f3b"
+                    }
+                },
+                {
+                    "ruleId": "ObsoleteSdkInt",
+                    "ruleIndex": 6,
+                    "message": {
+                        "text": "This folder configuration (v26) is unnecessary; minSdkVersion is 26. Merge all the resources in this folder into mipmap-anydpi.",
+                        "markdown": "This folder configuration (`v26`) is unnecessary; `minSdkVersion` is 26. Merge all the resources in this folder into `mipmap-anydpi`."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "app/src/main/res/mipmap-anydpi-v26"
+                                },
+                                "region": {
+                                    "startLine": 1
+                                }                            }
+                        }
+                    ],
+                    "fixes": [
+                    ],
+                    "partialFingerprints": {
+                    }
+                },
+                {
+                    "ruleId": "MonochromeLauncherIcon",
+                    "ruleIndex": 4,
+                    "message": {
+                        "text": "The application adaptive icon is missing a monochrome tag"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "app/src/main/res/mipmap-anydpi-v26/katman.xml"
+                                },
+                                "region": {
+                                    "startLine": 1,
+                                    "startColumn": 1,
+                                    "endLine": 1,
+                                    "endColumn": 181,
+                                    "charOffset": 0,
+                                    "charLength": 180,
+                                    "snippet": {
+                                        "text": "<adaptive-icon xmlns:android=\"http://schemas.android.com/apk/res/android\"><background android:drawable=\"@color/ink\"/><foreground android:drawable=\"@drawable/mark\"/></adaptive-icon>"
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 1,
+                                    "endLine": 2,
+                                    "snippet": {
+                                        "text": "<adaptive-icon xmlns:android=\"http://schemas.android.com/apk/res/android\"><background android:drawable=\"@color/ink\"/><foreground android:drawable=\"@drawable/mark\"/></adaptive-icon>\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "5b45d06f9ecdeec2"
+                    }
+                },
+                {
+                    "ruleId": "SetTextI18n",
+                    "ruleIndex": 10,
+                    "message": {
+                        "text": "String literal in setText can not be translated. Use Android resources instead.",
+                        "markdown": "String literal in `setText` can not be translated. Use Android resources instead."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "app/src/main/java/app/katman/notes/CompactDesk.java"
+                                },
+                                "region": {
+                                    "startLine": 141,
+                                    "startColumn": 50,
+                                    "endLine": 141,
+                                    "endColumn": 64,
+                                    "charOffset": 17582,
+                                    "charLength": 14,
+                                    "snippet": {
+                                        "text": "\"Üste sabitle\""
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 139,
+                                    "endLine": 144,
+                                    "snippet": {
+                                        "text": "        Spinner tag=options(form,\"Etiket\",tags,Arrays.asList(tags).indexOf(item.optString(\"tag\",\"Genel\"))),color=options(form,\"Kâğıt rengi\",colors,item.optInt(\"color\"));\n        if(existing&&!mediaText(item).isEmpty()){gap(form,8);form.addView(button(\"Göster: \"+mediaText(item),PANEL,MINT,()->media(item)));gap(form,8);}\n        CheckBox pin=new CheckBox(a);pin.setText(\"Üste sabitle\");pin.setTextSize(17);pin.setMinHeight(dp(48));pin.setChecked(item.optBoolean(\"pin\"));form.addView(pin);\n        CheckBox secret=new CheckBox(a);secret.setText(\"Kasada sakla\");secret.setTextSize(17);secret.setMinHeight(dp(48));secret.setChecked(hidden);form.addView(secret);\n        secret.setOnClickListener(v->{if(secret.isChecked()&&!db.opened()){secret.setChecked(false);afterUnlock=()->{secret.setChecked(true);sensitive=true;if(editor!=null)editor.getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);};a.command(\"vault\");}else sensitive=hidden||secret.isChecked();});\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "f8b8ff04741292e2"
+                    }
+                },
+                {
+                    "ruleId": "SetTextI18n",
+                    "ruleIndex": 10,
+                    "message": {
+                        "text": "String literal in setText can not be translated. Use Android resources instead.",
+                        "markdown": "String literal in `setText` can not be translated. Use Android resources instead."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "app/src/main/java/app/katman/notes/CompactDesk.java"
+                                },
+                                "region": {
+                                    "startLine": 142,
+                                    "startColumn": 56,
+                                    "endLine": 142,
+                                    "endColumn": 70,
+                                    "charOffset": 17756,
+                                    "charLength": 14,
+                                    "snippet": {
+                                        "text": "\"Kasada sakla\""
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 140,
+                                    "endLine": 145,
+                                    "snippet": {
+                                        "text": "        if(existing&&!mediaText(item).isEmpty()){gap(form,8);form.addView(button(\"Göster: \"+mediaText(item),PANEL,MINT,()->media(item)));gap(form,8);}\n        CheckBox pin=new CheckBox(a);pin.setText(\"Üste sabitle\");pin.setTextSize(17);pin.setMinHeight(dp(48));pin.setChecked(item.optBoolean(\"pin\"));form.addView(pin);\n        CheckBox secret=new CheckBox(a);secret.setText(\"Kasada sakla\");secret.setTextSize(17);secret.setMinHeight(dp(48));secret.setChecked(hidden);form.addView(secret);\n        secret.setOnClickListener(v->{if(secret.isChecked()&&!db.opened()){secret.setChecked(false);afterUnlock=()->{secret.setChecked(true);sensitive=true;if(editor!=null)editor.getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);};a.command(\"vault\");}else sensitive=hidden||secret.isChecked();});\n        AlertDialog.Builder b=new AlertDialog.Builder(a).setTitle(hidden?\"Gizli not\":existing?\"Notu düzenle\":\"Yeni not\").setView(scroll).setNegativeButton(\"Vazgeç\",null).setPositiveButton(\"Kaydet\",null);\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "e3236cb90bdf6160"
+                    }
+                },
+                {
+                    "ruleId": "SetTextI18n",
+                    "ruleIndex": 10,
+                    "message": {
+                        "text": "String literal in setText can not be translated. Use Android resources instead.",
+                        "markdown": "String literal in `setText` can not be translated. Use Android resources instead."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "app/src/main/java/app/katman/notes/CompactDesk.java"
+                                },
+                                "region": {
+                                    "startLine": 160,
+                                    "startColumn": 92,
+                                    "endLine": 160,
+                                    "endColumn": 103,
+                                    "charOffset": 21522,
+                                    "charLength": 11,
+                                    "snippet": {
+                                        "text": "\"Tarih seç\""
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 158,
+                                    "endLine": 163,
+                                    "snippet": {
+                                        "text": "            new TimePickerDialog(a,(picker,h,m)->{time[0]=String.format(Locale.ROOT,\"%02d:%02d\",h,m);if(day[0].isEmpty()){day[0]=LocalDate.now().toString();calendar.setText(day[0]);}showClock.run();},at[0],at[1],true).show();});\n        noClock.setOnClickListener(v->{time[0]=\"\";showClock.run();});\n        form.addView(button(\"Tarihsiz\",INK,MUTE,()->{day[0]=\"\";time[0]=\"\";calendar.setText(\"Tarih seç\");showClock.run();}));form.addView(clock);form.addView(noClock);gap(form,6);form.addView(info);\n        watch(title,day,()->{try{JSONObject s=new JSONObject(suggested);String d=s.optString(\"day\"),h=s.optString(\"time\");\n            boolean on=!d.isEmpty()&&!(d.equals(day[0])&&(h.isEmpty()||h.equals(time[0])));hint.setVisibility(on||s.has(\"error\")?View.VISIBLE:View.GONE);\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "7e78fe51649d3c79"
+                    }
+                },
+                {
+                    "ruleId": "SetTextI18n",
+                    "ruleIndex": 10,
+                    "message": {
+                        "text": "Do not concatenate text displayed with setText. Use resource string with placeholders.",
+                        "markdown": "Do not concatenate text displayed with `setText`. Use resource string with placeholders."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "app/src/main/java/app/katman/notes/CompactDesk.java"
+                                },
+                                "region": {
+                                    "startLine": 163,
+                                    "startColumn": 45,
+                                    "endLine": 163,
+                                    "endColumn": 89,
+                                    "charOffset": 21950,
+                                    "charLength": 44,
+                                    "snippet": {
+                                        "text": "\"Öneri çalışmadı (\"+s.optString(\"error\")+\")\""
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 161,
+                                    "endLine": 166,
+                                    "snippet": {
+                                        "text": "        watch(title,day,()->{try{JSONObject s=new JSONObject(suggested);String d=s.optString(\"day\"),h=s.optString(\"time\");\n            boolean on=!d.isEmpty()&&!(d.equals(day[0])&&(h.isEmpty()||h.equals(time[0])));hint.setVisibility(on||s.has(\"error\")?View.VISIBLE:View.GONE);\n            if(s.has(\"error\")){hint.setText(\"Öneri çalışmadı (\"+s.optString(\"error\")+\")\");return;}if(!on)return;\n            hint.setText(\"Öneri: \"+(d.equals(LocalDate.now().toString())?\"Bugün\":d.equals(LocalDate.now().plusDays(1).toString())?\"Yarın\":LocalDate.parse(d).format(DateTimeFormatter.ofPattern(\"d MMMM\",tr)))+(h.isEmpty()?\"\":\", \"+h));\n            hint.setOnClickListener(v->{day[0]=d;if(!h.isEmpty())time[0]=h;if(!s.optString(\"repeat\").isEmpty())repeat.setSelection(repeatIndex(s.optString(\"repeat\")));calendar.setText(d);showClock.run();String rest=s.optString(\"rest\");if(!rest.isEmpty()){title.setText(rest);title.setSelection(title.length());}hint.setVisibility(View.GONE);});}catch(Exception ex){hint.setVisibility(View.GONE);}});\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "109db5bb15c2ce6f"
+                    }
+                },
+                {
+                    "ruleId": "SetTextI18n",
+                    "ruleIndex": 10,
+                    "message": {
+                        "text": "String literal in setText can not be translated. Use Android resources instead.",
+                        "markdown": "String literal in `setText` can not be translated. Use Android resources instead."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "app/src/main/java/app/katman/notes/CompactDesk.java"
+                                },
+                                "region": {
+                                    "startLine": 163,
+                                    "startColumn": 45,
+                                    "endLine": 163,
+                                    "endColumn": 64,
+                                    "charOffset": 21950,
+                                    "charLength": 19,
+                                    "snippet": {
+                                        "text": "\"Öneri çalışmadı (\""
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 161,
+                                    "endLine": 166,
+                                    "snippet": {
+                                        "text": "        watch(title,day,()->{try{JSONObject s=new JSONObject(suggested);String d=s.optString(\"day\"),h=s.optString(\"time\");\n            boolean on=!d.isEmpty()&&!(d.equals(day[0])&&(h.isEmpty()||h.equals(time[0])));hint.setVisibility(on||s.has(\"error\")?View.VISIBLE:View.GONE);\n            if(s.has(\"error\")){hint.setText(\"Öneri çalışmadı (\"+s.optString(\"error\")+\")\");return;}if(!on)return;\n            hint.setText(\"Öneri: \"+(d.equals(LocalDate.now().toString())?\"Bugün\":d.equals(LocalDate.now().plusDays(1).toString())?\"Yarın\":LocalDate.parse(d).format(DateTimeFormatter.ofPattern(\"d MMMM\",tr)))+(h.isEmpty()?\"\":\", \"+h));\n            hint.setOnClickListener(v->{day[0]=d;if(!h.isEmpty())time[0]=h;if(!s.optString(\"repeat\").isEmpty())repeat.setSelection(repeatIndex(s.optString(\"repeat\")));calendar.setText(d);showClock.run();String rest=s.optString(\"rest\");if(!rest.isEmpty()){title.setText(rest);title.setSelection(title.length());}hint.setVisibility(View.GONE);});}catch(Exception ex){hint.setVisibility(View.GONE);}});\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "109db5bb15c2ce6f"
+                    }
+                },
+                {
+                    "ruleId": "SetTextI18n",
+                    "ruleIndex": 10,
+                    "message": {
+                        "text": "Do not concatenate text displayed with setText. Use resource string with placeholders.",
+                        "markdown": "Do not concatenate text displayed with `setText`. Use resource string with placeholders."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "app/src/main/java/app/katman/notes/CompactDesk.java"
+                                },
+                                "region": {
+                                    "startLine": 164,
+                                    "startColumn": 26,
+                                    "endLine": 164,
+                                    "endColumn": 231,
+                                    "charOffset": 22044,
+                                    "charLength": 205,
+                                    "snippet": {
+                                        "text": "\"Öneri: \"+(d.equals(LocalDate.now().toString())?\"Bugün\":d.equals(LocalDate.now().plusDays(1).toString())?\"Yarın\":LocalDate.parse(d).format(DateTimeFormatter.ofPattern(\"d MMMM\",tr)))+(h.isEmpty()?\"\":\", \"+h)"
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 162,
+                                    "endLine": 167,
+                                    "snippet": {
+                                        "text": "            boolean on=!d.isEmpty()&&!(d.equals(day[0])&&(h.isEmpty()||h.equals(time[0])));hint.setVisibility(on||s.has(\"error\")?View.VISIBLE:View.GONE);\n            if(s.has(\"error\")){hint.setText(\"Öneri çalışmadı (\"+s.optString(\"error\")+\")\");return;}if(!on)return;\n            hint.setText(\"Öneri: \"+(d.equals(LocalDate.now().toString())?\"Bugün\":d.equals(LocalDate.now().plusDays(1).toString())?\"Yarın\":LocalDate.parse(d).format(DateTimeFormatter.ofPattern(\"d MMMM\",tr)))+(h.isEmpty()?\"\":\", \"+h));\n            hint.setOnClickListener(v->{day[0]=d;if(!h.isEmpty())time[0]=h;if(!s.optString(\"repeat\").isEmpty())repeat.setSelection(repeatIndex(s.optString(\"repeat\")));calendar.setText(d);showClock.run();String rest=s.optString(\"rest\");if(!rest.isEmpty()){title.setText(rest);title.setSelection(title.length());}hint.setVisibility(View.GONE);});}catch(Exception ex){hint.setVisibility(View.GONE);}});\n        AlertDialog.Builder b=new AlertDialog.Builder(a).setTitle(exists?\"Görevi düzenle\":\"Yeni görev\").setView(scroll).setNegativeButton(\"Vazgeç\",null).setPositiveButton(\"Kaydet\",null);if(exists)b.setNeutralButton(\"Sil\",null);AlertDialog d=b.show();editor=d;d.setOnDismissListener(x->{onVoice=null;onSuggest=null;suggestId++;if(editor==d)editor=null;});\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "440f1835ef93c096"
+                    }
+                },
+                {
+                    "ruleId": "SetTextI18n",
+                    "ruleIndex": 10,
+                    "message": {
+                        "text": "String literal in setText can not be translated. Use Android resources instead.",
+                        "markdown": "String literal in `setText` can not be translated. Use Android resources instead."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "app/src/main/java/app/katman/notes/CompactDesk.java"
+                                },
+                                "region": {
+                                    "startLine": 164,
+                                    "startColumn": 26,
+                                    "endLine": 164,
+                                    "endColumn": 35,
+                                    "charOffset": 22044,
+                                    "charLength": 9,
+                                    "snippet": {
+                                        "text": "\"Öneri: \""
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 162,
+                                    "endLine": 167,
+                                    "snippet": {
+                                        "text": "            boolean on=!d.isEmpty()&&!(d.equals(day[0])&&(h.isEmpty()||h.equals(time[0])));hint.setVisibility(on||s.has(\"error\")?View.VISIBLE:View.GONE);\n            if(s.has(\"error\")){hint.setText(\"Öneri çalışmadı (\"+s.optString(\"error\")+\")\");return;}if(!on)return;\n            hint.setText(\"Öneri: \"+(d.equals(LocalDate.now().toString())?\"Bugün\":d.equals(LocalDate.now().plusDays(1).toString())?\"Yarın\":LocalDate.parse(d).format(DateTimeFormatter.ofPattern(\"d MMMM\",tr)))+(h.isEmpty()?\"\":\", \"+h));\n            hint.setOnClickListener(v->{day[0]=d;if(!h.isEmpty())time[0]=h;if(!s.optString(\"repeat\").isEmpty())repeat.setSelection(repeatIndex(s.optString(\"repeat\")));calendar.setText(d);showClock.run();String rest=s.optString(\"rest\");if(!rest.isEmpty()){title.setText(rest);title.setSelection(title.length());}hint.setVisibility(View.GONE);});}catch(Exception ex){hint.setVisibility(View.GONE);}});\n        AlertDialog.Builder b=new AlertDialog.Builder(a).setTitle(exists?\"Görevi düzenle\":\"Yeni görev\").setView(scroll).setNegativeButton(\"Vazgeç\",null).setPositiveButton(\"Kaydet\",null);if(exists)b.setNeutralButton(\"Sil\",null);AlertDialog d=b.show();editor=d;d.setOnDismissListener(x->{onVoice=null;onSuggest=null;suggestId++;if(editor==d)editor=null;});\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "440f1835ef93c096"
+                    }
+                },
+                {
+                    "ruleId": "SetTextI18n",
+                    "ruleIndex": 10,
+                    "message": {
+                        "text": "String literal in setText can not be translated. Use Android resources instead.",
+                        "markdown": "String literal in `setText` can not be translated. Use Android resources instead."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "app/src/main/java/app/katman/notes/TeamActivity.java"
+                                },
+                                "region": {
+                                    "startLine": 113,
+                                    "startColumn": 27,
+                                    "endLine": 113,
+                                    "endColumn": 44,
+                                    "charOffset": 8819,
+                                    "charLength": 17,
+                                    "snippet": {
+                                        "text": "\"Ekip defterleri\""
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 111,
+                                    "endLine": 116,
+                                    "snippet": {
+                                        "text": "        int g=generation;reopen=false;frame();\n        if(!prefs().getBoolean(\"accepted\",false)) {\n            title.setText(\"Ekip defterleri\");feed.removeAllViews();\n            line(feed,\"Ekip üyeleri burada yazdığın notları, yorumları, profil adını ve Google e-posta adresini görebilir. Oylar üye hesabına bağlıdır. Bir ekibe e-posta adresinle davet edildiğinde ekip otomatik olarak listende görünür; istediğin zaman ayrılabilirsin.\",16,FG,false);gap(feed,12);\n            line(feed,\"Taciz, tehdit, nefret söylemi, yasa dışı içerik ve izinsiz kişisel bilgi paylaşımı yasaktır. Paylaşım menüsünden içeriği bildirebilir veya yazarını engelleyebilirsin.\",15,MUTE,false);gap(feed,16);\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "235b3143fa59769c"
+                    }
+                },
+                {
+                    "ruleId": "SetTextI18n",
+                    "ruleIndex": 10,
+                    "message": {
+                        "text": "Do not concatenate text displayed with setText. Use resource string with placeholders.",
+                        "markdown": "Do not concatenate text displayed with `setText`. Use resource string with placeholders."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "app/src/main/java/app/katman/notes/TeamActivity.java"
+                                },
+                                "region": {
+                                    "startLine": 130,
+                                    "startColumn": 57,
+                                    "endLine": 130,
+                                    "endColumn": 105,
+                                    "charOffset": 10903,
+                                    "charLength": 48,
+                                    "snippet": {
+                                        "text": "\"Yeni davetler şu an denetlenemiyor. \"+reason(e)"
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 128,
+                                    "endLine": 133,
+                                    "snippet": {
+                                        "text": "            listeners.add(db.collection(\"teams\").whereArrayContains(\"invited\",mail).addSnapshotListener((s,e)->{\n                if(g!=generation)return;\n                if(e!=null||s==null){inviteNote.setText(\"Yeni davetler şu an denetlenemiyor. \"+reason(e));inviteNote.setVisibility(View.VISIBLE);return;}\n                for(DocumentSnapshot r:s.getDocuments())acceptInvite(r,mail);}));\n            listen(db.collection(\"teams\").whereArrayContains(\"members\",user.getUid()),rows->{feed.removeAllViews();\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "cc96368fd0b01d4b"
+                    }
+                },
+                {
+                    "ruleId": "SetTextI18n",
+                    "ruleIndex": 10,
+                    "message": {
+                        "text": "String literal in setText can not be translated. Use Android resources instead.",
+                        "markdown": "String literal in `setText` can not be translated. Use Android resources instead."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "app/src/main/java/app/katman/notes/TeamActivity.java"
+                                },
+                                "region": {
+                                    "startLine": 130,
+                                    "startColumn": 57,
+                                    "endLine": 130,
+                                    "endColumn": 95,
+                                    "charOffset": 10903,
+                                    "charLength": 38,
+                                    "snippet": {
+                                        "text": "\"Yeni davetler şu an denetlenemiyor. \""
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 128,
+                                    "endLine": 133,
+                                    "snippet": {
+                                        "text": "            listeners.add(db.collection(\"teams\").whereArrayContains(\"invited\",mail).addSnapshotListener((s,e)->{\n                if(g!=generation)return;\n                if(e!=null||s==null){inviteNote.setText(\"Yeni davetler şu an denetlenemiyor. \"+reason(e));inviteNote.setVisibility(View.VISIBLE);return;}\n                for(DocumentSnapshot r:s.getDocuments())acceptInvite(r,mail);}));\n            listen(db.collection(\"teams\").whereArrayContains(\"members\",user.getUid()),rows->{feed.removeAllViews();\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "cc96368fd0b01d4b"
+                    }
+                },
+                {
+                    "ruleId": "SetTextI18n",
+                    "ruleIndex": 10,
+                    "message": {
+                        "text": "String literal in setText can not be translated. Use Android resources instead.",
+                        "markdown": "String literal in `setText` can not be translated. Use Android resources instead."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "app/src/main/java/app/katman/notes/TeamActivity.java"
+                                },
+                                "region": {
+                                    "startLine": 358,
+                                    "startColumn": 88,
+                                    "endLine": 358,
+                                    "endColumn": 103,
+                                    "charOffset": 33507,
+                                    "charLength": 15,
+                                    "snippet": {
+                                        "text": "\"Gönderiliyor…\""
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 356,
+                                    "endLine": 361,
+                                    "snippet": {
+                                        "text": "        com.google.android.gms.tasks.Task<?> task=start.get();AlertDialog form=editing;\n        page.postDelayed(()->{if(task.isComplete()||isDestroyed()||isFinishing())return;toast(\"Bağlantı yavaş. İşlem, sunucuya ulaşınca tamamlanacak.\");if(form!=null&&form.isShowing())form.dismiss();},15000);\n        if(form!=null){form.getButton(-1).setEnabled(false);form.getButton(-1).setText(\"Gönderiliyor…\");}\n        task.addOnCompleteListener(result->{\n            if(isDestroyed()||isFinishing())return;\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "87c1def67b9207b8"
+                    }
+                },
+                {
+                    "ruleId": "SetTextI18n",
+                    "ruleIndex": 10,
+                    "message": {
+                        "text": "String literal in setText can not be translated. Use Android resources instead.",
+                        "markdown": "String literal in `setText` can not be translated. Use Android resources instead."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "app/src/main/java/app/katman/notes/TeamActivity.java"
+                                },
+                                "region": {
+                                    "startLine": 362,
+                                    "startColumn": 109,
+                                    "endLine": 362,
+                                    "endColumn": 117,
+                                    "charOffset": 33825,
+                                    "charLength": 8,
+                                    "snippet": {
+                                        "text": "\"Kaydet\""
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 360,
+                                    "endLine": 365,
+                                    "snippet": {
+                                        "text": "            if(isDestroyed()||isFinishing())return;\n            if(result.isSuccessful()){if(form!=null&&form.isShowing())form.dismiss();return;}\n            if(form!=null&&form.isShowing()){form.getButton(-1).setEnabled(true);form.getButton(-1).setText(\"Kaydet\");}\n            Exception e=result.getException();\n            toast(e instanceof FirebaseFirestoreException&&((FirebaseFirestoreException)e).getCode()==FirebaseFirestoreException.Code.ABORTED\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "9cee7483ad0c9aae"
+                    }
+                },
+                {
+                    "ruleId": "HardcodedText",
+                    "ruleIndex": 3,
+                    "message": {
+                        "text": "Hardcoded string \"MrNot · Hızlı not\", should use @string resource",
+                        "markdown": "Hardcoded string \"MrNot · Hızlı not\", should use `@string` resource"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "app/src/main/res/layout/note_widget.xml"
+                                },
+                                "region": {
+                                    "startLine": 3,
+                                    "startColumn": 134,
+                                    "endLine": 3,
+                                    "endColumn": 166,
+                                    "charOffset": 560,
+                                    "charLength": 32,
+                                    "snippet": {
+                                        "text": "android:text=\"MrNot · Hızlı not\""
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 1,
+                                    "endLine": 6,
+                                    "snippet": {
+                                        "text": "<LinearLayout xmlns:android=\"http://schemas.android.com/apk/res/android\" android:id=\"@+id/widget_root\" android:layout_width=\"match_parent\" android:layout_height=\"match_parent\" android:background=\"@drawable/widget_bg\" android:padding=\"12dp\" android:orientation=\"vertical\">\n<LinearLayout android:layout_width=\"match_parent\" android:layout_height=\"wrap_content\" android:gravity=\"center_vertical\" android:orientation=\"horizontal\">\n<TextView android:id=\"@+id/widget_heading\" android:layout_weight=\"1\" android:layout_width=\"0dp\" android:layout_height=\"wrap_content\" android:text=\"MrNot · Hızlı not\" android:textColor=\"#A6DAB8\" android:textSize=\"14sp\" android:textStyle=\"bold\"/>\n<TextView android:id=\"@+id/widget_add\" android:layout_width=\"48dp\" android:layout_height=\"32dp\" android:background=\"@drawable/widget_action\" android:textColor=\"#193426\" android:textSize=\"24sp\" android:text=\"+\" android:gravity=\"center\" android:contentDescription=\"Not yaz\"/></LinearLayout>\n<TextView android:id=\"@+id/note_title\" android:layout_width=\"match_parent\" android:layout_height=\"wrap_content\" android:text=\"Hızlı not\" android:textSize=\"18sp\" android:textStyle=\"bold\" android:textColor=\"#FAF5E9\" android:ellipsize=\"end\" android:maxLines=\"1\"/><TextView android:id=\"@+id/note_excerpt\" android:layout_width=\"match_parent\" android:layout_height=\"wrap_content\" android:layout_marginTop=\"4dp\" android:text=\"Yeni bir not yaz\" android:textSize=\"15sp\" android:textColor=\"#C2CFC7\" android:ellipsize=\"end\" android:maxLines=\"2\"/>\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "e4508f4fb158f638"
+                    }
+                },
+                {
+                    "ruleId": "HardcodedText",
+                    "ruleIndex": 3,
+                    "message": {
+                        "text": "Hardcoded string \"+\", should use @string resource",
+                        "markdown": "Hardcoded string \"+\", should use `@string` resource"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "app/src/main/res/layout/note_widget.xml"
+                                },
+                                "region": {
+                                    "startLine": 4,
+                                    "startColumn": 194,
+                                    "endLine": 4,
+                                    "endColumn": 210,
+                                    "charOffset": 865,
+                                    "charLength": 16,
+                                    "snippet": {
+                                        "text": "android:text=\"+\""
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 2,
+                                    "endLine": 7,
+                                    "snippet": {
+                                        "text": "<LinearLayout android:layout_width=\"match_parent\" android:layout_height=\"wrap_content\" android:gravity=\"center_vertical\" android:orientation=\"horizontal\">\n<TextView android:id=\"@+id/widget_heading\" android:layout_weight=\"1\" android:layout_width=\"0dp\" android:layout_height=\"wrap_content\" android:text=\"MrNot · Hızlı not\" android:textColor=\"#A6DAB8\" android:textSize=\"14sp\" android:textStyle=\"bold\"/>\n<TextView android:id=\"@+id/widget_add\" android:layout_width=\"48dp\" android:layout_height=\"32dp\" android:background=\"@drawable/widget_action\" android:textColor=\"#193426\" android:textSize=\"24sp\" android:text=\"+\" android:gravity=\"center\" android:contentDescription=\"Not yaz\"/></LinearLayout>\n<TextView android:id=\"@+id/note_title\" android:layout_width=\"match_parent\" android:layout_height=\"wrap_content\" android:text=\"Hızlı not\" android:textSize=\"18sp\" android:textStyle=\"bold\" android:textColor=\"#FAF5E9\" android:ellipsize=\"end\" android:maxLines=\"1\"/><TextView android:id=\"@+id/note_excerpt\" android:layout_width=\"match_parent\" android:layout_height=\"wrap_content\" android:layout_marginTop=\"4dp\" android:text=\"Yeni bir not yaz\" android:textSize=\"15sp\" android:textColor=\"#C2CFC7\" android:ellipsize=\"end\" android:maxLines=\"2\"/>\n</LinearLayout>\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "48ef2f8aa80cedbf"
+                    }
+                },
+                {
+                    "ruleId": "HardcodedText",
+                    "ruleIndex": 3,
+                    "message": {
+                        "text": "Hardcoded string \"Not yaz\", should use @string resource",
+                        "markdown": "Hardcoded string \"Not yaz\", should use `@string` resource"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "app/src/main/res/layout/note_widget.xml"
+                                },
+                                "region": {
+                                    "startLine": 4,
+                                    "startColumn": 236,
+                                    "endLine": 4,
+                                    "endColumn": 272,
+                                    "charOffset": 907,
+                                    "charLength": 36,
+                                    "snippet": {
+                                        "text": "android:contentDescription=\"Not yaz\""
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 2,
+                                    "endLine": 7,
+                                    "snippet": {
+                                        "text": "<LinearLayout android:layout_width=\"match_parent\" android:layout_height=\"wrap_content\" android:gravity=\"center_vertical\" android:orientation=\"horizontal\">\n<TextView android:id=\"@+id/widget_heading\" android:layout_weight=\"1\" android:layout_width=\"0dp\" android:layout_height=\"wrap_content\" android:text=\"MrNot · Hızlı not\" android:textColor=\"#A6DAB8\" android:textSize=\"14sp\" android:textStyle=\"bold\"/>\n<TextView android:id=\"@+id/widget_add\" android:layout_width=\"48dp\" android:layout_height=\"32dp\" android:background=\"@drawable/widget_action\" android:textColor=\"#193426\" android:textSize=\"24sp\" android:text=\"+\" android:gravity=\"center\" android:contentDescription=\"Not yaz\"/></LinearLayout>\n<TextView android:id=\"@+id/note_title\" android:layout_width=\"match_parent\" android:layout_height=\"wrap_content\" android:text=\"Hızlı not\" android:textSize=\"18sp\" android:textStyle=\"bold\" android:textColor=\"#FAF5E9\" android:ellipsize=\"end\" android:maxLines=\"1\"/><TextView android:id=\"@+id/note_excerpt\" android:layout_width=\"match_parent\" android:layout_height=\"wrap_content\" android:layout_marginTop=\"4dp\" android:text=\"Yeni bir not yaz\" android:textSize=\"15sp\" android:textColor=\"#C2CFC7\" android:ellipsize=\"end\" android:maxLines=\"2\"/>\n</LinearLayout>\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "48ef2f8aa80cedbf"
+                    }
+                },
+                {
+                    "ruleId": "HardcodedText",
+                    "ruleIndex": 3,
+                    "message": {
+                        "text": "Hardcoded string \"Hızlı not\", should use @string resource",
+                        "markdown": "Hardcoded string \"Hızlı not\", should use `@string` resource"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "app/src/main/res/layout/note_widget.xml"
+                                },
+                                "region": {
+                                    "startLine": 5,
+                                    "startColumn": 113,
+                                    "endLine": 5,
+                                    "endColumn": 137,
+                                    "charOffset": 1073,
+                                    "charLength": 24,
+                                    "snippet": {
+                                        "text": "android:text=\"Hızlı not\""
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 3,
+                                    "endLine": 7,
+                                    "snippet": {
+                                        "text": "<TextView android:id=\"@+id/widget_heading\" android:layout_weight=\"1\" android:layout_width=\"0dp\" android:layout_height=\"wrap_content\" android:text=\"MrNot · Hızlı not\" android:textColor=\"#A6DAB8\" android:textSize=\"14sp\" android:textStyle=\"bold\"/>\n<TextView android:id=\"@+id/widget_add\" android:layout_width=\"48dp\" android:layout_height=\"32dp\" android:background=\"@drawable/widget_action\" android:textColor=\"#193426\" android:textSize=\"24sp\" android:text=\"+\" android:gravity=\"center\" android:contentDescription=\"Not yaz\"/></LinearLayout>\n<TextView android:id=\"@+id/note_title\" android:layout_width=\"match_parent\" android:layout_height=\"wrap_content\" android:text=\"Hızlı not\" android:textSize=\"18sp\" android:textStyle=\"bold\" android:textColor=\"#FAF5E9\" android:ellipsize=\"end\" android:maxLines=\"1\"/><TextView android:id=\"@+id/note_excerpt\" android:layout_width=\"match_parent\" android:layout_height=\"wrap_content\" android:layout_marginTop=\"4dp\" android:text=\"Yeni bir not yaz\" android:textSize=\"15sp\" android:textColor=\"#C2CFC7\" android:ellipsize=\"end\" android:maxLines=\"2\"/>\n</LinearLayout>\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "cc67c31ea9590015"
+                    }
+                },
+                {
+                    "ruleId": "HardcodedText",
+                    "ruleIndex": 3,
+                    "message": {
+                        "text": "Hardcoded string \"Yeni bir not yaz\", should use @string resource",
+                        "markdown": "Hardcoded string \"Yeni bir not yaz\", should use `@string` resource"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "app/src/main/res/layout/note_widget.xml"
+                                },
+                                "region": {
+                                    "startLine": 5,
+                                    "startColumn": 406,
+                                    "endLine": 5,
+                                    "endColumn": 437,
+                                    "charOffset": 1366,
+                                    "charLength": 31,
+                                    "snippet": {
+                                        "text": "android:text=\"Yeni bir not yaz\""
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 3,
+                                    "endLine": 7,
+                                    "snippet": {
+                                        "text": "<TextView android:id=\"@+id/widget_heading\" android:layout_weight=\"1\" android:layout_width=\"0dp\" android:layout_height=\"wrap_content\" android:text=\"MrNot · Hızlı not\" android:textColor=\"#A6DAB8\" android:textSize=\"14sp\" android:textStyle=\"bold\"/>\n<TextView android:id=\"@+id/widget_add\" android:layout_width=\"48dp\" android:layout_height=\"32dp\" android:background=\"@drawable/widget_action\" android:textColor=\"#193426\" android:textSize=\"24sp\" android:text=\"+\" android:gravity=\"center\" android:contentDescription=\"Not yaz\"/></LinearLayout>\n<TextView android:id=\"@+id/note_title\" android:layout_width=\"match_parent\" android:layout_height=\"wrap_content\" android:text=\"Hızlı not\" android:textSize=\"18sp\" android:textStyle=\"bold\" android:textColor=\"#FAF5E9\" android:ellipsize=\"end\" android:maxLines=\"1\"/><TextView android:id=\"@+id/note_excerpt\" android:layout_width=\"match_parent\" android:layout_height=\"wrap_content\" android:layout_marginTop=\"4dp\" android:text=\"Yeni bir not yaz\" android:textSize=\"15sp\" android:textColor=\"#C2CFC7\" android:ellipsize=\"end\" android:maxLines=\"2\"/>\n</LinearLayout>\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "cc67c31ea9590015"
+                    }
+                },
+                {
+                    "ruleId": "HardcodedText",
+                    "ruleIndex": 3,
+                    "message": {
+                        "text": "Hardcoded string \"MrNot · Görev panosu\", should use @string resource",
+                        "markdown": "Hardcoded string \"MrNot · Görev panosu\", should use `@string` resource"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "app/src/main/res/layout/task_widget.xml"
+                                },
+                                "region": {
+                                    "startLine": 3,
+                                    "startColumn": 134,
+                                    "endLine": 3,
+                                    "endColumn": 169,
+                                    "charOffset": 560,
+                                    "charLength": 35,
+                                    "snippet": {
+                                        "text": "android:text=\"MrNot · Görev panosu\""
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 1,
+                                    "endLine": 6,
+                                    "snippet": {
+                                        "text": "<LinearLayout xmlns:android=\"http://schemas.android.com/apk/res/android\" android:id=\"@+id/widget_root\" android:layout_width=\"match_parent\" android:layout_height=\"match_parent\" android:background=\"@drawable/widget_bg\" android:padding=\"12dp\" android:orientation=\"vertical\">\n<LinearLayout android:layout_width=\"match_parent\" android:layout_height=\"wrap_content\" android:gravity=\"center_vertical\" android:orientation=\"horizontal\">\n<TextView android:id=\"@+id/widget_heading\" android:layout_weight=\"1\" android:layout_width=\"0dp\" android:layout_height=\"wrap_content\" android:text=\"MrNot · Görev panosu\" android:textColor=\"#A6DAB8\" android:textSize=\"14sp\" android:textStyle=\"bold\"/>\n<TextView android:id=\"@+id/widget_add\" android:layout_width=\"48dp\" android:layout_height=\"32dp\" android:background=\"@drawable/widget_action\" android:textColor=\"#193426\" android:textSize=\"24sp\" android:text=\"+\" android:gravity=\"center\" android:contentDescription=\"Görev ekle\"/></LinearLayout>\n<TextView android:id=\"@+id/task_0\" android:layout_width=\"match_parent\" android:layout_height=\"0dp\" android:layout_weight=\"1\" android:gravity=\"center_vertical\" android:textColor=\"#F3F6EF\" android:textSize=\"16sp\" android:includeFontPadding=\"false\" android:ellipsize=\"end\" android:singleLine=\"true\" android:text=\"Görevlerini burada gör\"/>\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "360b459561b19e1f"
+                    }
+                },
+                {
+                    "ruleId": "HardcodedText",
+                    "ruleIndex": 3,
+                    "message": {
+                        "text": "Hardcoded string \"+\", should use @string resource",
+                        "markdown": "Hardcoded string \"+\", should use `@string` resource"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "app/src/main/res/layout/task_widget.xml"
+                                },
+                                "region": {
+                                    "startLine": 4,
+                                    "startColumn": 194,
+                                    "endLine": 4,
+                                    "endColumn": 210,
+                                    "charOffset": 868,
+                                    "charLength": 16,
+                                    "snippet": {
+                                        "text": "android:text=\"+\""
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 2,
+                                    "endLine": 7,
+                                    "snippet": {
+                                        "text": "<LinearLayout android:layout_width=\"match_parent\" android:layout_height=\"wrap_content\" android:gravity=\"center_vertical\" android:orientation=\"horizontal\">\n<TextView android:id=\"@+id/widget_heading\" android:layout_weight=\"1\" android:layout_width=\"0dp\" android:layout_height=\"wrap_content\" android:text=\"MrNot · Görev panosu\" android:textColor=\"#A6DAB8\" android:textSize=\"14sp\" android:textStyle=\"bold\"/>\n<TextView android:id=\"@+id/widget_add\" android:layout_width=\"48dp\" android:layout_height=\"32dp\" android:background=\"@drawable/widget_action\" android:textColor=\"#193426\" android:textSize=\"24sp\" android:text=\"+\" android:gravity=\"center\" android:contentDescription=\"Görev ekle\"/></LinearLayout>\n<TextView android:id=\"@+id/task_0\" android:layout_width=\"match_parent\" android:layout_height=\"0dp\" android:layout_weight=\"1\" android:gravity=\"center_vertical\" android:textColor=\"#F3F6EF\" android:textSize=\"16sp\" android:includeFontPadding=\"false\" android:ellipsize=\"end\" android:singleLine=\"true\" android:text=\"Görevlerini burada gör\"/>\n<TextView android:id=\"@+id/task_1\" android:layout_width=\"match_parent\" android:layout_height=\"0dp\" android:layout_weight=\"1\" android:gravity=\"center_vertical\" android:textColor=\"#F3F6EF\" android:textSize=\"16sp\" android:includeFontPadding=\"false\" android:ellipsize=\"end\" android:singleLine=\"true\" android:text=\"\"/>\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "29af0cafc620dbcd"
+                    }
+                },
+                {
+                    "ruleId": "HardcodedText",
+                    "ruleIndex": 3,
+                    "message": {
+                        "text": "Hardcoded string \"Görev ekle\", should use @string resource",
+                        "markdown": "Hardcoded string \"Görev ekle\", should use `@string` resource"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "app/src/main/res/layout/task_widget.xml"
+                                },
+                                "region": {
+                                    "startLine": 4,
+                                    "startColumn": 236,
+                                    "endLine": 4,
+                                    "endColumn": 275,
+                                    "charOffset": 910,
+                                    "charLength": 39,
+                                    "snippet": {
+                                        "text": "android:contentDescription=\"Görev ekle\""
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 2,
+                                    "endLine": 7,
+                                    "snippet": {
+                                        "text": "<LinearLayout android:layout_width=\"match_parent\" android:layout_height=\"wrap_content\" android:gravity=\"center_vertical\" android:orientation=\"horizontal\">\n<TextView android:id=\"@+id/widget_heading\" android:layout_weight=\"1\" android:layout_width=\"0dp\" android:layout_height=\"wrap_content\" android:text=\"MrNot · Görev panosu\" android:textColor=\"#A6DAB8\" android:textSize=\"14sp\" android:textStyle=\"bold\"/>\n<TextView android:id=\"@+id/widget_add\" android:layout_width=\"48dp\" android:layout_height=\"32dp\" android:background=\"@drawable/widget_action\" android:textColor=\"#193426\" android:textSize=\"24sp\" android:text=\"+\" android:gravity=\"center\" android:contentDescription=\"Görev ekle\"/></LinearLayout>\n<TextView android:id=\"@+id/task_0\" android:layout_width=\"match_parent\" android:layout_height=\"0dp\" android:layout_weight=\"1\" android:gravity=\"center_vertical\" android:textColor=\"#F3F6EF\" android:textSize=\"16sp\" android:includeFontPadding=\"false\" android:ellipsize=\"end\" android:singleLine=\"true\" android:text=\"Görevlerini burada gör\"/>\n<TextView android:id=\"@+id/task_1\" android:layout_width=\"match_parent\" android:layout_height=\"0dp\" android:layout_weight=\"1\" android:gravity=\"center_vertical\" android:textColor=\"#F3F6EF\" android:textSize=\"16sp\" android:includeFontPadding=\"false\" android:ellipsize=\"end\" android:singleLine=\"true\" android:text=\"\"/>\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "29af0cafc620dbcd"
+                    }
+                },
+                {
+                    "ruleId": "HardcodedText",
+                    "ruleIndex": 3,
+                    "message": {
+                        "text": "Hardcoded string \"Görevlerini burada gör\", should use @string resource",
+                        "markdown": "Hardcoded string \"Görevlerini burada gör\", should use `@string` resource"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "app/src/main/res/layout/task_widget.xml"
+                                },
+                                "region": {
+                                    "startLine": 5,
+                                    "startColumn": 297,
+                                    "endLine": 5,
+                                    "endColumn": 334,
+                                    "charOffset": 1263,
+                                    "charLength": 37,
+                                    "snippet": {
+                                        "text": "android:text=\"Görevlerini burada gör\""
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 3,
+                                    "endLine": 8,
+                                    "snippet": {
+                                        "text": "<TextView android:id=\"@+id/widget_heading\" android:layout_weight=\"1\" android:layout_width=\"0dp\" android:layout_height=\"wrap_content\" android:text=\"MrNot · Görev panosu\" android:textColor=\"#A6DAB8\" android:textSize=\"14sp\" android:textStyle=\"bold\"/>\n<TextView android:id=\"@+id/widget_add\" android:layout_width=\"48dp\" android:layout_height=\"32dp\" android:background=\"@drawable/widget_action\" android:textColor=\"#193426\" android:textSize=\"24sp\" android:text=\"+\" android:gravity=\"center\" android:contentDescription=\"Görev ekle\"/></LinearLayout>\n<TextView android:id=\"@+id/task_0\" android:layout_width=\"match_parent\" android:layout_height=\"0dp\" android:layout_weight=\"1\" android:gravity=\"center_vertical\" android:textColor=\"#F3F6EF\" android:textSize=\"16sp\" android:includeFontPadding=\"false\" android:ellipsize=\"end\" android:singleLine=\"true\" android:text=\"Görevlerini burada gör\"/>\n<TextView android:id=\"@+id/task_1\" android:layout_width=\"match_parent\" android:layout_height=\"0dp\" android:layout_weight=\"1\" android:gravity=\"center_vertical\" android:textColor=\"#F3F6EF\" android:textSize=\"16sp\" android:includeFontPadding=\"false\" android:ellipsize=\"end\" android:singleLine=\"true\" android:text=\"\"/>\n<TextView android:id=\"@+id/task_2\" android:layout_width=\"match_parent\" android:layout_height=\"0dp\" android:layout_weight=\"1\" android:gravity=\"center_vertical\" android:textColor=\"#F3F6EF\" android:textSize=\"16sp\" android:includeFontPadding=\"false\" android:ellipsize=\"end\" android:singleLine=\"true\" android:text=\"\"/>\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "7b3effe154f1f5b1"
+                    }
+                }
+            ]
+        }
+    ]
+}
