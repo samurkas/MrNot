@@ -167,6 +167,7 @@ function padMove(e) {
 }
 function padUp(e) {
   if (e.pointerId !== pad.id) return;
+  if (e.type === "pointerup") padMove(e); // hızlı çizgide parmağın kalktığı yer son hareketten ileride olabilir
   pad.id = null;
   if (pad.wiping) {
     if (pad.wiping !== pad.strokes) remember(pad.wiping);
