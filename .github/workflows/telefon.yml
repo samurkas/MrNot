@@ -36,8 +36,10 @@ jobs:
           "$ANDROID_HOME/emulator/emulator" -avd t -no-window -no-snapshot -no-boot-anim -gpu swiftshader_indirect -cores 4 -memory 4096 -camera-back virtualscene -camera-front none -timezone Europe/Istanbul > emulator.log 2>&1 &
           timeout 180 "$ANDROID_HOME/platform-tools/adb" wait-for-device
           for i in $(seq 90); do [ "$("$ANDROID_HOME/platform-tools/adb" shell getprop sys.boot_completed | tr -d '\r')" = 1 ] && break; sleep 2; done
-          A="$ANDROID_HOME/platform-tools/adb"; $A push store/tanitim-1024x500.png /sdcard/Pictures/ornek.png
-          $A shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Pictures/ornek.png
+          A="$ANDROID_HOME/platform-tools/adb"
+          for i in $(seq 40); do $A shell 'mkdir -p /sdcard/Pictures && ls /sdcard/Pictures' > /dev/null 2>&1 && break; sleep 3; done
+          for i in 1 2 3 4 5; do $A push store/tanitim-1024x500.png /sdcard/Pictures/ornek.png >> emulator.log 2>&1 && break; sleep 4; done
+          $A shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Pictures/ornek.png >> emulator.log 2>&1 || true
       - name: Dolaş
         run: PATH="$ANDROID_HOME/platform-tools:$PATH" python3 tests/telefon/dene.py eski/1.8.0.apk "$(ls yeni/*.apk)" ekranlar 2>&1 | tee sonuc.txt
       - run: mkdir -p ekranlar && cp sonuc.txt emulator.log ekranlar/ || true
