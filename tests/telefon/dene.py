@@ -121,7 +121,7 @@ def permission():                                       # veriler silindikten so
 def backup():
     home(); tap("Profil ve ayarlar"); tap("Yedek"); tap("^Yedek al"); time.sleep(3); snap("yedek-yeri"); tap("^(SAVE|Save|KAYDET|Kaydet)$", 12); see("Yedek kaydedildi", 20)
 def restore():
-    sh("pm clear " + PKG); sh(f"pm grant {PKG} android.permission.POST_NOTIFICATIONS", ok=False); start(); gone("Resimli not"); tap("Profil ve ayarlar"); tap("Yedek"); tap("Yedekten geri yükle"); time.sleep(3); snap("yedek-sec"); tap(r"MrNot-yedek", 12); see("eklenecek", 20); snap("onay"); tap("^GER. YÜKLE$|^Geri yükle$"); see("geri yüklendi", 25); home(); tap("Resimli not"); see("Resmi aç"); see("Ses kaydını çal"); see("Çizimi aç"); back()
+    sh("pm clear " + PKG); sh(f"pm grant {PKG} android.permission.POST_NOTIFICATIONS", ok=False); start(); gone("Resimli not"); tap("Profil ve ayarlar"); tap("Yedek"); tap("Yedekten geri yükle"); time.sleep(3); snap("yedek-sec"); tap(r"MrNot-yedek", 12); see("eklenecek", 20); snap("onay"); tap("^GER. YÜKLE$|^Geri yükle$"); see("geri yüklendi", 25); home(); tap("^Notlar$"); tap("Resimli not"); see("Resmi aç"); see("Ses kaydını çal"); see("Çizimi aç"); back()
 def vault():
     sh("locksettings set-pin 1234"); home(); tap("^Kasa|Gizli kasa"); tap("Kasayı aç"); time.sleep(3); sh("input text 1234"); sh("input keyevent 66"); time.sleep(3); see("Kasan açık|Gizli not yaz|Kasayı kilitle", 10)
     tap("Gizli not yaz|^Not yaz"); write("Not metni", "Kasa notu"); hide(); tap("^Ekle"); tap("Galeriden resim"); time.sleep(3); n = find("Photo taken|Fotoğraf|Media item", 12); touch(n); tap("^(Add|Done|Ekle|Bitti)", 8); see("Resmi aç", 20); tap("^Kaydet"); see("Kasa notu")
