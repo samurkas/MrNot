@@ -96,9 +96,9 @@ def suggest_repeat():
     home(); tap("^Görev ekle"); write("Ne yapmak|^Görev$", "her sali 19:00 spor"); hide(); time.sleep(4); snap("oneri"); n = find("Her salı|salı", 10); assert n, "tekrar önerisi yok"; touch(n); time.sleep(1); see("Her salı"); tap("^Kaydet"); later(); tap("^Görevler"); see("Her salı")
 def toggle_repeat(): tap("görevini tamamla", 10); time.sleep(1.5); snap("tamamlandi")
 def trash():
-    home(); tap("Eski not 18"); hide(); n = find("^Notu sil|Notu sil", 5)
+    home(); tap("^Notlar$"); tap("Eski not 18"); hide(); n = find("^Notu sil|Notu sil", 5)
     if n is None: tap("^Seçenekler"); sh("input swipe 500 1500 500 600 300"); time.sleep(1); n = find("Notu sil", 8)
-    assert n, "sil düğmesi yok"; touch(n); time.sleep(1); snap("silindi"); home(); gone("Eski not 18"); tap("Profil ve ayarlar"); tap("Çöp kutusu"); see("30 gün kaldı"); tap("^Geri al|geri al"); time.sleep(1); home(); see("Eski not 18")
+    assert n, "sil düğmesi yok"; touch(n); time.sleep(1); snap("silindi"); home(); tap("^Notlar$"); see("Resimli not"); gone("Eski not 18"); tap("Profil ve ayarlar"); tap("Çöp kutusu"); see("30 gün kaldı"); tap("^Geri al|geri al"); time.sleep(1); home(); tap("^Notlar$"); see("Eski not 18")
 def notification():
     home(); t = datetime.strptime(sh("date +%H:%M").strip(), "%H:%M") + timedelta(minutes=3)
     tap("^Görev ekle"); write("Ne yapmak|^Görev$", "Ilac bugun saat " + t.strftime("%H:%M")); hide(); time.sleep(3); n = find(re.escape(t.strftime("%H:%M")) + "$", 8); assert n, "saat önerisi yok"; touch(n); snap("saatli"); tap("^Kaydet"); later()
@@ -107,6 +107,17 @@ def notification():
     sh("cmd statusbar expand-notifications"); time.sleep(2); snap("bildirim"); n = find("Tamamlandı", 4)
     if n is None: tap("Expand|Genişlet", 4); n = find("Tamamlandı", 5)
     see("1 saat ertele", 4); touch(n); time.sleep(3); sh("cmd statusbar collapse"); start(); tap("^Görevler"); see("Ilac.*görevini geri aç|görevini geri aç", 8)
+def snooze():
+    home(); t = datetime.strptime(sh("date +%H:%M").strip(), "%H:%M") + timedelta(minutes=3)
+    tap("^Görev ekle"); write("Ne yapmak|^Görev$", "Fatura bugun saat " + t.strftime("%H:%M")); hide(); time.sleep(3); touch(find(re.escape(t.strftime("%H:%M")) + "$", 8)); tap("^Kaydet"); later(); sh("input keyevent 3"); end = time.time() + 260
+    while time.time() < end and "1 saat ertele" not in sh("dumpsys notification --noredact", ok=False): time.sleep(5)
+    sh("cmd statusbar expand-notifications"); time.sleep(2); tap("1 saat ertele", 6); time.sleep(3); snap("ertelendi"); gone("Fatura"); sh("cmd statusbar collapse")
+    a = sh("dumpsys alarm", ok=False); assert "TASK_REMINDER" in a, "erteleme alarmı kurulmadı"; start(); tap("^Görevler"); see("Fatura görevini tamamla", 8)
+def killed():                                           # kamera açıkken Android uygulamayı kapatır; yarım not geri gelmeli
+    home(); tap("^Not yaz"); write("Not metni", "Yarim kalan not"); hide(); tap("^Ekle"); tap("Fotoğraf çek"); time.sleep(5); old = sh("pidof " + PKG, ok=False).strip(); sh("am kill " + PKG); time.sleep(2)
+    assert old and not sh("pidof " + PKG, ok=False).strip(), "uygulama kapatılamadı"; back(); time.sleep(5); snap("geri-geldi"); see("Yarim kalan not", 10); tap("^Kaydet"); see("Yarim kalan not")
+def permission():                                       # veriler silindikten sonra izinler de kapalıdır
+    home(); tap("^Not yaz"); write("Not metni", "Izinli kayit"); hide(); tap("^Ekle"); tap("Ses kaydet"); time.sleep(2); snap("mikrofon-izni"); tap("While using the app|Only this time", 8); see("Kaydediliyor", 10); time.sleep(3); tap("Bitir ve ekle"); see("Ses kaydını çal", 10); tap("^Kaydet")
 def backup():
     home(); tap("Profil ve ayarlar"); tap("Yedek"); tap("^Yedek al"); time.sleep(3); snap("yedek-yeri"); tap("^(SAVE|Save|KAYDET|Kaydet)$", 12); see("Yedek kaydedildi", 20)
 def restore():
@@ -118,6 +129,6 @@ def vault_locks(): home(); tap("^Kasa|Gizli kasa"); see("Kasayı aç"); gone("Ka
 def compact_idle(): home(); sh("input keyevent 3"); time.sleep(1); start(); see("Çalışma masam")
 
 adb("wait-for-device"); sh("settings put global window_animation_scale 0"); sh("settings put global transition_animation_scale 0"); sh("settings put global animator_duration_scale 0"); sh("settings put secure immersive_mode_confirmations confirmed", ok=False)
-for name, fn in [("1.8.0 kur ve kayıt ekle", old_app), ("1.9.0'a güncelle, kayıtlar yerinde", upgrade), ("galeriden resim", pictures), ("resmi büyüt", picture_open), ("kameradan resim", camera), ("ses kaydı ve çalma", record), ("kayıt sürerken ana ekran", record_home), ("kalemle çizim", draw), ("kaydet, kapat, yeniden aç", save_note), ("nottan görev", find_tasks), ("her salı önerisi", suggest_repeat), ("tekrarlı görevi tamamla", toggle_repeat), ("çöp kutusu", trash), ("bildirim ve Tamamlandı", notification), ("yedek al", backup), ("silip yedekten geri yükle", restore), ("kasaya resimli not", vault), ("kasa kilitli kalır", vault_locks), ("arka plandan dönüş", compact_idle)]: step(name, fn)
+for name, fn in [("1.8.0 kur ve kayıt ekle", old_app), ("1.9.0'a güncelle, kayıtlar yerinde", upgrade), ("galeriden resim", pictures), ("resmi büyüt", picture_open), ("kameradan resim", camera), ("ses kaydı ve çalma", record), ("kayıt sürerken ana ekran", record_home), ("kalemle çizim", draw), ("kaydet, kapat, yeniden aç", save_note), ("nottan görev", find_tasks), ("her salı önerisi", suggest_repeat), ("tekrarlı görevi tamamla", toggle_repeat), ("çöp kutusu", trash), ("bildirim ve Tamamlandı", notification), ("1 saat ertele", snooze), ("kamera açıkken kapanırsa", killed), ("yedek al", backup), ("silip yedekten geri yükle", restore), ("mikrofon izni", permission), ("kasaya resimli not", vault), ("kasa kilitli kalır", vault_locks), ("arka plandan dönüş", compact_idle)]: step(name, fn)
 (OUT / "logcat.txt").write_text("\n".join(l for l in adb("logcat", "-d", ok=False, timeout=60).splitlines() if re.search(r"MrNot|katman|AndroidRuntime|chromium", l)))
 bad = [r for r in results if r[1]]; print(f"\n{len(results)-len(bad)}/{len(results)} adım geçti"); sys.exit(1 if bad else 0)
