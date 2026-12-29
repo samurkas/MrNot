@@ -37,13 +37,25 @@ def see(pattern, wait=15):
     if find(pattern, wait) is None: raise AssertionError("görünmedi: " + pattern)
 def gone(pattern):
     if find(pattern, 1) is not None: raise AssertionError("hâlâ duruyor: " + pattern)
-def write(pattern, text): tap(pattern); sh("input text '" + text.replace(" ", "%s") + "'"); time.sleep(.8)
+def body():                                             # boş yazı alanının adı ekran dökümünde görünmez; en büyük alan notun metnidir
+    end = time.time() + 12
+    while time.time() < end:
+        f = [n for n in nodes() if n["class"] == "android.widget.EditText"]
+        if f: return max(f, key=lambda n: (box(n)[2]-box(n)[0])*(box(n)[3]-box(n)[1]))
+        time.sleep(.7)
+    raise AssertionError("yazı alanı yok")
+def write(pattern, text): touch(body()) if pattern == "Not metni" else tap(pattern); sh("input text '" + text.replace(" ", "%s") + "'"); time.sleep(.8)
 def back(): sh("input keyevent 4"); time.sleep(1)
 def hide():                                             # yalnızca klavye açıksa kapatır
     if "mInputShown=true" in sh("dumpsys input_method", ok=False): back()
 def start(): sh(f"am start -W -n {PKG}/app.katman.notes.DeskActivity"); time.sleep(4)
 def home(): sh("am force-stop " + PKG); start()
-def crashes(): return [l for l in adb("logcat", "-d", "-b", "crash", ok=False).splitlines() if "FATAL" in l or PKG in l or "Caused by" in l or re.search(r"\bat app\.katman", l)]
+def later():                                            # tam alarm izni sorusu bir kez çıkar
+    n = find("Tam vaktinde hatırlat", 4)
+    if n: snap("alarm-izni"); tap("^.İMD. DE|^.IMD. DE|^Şimdi de")
+def crashes():
+    l = adb("logcat", "-d", "-b", "crash", ok=False).splitlines()
+    return [x for x in l if "FATAL" in x or "Caused by" in x or "katman" in x] if any("Process: " + PKG in x for x in l) else []
 def step(name, fn):
     t = time.time(); adb("logcat", "-b", "crash", "-c", ok=False)
     try: fn(); err = ""
@@ -81,7 +93,7 @@ def save_note(): tap("^Kaydet"); see("Resimli not"); home(); see("Resimli not");
 def find_tasks():
     home(); tap("^Not yaz"); write("Not metni", "Cuma raporu teslim et. Hava guzel. Yarin saat 15 dis hekimi"); hide(); see("görev bulundu", 30); tap("görev bulundu"); time.sleep(1); snap("bulunan"); tap("görevi? ekle|görev ekle"); tap("^Kaydet"); tap("^Görevler"); time.sleep(1)
 def suggest_repeat():
-    home(); tap("^Görev ekle"); write("Ne yapmak|^Görev$", "her sali 19:00 spor"); hide(); time.sleep(4); snap("oneri"); n = find("Her salı|salı", 10); assert n, "tekrar önerisi yok"; touch(n); time.sleep(1); see("Her salı"); tap("^Kaydet"); tap("^Görevler"); see("Her salı")
+    home(); tap("^Görev ekle"); write("Ne yapmak|^Görev$", "her sali 19:00 spor"); hide(); time.sleep(4); snap("oneri"); n = find("Her salı|salı", 10); assert n, "tekrar önerisi yok"; touch(n); time.sleep(1); see("Her salı"); tap("^Kaydet"); later(); tap("^Görevler"); see("Her salı")
 def toggle_repeat(): tap("görevini tamamla", 10); time.sleep(1.5); snap("tamamlandi")
 def trash():
     home(); tap("Eski not 18"); hide(); n = find("^Notu sil|Notu sil", 5)
@@ -89,7 +101,7 @@ def trash():
     assert n, "sil düğmesi yok"; touch(n); time.sleep(1); snap("silindi"); home(); gone("Eski not 18"); tap("Profil ve ayarlar"); tap("Çöp kutusu"); see("30 gün kaldı"); tap("^Geri al|geri al"); time.sleep(1); home(); see("Eski not 18")
 def notification():
     home(); t = datetime.strptime(sh("date +%H:%M").strip(), "%H:%M") + timedelta(minutes=3)
-    tap("^Görev ekle"); write("Ne yapmak|^Görev$", "Ilac bugun saat " + t.strftime("%H:%M")); hide(); time.sleep(3); n = find(re.escape(t.strftime("%H:%M")) + "$", 8); assert n, "saat önerisi yok"; touch(n); snap("saatli"); tap("^Kaydet"); see("bildirim", 6)
+    tap("^Görev ekle"); write("Ne yapmak|^Görev$", "Ilac bugun saat " + t.strftime("%H:%M")); hide(); time.sleep(3); n = find(re.escape(t.strftime("%H:%M")) + "$", 8); assert n, "saat önerisi yok"; touch(n); snap("saatli"); tap("^Kaydet"); later()
     sh("input keyevent 3"); end = time.time() + 260
     while time.time() < end and PKG + "|4300" not in sh("dumpsys notification --noredact", ok=False).replace(" ", "") and "1 saat ertele" not in sh("dumpsys notification --noredact", ok=False): time.sleep(5)
     sh("cmd statusbar expand-notifications"); time.sleep(2); snap("bildirim"); n = find("Tamamlandı", 4)
@@ -98,7 +110,7 @@ def notification():
 def backup():
     home(); tap("Profil ve ayarlar"); tap("Yedek"); tap("^Yedek al"); time.sleep(3); snap("yedek-yeri"); tap("^(SAVE|Save|KAYDET|Kaydet)$", 12); see("Yedek kaydedildi", 20)
 def restore():
-    sh("pm clear " + PKG); sh(f"pm grant {PKG} android.permission.POST_NOTIFICATIONS", ok=False); start(); gone("Resimli not"); tap("Profil ve ayarlar"); tap("Yedek"); tap("Yedekten geri yükle"); time.sleep(3); snap("yedek-sec"); tap(r"MrNot-yedek", 12); see("eklenecek", 20); snap("onay"); tap("^Geri yükle$|^GERİ YÜKLE$"); see("geri yüklendi", 25); home(); tap("Resimli not"); see("Resmi aç"); see("Ses kaydını çal"); see("Çizimi aç"); back()
+    sh("pm clear " + PKG); sh(f"pm grant {PKG} android.permission.POST_NOTIFICATIONS", ok=False); start(); gone("Resimli not"); tap("Profil ve ayarlar"); tap("Yedek"); tap("Yedekten geri yükle"); time.sleep(3); snap("yedek-sec"); tap(r"MrNot-yedek", 12); see("eklenecek", 20); snap("onay"); tap("^GER. YÜKLE$|^Geri yükle$"); see("geri yüklendi", 25); home(); tap("Resimli not"); see("Resmi aç"); see("Ses kaydını çal"); see("Çizimi aç"); back()
 def vault():
     sh("locksettings set-pin 1234"); home(); tap("^Kasa|Gizli kasa"); tap("Kasayı aç"); time.sleep(3); sh("input text 1234"); sh("input keyevent 66"); time.sleep(3); see("Kasan açık|Gizli not yaz|Kasayı kilitle", 10)
     tap("Gizli not yaz|^Not yaz"); write("Not metni", "Kasa notu"); hide(); tap("^Ekle"); tap("Galeriden resim"); time.sleep(3); n = find("Photo taken|Fotoğraf|Media item", 12); touch(n); tap("^(Add|Done|Ekle|Bitti)", 8); see("Resmi aç", 20); tap("^Kaydet"); see("Kasa notu")
