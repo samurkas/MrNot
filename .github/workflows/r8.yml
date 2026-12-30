@@ -1,4 +1,4 @@
-# R8 ölçümü: aynı kodu farklı kütüphane ayarlarıyla derler, oranları karşılaştırır. 1.9 dallarına ve çıktılarına dokunmaz.
+# R8 oranını ölçer, uygulamayı 1.9.0'dan güncelleyerek sanal telefonda ve yerel Firebase ile dener. 1.9 dallarına ve çıktılarına dokunmaz.
 name: R8
 on:
   push: { branches: ['r8-*'] }
@@ -9,45 +9,43 @@ jobs:
   olc:
     runs-on: ubuntu-latest
     timeout-minutes: 40
-    strategy: { fail-fast: false, matrix: { v: [taban, yeni, recap] } }
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17' }
-      - uses: actions/cache@v4
-        with: { path: ~/.android/debug.keystore, key: deneme-anahtari-1 }
       - run: set +o pipefail; yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0" > /dev/null
-      - run: |
-          mkdir cikti; python3 tests/r8/varyant.py ${{ matrix.v }} | tee cikti/varyant.txt
-          sh ./gradlew --no-daemon --console=plain bundleRelease assembleDeneme 2>&1 | tee cikti/derle.log
+      # Güncelleme denemesi aynı imzayı ister: 1.9.0 ve yeni sürüm aynı makinede derlenir.
+      - name: Yeni
+        run: mkdir cikti; sh ./gradlew --no-daemon --console=plain lintRelease bundleRelease assembleDeneme 2>&1 | tee cikti/derle.log
+      - name: 1.9.0
+        run: git worktree add ../eski e648b5d && cd ../eski && sh ./gradlew --no-daemon --console=plain assembleDeneme && cp app/build/outputs/apk/deneme/*.apk "$GITHUB_WORKSPACE/cikti/eski.apk"
       - if: always()
         run: |
           cp app/build/outputs/bundle/release/*.aab cikti/uygulama.aab; cp app/build/outputs/apk/deneme/*.apk cikti/deneme.apk
           python3 tests/r8/ozet.py cikti/uygulama.aab cikti/deneme.apk | tee cikti/ozet.txt
-          find app/build -name '*analyzer*.html' -exec cp {} cikti/ \; ; cp app/r8-kurallar.txt cikti/ || true
-          sh ./gradlew --no-daemon -q :app:dependencies --configuration releaseRuntimeClasspath > cikti/bagimliliklar.txt || true
+          find app/build -name '*analyzer*.html' -exec cp {} cikti/ \; ; cp app/build/reports/lint-results-release.txt cikti/ || true
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: '${{ matrix.v }}', path: cikti, retention-days: 7 }
+        with: { name: derleme, path: cikti, retention-days: 7 }
   telefon:
     needs: olc
-    if: always() && !cancelled()
     runs-on: ubuntu-latest
     timeout-minutes: 35
-    strategy: { fail-fast: false, matrix: { v: [yeni, recap], is: [dolas, esitle] } }
+    strategy: { fail-fast: false, matrix: { is: [dolas, esitle] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with: { path: d }
       - uses: actions/setup-java@v4
         if: matrix.is == 'esitle'
-        with: { distribution: temurin, java-version: '21' }
+        with: { distribution: temurin, java-version: '25' }
       - name: Yerel Firebase
         if: matrix.is == 'esitle'
         run: |
           echo '{"firestore":{"rules":"firestore.rules"},"emulators":{"auth":{"host":"127.0.0.1","port":9099},"firestore":{"host":"127.0.0.1","port":8080},"ui":{"enabled":false}}}' > yerel.json
           nohup npx --yes firebase-tools emulators:start --only auth,firestore --project mrnot-dd4e8 --config yerel.json > firebase.log 2>&1 &
-          for i in $(seq 60); do grep -q 'All emulators ready' firebase.log && break; sleep 3; done; tail -20 firebase.log
+          for i in $(seq 60); do grep -q 'All emulators ready' firebase.log && break; sleep 3; done; tail -20 firebase.log; grep -q 'All emulators ready' firebase.log
       - name: Sanal telefon
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules > /dev/null
@@ -67,12 +65,12 @@ jobs:
       - name: Dolaş
         run: |
           export PATH="$ANDROID_HOME/platform-tools:$PATH"
-          if [ ${{ matrix.is }} = dolas ]; then python3 tests/telefon/dene.py d/taban/deneme.apk d/${{ matrix.v }}/deneme.apk ekranlar; else python3 tests/r8/esitleme.py d/${{ matrix.v }}/deneme.apk ekranlar; fi 2>&1 | tee sonuc.txt
+          if [ ${{ matrix.is }} = dolas ]; then python3 tests/telefon/dene.py d/derleme/eski.apk d/derleme/deneme.apk ekranlar; else python3 tests/r8/esitleme.py d/derleme/deneme.apk ekranlar; fi 2>&1 | tee sonuc.txt
       - run: mkdir -p ekranlar && cp sonuc.txt emulator.log firebase.log ekranlar/ || true
         if: always()
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: 'telefon-${{ matrix.v }}-${{ matrix.is }}', path: ekranlar, retention-days: 7 }
+        with: { name: 'telefon-${{ matrix.is }}', path: ekranlar, retention-days: 7 }
   sakla:
     needs: [olc, telefon]
     if: always() && !cancelled()
