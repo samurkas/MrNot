@@ -3,7 +3,7 @@ name: Asistan ölçümü
 on:
   push: { branches: [asistan], paths: ['tests/asistan/modeller.txt', 'tests/asistan/olc.py', '.github/workflows/asistan-olcum.yml'] }
 permissions: { contents: read }
-concurrency: { group: asistan-olcum, cancel-in-progress: true }
+concurrency: { group: 'asistan-olcum-${{ github.sha }}' }
 defaults: { run: { shell: bash } }
 jobs:
   liste:
@@ -54,4 +54,4 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { path: olcum, pattern: olcum-*, merge-multiple: true }
       - run: |
-          git add olcum && git -c user.name="github-actions" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Asistan ölçüm sonuçları (${{ github.sha }})" && git pull -q --rebase origin asistan && git push -q origin asistan
+          git add olcum && git -c user.name="github-actions" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Asistan ölçüm sonuçları (${{ github.sha }})" && for i in 1 2 3 4; do git pull -q --rebase origin asistan && git push -q origin asistan && break; sleep 6; done
