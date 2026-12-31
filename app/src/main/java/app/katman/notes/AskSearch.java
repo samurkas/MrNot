@@ -127,6 +127,22 @@ final class AskSearch {
         return "";
     }
 
+    /** "yarın", "pazar günü", "22 Ocak'a kadar", "ayın 22'si" gibi bir sözün günü; notun yazıldığı güne göre. Gün yoksa null. */
+    static LocalDate when(String phrase,LocalDate written){
+        String s=SmartDate.fold(phrase).replaceAll("['’]"," ");
+        Matcher m=DAY_MONTH.matcher(s);if(m.find())return date(written,null,m.group(1),m.group(3),m.group(4));
+        m=NUMERIC.matcher(s);if(m.find())try{return LocalDate.of(Integer.parseInt(m.group(3)),Integer.parseInt(m.group(2)),Integer.parseInt(m.group(1)));}catch(DateTimeException e){return null;}
+        m=MONTHLY.matcher(s);if(m.find()){int d=Integer.parseInt(m.group(1));if(d>=1&&d<=28){LocalDate x=written.withDayOfMonth(d);return x.isBefore(written)?x.plusMonths(1):x;}return null;}
+        String w=" "+s.replaceAll("[^a-z0-9]+"," ")+" ";
+        if(w.contains(" bugun ")||w.contains(" bu aksam ")||w.contains(" bu gece "))return written;
+        if(w.matches(".* (obur gun|yarin degil).*"))return written.plusDays(2);
+        if(w.contains(" yarin "))return written.plusDays(1);
+        boolean next=w.matches(".* (haftaya|gelecek hafta|onumuzdeki hafta) .*");LocalDate monday=written.minusDays(written.getDayOfWeek().getValue()-1);
+        for(int i=6;i>=0;i--)if(w.matches(".* "+DAYS[i]+"(ye|ya|yi|den|dan|leri|lari)? .*"))return next?monday.plusDays(7+i):written.plusDays((i+1-written.getDayOfWeek().getValue()+7)%7);
+        if(w.contains(" hafta sonu "))return monday.plusDays(next?12:5);
+        return null;
+    }
+
     // ---------- arama ----------
     private static final class Doc{Hit hit;Map<String,Double> tf=new HashMap<>();double len;String raw;}
     private static Doc doc(String kind,JSONObject o,ZoneId zone){

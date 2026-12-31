@@ -3,7 +3,7 @@ name: Asistan uygulaması
 on:
   push: { branches: [asistan], paths: ['app/**', 'build.gradle', 'tests/telefon/asistan.py', '.github/workflows/asistan-uygulama.yml'] }
 permissions: { contents: read }
-concurrency: { group: asistan-uygulama, cancel-in-progress: true }
+concurrency: { group: 'asistan-uygulama-${{ github.sha }}' }
 defaults: { run: { shell: bash } }
 jobs:
   derle:

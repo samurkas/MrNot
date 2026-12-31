@@ -1,12 +1,13 @@
 # Modelin yazabileceği biçim. Telefon da ölçüm de aynı dosyayı kullanır; kök adı işin adıdır.
 sor ::= "{\"alinti\":[],\"durum\":\"yok\",\"cevap\":\"\"}" | "{\"alinti\":[" al ("," al){0,5} "],\"durum\":" ("\"cevap\",\"cevap\":" dolu | "\"yok\",\"cevap\":\"\"") "}"
 al ::= "{\"kaynak\":\"K" [0-9] [0-9]? "\",\"metin\":" dolu "}"
+denetim ::= "{\"sonuc\":\"" ("evet" | "hayir") "\"}"
 sozcuk ::= "{\"sozcukler\":[" dolu ("," dolu){0,9} "]}"
 ozet ::= "{\"maddeler\":[" dolu ("," dolu){0,4} "]}"
 duzelt ::= "{\"metin\":" dolu "}"
 plan ::= "{\"gorevler\":[" (gorev ("," gorev){0,9})? "]}"
-gorev ::= "{\"baslik\":" dolu ",\"gun\":\"" gun? "\",\"saat\":\"" saat? "\"}"
-gun ::= "20" [0-9] [0-9] "-" [01] [0-9] "-" [0-3] [0-9]
+gorev ::= "{\"baslik\":" dolu ",\"zaman\":" kisa ",\"saat\":\"" saat? "\"}"
+kisa ::= "\"" harf* "\""
 saat ::= [0-2] [0-9] ":" [0-5] [0-9]
 dolu ::= "\"" harf harf* "\""
 harf ::= [^"\\\x00-\x1F] | "\\" ["\\/n]

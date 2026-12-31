@@ -16,7 +16,7 @@ function openAsk(noteId = "") {
 }
 // ---------- modelin indirilmesi ----------
 function askPack() { try { return JSON.parse(window.Katman.askPack()); } catch (e) { return { state: "olmaz", why: "" }; } }
-const askGb = (n) => (Math.ceil(n / 1e8) / 10).toLocaleString("tr-TR", { minimumFractionDigits: 1 }) + " GB";
+const askGb = (n) => (Math.round(n / 1e8) / 10).toLocaleString("tr-TR", { minimumFractionDigits: 1 }) + " GB";
 const askBusy = (k) => ["iniyor", "bekliyor", "denetleniyor"].includes(k.state);
 function askPackBody(k) {
   if (k.state === "hazir") return "";
