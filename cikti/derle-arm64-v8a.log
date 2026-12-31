@@ -1,5 +1,3 @@
-Downloading https://services.gradle.org/distributions/gradle-9.9.4-bin.zip
-............10%.............20%.............30%.............40%.............50%.............60%.............70%.............80%............90%.............100%
 
 Welcome to Gradle 9.9.4!
 
@@ -76,9 +74,9 @@ C/C++: 4 warnings generated.
 > Task :app:stripDenemeDebugSymbols
 > Task :app:javaPreCompileDeneme
 > Task :app:parseDenemeLocalResources
-> Task :app:extractDenemeNativeSymbolTables
 > Task :app:mergeDenemeArtProfile
 > Task :app:generateDenemeRFile
+> Task :app:extractDenemeNativeSymbolTables
 > Task :app:checkDenemeAarMetadata
 > Task :app:compileDenemeKotlin NO-SOURCE
 > Task :app:mergeDenemeNativeDebugMetadata
@@ -96,22 +94,22 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :app:processDenemeManifest
 > Task :app:extractProguardFiles
 > Task :app:compressDenemeJavaRes NO-SOURCE
+> Task :app:processDenemeManifestForPackage
 > Task :app:mergeDenemeStartupProfile
 > Task :app:generateDenemeAssets UP-TO-DATE
 > Task :app:mergeDenemeJavaResource
 > Task :app:mergeDenemeAssets
 > Task :app:extractDenemeVersionControlInfo
+> Task :app:processDenemeResources
 > Task :app:compressDenemeAssets
 > Task :app:generateDenemeLintVitalReportModel
-> Task :app:processDenemeManifestForPackage
+> Task :app:mergeDenemeGeneratedProguardFiles
 > Task :app:collectDenemeDependencies
 > Task :app:sdkDenemeDependencyData
-> Task :app:processDenemeResources
+> Task :app:expandDenemeArtProfileWildcards
 > Task :app:validateSigningDeneme
-> Task :app:mergeDenemeGeneratedProguardFiles
 > Task :app:writeDenemeAppMetadata
 > Task :app:writeDenemeSigningConfigVersions
-> Task :app:expandDenemeArtProfileWildcards
 > Task :app:lintVitalAnalyzeDeneme
 > Task :app:lintVitalReportDeneme
 > Task :app:lintVitalDeneme
@@ -131,6 +129,6 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.9.4/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 3m 28s
+BUILD SUCCESSFUL in 2m 11s
 50 actionable tasks: 50 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.9.4/userguide/configuration_cache_enabling.html

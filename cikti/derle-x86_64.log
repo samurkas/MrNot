@@ -1,5 +1,3 @@
-Downloading https://services.gradle.org/distributions/gradle-9.9.4-bin.zip
-............10%.............20%.............30%.............40%.............50%.............60%.............70%.............80%............90%.............100%
 
 Welcome to Gradle 9.9.4!
 
@@ -67,38 +65,38 @@ C/C++:       |                                                        ^
 C/C++: 4 warnings generated.
 
 > Task :app:mergeDenemeJniLibFolders
-> Task :app:mergeDenemeNativeLibs
-> Task :app:checkDenemeDuplicateClasses
 > Task :app:generateDenemeResources
+> Task :app:checkDenemeDuplicateClasses
+> Task :app:mergeDenemeNativeLibs
 > Task :app:processDenemeGoogleServices
 > Task :app:packageDenemeResources
 > Task :app:processDenemeNavigationResources
 > Task :app:stripDenemeDebugSymbols
 > Task :app:javaPreCompileDeneme
+> Task :app:mergeDenemeArtProfile
 > Task :app:parseDenemeLocalResources
 > Task :app:extractDenemeNativeSymbolTables
-> Task :app:mergeDenemeArtProfile
+> Task :app:checkDenemeAarMetadata
+> Task :app:mapDenemeSourceSetPaths
+> Task :app:compileDenemeNavigationResources
 > Task :app:generateDenemeRFile
 > Task :app:compileDenemeKotlin NO-SOURCE
-> Task :app:checkDenemeAarMetadata
 > Task :app:mergeDenemeNativeDebugMetadata
+> Task :app:mergeDenemeResources
 
 > Task :app:compileDenemeJavaWithJavac
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 
-> Task :app:mapDenemeSourceSetPaths
-> Task :app:compileDenemeNavigationResources
 > Task :app:createDenemeCompatibleScreenManifests
 > Task :app:extractDeepLinksDeneme
 > Task :app:processDenemeMainManifest
-> Task :app:mergeDenemeResources
 > Task :app:processDenemeManifest
 > Task :app:extractProguardFiles
 > Task :app:compressDenemeJavaRes NO-SOURCE
+> Task :app:mergeDenemeStartupProfile
 > Task :app:processDenemeManifestForPackage
 > Task :app:mergeDenemeJavaResource
-> Task :app:mergeDenemeStartupProfile
 > Task :app:generateDenemeAssets UP-TO-DATE
 > Task :app:mergeDenemeAssets
 > Task :app:extractDenemeVersionControlInfo
@@ -106,9 +104,9 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :app:compressDenemeAssets
 > Task :app:generateDenemeLintVitalReportModel
 > Task :app:mergeDenemeGeneratedProguardFiles
-> Task :app:expandDenemeArtProfileWildcards
 > Task :app:collectDenemeDependencies
 > Task :app:sdkDenemeDependencyData
+> Task :app:expandDenemeArtProfileWildcards
 > Task :app:validateSigningDeneme
 > Task :app:writeDenemeAppMetadata
 > Task :app:writeDenemeSigningConfigVersions
@@ -131,6 +129,6 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.9.4/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 5m 15s
+BUILD SUCCESSFUL in 1m 55s
 50 actionable tasks: 50 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.9.4/userguide/configuration_cache_enabling.html

@@ -1,44 +1,45 @@
-GEÇTİ  Kurulum ve notlar  (85 sn)
-GEÇTİ  Modelsiz: gün listesi  (14 sn)
-GEÇTİ  Modelsiz: bulunan kayıtlar  (22 sn)
+GEÇTİ  Kurulum ve notlar  (81 sn)
+GEÇTİ  Modelsiz: gün listesi  (13 sn)
+GEÇTİ  Modelsiz: bulunan kayıtlar  (20 sn)
 GEÇTİ  İndirme bilgisi  (5 sn)
-    11 sn Asistan iniyor, %4
-    19 sn Asistan iniyor, %9
-    26 sn Asistan iniyor, %16
-    33 sn Asistan iniyor, %21
-    40 sn Asistan iniyor, %27
-    47 sn Asistan iniyor, %31
-    54 sn Asistan iniyor, %38
-    61 sn Asistan iniyor, %42
-    68 sn Asistan iniyor, %49
-    75 sn Asistan iniyor, %55
-    82 sn Asistan iniyor, %60
-    89 sn Asistan iniyor, %66
-    96 sn Asistan iniyor, %71
-    103 sn Asistan iniyor, %77
-    111 sn Asistan iniyor, %82
-    118 sn Asistan iniyor, %88
-    125 sn Asistan iniyor, %93
-    132 sn İnen dosya denetleniyor 
-    139 sn Asistan hazır
-GEÇTİ  İndirme → 139 sn  (139 sn)
-    2 sn bakıyorum
-    8 sn Okuyorum, %59
-    15 sn Cevabı yazıyorum
-    27 sn Okuyorum, %54
-GEÇTİ  Soru: fizik finali → 33 sn: Geri | Defterine sor | fizik finali ne zaman | Fizik finali 18 Ocak saat 10:00'te olacak. | Buradan buldum | Final programi. Fizik finali 18 Ocak saat 10:00, B Blok 204. Not | Sorunu konuşarak yaz | Sor  [okunan 507 parca 9194 ms, yazilan 80 parca 13849 ms / okunan 176 parca 3337 ms, yazilan 7 parca 1275 ms]  (53 sn)
-GEÇTİ  Bellek → TOTAL PSS:  2821818 TOTAL RSS:  2920612 KB, kitaplik libggml-cpu-ivybridge.so  (1 sn)
-    2 sn Okuyorum, %82
-    9 sn Cevabı yazıyorum
-GEÇTİ  Soru: wifi → 27 sn: Geri | Defterine sor | evin internet sifresi neydi | Ev wifi şifren limon4821'dir. | Buradan buldum | Ev wifi. Ag adi Cinar, sifre limon4821 Not | Sorunu konuşarak yaz | Sor  [5 ms / okunan 92 parca 1965 ms, yazilan 41 parca 6992 ms / okunan 185 parca 3283 ms, yazilan 53 parca 9203 ms / okunan 53 parca 1009 ms, yazilan 7 parca 1126 ms]  (47 sn)
-    2 sn Cevabı yazıyorum
-HATA   Soru: cevabı yok:  ÇÖKME: 12-31 08:50:13.730  6913  6925 E AndroidRuntime: FATAL EXCEPTION: UiAutomation → 20 sn: Geri | Defterine sor | pasaport ne zaman bitiyor | Notlarında bulamadım. | Başka sözcüklerle sormayı deneyebilirsin. | En yakın kayıtlar | Bisiklet servisi. Zincir degisti, 850 TL tuttu, usta Ali. Zincir degisti, 850 TL tuttu, usta Ali. Not | Sorunu konuşarak yaz | Sor  [03 ms / okunan 53 parca 1009 ms, yazilan 7 parca 1126 ms / okunan 16 parca 401 ms, yazilan 55 parca 9236 ms / okunan 192 parca 3454 ms, yazilan 15 parca 2693 ms]  (40 sn)
+    11 sn Asistan iniyor, %3
+    18 sn Asistan iniyor, %6
+    25 sn Asistan iniyor, %11
+    32 sn Asistan iniyor, %15
+    39 sn Asistan iniyor, %19
+    46 sn Asistan iniyor, %22
+    53 sn Asistan iniyor, %27
+    61 sn Asistan iniyor, %32
+    68 sn Asistan iniyor, %36
+    75 sn Asistan iniyor, %41
+    82 sn Asistan iniyor, %45
+    89 sn Asistan iniyor, %50
+    96 sn Asistan iniyor, %54
+    103 sn Asistan iniyor, %60
+    110 sn Asistan iniyor, %63
+    117 sn Asistan iniyor, %69
+    124 sn Asistan iniyor, %72
+    131 sn Asistan iniyor, %78
+    138 sn Asistan iniyor, %82
+    145 sn Asistan iniyor, %87
+    152 sn Asistan iniyor, %91
+    159 sn Asistan iniyor, %97
+    166 sn İnen dosya denetleniyor 
+    173 sn Asistan hazır
+GEÇTİ  İndirme → 173 sn  (173 sn)
     2 sn bakıyorum
     8 sn Cevabı yazıyorum
-GEÇTİ  Vazgeçip yeniden sorma → 20 sn: Geri | Defterine sor | bisiklet kac para tuttu | Bisiklet servisi 850 TL tuttu. | Buradan buldum | Bisiklet servisi. Zincir degisti, 850 TL tuttu, usta Ali. Not | Sorunu konuşarak yaz | Sor  [ms / okunan 192 parca 3454 ms, yazilan 15 parca 2693 ms / okunan 192 parca 3555 ms, yazilan 59 parca 10078 ms / okunan 59 parca 1177 ms, yazilan 7 parca 1116 ms]  (57 sn)
+GEÇTİ  Soru: fizik finali → 14 sn: Geri | Defterine sor | fizik finali ne zaman | Fizik finali 18 Ocak saat 10:00'te. | Buradan buldum | Final programi. Fizik finali 18 Ocak saat 10:00, B Blok 204. Not | Sorunu konuşarak yaz | Sor  [okunan 511 parca 6430 ms, yazilan 60 parca 4145 ms]  (33 sn)
+GEÇTİ  Bellek → TOTAL PSS:  2824185 TOTAL RSS:  2922608 KB, kitaplik libggml-cpu-ivybridge.so  (0 sn)
+    2 sn Cevabı yazıyorum
+GEÇTİ  Soru: wifi → 14 sn: Geri | Defterine sor | evin internet sifresi neydi | Ev wifi şifren limon4821'dir. | Buradan buldum | Ev wifi. Ag adi Cinar, sifre limon4821 Not | Sorunu konuşarak yaz | Sor  [5 ms / okunan 92 parca 1288 ms, yazilan 41 parca 2730 ms / okunan 185 parca 2282 ms, yazilan 53 parca 3781 ms / okunan 149 parca 1868 ms, yazilan 7 parca 515 ms]  (35 sn)
+    2 sn Cevabı yazıyorum
+GEÇTİ  Soru: cevabı yok → 14 sn: Geri | Defterine sor | pasaport ne zaman bitiyor | Notlarında bulamadım. | Başka sözcüklerle sormayı deneyebilirsin. | En yakın kayıtlar | Bisiklet servisi. Zincir degisti, 850 TL tuttu, usta Ali. Zincir degisti, 850 TL tuttu, usta Ali. Not | Sorunu konuşarak yaz | Sor  [81 ms / okunan 149 parca 1868 ms, yazilan 7 parca 515 ms / okunan 16 parca 241 ms, yazilan 55 parca 3766 ms / okunan 192 parca 2520 ms, yazilan 15 parca 1329 ms]  (34 sn)
+    2 sn bakıyorum
+GEÇTİ  Vazgeçip yeniden sorma → 8 sn: Geri | Defterine sor | bisiklet kac para tuttu | Bisiklet servisi 850 TL tuttu. | Buradan buldum | Bisiklet servisi. Zincir degisti, 850 TL tuttu, usta Ali. Not | Sorunu konuşarak yaz | Sor  [ms / okunan 192 parca 2520 ms, yazilan 15 parca 1329 ms / okunan 192 parca 2364 ms, yazilan 11 parca 805 ms / okunan 192 parca 2552 ms, yazilan 59 parca 4239 ms]  (45 sn)
 HATA   Özet: ekranda yok: Notu özetle  (32 sn)
-HATA   Düzeltme: ekranda yok: Yazıyı düzelt  (37 sn)
-HATA   Notun yerine koyma ve geri alma: ekranda yok: Notun yerine koy  (18 sn)
+HATA   Düzeltme: ekranda yok: Yazıyı düzelt  (32 sn)
+HATA   Notun yerine koyma ve geri alma: ekranda yok: Notun yerine koy  (17 sn)
 HATA   Görev çıkarma: ekranda yok: Görevleri çıkar  (32 sn)
 HATA   Modeli silme: görünmedi: Asistanı indir  (35 sn)
-9/15 adım geçti
+10/15 adım geçti
