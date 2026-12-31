@@ -40,6 +40,7 @@ jobs:
           S=$(find "$RUNNER_TEMP/llama" -name llama-server -type f | head -1); export LD_LIBRARY_PATH="$(dirname "$S")"; chmod +x "$S"
           python3 tests/asistan/olc.py '${{ matrix.ad }}' "$S" '${{ matrix.set.d }}.txt' '${{ matrix.set.p }}' '${{ matrix.set.n }}' || { mkdir -p olcum; { echo "OLMADI"; tail -30 olcum-is/sunucu.log; } > 'olcum/${{ matrix.ad }}-${{ matrix.set.d }}-${{ matrix.set.p }}.txt'; }
           cp olcum-is/cevaplar.jsonl 'olcum/${{ matrix.ad }}-${{ matrix.set.d }}-${{ matrix.set.p }}.jsonl' || true
+          cat olcum-is/cevaplar.jsonl | cut -c1-900; cat 'olcum/${{ matrix.ad }}-${{ matrix.set.d }}-${{ matrix.set.p }}.txt'
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: 'olcum-${{ matrix.ad }}-${{ matrix.set.d }}-${{ matrix.set.p }}', path: olcum, retention-days: 7 }
