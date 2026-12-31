@@ -16,7 +16,8 @@ public final class AskScore {
         AskModel m=new AskModel(){public int limit(){return 6000;}
             public String complete(String job,String rules,String input) throws Exception{String no=UUID.nameUUIDFromBytes((rules+"\n"+input).getBytes("UTF-8")).toString(),r=have.get(no);if(r!=null)return r;if(listed.add(no))missing.add(new JSONObject().put("no",no).put("is",job).put("kurallar",rules).put("girdi",input).toString());throw new java.io.IOException("eksik");}};
         int[] n=new int[9];StringBuilder bad=new StringBuilder();   // 0 sor,1 doğru,2 kaynak doğru,3 bulamadı,4 yanlış,5 yok,6 yok doğru,7 öteki,8 öteki doğru
-        for(String l:Files.readAllLines(dir.resolve(System.getProperty("sorular","sorular.txt")))){if(l.startsWith("#")||l.isBlank())continue;String[] p=l.split("\\|",-1);
+        int line=0,part=Integer.getInteger("dilim",0),parts=Integer.getInteger("dilimler",1);   // büyük set birkaç makineye bölünebilir
+        for(String l:Files.readAllLines(dir.resolve(System.getProperty("sorular","sorular.txt")))){if(l.startsWith("#")||l.isBlank()||line++%parts!=part)continue;String[] p=l.split("\\|",-1);
             boolean q=Arrays.asList("sor","yok","tuzak").contains(p[0]);JSONObject r;
             try{r=Ask.run(m,AskBench.notes,AskBench.tasks,new JSONObject().put("kind",q?"sor":p[0]).put("question",q?p[1]:p[2]).put("noteId",q?"":p[1]),AskBench.NOW,AskBench.ZONE,null);}catch(java.io.IOException e){continue;}
             StringBuilder t=new StringBuilder(r.optString("text"));JSONArray x=r.optJSONArray("lines");for(int i=0;x!=null&&i<x.length();i++)t.append('\n').append(x.getString(i));x=r.optJSONArray("tasks");for(int i=0;x!=null&&i<x.length();i++)t.append('\n').append(x.getJSONObject(i).getString("title")+" "+x.getJSONObject(i).getString("day"));

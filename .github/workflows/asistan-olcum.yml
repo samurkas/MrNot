@@ -16,8 +16,8 @@ jobs:
   olc:
     needs: liste
     runs-on: ubuntu-latest
-    timeout-minutes: 170
-    strategy: { fail-fast: false, matrix: { ad: '${{ fromJSON(needs.liste.outputs.adlar) }}' } }
+    timeout-minutes: 130
+    strategy: { fail-fast: false, matrix: { ad: '${{ fromJSON(needs.liste.outputs.adlar) }}', set: [{ d: sorular, p: 0, n: 2 }, { d: sorular, p: 1, n: 2 }, { d: sorular2, p: 0, n: 1 }, { d: sorular3, p: 0, n: 1 }] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -38,11 +38,11 @@ jobs:
         run: |
           export ANDROID_JAR="$RUNNER_TEMP/android-all.jar" CIKTI="$RUNNER_TEMP/cikti"; mkdir -p "$CIKTI"
           S=$(find "$RUNNER_TEMP/llama" -name llama-server -type f | head -1); export LD_LIBRARY_PATH="$(dirname "$S")"; chmod +x "$S"
-          python3 tests/asistan/olc.py '${{ matrix.ad }}' "$S" || { mkdir -p olcum; { echo "OLMADI"; tail -30 olcum-is/sunucu.log; } > 'olcum/${{ matrix.ad }}.txt'; }
-          cp olcum-is/cevaplar.jsonl 'olcum/${{ matrix.ad }}.jsonl' || true
+          python3 tests/asistan/olc.py '${{ matrix.ad }}' "$S" '${{ matrix.set.d }}.txt' '${{ matrix.set.p }}' '${{ matrix.set.n }}' || { mkdir -p olcum; { echo "OLMADI"; tail -30 olcum-is/sunucu.log; } > 'olcum/${{ matrix.ad }}-${{ matrix.set.d }}-${{ matrix.set.p }}.txt'; }
+          cp olcum-is/cevaplar.jsonl 'olcum/${{ matrix.ad }}-${{ matrix.set.d }}-${{ matrix.set.p }}.jsonl' || true
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: 'olcum-${{ matrix.ad }}', path: olcum, retention-days: 7 }
+        with: { name: 'olcum-${{ matrix.ad }}-${{ matrix.set.d }}-${{ matrix.set.p }}', path: olcum, retention-days: 7 }
   yaz:
     needs: olc
     if: always() && !cancelled()
