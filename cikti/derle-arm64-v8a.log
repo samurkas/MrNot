@@ -66,8 +66,8 @@ C/C++: 4 warnings generated.
 
 > Task :app:mergeDenemeJniLibFolders
 > Task :app:mergeDenemeNativeLibs
-> Task :app:checkDenemeDuplicateClasses
 > Task :app:generateDenemeResources
+> Task :app:checkDenemeDuplicateClasses
 > Task :app:processDenemeGoogleServices
 > Task :app:packageDenemeResources
 > Task :app:processDenemeNavigationResources
@@ -89,15 +89,15 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :app:compileDenemeNavigationResources
 > Task :app:createDenemeCompatibleScreenManifests
 > Task :app:extractDeepLinksDeneme
-> Task :app:processDenemeMainManifest
 > Task :app:mergeDenemeResources
+> Task :app:processDenemeMainManifest
 > Task :app:processDenemeManifest
 > Task :app:extractProguardFiles
 > Task :app:compressDenemeJavaRes NO-SOURCE
 > Task :app:processDenemeManifestForPackage
+> Task :app:mergeDenemeJavaResource
 > Task :app:mergeDenemeStartupProfile
 > Task :app:generateDenemeAssets UP-TO-DATE
-> Task :app:mergeDenemeJavaResource
 > Task :app:mergeDenemeAssets
 > Task :app:extractDenemeVersionControlInfo
 > Task :app:processDenemeResources
@@ -129,6 +129,6 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.9.4/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 2m 11s
+BUILD SUCCESSFUL in 1m 46s
 50 actionable tasks: 50 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.9.4/userguide/configuration_cache_enabling.html

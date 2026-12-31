@@ -1,9 +1,71 @@
 d/apk-arm64-v8a/:
-total 25500
--rw-r--r-- 1 runner runner 26101165 Dec 31 06:03 MrNot-Asistan-arm64-v8a.apk
--rw-r--r-- 1 runner runner     8051 Dec 31 06:03 derle.log
+total 28308
+-rw-r--r-- 1 runner runner   214853 Dec 31 06:15 01-Kurulum-ve-notlar.png
+-rw-r--r-- 1 runner runner   196319 Dec 31 06:15 02-Modelsiz-gün-listesi.png
+-rw-r--r-- 1 runner runner   147290 Dec 31 06:15 03-Modelsiz-bulunan-kayıtlar.png
+-rw-r--r-- 1 runner runner   237218 Dec 31 06:15 04-İndirme-bilgisi.png
+-rw-r--r-- 1 runner runner   121206 Dec 31 06:15 05-iniyor.png
+-rw-r--r-- 1 runner runner    93915 Dec 31 06:15 06-İndirme.png
+-rw-r--r-- 1 runner runner    97135 Dec 31 06:15 07-okuyor.png
+-rw-r--r-- 1 runner runner    97405 Dec 31 06:15 08-okuyor.png
+-rw-r--r-- 1 runner runner    95514 Dec 31 06:15 09-Soru-fizik-finali.png
+-rw-r--r-- 1 runner runner    95514 Dec 31 06:15 10-Bellek.png
+-rw-r--r-- 1 runner runner    64674 Dec 31 06:15 11-okuyor.png
+-rw-r--r-- 1 runner runner    92732 Dec 31 06:15 12-Soru-wifi.png
+-rw-r--r-- 1 runner runner   119901 Dec 31 06:15 13-Soru-cevabı-yok-HATA.png
+-rw-r--r-- 1 runner runner    94652 Dec 31 06:15 14-Vazgeçip-yeniden-sorma.png
+-rw-r--r-- 1 runner runner      874 Dec 31 06:15 15-ekran.txt
+-rw-r--r-- 1 runner runner   190720 Dec 31 06:15 15-Özet-HATA.png
+-rw-r--r-- 1 runner runner   190851 Dec 31 06:15 16-Düzeltme-HATA.png
+-rw-r--r-- 1 runner runner      874 Dec 31 06:15 16-ekran.txt
+-rw-r--r-- 1 runner runner   196595 Dec 31 06:15 17-Notun-yerine-koyma-ve-geri-alma-HATA.png
+-rw-r--r-- 1 runner runner      582 Dec 31 06:15 17-ekran.txt
+-rw-r--r-- 1 runner runner   190513 Dec 31 06:15 18-Görev-çıkarma-HATA.png
+-rw-r--r-- 1 runner runner      874 Dec 31 06:15 18-ekran.txt
+-rw-r--r-- 1 runner runner   231232 Dec 31 06:15 19-Modeli-silme-HATA.png
+-rw-r--r-- 1 runner runner     1119 Dec 31 06:15 19-ekran.txt
+-rw-r--r-- 1 runner runner       41 Dec 31 06:15 KAYNAK.txt
+-rw-r--r-- 1 runner runner 26101181 Dec 31 06:15 MrNot-Asistan-arm64-v8a.apk
+-rw-r--r-- 1 runner runner     3014 Dec 31 06:15 asistan-log.txt
+-rw-r--r-- 1 runner runner      327 Dec 31 06:15 boyut.txt
+-rw-r--r-- 1 runner runner     8286 Dec 31 06:15 derle-arm64-v8a.log
+-rw-r--r-- 1 runner runner     8253 Dec 31 06:15 derle-x86_64.log
+-rw-r--r-- 1 runner runner     8051 Dec 31 06:15 derle.log
+-rw-r--r-- 1 runner runner    14435 Dec 31 06:15 emulator.log
+-rw-r--r-- 1 runner runner     3153 Dec 31 06:15 sonuc.txt
 
 d/apk-x86_64/:
-total 40196
--rw-r--r-- 1 runner runner 41149261 Dec 31 06:03 MrNot-Asistan-x86_64.apk
--rw-r--r-- 1 runner runner     8018 Dec 31 06:03 derle.log
+total 43004
+-rw-r--r-- 1 runner runner   214853 Dec 31 06:15 01-Kurulum-ve-notlar.png
+-rw-r--r-- 1 runner runner   196319 Dec 31 06:15 02-Modelsiz-gün-listesi.png
+-rw-r--r-- 1 runner runner   147290 Dec 31 06:15 03-Modelsiz-bulunan-kayıtlar.png
+-rw-r--r-- 1 runner runner   237218 Dec 31 06:15 04-İndirme-bilgisi.png
+-rw-r--r-- 1 runner runner   121206 Dec 31 06:15 05-iniyor.png
+-rw-r--r-- 1 runner runner    93915 Dec 31 06:15 06-İndirme.png
+-rw-r--r-- 1 runner runner    97135 Dec 31 06:15 07-okuyor.png
+-rw-r--r-- 1 runner runner    97405 Dec 31 06:15 08-okuyor.png
+-rw-r--r-- 1 runner runner    95514 Dec 31 06:15 09-Soru-fizik-finali.png
+-rw-r--r-- 1 runner runner    95514 Dec 31 06:15 10-Bellek.png
+-rw-r--r-- 1 runner runner    64674 Dec 31 06:15 11-okuyor.png
+-rw-r--r-- 1 runner runner    92732 Dec 31 06:15 12-Soru-wifi.png
+-rw-r--r-- 1 runner runner   119901 Dec 31 06:15 13-Soru-cevabı-yok-HATA.png
+-rw-r--r-- 1 runner runner    94652 Dec 31 06:15 14-Vazgeçip-yeniden-sorma.png
+-rw-r--r-- 1 runner runner      874 Dec 31 06:15 15-ekran.txt
+-rw-r--r-- 1 runner runner   190720 Dec 31 06:15 15-Özet-HATA.png
+-rw-r--r-- 1 runner runner   190851 Dec 31 06:15 16-Düzeltme-HATA.png
+-rw-r--r-- 1 runner runner      874 Dec 31 06:15 16-ekran.txt
+-rw-r--r-- 1 runner runner   196595 Dec 31 06:15 17-Notun-yerine-koyma-ve-geri-alma-HATA.png
+-rw-r--r-- 1 runner runner      582 Dec 31 06:15 17-ekran.txt
+-rw-r--r-- 1 runner runner   190513 Dec 31 06:15 18-Görev-çıkarma-HATA.png
+-rw-r--r-- 1 runner runner      874 Dec 31 06:15 18-ekran.txt
+-rw-r--r-- 1 runner runner   231232 Dec 31 06:15 19-Modeli-silme-HATA.png
+-rw-r--r-- 1 runner runner     1119 Dec 31 06:15 19-ekran.txt
+-rw-r--r-- 1 runner runner       41 Dec 31 06:15 KAYNAK.txt
+-rw-r--r-- 1 runner runner 41149277 Dec 31 06:15 MrNot-Asistan-x86_64.apk
+-rw-r--r-- 1 runner runner     3014 Dec 31 06:15 asistan-log.txt
+-rw-r--r-- 1 runner runner      327 Dec 31 06:15 boyut.txt
+-rw-r--r-- 1 runner runner     8286 Dec 31 06:15 derle-arm64-v8a.log
+-rw-r--r-- 1 runner runner     8253 Dec 31 06:15 derle-x86_64.log
+-rw-r--r-- 1 runner runner     8018 Dec 31 06:15 derle.log
+-rw-r--r-- 1 runner runner    14435 Dec 31 06:15 emulator.log
+-rw-r--r-- 1 runner runner     3153 Dec 31 06:15 sonuc.txt
