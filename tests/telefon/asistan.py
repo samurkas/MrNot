@@ -61,7 +61,7 @@ def step(name, fn):
 NOTES = ["Final programi. Fizik finali 18 Ocak saat 10:00, B Blok 204. Matematik finali 20 Ocak saat 13:30, Amfi 2.", "Ev wifi. Ag adi Cinar, sifre limon4821", "Bisiklet servisi. Zincir degisti, 850 TL tuttu, usta Ali.",
          "yarin nermin hanima aidati sor bide kapi zili bozuk onu soyle cumartesi markete ugra sut al"]
 def setup():
-    adb("install", "-r", "-g", APK, timeout=180); start()
+    sh("settings put global animator_duration_scale 0; settings put global window_animation_scale 0; settings put global transition_animation_scale 0"); adb("install", "-r", "-g", APK, timeout=180); start()
     for t in NOTES: tap("^Not yaz"); write(t); hide(); tap("^Kaydet"); time.sleep(1)
 def ask(q): tap("^Defterine sor|Defterine sor"); write(q); hide(); tap("^Sor$")
 def today(): tap("^Defterine sor|Defterine sor"); tap("Bu hafta neler var"); see("Bu hafta için", 10); home()
@@ -79,13 +79,14 @@ def download():
         time.sleep(5)
     return f"{time.time()-t:.0f} sn"
 def reply(done, wait=420):
-    t = time.time(); first = 0; r = re.compile(done, re.S)
+    t = time.time(); last = ""; r = re.compile(done, re.S); cut = lambda s: s[s.rfind("Geri |") if "Geri |" in s else -700:][:700]
     while time.time() - t < wait:
         s = texts()
-        if r.search(s): return f"{time.time()-t:.0f} sn: " + s[:600]
-        if "okuyorum" in s.lower() and not first: first = 1; snap("okuyor")
-        time.sleep(1)
-    raise AssertionError("cevap gelmedi: " + s[:300])
+        if r.search(s): return f"{time.time()-t:.0f} sn: " + cut(s) + "  [" + " / ".join(x.split("Asistan : ")[-1] for x in adb("logcat", "-d", "-s", "Asistan", ok=False).splitlines() if "okunan" in x)[-160:] + "]"
+        m = re.search(r"Okuyorum, %\d+|Cevabı yazıyorum|bakıyorum", s); now = m.group(0) if m else "?"
+        if now != last: print("   ", round(time.time() - t), "sn", now, flush=True); last = now; "Okuyorum" in now and snap("okuyor")
+        time.sleep(4)
+    raise AssertionError("cevap gelmedi: " + cut(s) + " " + adb("logcat", "-d", "-s", "Asistan", ok=False)[-600:])
 END = "Buradan buldum|bulamadım|Emin olduğum|yeterli boş|çalışamadı"
 def question(q, need):
     def f():

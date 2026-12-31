@@ -100,7 +100,7 @@ JNIEXPORT jbyteArray JNICALL Java_app_katman_notes_AskLlama_complete(JNIEnv *env
     llama_memory_clear(mem, true);
     bool kept = f && (fclose(f), llama_state_seq_load_file(e->ctx, file.c_str(), 0, old.data(), old.size(), &count) > 0) && count == rules.size() && std::equal(rules.begin(), rules.end(), old.begin());
     if (!kept) llama_memory_clear(mem, true);
-    size_t total = (kept ? 0 : rules.size()) + rest.size(), done = 0;
+    size_t total = (kept ? 0 : rules.size()) + rest.size(), done = 0; const int64_t t0 = llama_time_us();
     auto feed = [&](std::vector<llama_token> &t) {
         for (size_t i = 0; i < t.size(); i += 256) {
             int n = (int) std::min<size_t>(256, t.size() - i), r = llama_decode(e->ctx, llama_batch_get_one(t.data() + i, n));
@@ -119,6 +119,7 @@ JNIEXPORT jbyteArray JNICALL Java_app_katman_notes_AskLlama_complete(JNIEnv *env
     if (e->stop) return nullptr;
     if (r != 0) { if (!env->ExceptionCheck()) fail(env, "okunamadi"); return nullptr; }
 
+    const int64_t t1 = llama_time_us(); int wrote = 0;
     std::string grammar = text(env, jgrammar); const char *root = env->GetStringUTFChars(jroot, nullptr);
     llama_sampler *g = llama_sampler_init_grammar(v, grammar.c_str(), root); env->ReleaseStringUTFChars(jroot, root);
     if (!g) { fail(env, "bicim"); return nullptr; }
@@ -136,12 +137,19 @@ JNIEXPORT jbyteArray JNICALL Java_app_katman_notes_AskLlama_complete(JNIEnv *env
             t = all[b].id;
         }
         if (llama_vocab_is_eog(v, t)) { ended = true; break; }
-        llama_sampler_accept(g, t);
+        llama_sampler_accept(g, t); wrote++;
         char piece[256]; int len = llama_token_to_piece(v, t, piece, sizeof piece, 0, false);
         if (len > 0) out.append(piece, len);
         if ((r = llama_decode(e->ctx, llama_batch_get_one(&t, 1))) != 0) break;
     }
     llama_sampler_free(g);
+    const int64_t t2 = llama_time_us();
+#ifdef __ANDROID__
+    // Yalnızca süreler; notun içeriği hiçbir zaman günlüğe yazılmaz.
+    __android_log_print(ANDROID_LOG_INFO, "Asistan", "okunan %d parca %d ms, yazilan %d parca %d ms", (int) total, (int) ((t1 - t0) / 1000), wrote, (int) ((t2 - t1) / 1000));
+#else
+    fprintf(stderr, "okunan %d parca %d ms, yazilan %d parca %d ms\n", (int) total, (int) ((t1 - t0) / 1000), wrote, (int) ((t2 - t1) / 1000));
+#endif
     if (e->stop) return nullptr;
     if (r != 0) { fail(env, "yazilamadi"); return nullptr; }
     if (!ended) out += ' ';   // yarım kalan cevap JSON olarak okunamaz ve denetimde elenir

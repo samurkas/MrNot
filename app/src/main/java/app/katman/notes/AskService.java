@@ -35,11 +35,14 @@ public final class AskService extends Service {
         return AskLlama.complete(engine,rules,input.getBytes(StandardCharsets.UTF_8),tail.getBytes(StandardCharsets.UTF_8),grammar,job,max,state,p->{
             Parcel d=Parcel.obtain();try{d.writeInt(p);step.transact(STEP,d,null,IBinder.FLAG_ONEWAY);}catch(RemoteException e){AskLlama.stop(engine);}finally{d.recycle();}});
     }
-    /** Yalnızca hızlı çekirdekler: yavaşlar katılınca hepsi yavaşları bekler. */
+    /** Yalnızca hızlı çekirdekler, en çok dört: yavaşlar katılınca hepsi yavaşları bekler. Hepsi eşitse biri ekrana bırakılır. */
     private static int threads(){
-        int n=Runtime.getRuntime().availableProcessors();long[] f=new long[n];long low=Long.MAX_VALUE;
-        for(int i=0;i<n;i++){try(BufferedReader r=new BufferedReader(new FileReader("/sys/devices/system/cpu/cpu"+i+"/cpufreq/cpuinfo_max_freq"))){f[i]=Long.parseLong(r.readLine().trim());}catch(Exception e){f[i]=0;}low=Math.min(low,f[i]);}
-        int fast=0;for(long x:f)if(x>low)fast++;
-        return Math.max(2,Math.min(fast==0?4:Math.max(fast,Math.min(4,n)),6));
+        int n=Runtime.getRuntime().availableProcessors();
+        for(String f:new String[]{"cpu_capacity","cpufreq/cpuinfo_max_freq"}){
+            long[] v=new long[n];long top=0,low=Long.MAX_VALUE;for(int i=0;i<n;i++){v[i]=number("/sys/devices/system/cpu/cpu"+i+"/"+f);top=Math.max(top,v[i]);low=Math.min(low,v[i]);}
+            if(top==0||low==top)continue;int fast=0;for(long x:v)if(f.equals("cpu_capacity")?x*2>=top:x>low)fast++;return Math.max(2,Math.min(4,fast));
+        }
+        return Math.max(2,Math.min(4,n-1));
     }
+    private static long number(String path){try(BufferedReader r=new BufferedReader(new FileReader(path))){return Long.parseLong(r.readLine().trim());}catch(Exception e){return 0;}}
 }
