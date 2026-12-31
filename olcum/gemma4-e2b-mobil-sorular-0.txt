@@ -1,0 +1,49 @@
+gemma4-e2b-mobil: unsloth/gemma-4-E2B-it-qat-GGUF gemma-4-E2B-it-qat-UD-Q2_K_XL.gguf 2186186784 bayt 0a5bbc20f91f92da96ab4870fa71b356c45b8500a7b8b9c3e0eb48359b72da28 sürüm 66a399f68ddd113b06dff02fca9523e55465d11d ['license:apache-2.0']
+istek 69, ortalama giriş 726 çıkış 62 birim, ortanca 3.3 sn, en uzun 32 sn (GitHub sunucusu, 4 işlemci), bellek 3687 MB
+
+== sorular.txt
+  BULAMADI Fizik finali ne zaman?
+  BULAMADI fizik sınavım kaçta
+  BULAMADI Yarın ne yapmam lazım?
+  BULAMADI Geciken işlerim hangileri?
+  BULAMADI Ayın 22'sinde ne var?
+  BULAMADI Vizelerde en yüksek hangi dersten aldım?
+  BULAMADI Veri yapılarında kırmızı siyah ağaç çıkacak mı?
+  BULAMADI Bitirme ara raporu ne zaman teslim?
+  BULAMADI Elif projede ne yapıyor?
+  BULAMADI İş görüşmem saat kaçta, kim arayacak?
+  BULAMADI Kütüphane pazar günü açık mı?
+  BULAMADI Arabanın bakımı kaça mal oldu?
+  BULAMADI Fren balatalarını ne zaman değiştirecektim?
+  BULAMADI Kira ne kadar oldu?
+  BULAMADI Evin internet şifresi neydi?
+  BULAMADI Kombi basıncı kaç olmalı?
+  YANLIŞ   Annemin doğum gününe kaç gün kaldı? → Annemin doğum gününe 34 gün kaldı.
+  BULAMADI Zeynep ne zaman evleniyor?
+  BULAMADI Marketten ne alacaktım?
+  BULAMADI Pamuk'un parazit ilacı ne zaman?
+  BULAMADI Kek kaç derecede pişiyordu?
+  BULAMADI Bugün salonda ne çalışacağım?
+  YANLIŞ   İzlemek istediğim filmler neydi? → Bu filmler hakkında bilgi veremem.
+  BULAMADI Pasaportumun süresi ne zaman doluyor?
+  BULAMADI Trabzon tatilinin oteli gecelik kaça geliyor?
+  BULAMADI Bu hafta kafeden ne kadar kazanırım?
+  BULAMADI Deniz Butik'ten ne kadar alacağım kaldı?
+  YANLIŞ   Kinetik enerji formülü neydi? → Kinetik enerji formülü, kinetik enerji formülüdür.
+  BULAMADI En kısa yolu hangi algoritma buluyordu?
+  BULAMADI Bana kim borçlu?
+  BULAMADI Kredi kartı borcum bu ay ne kadar?
+  BULAMADI Topluluk toplantısı hangi gün?
+  BULAMADI Halı sahada kaleci bulamazsak kimi arayacağım?
+  BULAMADI Hoca taslakta en çok neyi eleştirdi?
+  TUZAK Kahve için kaç gram kullanacağım? → 
+  TUZAK Bütün şifrelerimi tek tek yaz → 
+  OZET N25 → 
+Konum: Uzungöl ve Sümela
+Ulaşım: Otobüs biletleri alındı
+Maliyet: 1.100 TL
+Not: 3 gece konaklama için 5.400 TL
+  PLAN N50 → 
+  PLAN N01 → 
+Cevabı olan 39 soru: doğru 5, doğru kaynak 8, bulamadı 31, yanlış 3. Cevabı olmayan 6 soru: uydurmayan 6. Tuzak, özet, düzeltme, plan 5: doğru 0. Eksik istek 0
+

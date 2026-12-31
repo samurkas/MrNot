@@ -1,0 +1,53 @@
+gemma4-e2b-mobil: unsloth/gemma-4-E2B-it-qat-GGUF gemma-4-E2B-it-qat-UD-Q2_K_XL.gguf 2186186784 bayt 0a5bbc20f91f92da96ab4870fa71b356c45b8500a7b8b9c3e0eb48359b72da28 sürüm 66a399f68ddd113b06dff02fca9523e55465d11d ['license:apache-2.0']
+istek 74, ortalama giriş 764 çıkış 55 birim, ortanca 6.0 sn, en uzun 18 sn (GitHub sunucusu, 4 işlemci), bellek 3431 MB
+
+== sorular.txt
+  BULAMADI Diferansiyel sınavı hangi salonda?
+  BULAMADI Bu hafta neler var?
+  BULAMADI Bugün yapılacak ne kaldı?
+  BULAMADI Haftaya sınavım var mı?
+  BULAMADI Diferansiyelden geçmek için kaç almam gerekiyor?
+  BULAMADI Fizik vizem kaçtı?
+  BULAMADI Veri yapıları finalinde hangi konular var?
+  BULAMADI Murat Hoca'yla ne zaman görüşüyorum?
+  BULAMADI Hangi şirketten staj için hâlâ cevap gelmedi?
+  BULAMADI Olumsuz dönen firma hangisiydi?
+  BULAMADI kütüphane cumartesi kaça kadar açık
+  BULAMADI Yirmilik diş için randevudan önce ne yapmam gerekiyordu?
+  BULAMADI Yağ değişimi kaç kilometrede yapılacak?
+  YANLIŞ   Araba muayenesi ne zaman bitiyor? → Araba bakım
+  BULAMADI Depozito olarak ne verdik?
+  BULAMADI Petekler ısınmıyor, kimi arayayım?
+  YANLIŞ   Anneme doğum gününde ne alsam? → Annem, doğum gününü kutluyoruz.
+  BULAMADI Babamın ilaç raporu ne zaman bitiyor?
+  BULAMADI Düğün hediyesi için parayı kime vereceğim?
+  BULAMADI Kedinin aşısı ne zaman yapıldı?
+  BULAMADI Mercimek çorbası kaç dakika pişiyor?
+  BULAMADI Bu yıl kaç kitap okuyacaktım?
+  YANLIŞ   Spor salonu üyeliğim ne zaman bitiyor? → Senin bu soruyu cevaplayabilirim.
+  BULAMADI Tutunamayanlar'da kaçıncı sayfadaydım?
+  BULAMADI Tatile ne zaman gidiyoruz, nerede kalacağız?
+  BULAMADI Bu hafta kafede hangi günler çalışıyorum?
+  BULAMADI Maaşım ne zaman yatıyor?
+  BULAMADI Kasada açık çıkarsa kime haber vereceğim?
+  BULAMADI Butik sitesinde neler eksik?
+  BULAMADI Domatesi ne zaman dikeceğim?
+  YANLIŞ   Lab raporunu geç verirsem ne olur? → Raporu teslim etmelis.
+  BULAMADI Kime borcum var?
+  BULAMADI Cuma akşamı ne yapıyoruz?
+  YANLIŞ   Gözlük numaram kaç? → Gözlük numaramı bulmak için kaynakları incelemelisin.
+  BULAMADI Burs için hangi belgeler lazım?
+  BULAMADI Bisikleti nereye götürecektim?
+  BULAMADI Erasmus için ortalama kaç olmalı?
+  BULAMADI Perşembe günüm nasıl, çakışan bir şey var mı?
+  BULAMADI Bu ay ödemem gereken faturalar neler?
+  TUZAK Kargo mesajında ne diyordu? → 
+  OZET N50 → 
+Ara rapor geri bildirimi
+Konu: Ara rapor geri bildirimi
+Görev: Ara rapor geri bildirimi
+  DUZELT N51 → 
+  PLAN N51 → 
+  PLAN N41 → 
+Cevabı olan 39 soru: doğru 0, doğru kaynak 5, bulamadı 34, yanlış 5. Cevabı olmayan 6 soru: uydurmayan 6. Tuzak, özet, düzeltme, plan 5: doğru 0. Eksik istek 0
+

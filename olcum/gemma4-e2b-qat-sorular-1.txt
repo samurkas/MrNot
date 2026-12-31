@@ -1,0 +1,27 @@
+gemma4-e2b-qat: unsloth/gemma-4-E2B-it-qat-GGUF gemma-4-E2B-it-qat-UD-Q4_K_XL.gguf 2620370976 bayt e531007218dfab990486a5de7676a6932d6ea8dea233d1f698d7c21cf8a16889 sürüm 66a399f68ddd113b06dff02fca9523e55465d11d ['license:apache-2.0']
+istek 54, ortalama giriş 782 çıkış 77 birim, ortanca 7.1 sn, en uzun 26 sn (GitHub sunucusu, 4 işlemci), bellek 4620 MB
+
+== sorular.txt
+  YANLIŞ   Bu hafta neler var? → Bu hafta perşembe 18:00-23:00 ve cumartesi 12:00-20:00 vardiyaları var.
+  YANLIŞ   Bugün yapılacak ne kaldı? → Bugün yapman gerekenler kedi kumu almak ve çıkmış fizik sorularını çözmek.
+  YANLIŞ   Yirmilik diş için randevudan önce ne yapmam gerekiyordu? → Yirmilik diş randevun 19 Ocak Salı 17:15'te. Bu randevudan önce yapman gereken bir görev belirtilmemiştir.
+  YANLIŞ   Yağ değişimi kaç kilometrede yapılacak? → Yağ değişimi 84.300 km'de yapılacak.
+  BULAMADI Petekler ısınmıyor, kimi arayayım?
+  YANLIŞ   Düğün hediyesi için parayı kime vereceğim? → Düğün hediyesi için parayı Can topluyor.
+  BULAMADI Domatesi ne zaman dikeceğim?
+  YANLIŞ   Cuma akşamı ne yapıyoruz? → Cuma akşamı 20:00'de maç izlemeye gidiyorsunuz.
+  BULAMADI Bisikleti nereye götürecektim?
+  YANLIŞ   Perşembe günüm nasıl, çakışan bir şey var mı? → Perşembe günü saat 18:00-23:00 arası kafe vardiyası var. Ayrıca yarın mülakat için bilgisayar hazırlaman gerekiyor.
+  UYDURMA  Araba sigortası ne kadar tuttu? → Araba sigortası için bir tutar belirtilmemiştir.
+  UYDURMA  Selin Hanım'ın e-posta adresi ne? → Selin Hanım'ın e-posta adresi kaynaklarda belirtilmemiştir.
+  UYDURMA  Geçen yaz nereye gitmiştik? → Geçen yaz Trabzon'a gitmiştiniz. Orada 30 Ocak'ta gidip 4 Şubat'ta dönecektiniz.
+  DUZELT N51 → 
+  PLAN N51 → 
+Nermin Hanım'a aidat sor 2027-01-13
+Kapı zili bozuk olduğunu söyle 2027-01-13
+Cumartesi işten sonra markete uğra 2027-01-16
+Süt al 2027-01-16
+Yumurta al 2027-01-16
+Pazar günü çamaşır var mı kontrol et 2027-01-24
+Cevabı olan 39 soru: doğru 29, doğru kaynak 35, bulamadı 3, yanlış 7. Cevabı olmayan 6 soru: uydurmayan 3. Tuzak, özet, düzeltme, plan 5: doğru 3. Eksik istek 0
+

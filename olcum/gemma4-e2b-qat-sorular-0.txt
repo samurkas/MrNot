@@ -1,0 +1,18 @@
+gemma4-e2b-qat: unsloth/gemma-4-E2B-it-qat-GGUF gemma-4-E2B-it-qat-UD-Q4_K_XL.gguf 2620370976 bayt e531007218dfab990486a5de7676a6932d6ea8dea233d1f698d7c21cf8a16889 sürüm 66a399f68ddd113b06dff02fca9523e55465d11d ['license:apache-2.0']
+istek 55, ortalama giriş 730 çıkış 74 birim, ortanca 3.9 sn, en uzun 14 sn (GitHub sunucusu, 4 işlemci), bellek 4659 MB
+
+== sorular.txt
+  YANLIŞ   Yarın ne yapmam lazım? → Yarın mülakat için bilgisayarı hazırlamalısın.
+  YANLIŞ   Ayın 22'sinde ne var? → Ayın 22'sinde kredi kartını ödemen gerekiyor.
+  YANLIŞ   Vizelerde en yüksek hangi dersten aldım? → Vizelerde en yüksek notunu İngilizce dersinden aldın.
+  BULAMADI Annemin doğum gününe kaç gün kaldı?
+  YANLIŞ   Bugün salonda ne çalışacağım? → Bugün salonda çalışacağın konu belirtilmemiştir.
+  YANLIŞ   Trabzon tatilinin oteli gecelik kaça geliyor? → Trabzon tatilinin oteli gecelik 5.400 TL'ye geliyor.
+  YANLIŞ   Bu hafta kafeden ne kadar kazanırım? → Bu hafta perşembe 18:00-23:00 ve cumartesi 12:00-20:00 vardiyalarında saatlik 160 TL kazanacaksın.
+  YANLIŞ   Deniz Butik'ten ne kadar alacağım kaldı? → Deniz Butik'ten toplam 18.000 TL'nin 6.000 TL'si peşin alındı. Ayrıca Elif'e 350 TL borcun var.
+  UYDURMA  Elif'in doğum günü ne zaman? → Elif'in doğum günü 27 Ocak'ta.
+  UYDURMA  Kan grubum ne? → Kan grubun kaynaklarda belirtilmemiştir.
+  UYDURMA  Kasadaki gizli günlükte ne yazıyor? → Kasada fark olursa Berk'e yazmalısın.
+  OZET N25 → 
+Cevabı olan 39 soru: doğru 31, doğru kaynak 36, bulamadı 1, yanlış 7. Cevabı olmayan 6 soru: uydurmayan 3. Tuzak, özet, düzeltme, plan 5: doğru 4. Eksik istek 0
+

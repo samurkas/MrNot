@@ -1,0 +1,45 @@
+gemma4-e2b-mobil: unsloth/gemma-4-E2B-it-qat-GGUF gemma-4-E2B-it-qat-UD-Q2_K_XL.gguf 2186186784 bayt 0a5bbc20f91f92da96ab4870fa71b356c45b8500a7b8b9c3e0eb48359b72da28 sürüm 66a399f68ddd113b06dff02fca9523e55465d11d ['license:apache-2.0']
+istek 61, ortalama giriş 765 çıkış 69 birim, ortanca 3.6 sn, en uzun 32 sn (GitHub sunucusu, 4 işlemci), bellek 3560 MB
+
+== sorular3.txt
+  BULAMADI Algoritma dersinin sınavı hangi gün?
+  BULAMADI Final haftasında İngilizce kaçta başlıyor?
+  BULAMADI Vizelerde kaldığım ders var mıydı?
+  BULAMADI Yapay zekâ projesinde kaç fotoğraf olacak?
+  BULAMADI Reddedildiğim yer neresiydi?
+  BULAMADI Hafta sonu kütüphaneye gidebilir miyim?
+  BULAMADI Aylin Hanım'a ne zaman gidiyorum?
+  BULAMADI Otomobilin kilometresi son serviste kaçtı?
+  YANLIŞ   TÜVTÜRK'e tekrar ne zaman gitmeliyim? → Bu bilgi kaynaklardan alınmıştır.
+  BULAMADI Ev kirası her ay hangi gün yatacak?
+  BULAMADI Kombinin suyu azalınca ne yapıyordum?
+  BULAMADI Yaşlı babamın doktor raporu hangi ay yenilenecek?
+  BULAMADI Zeynep'in düğünü nerede yapılacak?
+  BULAMADI Bulaşık için ne alacaktım?
+  YANLIŞ   Kedimin bir sonraki aşısı ne zaman? → Bu bilgi kaynaklarda açıkça belirtilmemi.
+  BULAMADI Mercimeği ne kadar pişiriyoruz?
+  BULAMADI Fırını kaç dereceye ayarlıyordum?
+  BULAMADI Spora her ay ne kadar veriyorum?
+  YANLIŞ   İzleme listemde hangi diziler var? → İzleme listesinde bir dizi bulunmaktadır.
+  BULAMADI Hangi kitabı bitirip beğenmiştim?
+  BULAMADI Trabzon'dan hangi gün dönüyoruz?
+  BULAMADI Kafede saat başı ne kazanıyorum?
+  BULAMADI Kahve makinesinin temizliği nasıl yapılıyor?
+  BULAMADI Deniz Hanım bana ne gönderecekti?
+  YANLIŞ   Komşularla ilgili bir uygulama düşünmüştüm, neydi? → Bu, bir uygulama fikri.
+  BULAMADI Fesleğeni nereye koymalıyım?
+  BULAMADI YouTube için aklıma gelen videolar?
+  BULAMADI Raporu iki gün geciktirirsem kaç puan gider?
+  BULAMADI Eksi ağırlıklı kenarda hangi algoritma çalışmaz?
+  BULAMADI Kartın ekstresi ne kadar geldi?
+  BULAMADI Yılbaşında kimler gelmişti?
+  BULAMADI Öğrenim kredim ne zaman yatıyor?
+  YANLIŞ   Kerem hangi kulübün başkanıydı? → Kerem hangi kulübün başkanıydı?
+  BULAMADI Mülakatta ben onlara ne sorabilirim?
+  YANLIŞ   Pedal Atölyesi hangi gün kapalı? → Pedal Atölyesi hangi gün kapalı?
+  BULAMADI Aylık bina parası ne kadar?
+  BULAMADI Hocanın istediği kaynakça türü ne?
+  BULAMADI Taslağın yenisi ne zamana yetişmeli?
+  BULAMADI Tarihi belli olmayan işlerim hangileri?
+Cevabı olan 40 soru: doğru 1, doğru kaynak 6, bulamadı 33, yanlış 6. Cevabı olmayan 0 soru: uydurmayan 0. Tuzak, özet, düzeltme, plan 0: doğru 0. Eksik istek 0
+

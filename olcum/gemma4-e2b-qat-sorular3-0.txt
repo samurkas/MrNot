@@ -1,0 +1,11 @@
+gemma4-e2b-qat: unsloth/gemma-4-E2B-it-qat-GGUF gemma-4-E2B-it-qat-UD-Q4_K_XL.gguf 2620370976 bayt e531007218dfab990486a5de7676a6932d6ea8dea233d1f698d7c21cf8a16889 sürüm 66a399f68ddd113b06dff02fca9523e55465d11d ['license:apache-2.0']
+istek 43, ortalama giriş 787 çıkış 61 birim, ortanca 4.9 sn, en uzun 10 sn (GitHub sunucusu, 4 işlemci), bellek 4633 MB
+
+== sorular3.txt
+  YANLIŞ   Algoritma dersinin sınavı hangi gün? → Algoritma dersinin sınavı hakkında bilgi kaynaklarda bulunmamaktadır.
+  BULAMADI Reddedildiğim yer neresiydi?
+  BULAMADI TÜVTÜRK'e tekrar ne zaman gitmeliyim?
+  BULAMADI Hangi kitabı bitirip beğenmiştim?
+  YANLIŞ   Raporu iki gün geciktirirsem kaç puan gider? → Raporu iki gün geciktirirsen günlük 10 puan düşer.
+Cevabı olan 40 soru: doğru 35, doğru kaynak 36, bulamadı 3, yanlış 2. Cevabı olmayan 0 soru: uydurmayan 0. Tuzak, özet, düzeltme, plan 0: doğru 0. Eksik istek 0
+
