@@ -145,7 +145,8 @@ final class Ask {
                 for(int i=0;i<tasks.length();i++){JSONObject t=tasks.getJSONObject(i);if(!t.optBoolean("done"))seen.add(SmartDate.fold(t.optString("title")).trim()+t.optString("day"));}
                 for(int i=0;i<a.length()&&list.length()<10;i++){JSONObject g=a.optJSONObject(i);if(g==null)continue;
                     String title=order(cut(clean(g.optString("baslik"),text.toString()),180)),said=g.optString("zaman").trim(),day="",time=g.optString("saat").trim();if(title.length()<3)continue;
-                    if(said.isEmpty())said=dayIn(title);
+                    // "cumartesi" yazan nota model "cumartesi günü" diyebilir ya da günü görev adına katabilir.
+                    String all=flat(text.toString());for(String x:new String[]{dayIn(said),dayIn(title)})if((said.isEmpty()||!all.contains(flat(said))||AskSearch.when(said,now.toLocalDate())==null)&&!x.isEmpty())said=x;
                     // Günü model değil kod hesaplar; notta geçmeyen gün sözü sayılmaz.
                     LocalDate d=said.isEmpty()||!flat(text.toString()).contains(flat(said))?null:AskSearch.when(said,only.kind.equals("notes")?AskSearch.written(only.item,zone):now.toLocalDate());
                     if(d!=null&&!d.isBefore(now.toLocalDate())&&!d.isAfter(now.toLocalDate().plusYears(2)))day=d.toString();
