@@ -1,0 +1,14 @@
+OLMADI
+0.00.006.760 I srv  llama_server: initializing ...
+0.00.015.252 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.015.405 I srv  init_listene: The UI is disabled
+0.00.015.409 I srv  init_listene: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable
+0.00.015.507 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.017.122 I srv    load_model: loading model '/home/runner/work/MrNot/MrNot/olcum-is/model.gguf'
+0.01.020.866 W load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.020.902 W load: control-looking token:      1 '<eos>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.02.580.170 I cmn          init: llama threadpool init, n_threads = 4
+0.02.708.120 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 8192, kv_unified = 'false'
+0.02.708.146 I srv    load_model: prompt sharing between slots is disabled: single slot
+0.02.714.913 I srv  server_run_i: model loaded
+0.02.715.111 I srv  server_on_li: listening on http://localhost:8080

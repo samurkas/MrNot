@@ -1,0 +1,12 @@
+OLMADI
+0.00.001.126 I srv  llama_server: initializing ...
+0.00.007.145 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.007.288 I srv  init_listene: The UI is disabled
+0.00.007.290 I srv  init_listene: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable
+0.00.007.366 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.008.915 I srv    load_model: loading model '/home/runner/work/MrNot/MrNot/olcum-is/model.gguf'
+0.00.444.754 I cmn          init: llama threadpool init, n_threads = 4
+0.00.550.660 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 8192, kv_unified = 'false'
+0.00.550.692 I srv    load_model: prompt sharing between slots is disabled: single slot
+0.00.556.754 I srv  server_run_i: model loaded
+0.00.556.949 I srv  server_on_li: listening on http://localhost:8080
