@@ -33,7 +33,9 @@ def bicim(r):
     return nesne(alinti=dizi(nesne(kaynak=S,metin=S),6),durum={'enum':['cevap','yok']},cevap=S)
 cevap=open(kutu+'/cevaplar.jsonl','w',encoding='utf-8');sure=[];giris=cikis=0;setler=['sorular.txt','sorular2.txt','sorular3.txt'];sonuc={}
 def puan(s):
-    e=dict(os.environ,CEVAPLAR=kutu,SORULAR=s,SECENEK='-Dtelefonda=true');return subprocess.run(['sh',kok+'/tests/jvm/calistir.sh','AskScore'],env=e,capture_output=True,text=True).stdout
+    e=dict(os.environ,CEVAPLAR=kutu,SORULAR=s,SECENEK='-Dtelefonda=true');r=subprocess.run(['sh',kok+'/tests/jvm/calistir.sh','AskScore'],env=e,capture_output=True,text=True)
+    if r.returncode:print(r.stderr[-1500:],flush=True);sys.exit(1)
+    return r.stdout
 for s in setler:
     for tur in range(5):
         sonuc[s]=puan(s);ist=[json.loads(l) for l in open(kutu+'/istekler.jsonl',encoding='utf-8')]
