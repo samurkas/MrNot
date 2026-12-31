@@ -1,0 +1,153 @@
+Downloading https://services.gradle.org/distributions/gradle-9.9.4-bin.zip
+............10%.............20%.............30%.............40%.............50%.............60%.............70%.............80%............90%.............100%
+
+Welcome to Gradle 9.9.4!
+
+Here are the highlights of this release:
+ - Performance improvements for Kotlin DSL compilation
+ - Test filtering for non-method JUnit Platform tests
+ - Wrapper settings preserved on upgrade
+ - Predefined groups in the Problems API
+
+For more details see https://docs.gradle.org/9.9.4/release-notes.html
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.9.4/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preReleaseBuild UP-TO-DATE
+> Task :app:generateReleaseResources
+> Task :app:processReleaseGoogleServices
+> Task :app:packageReleaseResources
+> Task :app:processReleaseNavigationResources
+> Task :app:javaPreCompileRelease
+> Task :app:extractProguardFiles
+> Task :app:extractDeepLinksRelease
+> Task :app:parseReleaseLocalResources
+> Task :app:processReleaseMainManifest
+> Task :app:generateReleaseRFile
+> Task :app:extractReleaseVersionControlInfo
+> Task :app:compileReleaseKotlin NO-SOURCE
+
+> Task :app:compileReleaseJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :app:generateReleaseLintReportModel
+> Task :app:generateReleaseAssets UP-TO-DATE
+> Task :app:mergeReleaseAssets
+> Task :app:checkReleaseDuplicateClasses
+> Task :app:mergeReleaseArtProfile
+> Task :app:mapReleaseSourceSetPaths
+> Task :app:checkReleaseAarMetadata
+> Task :app:compileReleaseNavigationResources
+> Task :app:createReleaseCompatibleScreenManifests
+> Task :app:mergeReleaseResources
+> Task :app:processReleaseManifest
+> Task :app:compressReleaseJavaRes NO-SOURCE
+> Task :app:processReleaseManifestForPackage
+> Task :app:mergeReleaseJavaResource
+> Task :app:mergeReleaseStartupProfile
+> Task :app:mergeReleaseJniLibFolders
+> Task :app:mergeReleaseNativeLibs
+
+> Task :app:stripReleaseDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libdatastore_shared_counter.so. Run with --info option to learn more.
+
+> Task :app:writeReleaseAppMetadata
+> Task :app:processReleaseResources
+> Task :app:collectReleaseDependencies
+> Task :app:mergeReleaseGeneratedProguardFiles
+> Task :app:configureReleaseDependencies
+> Task :app:extractReleaseNativeSymbolTables
+> Task :app:generateReleaseLintVitalReportModel
+> Task :app:parseReleaseIntegrityConfig
+> Task :app:preDenemeBuild UP-TO-DATE
+> Task :app:mergeDenemeJniLibFolders
+> Task :app:mergeDenemeNativeLibs
+
+> Task :app:stripDenemeDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libdatastore_shared_counter.so. Run with --info option to learn more.
+
+> Task :app:extractDenemeNativeSymbolTables
+> Task :app:mergeDenemeNativeDebugMetadata NO-SOURCE
+> Task :app:checkDenemeDuplicateClasses
+> Task :app:generateDenemeResources
+> Task :app:processDenemeGoogleServices
+> Task :app:packageDenemeResources
+> Task :app:processDenemeNavigationResources
+> Task :app:parseDenemeLocalResources
+> Task :app:generateDenemeRFile
+> Task :app:compileDenemeKotlin NO-SOURCE
+> Task :app:javaPreCompileDeneme
+> Task :app:expandReleaseArtProfileWildcards
+
+> Task :app:compileDenemeJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :app:mergeDenemeArtProfile
+> Task :app:checkDenemeAarMetadata
+> Task :app:mapDenemeSourceSetPaths
+> Task :app:compileDenemeNavigationResources
+> Task :app:mergeDenemeResources
+> Task :app:createDenemeCompatibleScreenManifests
+> Task :app:extractDeepLinksDeneme
+> Task :app:processDenemeMainManifest
+> Task :app:processDenemeManifest
+> Task :app:processDenemeManifestForPackage
+> Task :app:processDenemeResources
+> Task :app:expandDenemeArtProfileWildcards
+> Task :app:mergeDenemeGeneratedProguardFiles
+> Task :app:compressDenemeJavaRes NO-SOURCE
+> Task :app:mergeDenemeJavaResource
+> Task :app:mergeDenemeStartupProfile
+> Task :app:generateDenemeAssets UP-TO-DATE
+> Task :app:mergeDenemeAssets
+> Task :app:compressDenemeAssets
+> Task :app:extractDenemeVersionControlInfo
+> Task :app:generateDenemeLintVitalReportModel
+> Task :app:collectDenemeDependencies
+> Task :app:sdkDenemeDependencyData
+> Task :app:validateSigningDeneme
+> Task :app:writeDenemeAppMetadata
+> Task :app:writeDenemeSigningConfigVersions
+> Task :app:lintAnalyzeRelease
+
+> Task :app:lintReportRelease
+Wrote HTML report to file:///home/runner/work/MrNot/MrNot/app/build/reports/lint-results-release.html
+Wrote SARIF report to file:///home/runner/work/MrNot/MrNot/app/build/reports/lint-results-release.sarif
+
+> Task :app:lintRelease
+> Task :app:lintVitalAnalyzeRelease
+> Task :app:lintVitalReportRelease SKIPPED
+> Task :app:lintVitalRelease SKIPPED
+> Task :app:lintVitalAnalyzeDeneme
+> Task :app:lintVitalReportDeneme
+> Task :app:lintVitalDeneme
+> Task :app:minifyReleaseWithR8
+> Task :app:buildReleasePreBundle
+> Task :app:compileReleaseArtProfile
+> Task :app:packageReleaseBundle
+> Task :app:signReleaseBundle
+> Task :app:produceReleaseBundleIdeListingFile
+> Task :app:createReleaseBundleListingFileRedirect
+> Task :app:bundleRelease
+> Task :app:minifyDenemeWithR8
+> Task :app:convertShrunkResourcesToBinaryDeneme
+> Task :app:compileDenemeArtProfile
+> Task :app:optimizeDenemeResources
+> Task :app:packageDeneme
+> Task :app:createDenemeApkListingFileRedirect
+> Task :app:assembleDeneme
+
+[Incubating] Problems report is available at: file:///home/runner/work/MrNot/MrNot/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.9.4/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 2m 28s
+94 actionable tasks: 94 executed
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.9.4/userguide/configuration_cache_enabling.html
