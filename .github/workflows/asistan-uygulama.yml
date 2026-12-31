@@ -108,6 +108,6 @@ jobs:
           rm -rf cikti && mkdir -p cikti && cp -r d/ekranlar/. cikti/ || true; cp d/ekranlar-gerileme/sonuc.txt cikti/gerileme.txt || true; mkdir -p cikti/gerileme; cp d/ekranlar-gerileme/*HATA* cikti/gerileme/ || true
           for a in arm64-v8a x86_64; do cp "d/apk-$a/derle.log" "cikti/derle-$a.log" || true; done; ls -l d/apk-*/ > cikti/boyut.txt
           case "$ILETI" in *"[apk]"*) grep -q "^HATA" cikti/sonuc.txt || cp d/apk-arm64-v8a/*.apk cikti/;; esac   # yalnız bütün adımlar geçtiyse
-          echo "${{ github.sha }}" > cikti/KAYNAK.txt; git add cikti
+          echo "${{ github.sha }}" > cikti/KAYNAK.txt; git add -f cikti   # .gitignore apk dosyalarını atlar
           git -c user.name="github-actions" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Asistan denemesi çıktısı (${{ github.sha }})"
           for i in 1 2 3; do git pull -q --rebase origin asistan && git push -q origin HEAD:asistan && break; sleep 5; done
