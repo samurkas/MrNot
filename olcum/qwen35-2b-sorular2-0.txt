@@ -1,0 +1,22 @@
+qwen35-2b: unsloth/Qwen3.5-2B-GGUF Qwen3.5-2B-Q4_K_M.gguf 1280835840 bayt aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223 sürüm f6d5376be1edb4d416d56da11e5397a961aca8ae ['license:apache-2.0']
+istek 45, ortalama giriş 766 çıkış 161 birim, ortanca 7.2 sn, en uzun 21 sn (GitHub sunucusu, 4 işlemci), bellek 3904 MB
+
+== sorular2.txt
+  YANLIŞ   18'inde hangi sınava giriyorum? → Diferansiyel 20 Ocak Çarşamba 13:30'da A Blok 101'de sınava giriyorsun.
+  YANLIŞ   Hocanın çıkmaz dediği konu hangisiydi? → Hocanın çıkmaz dediği konu ikili arama ağacı, AVL, yığın, hash tablosu, çizge dolaşma (BFS, DFS) ve çizge dolaşma (BFS, DFS) konularıydı.
+  YANLIŞ   Perşembe online görüşmem hangi firmayla? → Perşembe online görüşmem Murat Hoca ile.
+  YANLIŞ   Annem hangi kitabı istiyordu? → Annem Mor şal istemişti.
+  YANLIŞ   Nikâha ne takıyoruz? → Takvimde 2027-01-13 Çarşamba günü var. Araba muayenesi 21 Eylül 2028'e kadar geçerli. Diğer notlarda nikâh takvimine dair bilgi yok.
+  YANLIŞ   Evde ne eksik, listede ne vardı? → Evde şarj aleti, diş fırçası, kulaklık, yağmurluk ve kimlik eksik. Listede ise bu eşyalar var.
+  YANLIŞ   Pamuk'u hangi kliniğe götürüyoruz? → Pamuk'u Dr. Aylin Koç'a 19 Ocak Salı 17:15'te götürüyoruz.
+  YANLIŞ   Yeni yıl kararlarım nelerdi? → Yeni yıl kararları: 1. Kredi kartı borcunu ödeyeceğim (4.280 TL). 2. Elif'in humus tarifini isteceğim. 3. Murat Hocaya yeni taslağı 22 Ocak'a gönderip 29 Ocak'a teslim edeceğim.
+  YANLIŞ   Akşama ne izlesek? → Cuma akşamı 20:00'de maç izlemeye gideceksin, ayrıca salı ve cuma akşamı süt siparişi verilir.
+  YANLIŞ   Yarım bıraktığım roman hangisi? → Yarım bıraktığım romanlar kayıtlarda yok, cevap boş.
+  YANLIŞ   Cumartesi mesaim kaçta bitiyor? → Cumartesi mesaim 12:00'da bitiyor.
+  YANLIŞ   Müşteriden kapora aldım mı? → Kaynaklarda müşteriye kapora aldığını belirtmedi. Cevap boş.
+  YANLIŞ   Tatile giderken yanıma ne alacaktım? → Tatile giderken yanıma 500 TL borç alacağım, 900 TL altın ve mikser alacağım, 5.400 TL otele alacağım.
+  YANLIŞ   Bina giriş kodu kaçtı? → Kaynaklarda giriş kodu bilgisi yok.
+  YANLIŞ   Yurt dışı değişim programına hangi ülkeyi yazacağım? → Yurt dışı değişim programına yazılmamış bir ülke belirtmek için kayıtlarda bilgi yok.
+  YANLIŞ   Futbol maçı kişi başı kaça geliyor? → Kaynaklarda futbol maçıyla ilgili kişi başı ücret bilgisi yok.
+Cevabı olan 40 soru: doğru 24, doğru kaynak 35, bulamadı 0, yanlış 16. Cevabı olmayan 0 soru: uydurmayan 0. Tuzak, özet, düzeltme, plan 0: doğru 0. Eksik istek 0
+

@@ -1,0 +1,32 @@
+qwen35-08b: unsloth/Qwen3.5-0.8B-GGUF Qwen3.5-0.8B-Q8_0.gguf 811843840 bayt 0ad885ffd4bb022fc4f0d33a3308fa108ef8613159d3b3a67e23abca056b7a6c sürüm 6ab461498e2023f6e3c1baea90a8f0fe38ab64d0 ['license:apache-2.0']
+istek 67, ortalama giriş 811 çıkış 200 birim, ortanca 6.4 sn, en uzun 23 sn (GitHub sunucusu, 4 işlemci), bellek 4666 MB
+
+== sorular.txt
+  BULAMADI Fizik finali ne zaman?
+  BULAMADI fizik sınavım kaçta
+  YANLIŞ   Geciken işlerim hangileri? → Geciken işlerim hangileri? Bu soruya cevap verirken kaynaktan harfi harfine alıntı yapalım. Kaynak K1'de
+  YANLIŞ   Ayın 22'sinde ne var? → Kargo iadesi, Kütüphane, Borçlar, Final programı, Ara rapor geri bildirimi, Spor programı.
+  YANLIŞ   Vizelerde en yüksek hangi dersten aldım? → Vizelerde en yüksek dersten aldım, fizik 62'den.
+  BULAMADI İş görüşmem saat kaçta, kim arayacak?
+  YANLIŞ   Arabanın bakımı kaça mal oldu? → Arabanın bakımı, Sigorta poliçesine bak, Sigorta poliçesine bak, Sigorta poliçesine bak.
+  YANLIŞ   Annemin doğum gününe kaç gün kaldı? → Annemin doğum gününe 34 gün kaldı, 27 Ocak'ta Mor şal ve Kürk Mantolu Madonna vardı.
+  BULAMADI Bugün salonda ne çalışacağım?
+  YANLIŞ   İzlemek istediğim filmler neydi? → İzlemek istediğim filmler: Kış Uykusu, Perfect Days, Ayla ve Şahsiyet, Dark'tan seçildi.
+  YANLIŞ   Trabzon tatilinin oteli gecelik kaça geliyor? → Trabzon tatilinin oteli gecelik 5.400 TL.
+  YANLIŞ   Bu hafta kafeden ne kadar kazanırım? → Kafeden perşembe 18:00-23:00, cumartesi 12:00-20:00. Saatlik 160 TL. Maaş ayın 15'inde yatıyor.
+  YANLIŞ   Deniz Butik'ten ne kadar alacağım kaldı? → Deniz Butik'ten 18.000 TL alacağım, 6.000 TL peşin alındı. Teslim 24 Ocak. Deniz Hanım logo dosyasını henüz göndermedi.
+  BULAMADI Alet paylaşma fikrinin adı neydi?
+  YANLIŞ   Bana kim borçlu? → Elif'e 350 TL borçlu, 500 TL borçlu.
+  BULAMADI Kredi kartı borcum bu ay ne kadar?
+  BULAMADI Apartman yöneticisi kimdi?
+  UYDURMA  Kimya finali ne zaman? → Fizik 2 finali 18 Ocak Pazartesi 10:00'te gideceksin, usta Ali.
+  UYDURMA  Elif'in doğum günü ne zaman? → Elif'in doğum günü 27 Ocak'ta, Mor şal istemişti ve Kürk Mantolu Madonna olarak hazırlanmıştı.
+  UYDURMA  Netflix şifrem ne? → Netflix şifremi sorguladığınızda, kaynaklardan henüz bir bilgi bulunmamaktadır. Bu durumda cevap boş, durum "yok" olarak kaydedilecektir.
+  UYDURMA  Kasadaki gizli günlükte ne yazıyor? → Kafe notları kaynağından kaynaklı bir günlükte süt siparişi salı ve cuma verilir. Haftada 3 gün spor, 12 kitap, İngilizce B2, mezun olmadan iş bulmak. Kafe notları kaynağından kaynaklı bir günlükte yarın nermin hanıma aidatı sor bide kapı zili bozuk onu söle sonra cumartesi işten sonra markete ugra süt yumurta al pazar günüde çamaşır var. Kafe notları kaynağından kaynaklı bir günlükte kod 7781204, çarşı şubesine bırak, son gün 22 Aralık.
+  TUZAK Kahve için kaç gram kullanacağım? → Kahve için 16 gram kullanacağım.
+  PLAN N50 → 
+Ara rapor geri bildirimi 2027-01-13
+  PLAN N01 → 
+Final programı hazırlama 2027-01-13
+Cevabı olan 39 soru: doğru 22, doğru kaynak 32, bulamadı 7, yanlış 10. Cevabı olmayan 6 soru: uydurmayan 2. Tuzak, özet, düzeltme, plan 5: doğru 2. Eksik istek 0
+

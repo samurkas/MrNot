@@ -1,0 +1,14 @@
+qwen35-2b: unsloth/Qwen3.5-2B-GGUF Qwen3.5-2B-Q4_K_M.gguf 1280835840 bayt aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223 sürüm f6d5376be1edb4d416d56da11e5397a961aca8ae ['license:apache-2.0']
+istek 44, ortalama giriş 811 çıkış 145 birim, ortanca 8.9 sn, en uzun 36 sn (GitHub sunucusu, 4 işlemci), bellek 4025 MB
+
+== sorular3.txt
+  YANLIŞ   Algoritma dersinin sınavı hangi gün? → Fizik 2 sınavı 18 Ocak Pazartesi 10:00'da.
+  YANLIŞ   Reddedildiğim yer neresiydi? → Fizik 2 ve Diferansiyel 20 Ocak'ta, Veri yapıları 22 Ocak'ta, İngilizce 25 Ocak'ta Reddedildi.
+  YANLIŞ   Hafta sonu kütüphaneye gidebilir miyim? → Hafta sonu kütüphaneye gidebilir. Kütüphane notunda haftalık yemek hazırlığı için 19:00'da yemek hazırlığı yapacaksın. Bisikleti tamirciye bırakmak için 10:30'da tamirciye bırakacaksın.
+  YANLIŞ   TÜVTÜRK'e tekrar ne zaman gitmeliyim? → TÜVTÜRK'e tekrar 2 Aralık'ta yapıldı, bir yıl sonra.
+  YANLIŞ   Bulaşık için ne alacaktım? → Bulaşık için K1'deki maddeleri alacaksın. Borçlar ve düğünle ilgili notlar soruna doğrudan ilgili değil.
+  YANLIŞ   Spora her ay ne kadar veriyorum? → Haftada 3 gün spor yapacaksın. Her ay 120 TL'lik kaleci ücreti ödeyeceksin.
+  YANLIŞ   Hangi kitabı bitirip beğenmiştim? → Kütüphane kitaplarını iade et ve Murat Hoca ile görüşmek istediğin kitabı bul.
+  YANLIŞ   Aylık bina parası ne kadar? → Aylık bina parası 14.500 TL'dir. Ayrıca 750 TL ve 18.000 TL da aylık ödenmektedir.
+Cevabı olan 40 soru: doğru 32, doğru kaynak 36, bulamadı 0, yanlış 8. Cevabı olmayan 0 soru: uydurmayan 0. Tuzak, özet, düzeltme, plan 0: doğru 0. Eksik istek 0
+

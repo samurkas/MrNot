@@ -1,0 +1,26 @@
+qwen35-2b: unsloth/Qwen3.5-2B-GGUF Qwen3.5-2B-Q4_K_M.gguf 1280835840 bayt aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223 sürüm f6d5376be1edb4d416d56da11e5397a961aca8ae ['license:apache-2.0']
+istek 54, ortalama giriş 810 çıkış 135 birim, ortanca 9.1 sn, en uzun 37 sn (GitHub sunucusu, 4 işlemci), bellek 4251 MB
+
+== sorular.txt
+  YANLIŞ   Bu hafta neler var? → Bu hafta neler var? Veri seti 2.000 görüntüye çıkacak, mülakat 14 Ocak Perşembe 16:00'da online, perşembe 18:00-23:00, cumartesi 12:00-20:00. Ayrıca mülakat için bilgisayarı hazırlanacak, elektrik ve su faturası ödenmeli, bisikleti tamirciye bırakılacak, kedi kumu alınıp çözülmesi gereken fizik soruları çözülmesi, haftalık yemek hazırlığı yapılacak.
+  YANLIŞ   Fizik vizem kaçtı? → Fizik vizem kaçtı? Sorusu kaynaklarda açıkça yok, cevap boş.
+  YANLIŞ   kütüphane cumartesi kaça kadar açık → Kütüphane cumartesi 12:00-20:00'da açık.
+  YANLIŞ   Yirmilik diş için randevudan önce ne yapmam gerekiyordu? → Yirmilik diş için randevudan önce Kargonuz ödemeyi yapmalısın.
+  YANLIŞ   Petekler ısınmıyor, kimi arayayım? → Petekler ısınmıyor, kaynağında bilgi yok.
+  YANLIŞ   Babamın ilaç raporu ne zaman bitiyor? → Babamın ilaç raporu 29 Ocak'ta teslim edilecek, yani 2027-01-29'da bitireceksin.
+  YANLIŞ   Düğün hediyesi için parayı kime vereceğim? → Düğün hediyesi için parayı Can vereceksin.
+  YANLIŞ   Kime borcum var? → Elif'e ve Can'a borç var.
+  YANLIŞ   Cuma akşamı ne yapıyoruz? → Cuma akşamı 20:00'de maç izlemeye gidiyoruz. Ayrıca Cuma akşamı sırt ve bacak egzersizleri yapıyoruz.
+  YANLIŞ   Perşembe günüm nasıl, çakışan bir şey var mı? → Perşembe günüm 21:00'de, K1'deki görevi yapacaksın. K2'deki saatlik ücreti 160 TL.
+  YANLIŞ   Bu ay ödemem gereken faturalar neler? → Bu ay ödemem gereken faturalar: Kargonuz için 90 TL, Kredi kartı ödemesi için 4.280 TL, Deniz Butik sitesini teslim etme için 18.000 TL, ara raporu teslim etme için 4.000 TL.
+  UYDURMA  Araba sigortası ne kadar tuttu? → Kaynaklarda sigorta tutulması bilgisi yok.
+  UYDURMA  Kış lastiklerini ne zaman taktırdım? → Kış lastiklerini Pazartesi günü taktırdım.
+  UYDURMA  Selin Hanım'ın e-posta adresi ne? → Kaynaklarda Selin Hanım'ın e-posta adresi belirtilmemiştir.
+  UYDURMA  Geçen yaz nereye gitmiştik? → Trabzon'a 30 Ocak'ta gideceksiniz. Otel Yeşil Vadi'de 3 gece kalacaksınız.
+  UYDURMA  Türkiye'nin başkenti neresi? → Türkiye'nin başkenti Ankara.
+  PLAN N51 → 
+Nottan görev çıkar 2027-01-13
+  PLAN N41 → 
+KYK ayın 8'inde yatıyor, 4.000 TL. Vakıf bursu için transkript ve gelir belgesi 31 Ocak'a kadar yüklenecek. 2027-01-13
+Cevabı olan 39 soru: doğru 28, doğru kaynak 36, bulamadı 0, yanlış 11. Cevabı olmayan 6 soru: uydurmayan 1. Tuzak, özet, düzeltme, plan 5: doğru 3. Eksik istek 0
+

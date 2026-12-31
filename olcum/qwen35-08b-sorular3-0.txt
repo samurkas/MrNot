@@ -1,0 +1,27 @@
+qwen35-08b: unsloth/Qwen3.5-0.8B-GGUF Qwen3.5-0.8B-Q8_0.gguf 811843840 bayt 0ad885ffd4bb022fc4f0d33a3308fa108ef8613159d3b3a67e23abca056b7a6c sürüm 6ab461498e2023f6e3c1baea90a8f0fe38ab64d0 ['license:apache-2.0']
+istek 56, ortalama giriş 814 çıkış 223 birim, ortanca 8.3 sn, en uzun 26 sn (GitHub sunucusu, 4 işlemci), bellek 4073 MB
+
+== sorular3.txt
+  BULAMADI Algoritma dersinin sınavı hangi gün?
+  YANLIŞ   Vizelerde kaldığım ders var mıydı? → Vize notlarım, ikili arama ağacı, tutunamayanlar yarıda kaldı, ana sayfa bitti, ödeme sayfası kaldı, 18.000 TL toplam.
+  YANLIŞ   Reddedildiğim yer neresiydi? → Reddedildiğim yer neresiydi? Kendini tanıt, ekipte yaşadığın bir anlaşmazlığı anlat, neden otomasyon? Onlara sor: ekip kaç kişi, mentor var mı?
+  BULAMADI Hafta sonu kütüphaneye gidebilir miyim?
+  YANLIŞ   Aylin Hanım'a ne zaman gidiyorum? → Aylin Hanım'a salı 17:15'te gidiyor, doktor Aylin Koç.
+  BULAMADI Otomobilin kilometresi son serviste kaçtı?
+  YANLIŞ   TÜVTÜRK'e tekrar ne zaman gitmeliyim? → TÜVTÜRK'e tekrar 2 Aralık'ta yapıldı, bir yıl sonra tekrar. İç parazit 3 ayda bir, sonraki 2 Mart. Veteriner: Patika.
+  BULAMADI Ev kirası her ay hangi gün yatacak?
+  YANLIŞ   Kombinin suyu azalınca ne yapıyordum? → Kombi suyunu azaltmak için basınç düşürmek için 1'in altına düşürmek gerekiyor. Bu işlem Servis Hasan Usta tarafından yapılır.
+  BULAMADI Yaşlı babamın doktor raporu hangi ay yenilenecek?
+  YANLIŞ   Kedimin bir sonraki aşısı ne zaman? → Kedimin bir sonraki aşısı 2 Mart'ta olacaktır.
+  YANLIŞ   Hangi kitabı bitirip beğenmiştim? → Kütüphane kitaplarını iade et görevi 29 Ocak'a kadar teslim olacak. Elif etiketleme kısmını yapıyor, ben modeli eğitiyorum. Sonraki görüşme 15 Ocak Cuma 11:00. Haftada 3 gün spor, 12 kitap, İngilizce B2, mezun olmadan iş bulmak.
+  BULAMADI Kafede saat başı ne kazanıyorum?
+  BULAMADI Kahve makinesinin temizliği nasıl yapılıyor?
+  BULAMADI Fesleğeni nereye koymalıyım?
+  YANLIŞ   YouTube için aklıma gelen videolar? → Soru YouTube için videolar sorusu. Kaynak K1'de YouTube videoları, Kaynak K2'de Kargonuz için ödeme ve görev eklenmesi belirtilmiştir. Cevap: YouTube için aklıma gelen videolar.
+  YANLIŞ   Eksi ağırlıklı kenarda hangi algoritma çalışmaz? → Eksi ağırlıklı kenarda DFS çalışmaz.
+  YANLIŞ   Kartın ekstresi ne kadar geldi? → Kartın ekstresi 4.000 TL, 350 TL borcum var, 22.000 TL ödeme ayın.
+  YANLIŞ   Kerem hangi kulübün başkanıydı? → Kerem'in başkanı, toplantı için konferans salonunda, aidat dönemli 100 TL ile birlikte.
+  BULAMADI Aylık bina parası ne kadar?
+  YANLIŞ   Hocanın istediği kaynakça türü ne? → Hocanın istediği kaynakça türü ne? Sorun bide kapı zili bozuk olduğunu, ardından çamaşır var olduğunu belirtiyoruz.
+Cevabı olan 40 soru: doğru 19, doğru kaynak 27, bulamadı 9, yanlış 12. Cevabı olmayan 0 soru: uydurmayan 0. Tuzak, özet, düzeltme, plan 0: doğru 0. Eksik istek 0
+

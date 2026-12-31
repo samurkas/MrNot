@@ -1,0 +1,31 @@
+gemma4-e2b: unsloth/gemma-4-E2B-it-GGUF gemma-4-E2B-it-Q4_K_M.gguf 3106738272 bayt 740185b21d22ceb83a11c3aa62ad5842ef32c70f6096d756bbee85a1e4ec34b8 sürüm 0314792d7f1f7e229411f620751375812bb9faf2 ['license:apache-2.0']
+istek 55, ortalama giriş 785 çıkış 83 birim, ortanca 8.0 sn, en uzun 23 sn (GitHub sunucusu, 4 işlemci), bellek 4981 MB
+
+== sorular.txt
+  YANLIŞ   Bu hafta neler var? → Bu hafta perşembe 18:00-23:00 ve cumartesi 12:00-20:00 saatlerinde kafe vardiyası var. Ayrıca mülakat için bilgisayarı hazırlaman gerekiyor.
+  YANLIŞ   Bugün yapılacak ne kaldı? → Bugün kedi kumu alman gerekiyor.
+  YANLIŞ   Yirmilik diş için randevudan önce ne yapmam gerekiyordu? → Yirmilik diş için randevuya gitmelisin.
+  YANLIŞ   Yağ değişimi kaç kilometrede yapılacak? → Yağ değişimi 84.300 km'de yapılacaktır.
+  YANLIŞ   Düğün hediyesi için parayı kime vereceğim? → Düğün hediyesi için parayı Can topluyor.
+  YANLIŞ   Cuma akşamı ne yapıyoruz? → Cuma akşamı 20:00'de maç izlemeye gidiyorsunuz.
+  YANLIŞ   Bisikleti nereye götürecektim? → Bisikleti tamirciye bırakmalısın.
+  YANLIŞ   Perşembe günüm nasıl, çakışan bir şey var mı? → Perşembe günü kafe vardiyan var ve mülakat için bilgisayarını hazırlamalısın.
+  YANLIŞ   Bu ay ödemem gereken faturalar neler? → Bu ay ödemen gereken elektrik ve su faturaları bulunmaktadır.
+  UYDURMA  Araba sigortası ne kadar tuttu? → Yağ ve filtre değişimi 3.450 TL tuttu. Sigorta tutarı hakkında bilgi yok.
+  UYDURMA  Selin Hanım'ın e-posta adresi ne? → Selin Hanım'ın e-posta adresi notlarda bulunmamaktadır.
+  UYDURMA  Geçen yaz nereye gitmiştik? → Trabzon, Uzungöl ve Sümela'ya gidecektiniz.
+  OZET N50 → 
+Murat Hoca taslağı okudu.
+Giriş bölümü iki sayfaya insin istendi.
+Yöntem kısmına veri artırma anlatılmalı.
+Sonuç tablosuna birim eklenmeli.
+  DUZELT N51 → 
+  PLAN N51 → 
+Nermin Hanım'a aidatı sor 2027-01-13
+Kapı zili bozuk olduğunu söyle 2027-01-13
+Cumartesi işten sonra markete uğra 2027-01-16
+Süt al 2027-01-16
+Yumurta al 2027-01-16
+Çamaşırları al 2027-01-24
+Cevabı olan 39 soru: doğru 30, doğru kaynak 37, bulamadı 0, yanlış 9. Cevabı olmayan 6 soru: uydurmayan 3. Tuzak, özet, düzeltme, plan 5: doğru 2. Eksik istek 0
+

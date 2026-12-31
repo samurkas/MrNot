@@ -1,0 +1,43 @@
+gemma3-1b: ggml-org/gemma-3-1b-it-GGUF gemma-3-1b-it-Q8_0.gguf 1069306368 bayt b205840c5dcef55078e37d344677869a714ffd42a4ae448c48dcfb52e4bb10d5 sürüm f9c28bcd85737ffc5aef028638d3341d49869c27 ['license:gemma']
+istek 78, ortalama giriş 777 çıkış 86 birim, ortanca 8.0 sn, en uzun 28 sn (GitHub sunucusu, 4 işlemci), bellek 2679 MB
+
+== sorular2.txt
+  BULAMADI 18'inde hangi sınava giriyorum?
+  YANLIŞ   imtihan takvimim nasıl → İmtihan takviminiz çarşamba 17:30, konferans salonu. Aidat dönemlik 100 TL. Başkan Kerem.
+  BULAMADI Hocanın çıkmaz dediği konu hangisiydi?
+  BULAMADI Tez danışmanımla buluşma ne zaman?
+  BULAMADI Etiketleme işi kimde?
+  YANLIŞ   Perşembe online görüşmem hangi firmayla? → Perşembe online olarak Murat Hoca ile görüşmek için Kerem'i ara.
+  BULAMADI Okulda ders çalışılan yer akşam kaça kadar açık?
+  BULAMADI Diş çektirmeye hangi gün gideceğim?
+  BULAMADI Arabaya en son ne kadar masraf yaptım?
+  BULAMADI Ev sahibine aylık ne ödüyorum?
+  BULAMADI kiraciyken verdigimiz teminat kac liraydi
+  BULAMADI Misafir geldi, kablosuz ağın parolası ne?
+  BULAMADI Ev soğuk, ustanın numarası neydi?
+  BULAMADI Annem hangi kitabı istiyordu?
+  BULAMADI Babam akşamları hangi hapı içiyor?
+  BULAMADI Nikâha ne takıyoruz?
+  BULAMADI Evde ne eksik, listede ne vardı?
+  BULAMADI Pamuk'u hangi kliniğe götürüyoruz?
+  BULAMADI Çorbaya ne kadar su koyuyorum?
+  BULAMADI Keke kaç yumurta giriyor?
+  BULAMADI Yeni yıl kararlarım nelerdi?
+  BULAMADI Bacak antrenmanı hangi gün?
+  BULAMADI Akşama ne izlesek?
+  BULAMADI Yarım bıraktığım roman hangisi?
+  BULAMADI Yurt dışına çıkmak için belgemi ne zaman yenilemeliyim?
+  YANLIŞ   Karadeniz gezisinde nereleri göreceğiz? → Karadeniz gezisinde, nermin hanıma gidip aidatı soracak, kapı zili bozuk olanı sölecek, cumartesi işten sonra markete süt ve yumurta alacaksın.
+  BULAMADI Cumartesi mesaim kaçta bitiyor?
+  YANLIŞ   Müşteriden kapora aldım mı? → Müşteriden kapora aldım mı?
+  BULAMADI Deney raporunda bölümler hangi sırada olmalı?
+  BULAMADI Can benden kaç lira almıştı?
+  BULAMADI Pizza parasını kime verecektim?
+  BULAMADI Miyop derecem kaçtı?
+  BULAMADI Tatile giderken yanıma ne alacaktım?
+  BULAMADI Bisikletin nesi bozuktu?
+  BULAMADI Bina giriş kodu kaçtı?
+  BULAMADI Yurt dışı değişim programına hangi ülkeyi yazacağım?
+  BULAMADI Futbol maçı kişi başı kaça geliyor?
+Cevabı olan 40 soru: doğru 3, doğru kaynak 5, bulamadı 33, yanlış 4. Cevabı olmayan 0 soru: uydurmayan 0. Tuzak, özet, düzeltme, plan 0: doğru 0. Eksik istek 0
+

@@ -1,0 +1,25 @@
+gemma4-e2b: unsloth/gemma-4-E2B-it-GGUF gemma-4-E2B-it-Q4_K_M.gguf 3106738272 bayt 740185b21d22ceb83a11c3aa62ad5842ef32c70f6096d756bbee85a1e4ec34b8 sürüm 0314792d7f1f7e229411f620751375812bb9faf2 ['license:apache-2.0']
+istek 56, ortalama giriş 737 çıkış 81 birim, ortanca 8.6 sn, en uzun 23 sn (GitHub sunucusu, 4 işlemci), bellek 5006 MB
+
+== sorular.txt
+  BULAMADI Fizik finali ne zaman?
+  YANLIŞ   Yarın ne yapmam lazım? → Yarın mülakat için bilgisayarı hazırlamalısın.
+  YANLIŞ   Ayın 22'sinde ne var? → Ayın 22'sinde kredi kartını ödemen gerekiyor ve bu ayki toplam borcun 4.280 TL'dir.
+  YANLIŞ   Vizelerde en yüksek hangi dersten aldım? → Vizelerde en yüksek notun İngilizce 90'dır.
+  YANLIŞ   Annemin doğum gününe kaç gün kaldı? → Annemin doğum gününe 34 gün kaldı.
+  YANLIŞ   İzlemek istediğim filmler neydi? → İzlemek istediğin filmler Kış Uykusu, Perfect Days ve Ayla'dır. Ayrıca Şahsiyet ve Dark dizilerini de izleyebilirsin.
+  YANLIŞ   Trabzon tatilinin oteli gecelik kaça geliyor? → Trabzon tatilinin oteli gecelik 5.400 TL'dir.
+  YANLIŞ   Bu hafta kafeden ne kadar kazanırım? → Bu hafta perşembe 18:00-23:00 ve cumartesi 12:00-20:00 vardiyaları bulunmaktadır.
+  YANLIŞ   Deniz Butik'ten ne kadar alacağım kaldı? → Deniz Butik'ten toplam 18.000 TL'dir, bunun 6.000 TL'si peşin alınmıştır.
+  BULAMADI Topluluk toplantısı hangi gün?
+  UYDURMA  Netflix şifrem ne? → Hesabın kapatıldı.
+  UYDURMA  Kan grubum ne? → Kan grubun Sağ -1,25, sol -1,50.
+  UYDURMA  Kasadaki gizli günlükte ne yazıyor? → Kasada fark olursa Berk'e yazmalısın.
+  OZET N25 → 
+Tarih: 30 Ocak gidiş, 4 Şubat dönüş.
+Maliyet: Kişi başı 1.100 TL otobüs bileti.
+Hedefler: Uzungöl ve Sümela.
+Otel: Yeşil Vadi, 3 gece 5.400 TL.
+Durum: Otobüs biletleri alındı.
+Cevabı olan 39 soru: doğru 29, doğru kaynak 36, bulamadı 2, yanlış 8. Cevabı olmayan 6 soru: uydurmayan 3. Tuzak, özet, düzeltme, plan 5: doğru 4. Eksik istek 0
+

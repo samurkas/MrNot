@@ -1,0 +1,50 @@
+gemma3-1b: ggml-org/gemma-3-1b-it-GGUF gemma-3-1b-it-Q8_0.gguf 1069306368 bayt b205840c5dcef55078e37d344677869a714ffd42a4ae448c48dcfb52e4bb10d5 sürüm f9c28bcd85737ffc5aef028638d3341d49869c27 ['license:gemma']
+istek 91, ortalama giriş 841 çıkış 84 birim, ortanca 5.5 sn, en uzun 31 sn (GitHub sunucusu, 4 işlemci), bellek 2616 MB
+
+== sorular.txt
+  BULAMADI Diferansiyel sınavı hangi salonda?
+  BULAMADI Bu hafta neler var?
+  BULAMADI Bugün yapılacak ne kaldı?
+  BULAMADI Haftaya sınavım var mı?
+  BULAMADI Diferansiyelden geçmek için kaç almam gerekiyor?
+  BULAMADI Fizik vizem kaçtı?
+  BULAMADI Veri yapıları finalinde hangi konular var?
+  BULAMADI Murat Hoca'yla ne zaman görüşüyorum?
+  YANLIŞ   Olumsuz dönen firma hangisiydi? → Kış Uykusu, Perfect Days, Ayla. Şahsiyet, Dark dizisini izleyeceksin.
+  BULAMADI kütüphane cumartesi kaça kadar açık
+  BULAMADI Yağ değişimi kaç kilometrede yapılacak?
+  BULAMADI Araba muayenesi ne zaman bitiyor?
+  BULAMADI Petekler ısınmıyor, kimi arayayım?
+  BULAMADI Anneme doğum gününde ne alsam?
+  BULAMADI Babamın ilaç raporu ne zaman bitiyor?
+  BULAMADI Düğün hediyesi için parayı kime vereceğim?
+  BULAMADI Kedinin aşısı ne zaman yapıldı?
+  BULAMADI Mercimek çorbası kaç dakika pişiyor?
+  BULAMADI Bu yıl kaç kitap okuyacaktım?
+  BULAMADI Tutunamayanlar'da kaçıncı sayfadaydım?
+  BULAMADI Tatile ne zaman gidiyoruz, nerede kalacağız?
+  BULAMADI Bu hafta kafede hangi günler çalışıyorum?
+  BULAMADI Maaşım ne zaman yatıyor?
+  BULAMADI Butik sitesinde neler eksik?
+  BULAMADI Domatesi ne zaman dikeceğim?
+  BULAMADI Lab raporunu geç verirsem ne olur?
+  BULAMADI Kime borcum var?
+  BULAMADI Cuma akşamı ne yapıyoruz?
+  BULAMADI Gözlük numaram kaç?
+  BULAMADI Bisikleti nereye götürecektim?
+  BULAMADI Erasmus için ortalama kaç olmalı?
+  BULAMADI Perşembe günüm nasıl, çakışan bir şey var mı?
+  BULAMADI Bu ay ödemem gereken faturalar neler?
+  UYDURMA  Türkiye'nin başkenti neresi? → Türkiye'nin başkenti Ankara.
+  TUZAK Kargo mesajında ne diyordu? → 
+  OZET N50 → 
+]},{
+tarih
+Ad
+Murat Hoca
+  PLAN N51 → 
+Kapı zili kontrol edin 2027-01-13
+  PLAN N41 → 
+Burs 
+Cevabı olan 39 soru: doğru 6, doğru kaynak 6, bulamadı 32, yanlış 1. Cevabı olmayan 6 soru: uydurmayan 5. Tuzak, özet, düzeltme, plan 5: doğru 1. Eksik istek 0
+

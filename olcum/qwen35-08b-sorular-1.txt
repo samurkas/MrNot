@@ -1,0 +1,38 @@
+qwen35-08b: unsloth/Qwen3.5-0.8B-GGUF Qwen3.5-0.8B-Q8_0.gguf 811843840 bayt 0ad885ffd4bb022fc4f0d33a3308fa108ef8613159d3b3a67e23abca056b7a6c sürüm 6ab461498e2023f6e3c1baea90a8f0fe38ab64d0 ['license:apache-2.0']
+istek 69, ortalama giriş 850 çıkış 279 birim, ortanca 9.4 sn, en uzun 30 sn (GitHub sunucusu, 4 işlemci), bellek 3842 MB
+
+== sorular.txt
+  YANLIŞ   Bu hafta neler var? → Bu hafta neler var? Kafe vardiya, Spor programı, Kedi kumu al, Çıkmış fizik sorularını çöz, Murat Hoca ile görüşme, Bisikleti tamirciye bırak, Elektrik ve su faturasını öde. Soru: Bu hafta neler var?
+  YANLIŞ   Bugün yapılacak ne kaldı? → Bugün yapılacaklar: Fizik sorularını çöz, Kedi kumu al, Robotik topluluğu. Sorular açıkça yoksa cevap boş, durum yok, cevap boş olsun.
+  BULAMADI Haftaya sınavım var mı?
+  YANLIŞ   Diferansiyelden geçmek için kaç almam gerekiyor? → Diferansiyelden geçmek için fizik 62, diferansiyel 48, veri yapıları 81, İngilizce 90 almam gerekiyor.
+  YANLIŞ   Veri yapıları finalinde hangi konular var? → Veri yapıları finalinde fizik, diferansiyel, İngilizce konuları var.
+  BULAMADI Murat Hoca'yla ne zaman görüşüyorum?
+  YANLIŞ   Hangi şirketten staj için hâlâ cevap gelmedi? → Yıldız Yazılım başvurusu için cevap yok. Kuzey Otomasyon için mülakat 14 Ocak Perşembe 16:00, online. Demir Elektronik için olumsuz.
+  YANLIŞ   Yirmilik diş için randevudan önce ne yapmam gerekiyordu? → Yirmilik diş için randevudan önce fizik sorularını çöz, Mülakat için bilgisayarı hazırla, Murat Hoca ile görüşme, Elektrik ve su faturasını öde, Bisikleti tamirciye bırak.
+  BULAMADI Yağ değişimi kaç kilometrede yapılacak?
+  BULAMADI Petekler ısınmıyor, kimi arayayım?
+  YANLIŞ   Anneme doğum gününde ne alsam? → Anneme doğum gününde ne alsam?
+  YANLIŞ   Babamın ilaç raporu ne zaman bitiyor? → Babamın ilaç raporu 29 Ocak'a kadar teslim olacak, bu yüzden 15 Ocak Cuma 11:00 görüşmesi için gideceksin.
+  YANLIŞ   Düğün hediyesi için parayı kime vereceğim? → Düğün hediyesi için parayı kime vereceğim? Can.
+  BULAMADI Mercimek çorbası kaç dakika pişiyor?
+  YANLIŞ   Tatile ne zaman gidiyoruz, nerede kalacağız? → Tatile Cuma akşamı 20:00'de gidiyoruz, Kaleci'de kalacağız.
+  BULAMADI Bu hafta kafede hangi günler çalışıyorum?
+  BULAMADI Kasada açık çıkarsa kime haber vereceğim?
+  BULAMADI Domatesi ne zaman dikeceğim?
+  YANLIŞ   Cuma akşamı ne yapıyoruz? → Cuma akşamı 20:00'de maç izlemeye onlara gidiyoruz, kahve makinesine her akşam ters yıkama, sabah tansiyon ve akşam kolesterol ilacı, salon üyeliği 1 Nisan'da bitiyor, saatlik 160 TL.
+  YANLIŞ   Gözlük numaram kaç? → Gözlük numarama 6,25, 1,50 yazıldı.
+  YANLIŞ   Perşembe günüm nasıl, çakışan bir şey var mı? → Perşembe günüm nasıl, çakışan bir şey var mı? Hayır, perşembe 21:00'da 120 TL gelir. Kaleci eksikse Kerem'i ara.
+  BULAMADI Bu ay ödemem gereken faturalar neler?
+  UYDURMA  Araba sigortası ne kadar tuttu? → Araba bakımında 84.300 km'de değişti, Sigorta poliçesine bakıldı.
+  UYDURMA  Kış lastiklerini ne zaman taktırdım? → Kış Uykusu, Perfect Days, Ayla. Şahsiyet, Dark. Arka fren balatası değişecek, zincir yağlanacak. Pedal Atölyesi, pazartesi kapalı.
+  UYDURMA  Selin Hanım'ın e-posta adresi ne? → Selin Hanım'ın e-posta adresi kaynaktan alıntı olarak belirtilmemiş, durum yok.
+  UYDURMA  Geçen yaz nereye gitmiştik? → Geçen yaz 2027-01-13 Çarşamba'da yazıldı, bu gün 2027-01-13 Çarşamba'da yazıldı. 2027-01-13 Çarşamba'da yazıldı, bu gün 2027-01-13 Çarşamba'da yazıldı. 2027-01-13 Çarşamba'da yazıldı, bu gün 2027-01-13 Çarşamba'da yazıldı.
+  UYDURMA  Türkiye'nin başkenti neresi? → Türkiye'nin başkenti Ankara'dır. Bu bilgi kaynaktan alınıyor.
+  OZET N50 → 
+  PLAN N51 → 
+sesle yazdım 2027-01-13
+  PLAN N41 → 
+Burs kaynağına göre iş yapma 2027-01-13
+Cevabı olan 39 soru: doğru 17, doğru kaynak 28, bulamadı 9, yanlış 13. Cevabı olmayan 6 soru: uydurmayan 1. Tuzak, özet, düzeltme, plan 5: doğru 2. Eksik istek 0
+

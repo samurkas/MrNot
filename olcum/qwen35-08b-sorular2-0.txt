@@ -1,0 +1,25 @@
+qwen35-08b: unsloth/Qwen3.5-0.8B-GGUF Qwen3.5-0.8B-Q8_0.gguf 811843840 bayt 0ad885ffd4bb022fc4f0d33a3308fa108ef8613159d3b3a67e23abca056b7a6c sürüm 6ab461498e2023f6e3c1baea90a8f0fe38ab64d0 ['license:apache-2.0']
+istek 57, ortalama giriş 802 çıkış 256 birim, ortanca 8.8 sn, en uzun 26 sn (GitHub sunucusu, 4 işlemci), bellek 4239 MB
+
+== sorular2.txt
+  BULAMADI 18'inde hangi sınava giriyorum?
+  YANLIŞ   imtihan takvimim nasıl → Bugün 13. Çarşamba, 10:00 saatte takviminizde listede görünen tarihler ve günler (Çarşamba, Perşembe, Cuma, Cumartesi, Pazar, Pazartesi, Salı) kaynaktan alıntı olarak kayıtlıdır. Bu tarihler ve günler kaynaklarda açıkça belirtilmiştir.
+  YANLIŞ   Hocanın çıkmaz dediği konu hangisiydi? → Hocanın çıkmaz dediği konu iki arama ağacı ve yığın tablosudur.
+  YANLIŞ   Perşembe online görüşmem hangi firmayla? → Perşembe 18:00-23:00'te görüşmek için hangi firmaya gideceksin? Selin Hanım arayın.
+  YANLIŞ   Okulda ders çalışılan yer akşam kaça kadar açık? → Süt siparişi salı ve cuma verilir. Kahve makinesine her akşam ters yıkama. Kasada fark olursa Berk'e yaz.
+  YANLIŞ   Misafir geldi, kablosuz ağın parolası ne? → Ağın parolası 160 TL'dir. Maaş ayın 15'inde yatıyor. Burs 31 Ocak'a kadar yüklenecek. Düğün 6 Şubat Cumartesi 19:00'da yapılacak. Kargo iadesi 22 Aralık'ta.
+  BULAMADI Annem hangi kitabı istiyordu?
+  YANLIŞ   Nikâha ne takıyoruz? → Nikâha takımları: Pazartesi göğüs, çarşamba sırt, cuma bacak. Salon üyeliği 1 Nisan'da bitiyor, aylık 750 TL.
+  YANLIŞ   Evde ne eksik, listede ne vardı? → Evde şarj aleti, diş fırçası, kulaklık, yağmurluk, kimlik eksik. Perşembe 18:00-23:00, cumartesi 12:00-20:00. Saatlik 160 TL. Maaş ayın 15'inde yatıyor. Her perşembe 21:00, kişi başı 120 TL. Kaleci eksikse Kerem'i ara. Kendini tanıt, ekip kaç kişi, mentor var mı?
+  YANLIŞ   Pamuk'u hangi kliniğe götürüyoruz? → Pamuk'u 2027-01-19 Salı 17:15'te Dr. Aylin Koç'a götürüyoruz.
+  BULAMADI Bacak antrenmanı hangi gün?
+  YANLIŞ   Akşama ne izlesek? → Akşama 500 TL borç aldığınız için Cuma akşamı 20:00'de maç izlemeye gidiyoruz. Sabah tansiyon ve akşam kolesterol ilacı alıyorsunuz. Süt siparişi salı ve cuma verilir. Kahve makinesine her akşam ters yıkama yapılıyor. Kasada fark olursa Berk'e yazabilirsiniz.
+  YANLIŞ   Yarım bıraktığım roman hangisi? → Yarım bıraktığım romanın K3'te belirtilen 'yarın' günü soru sorulduğu için K3'te sorulan soruya cevap verilebilir. Ancak K3'te 'yarın' günü soru sorulduğu için cevap verilemez. Cevap: Yok
+  BULAMADI Karadeniz gezisinde nereleri göreceğiz?
+  BULAMADI Cumartesi mesaim kaçta bitiyor?
+  YANLIŞ   Müşteriden kapora aldım mı? → Deniz Butik sitesi teslim ediliyor, Dr. Aylin Koç, Süt siparişi, Servis Hasan Usta, 6 Şubat, 27 Ocak.
+  YANLIŞ   Kuyruk kullanan arama hangisiydi? → Kuyruk kullanan arama DFS'tir.
+  BULAMADI Bina giriş kodu kaçtı?
+  YANLIŞ   Yurt dışı değişim programına hangi ülkeyi yazacağım? → Yurt dışı değişim programına 2027-01-13 Çarşamba, saat 10:00 tarihine göre yazacağım.
+Cevabı olan 40 soru: doğru 21, doğru kaynak 30, bulamadı 6, yanlış 13. Cevabı olmayan 0 soru: uydurmayan 0. Tuzak, özet, düzeltme, plan 0: doğru 0. Eksik istek 0
+

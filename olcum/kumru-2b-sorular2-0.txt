@@ -1,0 +1,42 @@
+kumru-2b: icecubetr/Kumru-2B-GGUF kumru-2b-Q4_K_M.gguf 1458558528 bayt ddd7e27e50d99be3bfdfcc148c44b0698bb52d4c57cbd3643bc3a0aac9c54cc3 sürüm b1bb0943ad8a6ca2a53113d498136742970a717b ['license:apache-2.0']
+istek 76, ortalama giriş 840 çıkış 313 birim, ortanca 21.6 sn, en uzun 61 sn (GitHub sunucusu, 4 işlemci), bellek 4060 MB
+
+== sorular2.txt
+  BULAMADI 18'inde hangi sınava giriyorum?
+  BULAMADI imtihan takvimim nasıl
+  BULAMADI Hocanın çıkmaz dediği konu hangisiydi?
+  YANLIŞ   Tez danışmanımla buluşma ne zaman? → Tez danışmanımla buluşma 15 Ocak'ta.
+  YANLIŞ   Etiketleme işi kimde? → Şarj aleti, diş fırçası, kulaklık, yağmurluk, kimlik.
+  YANLIŞ   Perşembe online görüşmem hangi firmayla? → Perşembe online. Murat Hoca'yı arayacağım.
+  BULAMADI Okulda ders çalışılan yer akşam kaça kadar açık?
+  BULAMADI Diş çektirmeye hangi gün gideceğim?
+  BULAMADI Arabaya en son ne kadar masraf yaptım?
+  BULAMADI Ev sahibine aylık ne ödüyorum?
+  BULAMADI kiraciyken verdigimiz teminat kac liraydi
+  YANLIŞ   Ev soğuk, ustanın numarası neydi? → Servise
+  BULAMADI Annem hangi kitabı istiyordu?
+  YANLIŞ   Babam akşamları hangi hapı içiyor? → Babam akşamları hangi _ hapı _ içiyor? _.
+  BULAMADI Nikâha ne takıyoruz?
+  YANLIŞ   Evde ne eksik, listede ne vardı? → Evdeneeksik, listedenevardı?
+  BULAMADI Pamuk'u hangi kliniğe götürüyoruz?
+  BULAMADI Çorbaya ne kadar su koyuyorum?
+  BULAMADI Yeni yıl kararlarım nelerdi?
+  YANLIŞ   Bacak antrenmanı hangi gün? → Pazartesi
+  BULAMADI Akşama ne izlesek?
+  YANLIŞ   Yarım bıraktığım roman hangisi? → YoğurtluKek
+  BULAMADI Yurt dışına çıkmak için belgemi ne zaman yenilemeliyim?
+  BULAMADI Karadeniz gezisinde nereleri göreceğiz?
+  BULAMADI Cumartesi mesaim kaçta bitiyor?
+  BULAMADI Müşteriden kapora aldım mı?
+  BULAMADI Saksılar ne kadar derin olmalı?
+  BULAMADI Deney raporunda bölümler hangi sırada olmalı?
+  BULAMADI Kuyruk kullanan arama hangisiydi?
+  BULAMADI Pizza parasını kime verecektim?
+  BULAMADI Tatile giderken yanıma ne alacaktım?
+  BULAMADI Vakıf hangi evrakları istiyor?
+  YANLIŞ   Bisikletin nesi bozuktu? → Bisikletin nesi bozuktu?
+  BULAMADI Bina giriş kodu kaçtı?
+  YANLIŞ   Yurt dışı değişim programına hangi ülkeyi yazacağım? → Almanya
+  BULAMADI Futbol maçı kişi başı kaça geliyor?
+Cevabı olan 40 soru: doğru 4, doğru kaynak 12, bulamadı 26, yanlış 10. Cevabı olmayan 0 soru: uydurmayan 0. Tuzak, özet, düzeltme, plan 0: doğru 0. Eksik istek 0
+

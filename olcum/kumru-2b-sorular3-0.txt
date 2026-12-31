@@ -1,0 +1,40 @@
+kumru-2b: icecubetr/Kumru-2B-GGUF kumru-2b-Q4_K_M.gguf 1458558528 bayt ddd7e27e50d99be3bfdfcc148c44b0698bb52d4c57cbd3643bc3a0aac9c54cc3 sürüm b1bb0943ad8a6ca2a53113d498136742970a717b ['license:apache-2.0']
+istek 75, ortalama giriş 879 çıkış 335 birim, ortanca 16.9 sn, en uzun 52 sn (GitHub sunucusu, 4 işlemci), bellek 4172 MB
+
+== sorular3.txt
+  BULAMADI Algoritma dersinin sınavı hangi gün?
+  BULAMADI Final haftasında İngilizce kaçta başlıyor?
+  BULAMADI Vizelerde kaldığım ders var mıydı?
+  BULAMADI Yapay zekâ projesinde kaç fotoğraf olacak?
+  BULAMADI Reddedildiğim yer neresiydi?
+  BULAMADI Hafta sonu kütüphaneye gidebilir miyim?
+  BULAMADI Aylin Hanım'a ne zaman gidiyorum?
+  BULAMADI Otomobilin kilometresi son serviste kaçtı?
+  BULAMADI TÜVTÜRK'e tekrar ne zaman gitmeliyim?
+  BULAMADI Ev kirası her ay hangi gün yatacak?
+  BULAMADI Kombinin suyu azalınca ne yapıyordum?
+  BULAMADI Zeynep'in düğünü nerede yapılacak?
+  YANLIŞ   Bulaşık için ne alacaktım? → Süt, yumurta, pirinç, bulaşık...
+  YANLIŞ   Kedimin bir sonraki aşısı ne zaman? → Pamuk, 2026-12-05 Cumartesi _.
+  BULAMADI Mercimeği ne kadar pişiriyoruz?
+  BULAMADI Spora her ay ne kadar veriyorum?
+  BULAMADI Hangi kitabı bitirip beğenmiştim?
+  BULAMADI Trabzon'dan hangi gün dönüyoruz?
+  BULAMADI Kahve makinesinin temizliği nasıl yapılıyor?
+  BULAMADI Deniz Hanım bana ne gönderecekti?
+  BULAMADI Komşularla ilgili bir uygulama düşünmüştüm, neydi?
+  BULAMADI Fesleğeni nereye koymalıyım?
+  BULAMADI YouTube için aklıma gelen videolar?
+  BULAMADI Raporu iki gün geciktirirsem kaç puan gider?
+  BULAMADI Eksi ağırlıklı kenarda hangi algoritma çalışmaz?
+  BULAMADI Kartın ekstresi ne kadar geldi?
+  BULAMADI Yılbaşında kimler gelmişti?
+  BULAMADI Öğrenim kredim ne zaman yatıyor?
+  BULAMADI Kerem hangi kulübün başkanıydı?
+  BULAMADI Mülakatta ben onlara ne sorabilirim?
+  BULAMADI Pedal Atölyesi hangi gün kapalı?
+  BULAMADI Aylık bina parası ne kadar?
+  BULAMADI Hocanın istediği kaynakça türü ne?
+  BULAMADI Tarihi belli olmayan işlerim hangileri?
+Cevabı olan 40 soru: doğru 6, doğru kaynak 8, bulamadı 32, yanlış 2. Cevabı olmayan 0 soru: uydurmayan 0. Tuzak, özet, düzeltme, plan 0: doğru 0. Eksik istek 0
+

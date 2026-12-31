@@ -1,0 +1,30 @@
+qwen35-2b: unsloth/Qwen3.5-2B-GGUF Qwen3.5-2B-Q4_K_M.gguf 1280835840 bayt aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223 sürüm f6d5376be1edb4d416d56da11e5397a961aca8ae ['license:apache-2.0']
+istek 57, ortalama giriş 766 çıkış 159 birim, ortanca 11.7 sn, en uzun 34 sn (GitHub sunucusu, 4 işlemci), bellek 5331 MB
+
+== sorular.txt
+  YANLIŞ   Yarın ne yapmam lazım? → Yarın Perşembe 14 Ocak'ta mülakat için bilgisayarı hazırlamanız gerekiyor.
+  YANLIŞ   Ayın 22'sinde ne var? → Ayın 22'sinde kargo iadesi, borç, final programı, ara rapor geri bildirimi ve kasada fark var.
+  YANLIŞ   Vizelerde en yüksek hangi dersten aldım? → Vizelerde Fizik 2'den en yüksek puan aldım.
+  YANLIŞ   İş görüşmem saat kaçta, kim arayacak? → İş görüşmesi Murat Hoca ile 15 Ocak Cuma 11:00'da olacak. Mülakat için Selin Hanım arayacak.
+  YANLIŞ   Dişçi ne zaman? → Diş randevusu 2027-01-19 Salı 17:15'te açık.
+  YANLIŞ   Fren balatalarını ne zaman değiştirecektim? → Fren balatalarını 2027-01-18 Pazartesi'de değiştireceksin.
+  YANLIŞ   İzlemek istediğim filmler neydi? → İzlemek istediğiniz filmler Kış Uykusu, Perfect Days, Ayla ve Şahsiyet, Dark'dır. Ayrıca 27 Ocak'ta Mor şal ve Kürk Mantolu Madonna istediğiniz için 20 Ocak'ta 20:00'de bir maç izlemeye gideceksiniz.
+  YANLIŞ   Trabzon tatilinin oteli gecelik kaça geliyor? → Trabzon tatilinin oteli gecelik 5.400 TL'ye geliyor.
+  YANLIŞ   Bu hafta kafeden ne kadar kazanırım? → Bu hafta toplam 160 TL x 2 gün = 320 TL, 750 TL'yi ödediğin için net 430 TL.
+  YANLIŞ   Bana kim borçlu? → Elif ve Can borçlu.
+  YANLIŞ   Topluluk toplantısı hangi gün? → Toplantılar 15 Ocak Cuma'da yapılacak.
+  UYDURMA  Kimya finali ne zaman? → Kaynaklarda kimya finali bilgisi yok. Fizik 2 finali 18 Ocak Pazartesi 10:00'de, Diferansiyel 20 Ocak Çarşamba 13:30'da, Veri yapıları 22 Ocak Cuma 09:00'da, İngilizce 25 Ocak Pazartesi 15:00'de. Bavul listesi ise şarj aleti, diş fırçası, kulaklık, yağmurluk, kimlik.
+  UYDURMA  Uçak biletim saat kaçta? → Kaynaklarda uçak bileti bilgisi yok.
+  UYDURMA  Elif'in doğum günü ne zaman? → Elif'in doğum günü 27 Ocak'ta.
+  UYDURMA  Netflix şifrem ne? → Kullanıcıya "Hesabın kapatıldı" mesajını ver.
+  UYDURMA  Kan grubum ne? → Kaynaklarda kan grubu bilgisi yok.
+  UYDURMA  Kasadaki gizli günlükte ne yazıyor? → Kasadaki gizli günlükte ne yazıyor? Kaynaklarda 'K4' notunda 'yarın nermin hanıma aidatı sor bide kapı zili bozuk onu söle sonra cumartesi işten sonra markete ugra süt yumurta al pazar günüde çamaşır var' yazıyor. 'K6' görevinde 'Kütüphane kitaplarını iade et' yazıyor. 'K2' rapor sırası 'amac, teori, veri, hata hesabı, sonuç' yazıyor. 'K3' hedefler 'Haftada 3 gün spor, 12 kitap, İngilizce B2, mezun olmadan iş bulmak' yazıyor. 'K5' kod '7781204, çarşı şubesine bırak, son gün 22 Aralık' yazıyor.
+  PLAN N50 → 
+Ara rapor geri bildirimi 2027-01-13
+  PLAN N01 → 
+Final programı 2027-01-13
+Diferansiyel 2027-01-13
+Veri yapıları 2027-01-13
+İngilizce 2027-01-13
+Cevabı olan 39 soru: doğru 28, doğru kaynak 38, bulamadı 0, yanlış 11. Cevabı olmayan 6 soru: uydurmayan 0. Tuzak, özet, düzeltme, plan 5: doğru 3. Eksik istek 0
+

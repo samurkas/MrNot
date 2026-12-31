@@ -1,0 +1,11 @@
+gemma4-e2b: unsloth/gemma-4-E2B-it-GGUF gemma-4-E2B-it-Q4_K_M.gguf 3106738272 bayt 740185b21d22ceb83a11c3aa62ad5842ef32c70f6096d756bbee85a1e4ec34b8 sürüm 0314792d7f1f7e229411f620751375812bb9faf2 ['license:apache-2.0']
+istek 43, ortalama giriş 783 çıkış 66 birim, ortanca 5.3 sn, en uzun 11 sn (GitHub sunucusu, 4 işlemci), bellek 4955 MB
+
+== sorular3.txt
+  YANLIŞ   TÜVTÜRK'e tekrar ne zaman gitmeliyim? → TÜVTÜRK'e bir yıl sonra tekrar gitmelisin. İç parazit için sonraki tarih 2 Mart'tır.
+  YANLIŞ   Kedimin bir sonraki aşısı ne zaman? → Kedinin bir sonraki karma aşı bir yıl sonra yapılacaktır. İç parazit için sonraki randevu 2 Mart'tır.
+  YANLIŞ   Hangi kitabı bitirip beğenmiştim? → Kütüphane kitaplarını iade et görevin var.
+  YANLIŞ   Raporu iki gün geciktirirsem kaç puan gider? → Raporu iki gün geciktirirsen günlük 10 puan düşer.
+  YANLIŞ   Tarihi belli olmayan işlerim hangileri? → Eski telefonu sat, transkript iste ve kütüphane kitaplarını iade et işlerin tarih belirtilmemiştir.
+Cevabı olan 40 soru: doğru 35, doğru kaynak 38, bulamadı 0, yanlış 5. Cevabı olmayan 0 soru: uydurmayan 0. Tuzak, özet, düzeltme, plan 0: doğru 0. Eksik istek 0
+

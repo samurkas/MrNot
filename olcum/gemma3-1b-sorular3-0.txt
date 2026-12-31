@@ -1,0 +1,43 @@
+gemma3-1b: ggml-org/gemma-3-1b-it-GGUF gemma-3-1b-it-Q8_0.gguf 1069306368 bayt b205840c5dcef55078e37d344677869a714ffd42a4ae448c48dcfb52e4bb10d5 sürüm f9c28bcd85737ffc5aef028638d3341d49869c27 ['license:gemma']
+istek 75, ortalama giriş 809 çıkış 79 birim, ortanca 3.9 sn, en uzun 15 sn (GitHub sunucusu, 4 işlemci), bellek 2658 MB
+
+== sorular3.txt
+  BULAMADI Algoritma dersinin sınavı hangi gün?
+  BULAMADI Final haftasında İngilizce kaçta başlıyor?
+  BULAMADI Yapay zekâ projesinde kaç fotoğraf olacak?
+  BULAMADI Reddedildiğim yer neresiydi?
+  BULAMADI Hafta sonu kütüphaneye gidebilir miyim?
+  BULAMADI Aylin Hanım'a ne zaman gidiyorum?
+  BULAMADI Otomobilin kilometresi son serviste kaçtı?
+  YANLIŞ   TÜVTÜRK'e tekrar ne zaman gitmeliyim? → TÜVTÜRK'e tekrar 3 ayda bir (3. ay Mart) gitmelisin, veteriner Patika'ya tekrar git.
+  BULAMADI Ev kirası her ay hangi gün yatacak?
+  BULAMADI Kombinin suyu azalınca ne yapıyordum?
+  BULAMADI Yaşlı babamın doktor raporu hangi ay yenilenecek?
+  BULAMADI Zeynep'in düğünü nerede yapılacak?
+  BULAMADI Bulaşık için ne alacaktım?
+  BULAMADI Kedimin bir sonraki aşısı ne zaman?
+  BULAMADI Mercimeği ne kadar pişiriyoruz?
+  BULAMADI Fırını kaç dereceye ayarlıyordum?
+  BULAMADI Spora her ay ne kadar veriyorum?
+  BULAMADI Hangi kitabı bitirip beğenmiştim?
+  BULAMADI Trabzon'dan hangi gün dönüyoruz?
+  BULAMADI Kafede saat başı ne kazanıyorum?
+  BULAMADI Kahve makinesinin temizliği nasıl yapılıyor?
+  BULAMADI Deniz Hanım bana ne gönderecekti?
+  BULAMADI Komşularla ilgili bir uygulama düşünmüştüm, neydi?
+  YANLIŞ   Fesleğeni nereye koymalıyım? → Fesleğeni saksının en az 30 cm derinliğinde koymalısın.
+  BULAMADI YouTube için aklıma gelen videolar?
+  BULAMADI Raporu iki gün geciktirirsem kaç puan gider?
+  BULAMADI Kartın ekstresi ne kadar geldi?
+  BULAMADI Yılbaşında kimler gelmişti?
+  BULAMADI Öğrenim kredim ne zaman yatıyor?
+  YANLIŞ   Kerem hangi kulübün başkanıydı? → Kerem, kütüphane başkanıdır.
+  BULAMADI Mülakatta ben onlara ne sorabilirim?
+  BULAMADI Pedal Atölyesi hangi gün kapalı?
+  YANLIŞ   Aylık bina parası ne kadar? → Bina parası aylık 14.500 TL'dir.
+  BULAMADI Erasmus dil sınavı ne zaman?
+  BULAMADI Hocanın istediği kaynakça türü ne?
+  BULAMADI Taslağın yenisi ne zamana yetişmeli?
+  YANLIŞ   Tarihi belli olmayan işlerim hangileri? → Tarihi belli olmayan işleriniz şunlardır: 1. Hepsine spor yapmak, 2. 12 kitap okumak, 3. İngilizce B2 seviyesinde olmak, 4. mezun olmadan iş bulmak, 5. Elif'in getirdiği humus çok iyiydi, tarifini iste.
+Cevabı olan 40 soru: doğru 3, doğru kaynak 7, bulamadı 32, yanlış 5. Cevabı olmayan 0 soru: uydurmayan 0. Tuzak, özet, düzeltme, plan 0: doğru 0. Eksik istek 0
+
