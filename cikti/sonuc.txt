@@ -1,0 +1,59 @@
+GEÇTİ  Kurulum ve notlar  (90 sn)
+GEÇTİ  Modelsiz: gün listesi  (14 sn)
+GEÇTİ  Modelsiz: bulunan kayıtlar  (20 sn)
+GEÇTİ  İndirme bilgisi  (5 sn)
+    12 sn Asistan iniyor, %2
+    19 sn Asistan iniyor, %6
+    26 sn Asistan iniyor, %9
+    33 sn Asistan iniyor, %11
+    40 sn Asistan iniyor, %14
+    47 sn Asistan iniyor, %18
+    54 sn Asistan iniyor, %20
+    61 sn Asistan iniyor, %24
+    68 sn Asistan iniyor, %26
+    75 sn Asistan iniyor, %30
+    83 sn Asistan iniyor, %33
+    90 sn Asistan iniyor, %36
+    97 sn Asistan iniyor, %40
+    104 sn Asistan iniyor, %43
+    111 sn Asistan iniyor, %47
+    118 sn Asistan iniyor, %50
+    125 sn Asistan iniyor, %53
+    132 sn Asistan iniyor, %57
+    139 sn Asistan iniyor, %60
+    147 sn Asistan iniyor, %63
+    154 sn Asistan iniyor, %66
+    161 sn Asistan iniyor, %70
+    168 sn Asistan iniyor, %72
+    175 sn Asistan iniyor, %76
+    182 sn Asistan iniyor, %78
+    189 sn Asistan iniyor, %82
+    196 sn Asistan iniyor, %85
+    203 sn Asistan iniyor, %88
+    211 sn Asistan iniyor, %91
+    218 sn Asistan iniyor, %95
+    225 sn Asistan iniyor, %98
+    232 sn İnen dosya denetleniyor 
+    239 sn Asistan hazır
+GEÇTİ  İndirme → 239 sn  (239 sn)
+    2 sn bakıyorum
+    8 sn Okuyorum, %55
+    14 sn Cevabı yazıyorum
+GEÇTİ  Soru: fizik finali → 20 sn: Geri | Defterine sor | fizik finali ne zaman | Fizik finali 18 Ocak saat 10:00'te, B Blok 204'te olacak. | Buradan buldum | Final programi. Fizik finali 18 Ocak saat 10:00, B Blok 204. Not | Sorunu konuşarak yaz | Sor  [okunan 542 parca 9325 ms, yazilan 78 parca 6687 ms]  (41 sn)
+GEÇTİ  Bellek → TOTAL PSS:  2824014 TOTAL RSS:  2922492 KB, kitaplik libggml-cpu-ivybridge.so  (0 sn)
+    2 sn Okuyorum, %82
+    8 sn bakıyorum
+    14 sn Cevabı yazıyorum
+HATA   Soru: wifi:  ÇÖKME: 12-31 08:47:45.766  6666  6679 E AndroidRuntime: FATAL EXCEPTION: UiAutomation → 20 sn: Geri | Defterine sor | evin internet sifresi neydi | Ev wifi ağ adı Cinar ve şifresi limon4821'dir. | Buradan buldum | Ev wifi. Ag adi Cinar, sifre limon4821 Not | Sorunu konuşarak yaz | Sor  [okunan 542 parca 9325 ms, yazilan 78 parca 6687 ms / okunan 92 parca 1799 ms, yazilan 41 parca 3383 ms / okunan 212 parca 3709 ms, yazilan 58 parca 5020 ms]  (41 sn)
+    2 sn Cevabı yazıyorum
+    8 sn bakıyorum
+GEÇTİ  Soru: cevabı yok → 14 sn: Geri | Defterine sor | pasaport ne zaman bitiyor | Notlarında bulamadım. | Başka sözcüklerle sormayı deneyebilirsin. | En yakın kayıtlar | Bisiklet servisi. Zincir degisti, 850 TL tuttu, usta Ali. Zincir degisti, 850 TL tuttu, usta Ali. Not | Sorunu konuşarak yaz | Sor  [ ms / okunan 212 parca 3709 ms, yazilan 58 parca 5020 ms / okunan 16 parca 331 ms, yazilan 55 parca 4559 ms / okunan 219 parca 3820 ms, yazilan 15 parca 1374 ms]  (35 sn)
+    2 sn bakıyorum
+    8 sn Cevabı yazıyorum
+GEÇTİ  Vazgeçip yeniden sorma → 14 sn: Geri | Defterine sor | bisiklet kac para tuttu | Bisiklet servisi 850 TL tuttu. | Buradan buldum | Bisiklet servisi. Zincir degisti, 850 TL tuttu, usta Ali. Not | Sorunu konuşarak yaz | Sor  [ ms / okunan 16 parca 331 ms, yazilan 55 parca 4559 ms / okunan 219 parca 3820 ms, yazilan 15 parca 1374 ms / okunan 219 parca 4093 ms, yazilan 59 parca 5194 ms]  (51 sn)
+HATA   Özet: ekranda yok: Notu özetle  (31 sn)
+HATA   Düzeltme: ekranda yok: Yazıyı düzelt  (32 sn)
+HATA   Notun yerine koyma ve geri alma: ekranda yok: Notun yerine koy  (18 sn)
+HATA   Görev çıkarma: ekranda yok: Görevleri çıkar  (32 sn)
+HATA   Modeli silme: görünmedi: Asistanı indir  (35 sn)
+9/15 adım geçti

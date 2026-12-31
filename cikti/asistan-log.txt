@@ -1,0 +1,23 @@
+--------- beginning of main
+12-31 08:47:17.280  6236  6245 I Asistan : kitaplik libggml-cpu-ivybridge.so
+12-31 08:47:17.674  6236  6245 W Asistan : load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+12-31 08:47:17.774  6236  6245 W Asistan : llama_kv_cache_iswa: using full-size SWA cache (ref: https://github.com/ggml-org/llama.cpp/pull/13194#issuecomment-2868343055)
+12-31 08:47:33.831  6236  6245 I Asistan : okunan 542 parca 9325 ms, yazilan 78 parca 6687 ms
+12-31 08:47:58.115  6775  6785 I Asistan : kitaplik libggml-cpu-ivybridge.so
+12-31 08:47:58.500  6775  6785 W Asistan : load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+12-31 08:47:58.600  6775  6785 W Asistan : llama_kv_cache_iswa: using full-size SWA cache (ref: https://github.com/ggml-org/llama.cpp/pull/13194#issuecomment-2868343055)
+12-31 08:48:03.833  6775  6785 I Asistan : okunan 92 parca 1799 ms, yazilan 41 parca 3383 ms
+12-31 08:48:12.574  6775  6785 I Asistan : okunan 212 parca 3709 ms, yazilan 58 parca 5020 ms
+12-31 08:48:44.469  7403  7413 I Asistan : kitaplik libggml-cpu-ivybridge.so
+12-31 08:48:44.949  7403  7413 W Asistan : load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+12-31 08:48:45.055  7403  7413 W Asistan : llama_kv_cache_iswa: using full-size SWA cache (ref: https://github.com/ggml-org/llama.cpp/pull/13194#issuecomment-2868343055)
+12-31 08:48:49.987  7403  7413 I Asistan : okunan 16 parca 331 ms, yazilan 55 parca 4559 ms
+12-31 08:48:55.190  7403  7413 I Asistan : okunan 219 parca 3820 ms, yazilan 15 parca 1374 ms
+12-31 08:49:18.626  7843  7851 I Asistan : kitaplik libggml-cpu-ivybridge.so
+12-31 08:49:18.925  7843  7851 W Asistan : load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+12-31 08:49:19.015  7843  7851 W Asistan : llama_kv_cache_iswa: using full-size SWA cache (ref: https://github.com/ggml-org/llama.cpp/pull/13194#issuecomment-2868343055)
+12-31 08:49:22.365  7843  7851 W Asistan : graph_compute: ggml_backend_sched_graph_compute_async failed with error 1
+12-31 08:49:22.365  7843  7851 W Asistan : process_ubatch: failed to compute graph, compute status: 1
+12-31 08:49:22.365  7843  7851 W Asistan : decode: removing memory module entries for seq_id = 0, pos = [302, +inf)
+12-31 08:49:22.365  7843  7851 W Asistan : llama_decode: failed to decode, ret = 2
+12-31 08:49:44.611  7843  7851 I Asistan : okunan 219 parca 4093 ms, yazilan 59 parca 5194 ms
