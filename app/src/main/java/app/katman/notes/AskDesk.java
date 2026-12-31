@@ -4,53 +4,47 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import java.time.*;
 import java.util.concurrent.*;
-import java.util.function.Consumer;
-import org.json.JSONObject;
+import java.util.function.*;
+import org.json.*;
 
-/** Asistanın telefondaki kapısı: açık mı, onay verildi mi, günlük sınır doldu mu, kasa kilitli mi. Defteri ekrandan değil doğrudan DeskStore'dan okur. */
+/** Asistanın telefondaki kapısı: açık mı, model inmiş mi, kasa kilitli mi. Defteri ekrandan değil doğrudan DeskStore'dan okur. */
 final class AskDesk {
-    /** Seçilen model uygulama açılırken burada kurulur. Boşken asistan uygulamanın hiçbir yerinde görünmez. */
-    static volatile AskModel model;
-    /** Gönderilen bilgi değişirse artırılır; kullanıcıya yeniden sorulur. */
-    static final int CONSENT=1,DAILY=60;
-    private static final ExecutorService IO=Executors.newSingleThreadExecutor();private static volatile int latest;
+    /** Denemelerde sahte model koymak için. Boşken indirilen model kullanılır; o da yoksa yalnızca bulunan kayıtlar gösterilir. */
+    static volatile AskModel test;
+    private static final ExecutorService IO=Executors.newSingleThreadExecutor();private static volatile int latest;private static volatile AskPhone running;
     private AskDesk(){}
     private static SharedPreferences prefs(Context c){return c.getSharedPreferences("asistan",Context.MODE_PRIVATE);}
-    static boolean ready(){return model!=null;}
-    static boolean on(Context c){return ready()&&prefs(c).getBoolean("askOn",true);}
-    static boolean needsConsent(Context c){AskModel m=model;return m!=null&&m.online()&&!prefs(c).getString("askConsent","").equals(String.valueOf(CONSENT));}
-    /** accept: onay ver, off: kapat ve onayı geri al, on: yeniden aç (onay yeniden sorulur). */
-    static void set(Context c,String what){
-        SharedPreferences.Editor e=prefs(c).edit();
-        if(what.equals("accept"))e.putString("askConsent",String.valueOf(CONSENT)).putBoolean("askOn",true);
-        else if(what.equals("off")){latest++;e.putBoolean("askOn",false).putString("askConsent","");}
-        else if(what.equals("on"))e.putBoolean("askOn",true);
-        e.apply();
-    }
-    private static int used(Context c,String today){String s=prefs(c).getString("askCount","");return s.startsWith(today+"|")?Integer.parseInt(s.substring(today.length()+1)):0;}
-    static void cancel(){latest++;}
-    /** Sonuç arka plan iş parçacığında döner. Yeni istek gelirse ya da ekran kapanırsa eskisinin cevabı atılır. */
+    static boolean on(Context c){return prefs(c).getBoolean("askOn",true);}
+    static void set(Context c,boolean on){if(!on)cancel();prefs(c).edit().putBoolean("askOn",on).apply();}
+    static void cancel(){latest++;AskPhone p=running;if(p!=null)p.cancel();}
+    /** Sonuç arka plan iş parçacığında döner; model okurken "ara" durumları da gelir. Yeni istek gelirse ya da ekran kapanırsa eskisinin cevabı atılır. */
     static void run(Context c,DeskStore store,String request,Consumer<String> done){
-        int mine=++latest;AskModel m=model;
+        cancel();int mine=latest;
         IO.execute(()->{
             JSONObject out;int id=0;
             try{
-                JSONObject req=new JSONObject(request);id=req.optInt("id");String today=LocalDate.now().toString();
-                if(m==null||!on(c))out=new JSONObject().put("state","kapali");
-                else if(needsConsent(c))out=new JSONObject().put("state","onay");
+                if(mine!=latest)return;
+                JSONObject req=new JSONObject(request);id=req.optInt("id");int no=id;
+                if(!on(c))out=error("Asistan kapalı. Profil ve ayarlar bölümünden açabilirsin.");
                 else if(store.opened())out=error("Kasa açıkken asistan çalışmaz. Kasayı kilitleyip yeniden dene.");
-                else if(m.online()&&used(c,today)>=DAILY)out=error("Bugünlük soru sınırına ulaştın. Asistan yarın yeniden çalışır.");
                 else{
-                    JSONObject book=store.publicView();if(m.online())prefs(c).edit().putString("askCount",today+"|"+(used(c,today)+1)).apply();
-                    out=Ask.run(m,book.getJSONArray("notes"),book.getJSONArray("tasks"),req,LocalDateTime.now(),ZoneId.systemDefault());
+                    JSONArray[] near={null};IntConsumer step=p->{if(mine==latest)send(done,no,step(near[0],p));};
+                    AskModel m=test;if(m==null&&AskPack.ready(c)){AskPhone p=new AskPhone(c,step);running=p;m=p;}
+                    JSONObject book=store.publicView();
+                    JSONArray notes=book.getJSONArray("notes"),tasks=book.getJSONArray("tasks");
+                    try{out=Ask.run(m,notes,tasks,req,LocalDateTime.now(),ZoneId.systemDefault(),items->{near[0]=items;step.accept(0);});}
+                    // Model çalışamadıysa soruyla ilgili kayıtlar yine gösterilir.
+                    catch(AskPhone.Down e){out=req.optString("noteId").isEmpty()?Ask.run(null,notes,tasks,req,LocalDateTime.now(),ZoneId.systemDefault(),null).put("down",true):error("Telefonunda yeterli boş bellek yok. Açık uygulamaları kapatıp yeniden dene.");}
                     if(!store.scope().equals(book.getString("scope")))return;
                 }
             }catch(IllegalArgumentException e){out=error(e.getMessage());}
-            catch(java.io.IOException e){out=error("İnternet bağlantısı kurulamadı. Bağlantını kontrol edip yeniden dene.");}
-            catch(Exception|LinkageError|OutOfMemoryError e){out=error("Asistan şu an cevap veremedi. Biraz sonra yeniden dene.");}
-            if(mine!=latest)return;
-            try{done.accept(out.put("id",id).toString());}catch(org.json.JSONException ignored){}
+            catch(CancellationException e){return;}
+            catch(Exception|LinkageError|OutOfMemoryError e){android.util.Log.w("Asistan",e);out=error("Asistan şu an çalışamadı. Açık uygulamaları kapatıp yeniden dene.");}
+            finally{running=null;}
+            if(mine==latest)send(done,id,out);
         });
     }
-    private static JSONObject error(String text){try{return new JSONObject().put("state","hata").put("message",text);}catch(org.json.JSONException e){return new JSONObject();}}
+    private static JSONObject step(JSONArray near,int percent){try{return new JSONObject().put("state","ara").put("near",near==null?new JSONArray():near).put("percent",percent);}catch(JSONException e){return new JSONObject();}}
+    private static void send(Consumer<String> done,int id,JSONObject o){try{done.accept(o.put("id",id).toString());}catch(JSONException ignored){}}
+    private static JSONObject error(String text){try{return new JSONObject().put("state","hata").put("message",text);}catch(JSONException e){return new JSONObject();}}
 }

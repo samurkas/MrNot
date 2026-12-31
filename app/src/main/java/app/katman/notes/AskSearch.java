@@ -7,7 +7,7 @@ import java.util.*;
 import java.util.regex.*;
 
 /**
- * "Defterine sor" için soruyla ilgili not ve görevleri telefonda bulur. Modele yalnızca buradan dönenler gider.
+ * "Defterine sor" için soruyla ilgili not ve görevleri telefonda bulur. Model yalnızca buradan dönenleri okur.
  * Kasa, çöp kutusu ve ekler bu sınıfa hiç verilmez. Android'e bağlı değildir.
  */
 final class AskSearch {
@@ -172,6 +172,12 @@ final class AskSearch {
         if(Math.abs(a.length()-b.length())>1||a.charAt(0)!=b.charAt(0))return false;int i=0,j=0,miss=0;
         while(i<a.length()&&j<b.length()){if(a.charAt(i)==b.charAt(j)){i++;j++;continue;}if(++miss>1)return false;if(a.length()>b.length())i++;else if(a.length()<b.length())j++;else{i++;j++;}}
         return miss+(a.length()-i)+(b.length()-j)<=1;
+    }
+    /** Notta soruyla en çok ortak sözcüğü olan satır ya da cümle; kayıt listesinde başlığın altında gösterilir. */
+    static String line(String body,String question,String previous){
+        Map<String,Double> q=terms(question,1);if(q.size()<2&&previous!=null)for(Map.Entry<String,Double> e:terms(previous,0.6).entrySet())q.merge(e.getKey(),e.getValue(),Math::max);
+        String best="";double top=-1;for(String s:body.split("(?<=[.!?])\\s+|\\n+")){s=s.trim();if(s.isEmpty())continue;double n=0;Set<String> seen=new HashSet<>();for(String w:words(s)){seen.add(stem(w));seen.add(head(w));}for(Map.Entry<String,Double> e:q.entrySet())if(seen.contains(e.getKey()))n+=e.getValue();if(n>top){top=n;best=s;}}
+        return best.length()>160?best.substring(0,157).trim()+"…":best;
     }
     /** Uzun notun yalnızca soruyla ilgili bölümleri alınır; atlanan yer "…" ile belli edilir. */
     static String passage(String body,Set<String> q){

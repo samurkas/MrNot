@@ -9,7 +9,11 @@ android {
         targetSdk 36
         versionCode 13
         versionName '1.9.0'
+        // 32 bit telefonlar için içi boş bir kitaplık derlenir; yoksa Play uygulamayı o telefonlardan kaldırır.
+        externalNativeBuild { cmake { arguments '-DANDROID_STL=c++_shared', '-DCMAKE_BUILD_TYPE=Release' } }
+        ndk { abiFilters(*(project.findProperty('abi') ?: 'arm64-v8a,armeabi-v7a,x86_64,x86').split(',')) }
     }
+    externalNativeBuild { cmake { path 'src/main/cpp/CMakeLists.txt' } }
     // Kitaplıkların tanım dosyaları; çalışırken okunmaz.
     packaging { resources { excludes += '**/*.proto' } }
     compileOptions {
@@ -18,8 +22,8 @@ android {
     }
     buildTypes {
         release { minifyEnabled true; shrinkResources true; proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro' }
-        // Play'deki uygulamanın yanına kurulan deneme sürümü: ayrı paket, ayrı veri. Google ile giriş çalışmaz.
-        deneme { initWith release; applicationIdSuffix '.deneme'; signingConfig signingConfigs.debug; matchingFallbacks = ['release'] }
+        // Play'deki uygulamanın ve 1.9 denemesinin yanına kurulan asistan denemesi: ayrı paket, ayrı veri. Google ile giriş çalışmaz.
+        deneme { initWith release; applicationIdSuffix '.asistan'; versionNameSuffix '-asistan'; signingConfig signingConfigs.debug; matchingFallbacks = ['release'] }
     }
 }
 dependencies {

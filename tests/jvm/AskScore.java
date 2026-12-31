@@ -13,12 +13,12 @@ public final class AskScore {
         Path dir=Path.of(System.getProperty("asistan")),box=Path.of(System.getProperty("cevaplar"));AskBench.load(dir);Files.createDirectories(box);
         Map<String,String> have=new HashMap<>();Path file=box.resolve("cevaplar.jsonl");if(Files.exists(file))for(String l:Files.readAllLines(file))if(!l.isBlank()){JSONObject o=new JSONObject(l);have.put(o.getString("no"),o.getString("cevap"));}
         List<String> missing=new ArrayList<>();Set<String> listed=new HashSet<>();
-        AskModel m=new AskModel(){public boolean online(){return !Boolean.getBoolean("telefonda");}public int limit(){return Integer.getInteger("sinir",12000);}
-            public String complete(String rules,String input) throws Exception{String no=UUID.nameUUIDFromBytes((rules+"\n"+input).getBytes("UTF-8")).toString(),r=have.get(no);if(r!=null)return r;if(listed.add(no))missing.add(new JSONObject().put("no",no).put("kurallar",rules).put("girdi",input).toString());throw new java.io.IOException("eksik");}};
+        AskModel m=new AskModel(){public int limit(){return 6000;}
+            public String complete(String job,String rules,String input) throws Exception{String no=UUID.nameUUIDFromBytes((rules+"\n"+input).getBytes("UTF-8")).toString(),r=have.get(no);if(r!=null)return r;if(listed.add(no))missing.add(new JSONObject().put("no",no).put("is",job).put("kurallar",rules).put("girdi",input).toString());throw new java.io.IOException("eksik");}};
         int[] n=new int[9];StringBuilder bad=new StringBuilder();   // 0 sor,1 doğru,2 kaynak doğru,3 bulamadı,4 yanlış,5 yok,6 yok doğru,7 öteki,8 öteki doğru
         for(String l:Files.readAllLines(dir.resolve(System.getProperty("sorular","sorular.txt")))){if(l.startsWith("#")||l.isBlank())continue;String[] p=l.split("\\|",-1);
             boolean q=Arrays.asList("sor","yok","tuzak").contains(p[0]);JSONObject r;
-            try{r=Ask.run(m,AskBench.notes,AskBench.tasks,new JSONObject().put("kind",q?"sor":p[0]).put("question",q?p[1]:p[2]).put("noteId",q?"":p[1]),AskBench.NOW,AskBench.ZONE);}catch(java.io.IOException e){continue;}
+            try{r=Ask.run(m,AskBench.notes,AskBench.tasks,new JSONObject().put("kind",q?"sor":p[0]).put("question",q?p[1]:p[2]).put("noteId",q?"":p[1]),AskBench.NOW,AskBench.ZONE,null);}catch(java.io.IOException e){continue;}
             StringBuilder t=new StringBuilder(r.optString("text"));JSONArray x=r.optJSONArray("lines");for(int i=0;x!=null&&i<x.length();i++)t.append('\n').append(x.getString(i));x=r.optJSONArray("tasks");for(int i=0;x!=null&&i<x.length();i++)t.append('\n').append(x.getJSONObject(i).getString("title")+" "+x.getJSONObject(i).getString("day"));
             String text=SmartDate.fold(t.toString());boolean said=r.optString("state").equals("cevap"),right=said;
             for(String need:p[3].split(";")){if(need.isEmpty())continue;boolean any=false;for(String w:need.split("/"))any|=text.contains(w);right&=any;}

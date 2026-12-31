@@ -11,7 +11,8 @@ const ok = (v, what) => { assert.ok(v, what); n++; }, eq = (a, b, what) => { ass
 function app(features = ["voice", "camera", "record"]) {
   const html = fs.readFileSync(A + "index.html", "utf8").replace(/<script.*<\/script>/, "");
   const dom = new JSDOM(html, { url: "https://katman.invalid/index.html", runScripts: "outside-only", pretendToBeVisual: true }), w = dom.window, sent = [], errors = [];
-  w.Katman = { state: () => call("state"), mutate: (op, a) => call(op, a), request: (a) => sent.push(a), reminder: () => "Her akşam 21:00", can: (x) => /^ask/.test(x) ? call("can", x) === "true" : features.includes(x), ask: (j) => { sent.push("ask"); w.asked = j; }, askCancel: () => sent.push("askCancel"), stash: (t) => call("stash", t), takeStash: () => call("takeStash"), noteTasks: (t) => sent.push("noteTasks:" + t), prepareSuggest: () => {}, suggest: (t, d, i) => sent.push("suggest:" + i + ":" + t) };
+  w.pack = { state: "hazir", name: "Deneme", site: "Site", size: 1281000000 };
+  w.Katman = { state: () => call("state"), mutate: (op, a) => call(op, a), request: (a) => sent.push(a), reminder: () => "Her akşam 21:00", can: (x) => /^ask/.test(x) ? call("can", x) === "true" : features.includes(x), ask: (j) => { sent.push("ask"); w.asked = j; }, askCancel: () => sent.push("askCancel"), askPack: () => JSON.stringify(w.pack), stash: (t) => call("stash", t), takeStash: () => call("takeStash"), noteTasks: (t) => sent.push("noteTasks:" + t), prepareSuggest: () => {}, suggest: (t, d, i) => sent.push("suggest:" + i + ":" + t) };
   w.Element.prototype.scrollIntoView = () => {};
   const g = new Proxy({}, { get: (t, k) => t[k] || (() => {}), set: (t, k, v) => { t[k] = v; return true; } });
   w.HTMLCanvasElement.prototype.getContext = () => g;
@@ -138,27 +139,37 @@ async function noteTasks() {
   const s = p.state(); eq(s.tasks.map((t) => [t.title, t.day, t.time, t.repeat]), [["Spor", "2027-01-05", "19:00", "weekly"]], "yalnız seçilen eklendi"); eq(p.q("#nb").value, text, "not değişmedi"); ok(p.q("#found").textContent.includes("1 görev bulundu"), "kalan durur");
   p.act("saveNote"); p.act("editNote", p.state().notes[0].id); p.ev("noteTasks", { text, items }); ok(p.q("#found").textContent.includes("1 görev bulundu"), "eklenen yeniden önerilmez"); eq(p.errors, [], "hata yok");
 }
-/* Asistan: sahte modelle, gerçek arama, denetim ve onay koduyla. */
+/* Asistan: sahte modelle, gerçek arama ve denetim koduyla; indirme durumları da burada denenir. */
 async function assistant() {
-  call("reset"); call("askSet", "off"); call("askModel", "yok"); let p = app(["voice"]); const answer = () => p.ev("ask", call("ask", p.w.asked));
-  ok(!p.q('[data-a="ask"]'), "model yokken görünmez"); p.act("account"); ok(!p.q('[data-a="askSwitch"]'), "ayarda da yok");
+  call("reset"); call("askSet", "on"); call("askModel", "yok"); let p = app(["voice"]); const answer = () => p.ev("ask", call("ask", p.w.asked)), steps = () => JSON.parse(call("askSteps"));
   const sc = JSON.parse(call("state")).scope, note = (title, body) => call("note", JSON.stringify({ scope: sc, title, body, tag: "Okul" })), D = iso(3);
   note("Final programı", "Fizik finali 18 Ocak 10:00, B Blok 204."); note("Ev wifi", "Ağ adı Cinar, şifre: limon-4821"); note("Uzun not", "yarın nermin hanıma aidatı sor bide kapı zili bozuk"); call("task", JSON.stringify({ scope: sc, title: "Bisikleti tamir et", day: iso(1), priority: 1 }));
   const reply = (cevap, metin, key = "K1") => JSON.stringify({ durum: "cevap", cevap, kaynaklar: [key], alinti: [{ kaynak: key, metin }] });
   const model = (o) => call("askModel", JSON.stringify({ sor: reply("18 Ocak saat 10:00, B Blok 204.", "Fizik finali 18 Ocak 10:00"), ...o }));
-  model({}); call("askSet", "on"); p = app(["voice"]); eq(p.all('[data-a="ask"]').length, 1, "masada tek giriş"); p.tap('[data-a="ask"]'); eq(p.all('[data-a="askReady"]').length, 3, "üç hazır soru");
+  // model inmeden: kayıtlar bulunur, indirme önerilir
+  const none = { state: "yok", name: "Deneme", site: "Site", size: 1281000000, metered: false, error: "" }; p.w.pack = none; p.w.kEvent("refresh", ""); p.act("ask"); ok(p.q("#askPack").textContent.includes("1,3 GB"), "boyut yazar");
+  p.type("#askText", "Fizik finali ne zaman?"); p.tap('[data-a="askSend"]'); answer(); ok(p.q("#overlay").textContent.includes("Bunları buldum") && !p.q(".ask-answer"), "modelsiz liste"); ok(p.q(".ask-source").textContent.includes("18 Ocak 10:00"), "ilgili satır görünür"); ok(p.q('[data-a="askGet"]'), "listenin altında indirme önerisi");
+  p.tap('[data-a="askGet"]'); ok(p.q("#overlay").textContent.includes("telefonundan çıkmaz") && p.q("#overlay").textContent.includes("Site sitesinden"), "ne indiği yazar"); ok(!p.q('[data-a="askGetAny"]'), "Wi-Fi'deyken tek düğme"); p.w.kBack(); ok(p.q(".ask-source"), "vazgeçince sonuç durur");
+  p.w.pack = { ...none, metered: true }; p.tap('[data-a="askGet"]'); ok(p.q('[data-a="askGetAny"]') && p.q('[data-a="askGetWifi"]'), "mobil veride iki seçenek"); p.tap('[data-a="askGetWifi"]'); eq(p.sent.pop(), "pack:wifi", "indirme istenir");
+  p.w.pack = { ...none, state: "bekliyor", done: 0 }; p.ev("askState", ""); ok(p.q("#askPack").textContent.includes("Wi-Fi bekleniyor"), "bekliyor"); p.tap('[data-a="askGetAny"]'); eq(p.sent.pop(), "pack:any", "mobil veriyle");
+  p.type("#askText", "yarım soru"); p.w.pack = { ...none, state: "iniyor", done: 640500000 }; await wait(1100); ok(p.q("#askPack").textContent.includes("%50"), "yüzde kendiliğinden yenilenir: " + p.q("#askPack").textContent); eq(p.q("#askText").value, "yarım soru", "yenilenirken yazılan silinmez"); p.tap('[data-a="askStop"]'); eq(p.sent.pop(), "pack:stop", "durdurma");
+  p.w.pack = { ...none, state: "denetleniyor" }; await wait(1100); ok(p.q("#askPack").textContent.includes("denetleniyor"), "denetleniyor"); p.w.pack = { ...none, state: "hazir" }; await wait(1100); ok(p.toast().includes("Asistan hazır") && !p.q("#askPack").textContent, "hazır olunca haber verir");
+  p.w.pack = { ...none, error: "Telefonda yer yok." }; p.ev("askState", ""); ok(p.q(".ask-error").textContent.includes("yer yok"), "hata yazılır"); p.w.kBack();
+  p.w.pack = { ...none, state: "olmaz", why: "En az 6 GB gerekiyor." }; p.act("ask"); ok(p.q("#askPack").textContent.includes("6 GB") && !p.q('[data-a="askGet"]'), "çalıştıramayan telefonda indirme önerilmez"); p.w.kBack(); p.act("editNote", p.state().notes[0].id); ok(!p.q('[data-a="askNote"]'), "çalıştıramayan telefonda not içinde satır yok"); p.w.kBack();
+  p.w.pack = none; p.act("editNote", p.state().notes[0].id); p.tap('[data-a="askNote"]'); p.tap('[data-a="askKind"]', 0); ok(p.q("#overlay").textContent.includes("Asistanı indir"), "özet için önce indirme"); p.w.kBack(); p.w.kBack(); p.w.kBack();
+  // model varken
+  model({}); p = app(["voice"]); eq(p.all('[data-a="ask"]').length, 1, "masada tek giriş"); p.tap('[data-a="ask"]'); eq(p.all('[data-a="askReady"]').length, 3, "üç hazır soru");
   p.tap('[data-a="askSend"]'); ok(p.toast().includes("Sorunu yaz"), "boş soru gitmez"); p.type("#askText", "Fizik finali ne zaman?"); p.tap('[data-a="askSend"]'); ok(p.q(".ask-wait") && p.q('[data-a="askSend"]').disabled, "bekleme"); answer();
-  ok(p.q("#overlay").textContent.includes("internetteki bir yapay zekâ"), "önce onay"); eq(call("askSeen"), "[]", "onaysız hiçbir şey gitmez"); p.tap('[data-a="close"]'); ok(p.q("#askText"), "vazgeçince soru ekranı"); eq(call("askSeen"), "[]", "vazgeçince de gitmez");
-  p.type("#askText", "Fizik finali ne zaman?"); p.tap('[data-a="askSend"]'); answer(); p.tap('[data-a="askAccept"]'); eq(p.sent.filter((x) => x.startsWith("ask:")).pop(), "ask:accept"); call("askSet", "accept"); await wait(20); answer();
+  const st = steps(); eq(st[0].state, "ara", "önce bulunanlar"); eq(st[0].near[0].title, "Final programı", "bulunan kayıt");
+  p.type("#askText", "Fizik finali ne zaman?"); p.tap('[data-a="askSend"]'); p.ev("ask", { ...st[0], id: JSON.parse(p.w.asked).id }); ok(p.q(".ask-wait") && p.q(".ask-source"), "beklerken kayıtlar görünür"); p.type("#askText", "sıradaki"); p.ev("ask", { ...st[0], percent: 40, id: JSON.parse(p.w.asked).id }); ok(p.q("#askStep").textContent.includes("%40") && p.q("#askText").value === "sıradaki", "yüzde yazılanı silmez"); p.ev("ask", { ...st[0], percent: 100, id: JSON.parse(p.w.asked).id }); ok(p.q("#askStep").textContent.includes("yazıyorum"), "yazıyor"); p.type("#askText", ""); answer();
   ok(p.q(".ask-answer").textContent.includes("18 Ocak saat 10:00"), "cevap"); eq(p.all(".ask-source").length, 1, "kaynak kartı"); ok(p.q(".ask-asked").textContent.includes("Fizik"), "soru görünür");
   p.tap(".ask-source"); eq(p.q("#nt").value, "Final programı", "kaynak not açılır"); p.w.kBack(); ok(p.q(".ask-answer"), "geri dönünce cevap durur");
-  p.tap('[data-a="askSent"]'); ok(p.q("#overlay").textContent.includes("B Blok 204"), "ne gönderildiği görünür"); p.w.kBack();
   p.ev("ask", { id: 9999, state: "cevap", text: "eski", sources: [] }); ok(!p.q(".ask-answer").textContent.includes("eski"), "eski cevap yok sayılır");
-  // şifre gizlenir ve telefonda geri konur
-  model({ sor: reply("Şifren [SIFRE_1]", "şifre: [SIFRE_1]") }); p.type("#askText", "wifi şifresi ne"); p.tap('[data-a="askSend"]'); answer(); ok(p.q(".ask-answer").textContent.includes("limon-4821"), "şifre geri kondu"); ok(!call("askSeen").includes("limon-4821"), "şifre gitmedi"); ok(call("askSeen").includes("onceki"), "önceki soru bağlam olarak gider");
-  model({ sor: '{"durum":"yok"}' }); p.type("#askText", "Fizik kaç kredi?"); p.tap('[data-a="askSend"]'); answer(); ok(p.q(".ask-answer").textContent.includes("Notlarında bulamadım"), "bulamadım");
-  model({ offline: true }); p.type("#askText", "Fizik finali?"); p.tap('[data-a="askSend"]'); answer(); ok(p.q(".ask-answer").textContent.includes("İnternet bağlantısı"), "çevrimdışı"); ok(p.q('[data-a="askAgain"]'), "yeniden dene");
-  model({ sor: reply("<img src=x onerror=alert(1)> 18 Ocak", "18 Ocak") }); p.tap('[data-a="askAgain"]'); answer(); ok(!p.q(".ask-answer img"), "cevap düz yazıdır");
+  model({ sor: reply("Şifren limon-4821", "şifre: limon-4821") }); p.type("#askText", "wifi şifresi ne"); p.tap('[data-a="askSend"]'); answer(); ok(p.q(".ask-answer").textContent.includes("limon-4821"), "şifre sorusu"); ok(call("askSeen").includes("onceki"), "önceki soru bağlam olarak okunur");
+  model({ sor: '{"durum":"yok"}' }); p.type("#askText", "Fizik kaç kredi?"); p.tap('[data-a="askSend"]'); answer(); ok(p.q(".ask-answer").textContent.includes("Notlarında bulamadım"), "bulamadım"); ok(p.q("#overlay").textContent.includes("En yakın kayıtlar"), "yakın kayıtlar");
+  model({ sor: reply("Fizik finali 14:30", "Fizik finali 14:30") }); p.type("#askText", "Fizik finali kaçta?"); p.tap('[data-a="askSend"]'); answer(); ok(p.q(".ask-answer").textContent.includes("Emin olduğum") && p.q(".ask-source"), "denetimden geçmeyen cevap yerine kayıtlar");
+  model({ down: true }); p.type("#askText", "Fizik finali?"); p.tap('[data-a="askSend"]'); answer(); ok(p.q(".ask-answer").textContent.includes("boş bellek"), "bellek yetmeyince"); ok(p.q(".ask-source"), "yine kayıtlar gösterilir");
+  model({ sor: reply("<img src=x onerror=alert(1)> 18 Ocak", "18 Ocak") }); p.type("#askText", "Fizik finali?"); p.tap('[data-a="askSend"]'); answer(); ok(p.q(".ask-answer").textContent.includes("<img") && !p.q(".ask-answer img"), "cevap düz yazıdır");
   p.ev("voice", { text: "yarın ne var" }); eq(p.q("#askText").value, "yarın ne var", "konuşarak sorma"); p.w.kBack(); ok(p.q("#overlay").hidden, "kapanır");
   // not içinden
   const id = p.state().notes.find((n) => n.title === "Uzun not").id, tidy = "Yarın Nermin Hanım'a aidatı sor.\nBir de kapı zili bozuk.";
@@ -169,7 +180,7 @@ async function assistant() {
   p.act("editNote", id); p.tap('[data-a="askNote"]'); p.tap('[data-a="askKind"]', 0); answer(); eq(p.all(".ask-answer li").length, 2, "özet"); p.tap('[data-a="askNew"]'); ok(p.state().notes.some((n) => n.title === "Uzun not (özet)"), "özet yeni not");
   // kasa
   call("unlock"); p.ev("unlocked", ""); p.act("newHidden"); ok(!p.q('[data-a="askNote"]'), "gizli notta yok"); p.w.kBack(); model({}); p.act("ask"); p.type("#askText", "Fizik finali?"); p.tap('[data-a="askSend"]'); answer(); ok(p.q(".ask-answer").textContent.includes("Kasa açıkken"), "kasa açıkken çalışmaz"); eq(call("askSeen"), "[]", "kasa açıkken istek yok"); call("lock");
-  call("askSet", "off"); p = app([]); ok(!p.q('[data-a="ask"]'), "kapatınca kaybolur"); p.act("account"); ok(p.q('[data-a="askSwitch"]'), "ayardan açılır"); p.tap('[data-a="askSwitch"]'); eq(p.sent.pop(), "ask:on"); call("askSet", "on"); ok(call("ask", JSON.stringify({ id: 1, kind: "sor", question: "Fizik finali" })).includes('"onay"'), "kapatınca onay da silinir"); eq(p.errors, [], "hata yok");
+  call("askSet", "off"); p = app([]); ok(!p.q('[data-a="ask"]'), "kapatınca kaybolur"); p.act("account"); ok(p.q('[data-a="askSwitch"]'), "ayardan açılır"); p.tap('[data-a="askSwitch"]'); eq(p.sent.pop(), "ask:on"); ok(call("ask", JSON.stringify({ id: 1, kind: "sor", question: "Fizik finali" })).includes("Asistan kapalı"), "kapalıyken çalışmaz"); call("askSet", "on"); p = app([]); p.act("account"); p.tap('[data-a="askDelete"]'); ok(p.q("#overlay").textContent.includes("Notların silinmez"), "silmeden sorar"); p.tap('[data-a="accept"]'); eq(p.sent.pop(), "pack:delete", "silme"); eq(p.errors, [], "hata yok");
   call("askModel", "yok");
 }
 (async () => { for (const t of [tasks, trash, media, noteTasks, idle, stash, assistant]) await t(); console.log("GEÇTİ: " + n + " arayüz denetimi (tekrar, çöp kutusu, yedek, ekler, çizim, nottan görev, asistan)"); process.exit(0); })().catch((e) => { console.error(e); process.exit(1); });

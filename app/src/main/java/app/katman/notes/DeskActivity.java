@@ -203,7 +203,8 @@ public final class DeskActivity extends Activity {
         }
         @JavascriptInterface public void stash(String text){try{store.stash(text);}catch(Exception e){android.util.Log.w("MrNot","taslak",e);}}
         @JavascriptInterface public String takeStash(){try{return store.takeStash();}catch(Exception e){return "";}}
-        @JavascriptInterface public boolean can(String what){return what.equals("ask")?AskDesk.on(DeskActivity.this):what.equals("askExists")?AskDesk.ready():extras.can(what);}
+        @JavascriptInterface public boolean can(String what){return what.equals("ask")?AskDesk.on(DeskActivity.this):extras.can(what);}
+        @JavascriptInterface public String askPack(){try{return AskPack.state(DeskActivity.this).toString();}catch(Exception e){return "{\"state\":\"olmaz\",\"why\":\"\"}";}}
         @JavascriptInterface public void ask(String request){AskDesk.run(DeskActivity.this,store,request,json->runOnUiThread(()->event("ask",json)));}
         @JavascriptInterface public void askCancel(){AskDesk.cancel();}
         @JavascriptInterface public void noteTasks(String text){Smart.noteTasks(DeskActivity.this,text,json->runOnUiThread(()->event("noteTasks",json)));}
@@ -242,7 +243,10 @@ public final class DeskActivity extends Activity {
                     AppWidgetManager m=AppWidgetManager.getInstance(this);
                     boolean sent=m.isRequestPinAppWidgetSupported()&&m.requestPinAppWidget(new ComponentName(this,action.equals("widgetTasks")?TaskWidget.class:NoteWidget.class),null,null);
                     if(!sent)event("message","Ana ekranda boş bir alana basılı tut. Widget’lar menüsünden MrNot’u seç."); break;
-                case "ask:accept": case "ask:off": case "ask:on": AskDesk.set(this,action.substring(4));event("askState","");break;
+                case "ask:off": case "ask:on": AskDesk.set(this,action.equals("ask:on"));event("askState","");break;
+                case "pack:wifi": case "pack:any": AskPack.get(this,action.equals("pack:any"));event("askState","");break;
+                case "pack:stop": AskPack.stop(this);event("askState","");break;
+                case "pack:delete": AskPack.delete(this);event("askState","");break;
                 default: extras.command(action);
             }
         }catch(Exception e){event("error","İşlem tamamlanamadı. Cihaz ayarlarını kontrol edip yeniden dene.");}

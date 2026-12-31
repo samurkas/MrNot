@@ -15,6 +15,7 @@ final class FakeAndroid extends ContextWrapper {
     @Override public SharedPreferences getSharedPreferences(String n,int m){return prefs;}
     @Override public File getFilesDir(){return dir;}
     @Override public Context getApplicationContext(){return this;}
+    @Override public File getExternalFilesDir(String t){return dir==null?null:new File(dir,t);}
 
     static final class Prefs implements SharedPreferences {
         final Map<String,Object> map=new TreeMap<>();
