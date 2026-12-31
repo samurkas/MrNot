@@ -1,5 +1,5 @@
 gemma4-e2b-qat: unsloth/gemma-4-E2B-it-qat-GGUF gemma-4-E2B-it-qat-UD-Q4_K_XL.gguf 2620370976 bayt e531007218dfab990486a5de7676a6932d6ea8dea233d1f698d7c21cf8a16889 sürüm 66a399f68ddd113b06dff02fca9523e55465d11d ['license:apache-2.0']
-istek 84, ortalama giriş 490 çıkış 42 birim, ortanca 2.3 sn, en uzun 12 sn (GitHub sunucusu, 4 işlemci), bellek 4380 MB
+istek 70, ortalama giriş 548 çıkış 49 birim, ortanca 3.8 sn, en uzun 13 sn (GitHub sunucusu, 4 işlemci), bellek 4344 MB
 
 == sorular2.txt
 Denetimsiz: cevabı olan 40 soru: doğru 36, doğru kaynak 36, cevap verilmedi 2, yanlış 2. Cevabı olmayan 0 soru: uydurmayan 0. Tuzak, özet, düzeltme, plan 0: doğru 0. Eksik istek 0

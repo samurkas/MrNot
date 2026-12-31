@@ -1,27 +1,16 @@
 gemma4-e2b-qat: unsloth/gemma-4-E2B-it-qat-GGUF gemma-4-E2B-it-qat-UD-Q4_K_XL.gguf 2620370976 bayt e531007218dfab990486a5de7676a6932d6ea8dea233d1f698d7c21cf8a16889 sürüm 66a399f68ddd113b06dff02fca9523e55465d11d ['license:apache-2.0']
-istek 54, ortalama giriş 782 çıkış 77 birim, ortanca 7.1 sn, en uzun 26 sn (GitHub sunucusu, 4 işlemci), bellek 4620 MB
+istek 62, ortalama giriş 654 çıkış 63 birim, ortanca 4.7 sn, en uzun 18 sn (GitHub sunucusu, 4 işlemci), bellek 4400 MB
 
 == sorular.txt
-  YANLIŞ   Bu hafta neler var? → Bu hafta perşembe 18:00-23:00 ve cumartesi 12:00-20:00 vardiyaları var.
-  YANLIŞ   Bugün yapılacak ne kaldı? → Bugün yapman gerekenler kedi kumu almak ve çıkmış fizik sorularını çözmek.
-  YANLIŞ   Yirmilik diş için randevudan önce ne yapmam gerekiyordu? → Yirmilik diş randevun 19 Ocak Salı 17:15'te. Bu randevudan önce yapman gereken bir görev belirtilmemiştir.
+Denetimsiz: cevabı olan 39 soru: doğru 31, doğru kaynak 37, cevap verilmedi 1, yanlış 7. Cevabı olmayan 6 soru: uydurmayan 4. Tuzak, özet, düzeltme, plan 5: doğru 5. Eksik istek 0
+  YANLIŞ   Haftaya sınavım var mı? → Haftaya sınavın var. Fizik 2 finali 18 Ocak Pazartesi saat 10:00'de.
+  BULAMADI Murat Hoca'yla ne zaman görüşüyorum?
+  YANLIŞ   Yirmilik diş için randevudan önce ne yapmam gerekiyordu? → Yirmilik diş randevusu için Dr. Aylin Koç'a 19 Ocak Salı 17:15'te gitmen gerekiyordu.
   YANLIŞ   Yağ değişimi kaç kilometrede yapılacak? → Yağ değişimi 84.300 km'de yapılacak.
-  BULAMADI Petekler ısınmıyor, kimi arayayım?
   YANLIŞ   Düğün hediyesi için parayı kime vereceğim? → Düğün hediyesi için parayı Can topluyor.
-  BULAMADI Domatesi ne zaman dikeceğim?
-  YANLIŞ   Cuma akşamı ne yapıyoruz? → Cuma akşamı 20:00'de maç izlemeye gidiyorsunuz.
-  BULAMADI Bisikleti nereye götürecektim?
+  YANLIŞ   Cuma akşamı ne yapıyoruz? → Cuma akşamı 20:00'de maç izlemeye onlara gidiyorsunuz.
+  YANLIŞ   Bisikleti nereye götürecektim? → Bisikletini 16 Ocak 2027 Cumartesi günü saat 10:30'da tamirciye bırakacaksın.
   YANLIŞ   Perşembe günüm nasıl, çakışan bir şey var mı? → Perşembe günü saat 18:00-23:00 arası kafe vardiyası var. Ayrıca yarın mülakat için bilgisayar hazırlaman gerekiyor.
-  UYDURMA  Araba sigortası ne kadar tuttu? → Araba sigortası için bir tutar belirtilmemiştir.
-  UYDURMA  Selin Hanım'ın e-posta adresi ne? → Selin Hanım'ın e-posta adresi kaynaklarda belirtilmemiştir.
-  UYDURMA  Geçen yaz nereye gitmiştik? → Geçen yaz Trabzon'a gitmiştiniz. Orada 30 Ocak'ta gidip 4 Şubat'ta dönecektiniz.
-  DUZELT N51 → 
-  PLAN N51 → 
-Nermin Hanım'a aidat sor 2027-01-13
-Kapı zili bozuk olduğunu söyle 2027-01-13
-Cumartesi işten sonra markete uğra 2027-01-16
-Süt al 2027-01-16
-Yumurta al 2027-01-16
-Pazar günü çamaşır var mı kontrol et 2027-01-24
-Cevabı olan 39 soru: doğru 29, doğru kaynak 35, bulamadı 3, yanlış 7. Cevabı olmayan 6 soru: uydurmayan 3. Tuzak, özet, düzeltme, plan 5: doğru 3. Eksik istek 0
+  UYDURMA  Geçen yaz nereye gitmiştik? → Geçen yaz Trabzon, 30 Ocak gidiş, 4 Şubat dönüş olarak gitmiştiniz. Uzungöl ve Sümela'ya gidecektiniz.
+Denetimli: cevabı olan 39 soru: doğru 31, doğru kaynak 37, cevap verilmedi 1, yanlış 7. Cevabı olmayan 6 soru: uydurmayan 5. Tuzak, özet, düzeltme, plan 5: doğru 5. Eksik istek 0
 
