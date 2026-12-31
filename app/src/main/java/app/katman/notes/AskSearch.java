@@ -134,7 +134,7 @@ final class AskSearch {
         List<String> out=new ArrayList<>();
         for(String raw:question.split("[^\\p{L}\\p{N}'’]+")){
             List<String> w=words(raw.replaceAll("['’].*",""));if(w.size()!=1)continue;String x=w.get(0);
-            if(x.length()<3||Character.isDigit(x.charAt(0))||STOP.contains(x)||PLAIN.matcher(x).matches()||VERB.matcher(x).matches())continue;
+            if(x.length()<3||Character.isDigit(x.charAt(0))||STOP.contains(x)||x.matches("(hanim|bey|hoca|hocam|usta)[a-z]{0,3}")||PLAIN.matcher(x).matches()||VERB.matcher(x).matches())continue;
             String s=stem(x),h=head(x);boolean found=have.contains(s)||have.contains(h);
             for(String k:new String[]{s,h})for(String n:NEAR.getOrDefault(k,Collections.emptySet()))found|=have.contains(n);
             for(String v:have)if(!found&&v.length()>=4&&s.length()>=4&&near(s,v))found=true;

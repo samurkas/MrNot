@@ -31,7 +31,8 @@ jobs:
   telefon:
     needs: derle
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 60
+    env: { BELLEK: '6144' }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -45,8 +46,10 @@ jobs:
           yes | "$B/sdkmanager" platform-tools emulator "$I" > /dev/null
           export ANDROID_AVD_HOME="$HOME/.android/avd"; mkdir -p "$ANDROID_AVD_HOME"
           echo no | "$B/avdmanager" create avd -n t -k "$I" -d pixel_6; echo 'disk.dataPartition.size=12G' >> "$ANDROID_AVD_HOME/t.avd/config.ini"
-          "$ANDROID_HOME/emulator/emulator" -avd t -no-window -no-snapshot -no-boot-anim -gpu swiftshader_indirect -cores 4 -memory 8192 -partition-size 12288 -timezone Europe/Istanbul > emulator.log 2>&1 &
-          timeout 180 $A wait-for-device; for i in $(seq 90); do [ "$($A shell getprop sys.boot_completed | tr -d '\r')" = 1 ] && break; sleep 2; done
+          # Sanal telefon normalde sunucunun hızlı işlemci komutlarını gizler; önce açık hâliyle, açılmazsa olağan hâliyle başlatılır.
+          ac() { "$ANDROID_HOME/emulator/emulator" -avd t -no-window -no-snapshot -no-boot-anim -gpu swiftshader_indirect -cores 4 -memory "$BELLEK" -partition-size 12288 -timezone Europe/Istanbul "$@" > emulator.log 2>&1 & P=$!
+            for i in $(seq 60); do [ "$($A shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && return 0; kill -0 $P 2>/dev/null || return 1; sleep 3; done; return 1; }
+          ac -qemu -cpu host || { echo "olağan işlemciyle"; kill $P 2>/dev/null || true; sleep 5; ac; }
           grep -m1 -o "avx2\|avx512f" /proc/cpuinfo || true; $A shell 'grep -m1 flags /proc/cpuinfo; grep MemTotal /proc/meminfo; df -h /data'
       - name: Dolaş
         run: PATH="$ANDROID_HOME/platform-tools:$PATH" python3 tests/telefon/asistan.py yeni/*.apk ekranlar 2>&1 | tee sonuc.txt
@@ -55,9 +58,41 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: ekranlar, path: ekranlar, retention-days: 7 }
+  # 1.9'un kendi denemeleri (ekler, bildirim, yedek, kasa) asistanlı derlemede de geçmeli.
+  gerileme:
+    needs: derle
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env: { BELLEK: '4096' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: apk-x86_64, path: yeni }
+      - name: Sanal telefon
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules > /dev/null
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          B="$ANDROID_HOME/cmdline-tools/latest/bin"; I="system-images;android-35;google_apis;x86_64"; A="$ANDROID_HOME/platform-tools/adb"
+          set +o pipefail
+          yes | "$B/sdkmanager" platform-tools emulator "$I" > /dev/null
+          export ANDROID_AVD_HOME="$HOME/.android/avd"; mkdir -p "$ANDROID_AVD_HOME"
+          echo no | "$B/avdmanager" create avd -n t -k "$I" -d pixel_6; echo 'disk.dataPartition.size=12G' >> "$ANDROID_AVD_HOME/t.avd/config.ini"
+          # Sanal telefon normalde sunucunun hızlı işlemci komutlarını gizler; önce açık hâliyle, açılmazsa olağan hâliyle başlatılır.
+          ac() { "$ANDROID_HOME/emulator/emulator" -avd t -no-window -no-snapshot -no-boot-anim -camera-back virtualscene -camera-front none -gpu swiftshader_indirect -cores 4 -memory "$BELLEK" -partition-size 12288 -timezone Europe/Istanbul "$@" > emulator.log 2>&1 & P=$!
+            for i in $(seq 60); do [ "$($A shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && return 0; kill -0 $P 2>/dev/null || return 1; sleep 3; done; return 1; }
+          ac
+          $A push store/tanitim-1024x500.png /sdcard/Pictures/ornek.png || true; $A shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Pictures/ornek.png || true
+          grep -m1 -o "avx2\|avx512f" /proc/cpuinfo || true; $A shell 'grep -m1 flags /proc/cpuinfo; grep MemTotal /proc/meminfo; df -h /data'
+      - name: Dolaş
+        run: PATH="$ANDROID_HOME/platform-tools:$PATH" sh -c 'sed "s/app.katman.notes.deneme/app.katman.notes.asistan/" tests/telefon/dene.py > d.py; python3 d.py "$(ls yeni/*.apk)" "$(ls yeni/*.apk)" ekranlar' 2>&1 | tee sonuc.txt
+      - if: always()
+        run: mkdir -p ekranlar && cp sonuc.txt emulator.log ekranlar/ || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: ekranlar-gerileme, path: ekranlar, retention-days: 7 }
   # Ekranlar ve günlük bu dalda cikti/ klasörüne yazılır; uygulama dosyası yalnızca iletisinde [apk] geçen gönderimde eklenir.
   sakla:
-    needs: [derle, telefon]
+    needs: [derle, telefon, gerileme]
     if: always() && !cancelled()
     runs-on: ubuntu-latest
     permissions: { contents: write }
@@ -68,9 +103,9 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { path: d }
       - run: |
-          rm -rf cikti && mkdir -p cikti && cp -r d/ekranlar/. cikti/ || true
+          rm -rf cikti && mkdir -p cikti && cp -r d/ekranlar/. cikti/ || true; cp d/ekranlar-gerileme/sonuc.txt cikti/gerileme.txt || true; mkdir -p cikti/gerileme; cp d/ekranlar-gerileme/*HATA* cikti/gerileme/ || true
           for a in arm64-v8a x86_64; do cp "d/apk-$a/derle.log" "cikti/derle-$a.log" || true; done; ls -l d/apk-*/ > cikti/boyut.txt
-          case "$ILETI" in *"[apk]"*) cp d/apk-arm64-v8a/*.apk cikti/;; esac
+          case "$ILETI" in *"[apk]"*) grep -q "^HATA" cikti/sonuc.txt || cp d/apk-arm64-v8a/*.apk cikti/;; esac   # yalnız bütün adımlar geçtiyse
           echo "${{ github.sha }}" > cikti/KAYNAK.txt; git add cikti
           git -c user.name="github-actions" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Asistan denemesi çıktısı (${{ github.sha }})"
           for i in 1 2 3; do git pull -q --rebase origin asistan && git push -q origin HEAD:asistan && break; sleep 5; done

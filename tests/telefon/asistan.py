@@ -52,7 +52,7 @@ def step(name, fn):
     t = time.time(); adb("logcat", "-b", "crash", "-c", ok=False)
     try: info = fn() or ""; err = ""
     except Exception as e: info, err = "", str(e) or traceback.format_exc()
-    c = [x for x in adb("logcat", "-d", "-b", "crash", ok=False).splitlines() if "FATAL" in x or "Caused by" in x or "katman" in x]; snap(re.sub(r"\W+", "-", name)[:40] + ("-HATA" if err or c else ""))
+    log = adb("logcat", "-d", "-b", "crash", ok=False).splitlines(); c = [x for x in log if "FATAL" in x or "Caused by" in x or "katman" in x] if any("Process: " + PKG in x or ">>> " + PKG in x for x in log) else []; snap(re.sub(r"\W+", "-", name)[:40] + ("-HATA" if err or c else ""))
     if err: (OUT / f"{shot:02d}-ekran.txt").write_text(texts())
     if c: err += " ÇÖKME: " + " / ".join(c[:14])
     results.append((name, err)); print(("GEÇTİ  " if not err else "HATA   ") + name + (": " + err if err else "") + (" → " + info if info else "") + f"  ({time.time()-t:.0f} sn)", flush=True)
@@ -95,9 +95,7 @@ def question(q, need):
 def memory(): return " ".join(re.findall(r"TOTAL PSS:\s+\d+|TOTAL RSS:\s+\d+", sh(f"dumpsys meminfo {PKG}:asistan", ok=False))) + " KB, " + (re.findall(r"kitaplik \S+", adb("logcat", "-d", "-s", "Asistan", ok=False)) or ["?"])[-1]
 def on_note(button, done):
     def f():
-        home(); tap("nermin"); hide(); n = find("Defterine sor", 5)
-        if n is None: tap("^Seçenekler"); n = see("Defterine sor", 8)
-        touch(n); tap(button); return reply(done)
+        home(); tap("nermin"); hide(); tap("Özetle, düzelt"); tap(button); return reply(done)
     return f
 def replace(): tap("Notun yerine koy"); see("Notun düzeltildi"); snap("duzeltildi"); tap("Eski hâline döndür")
 def cancel():

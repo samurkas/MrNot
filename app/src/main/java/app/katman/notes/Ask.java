@@ -33,7 +33,7 @@ final class Ask {
     /** model null ise soruya en yakın kayıtlar cevapsız döner. */
     static JSONObject run(AskModel model,JSONArray notes,JSONArray tasks,JSONObject req,LocalDateTime now,ZoneId zone,Found found) throws Exception {
         String kind=req.optString("kind","sor"),question=cut(req.optString("question").trim(),500),noteId=req.optString("noteId"),previous=req.optString("previous");
-        List<AskSearch.Hit> hits=new ArrayList<>();boolean partial=false;JSONArray items=new JSONArray();
+        List<AskSearch.Hit> hits=new ArrayList<>();boolean partial=false;JSONArray items=new JSONArray();Set<String> own=new HashSet<>();
         if(!noteId.isEmpty()){
             int i=DeskStore.find(notes,noteId);if(i<0)throw new IllegalArgumentException("Bu not defterde bulunmuyor.");
             if(model==null)throw new IllegalArgumentException("Bunun için asistanın telefonuna inmesi gerekiyor.");
@@ -45,6 +45,7 @@ final class Ask {
             if(question.length()<2)throw new IllegalArgumentException("Sorunu yaz.");
             hits=AskSearch.find(notes,tasks,question,previous,Collections.emptyList(),now,zone);
             if(kind.equals("sor")&&AskSearch.listing(question,now.toLocalDate()))return list(AskSearch.find(notes,tasks,question,"",Collections.emptyList(),now,zone,500,500),AskSearch.range(question,now.toLocalDate()),question,now.toLocalDate(),zone);
+            for(AskSearch.Hit h:hits)own.add(h.id());
             if(model!=null&&weak(hits)){List<String> more=words(model,question);if(!more.isEmpty())hits=AskSearch.find(notes,tasks,question,previous,more,now,zone);}
             for(AskSearch.Hit h:hits)if(items.length()<6)items.put(card(h).put("line",AskSearch.line(h.item.optString("body"),question,previous)));
             if(hits.isEmpty())return new JSONObject().put("kind",kind).put("state","yok").put("near",items);
@@ -62,6 +63,8 @@ final class Ask {
         for(int turn=0;turn<2&&result==null;turn++)result=check(kind,model.complete(kind,rules,turn==0?input:new JSONObject(input).put("uyari","Önceki cevabın denetimden geçmedi: kaynak numarasını, harfi harfine alıntıyı ve sayıları dikkatle yaz.").toString()),byKey,question,tasks,now,zone);
         if(result!=null&&verify&&kind.equals("sor")&&result.getString("state").equals("cevap")&&!agrees(model,question,previous,result,byKey))result=null;
         if(result==null)result=new JSONObject().put("state",kind.equals("sor")?"bulundu":"olmadi");
+        // Cevap yoksa yalnızca kullanıcının kendi sözcükleriyle bulunan kayıtlar gösterilir; yardımcı sözcüklerin getirdikleri ilgisiz olabilir.
+        if(result.getString("state").equals("yok")){JSONArray a=new JSONArray();for(int i=0;i<items.length();i++)if(own.contains(items.getJSONObject(i).getString("id")))a.put(items.get(i));items=a;}
         return result.put("kind",kind).put("near",items).put("partial",partial).put("noteId",noteId);
     }
     private static boolean agrees(AskModel model,String question,String previous,JSONObject result,Map<String,AskSearch.Hit> byKey) throws Exception {
@@ -150,14 +153,14 @@ final class Ask {
             }
             default:{
                 if(!r.optString("durum").equals("cevap"))return r.optString("durum").equals("yok")?new JSONObject().put("state","yok"):null;
-                LinkedHashSet<String> used=new LinkedHashSet<>();JSONArray k=r.optJSONArray("kaynaklar"),q=r.optJSONArray("alinti");
-                for(int i=0;k!=null&&i<k.length();i++)if(byKey.containsKey(k.optString(i)))used.add(k.optString(i));
-                if(k==null)for(int i=0;q!=null&&i<q.length();i++){String x=q.optJSONObject(i)==null?"":q.optJSONObject(i).optString("kaynak");if(byKey.containsKey(x))used.add(x);}
-                boolean proven=false;for(int i=0;q!=null&&i<q.length();i++){JSONObject x=q.optJSONObject(i);if(x==null||!used.contains(x.optString("kaynak")))continue;String quote=flat(x.optString("metin"));if(quote.length()>1&&flat(all(byKey.get(x.optString("kaynak")))).contains(quote))proven=true;}
-                if(used.isEmpty()||!proven)return null;
+                // Alıntısı kayıtta gerçekten geçen kaynaklar kabul edilir; model numarayı karıştırdıysa alıntının bulunduğu kayıt alınır.
+                LinkedHashSet<String> used=new LinkedHashSet<>();JSONArray q=r.optJSONArray("alinti");
+                for(int i=0;q!=null&&i<q.length();i++){JSONObject x=q.optJSONObject(i);if(x==null)continue;String key=x.optString("kaynak"),quote=flat(x.optString("metin"));if(quote.length()<2)continue;
+                    if(byKey.containsKey(key)&&quoted(byKey.get(key),quote))used.add(key);else for(String k:byKey.keySet())if(quoted(byKey.get(k),quote)){used.add(k);break;}}
+                if(used.isEmpty())return null;
                 StringBuilder text=new StringBuilder(question);JSONArray from=new JSONArray();
                 for(String key:used){AskSearch.Hit h=byKey.get(key);text.append('\n').append(all(h));from.put(card(h));}
-                String answer=cut(clean(r.optString("cevap"),text.toString()),1500);if(answer.isEmpty())return null;
+                String answer=suffix(cut(clean(r.optString("cevap"),text.toString()),1500));if(answer.isEmpty())return null;
                 // "Kaynaklarda belirtilmemiştir" gibi bir cümle cevap değildir.
                 if(EMPTY.matcher(SmartDate.fold(answer)).find())return new JSONObject().put("state","yok");
                 Set<String> known=numbers(text.toString()),extra=new LinkedHashSet<>(numbers(answer));extra.removeAll(known);JSONArray unsure=new JSONArray();
@@ -166,15 +169,29 @@ final class Ask {
             }
         }
     }
+    private static boolean quoted(AskSearch.Hit h,String quote){
+        if(flat(all(h)).contains(quote))return true;if(h.kind.equals("notes"))return false;
+        // Görevin adı, günü ve saati ayrı alanlardır; model bunları yan yana yazabilir.
+        Set<String> have=new HashSet<>(Arrays.asList(flat(all(h)+" "+h.item.optString("day")).split(" ")));return have.containsAll(Arrays.asList(quote.split(" ")));
+    }
     /** Kaynağın denetimde kullanılan tam metni: not başlığı ve gövdesi ya da görevin adı, günü, saati. */
     private static String all(AskSearch.Hit h){
-        JSONObject o=h.item;return h.kind.equals("notes")?o.optString("title")+"\n"+o.optString("body"):o.optString("title")+" "+o.optString("day")+" "+o.optString("time")+(o.optBoolean("done")?" bitti":" açık gecikti");
+        JSONObject o=h.item;return h.kind.equals("notes")?o.optString("title")+"\n"+o.optString("body"):o.optString("title")+" "+(o.optString("day").isEmpty()?"tarihsiz":day(LocalDate.parse(o.optString("day")),null))+" "+o.optString("time")+(o.optBoolean("done")?" bitti":" açık gecikti");
     }
     private static String flat(String s){return SmartDate.fold(s).replaceAll("[^a-z0-9]+"," ").trim();}
     /** Kaynakta olmayan bağlantılar ve biçim işaretleri cevaba girmez. */
     private static String clean(String s,String source){
         Matcher m=Pattern.compile("(?:https?://|www\\.)\\S+").matcher(s);StringBuffer out=new StringBuffer();while(m.find())m.appendReplacement(out,source.contains(m.group())?Matcher.quoteReplacement(m.group()):"");
         return m.appendTail(out).toString().replaceAll("\\*\\*|__|^#+\\s*","").replaceAll("[ \\t]+"," ").trim();
+    }
+    /** Sayıdan sonraki "-de" ve "-den" ekini okunuşa uydurur: 10:00'te → 10:00'da, 14:30'te → 14:30'da. */
+    static String suffix(String s){
+        Matcher m=Pattern.compile("(\\d+)(?:[:.](\\d{2}))?(['’])([dt])([ea])(n?)(?![\\p{L}])").matcher(s);StringBuffer out=new StringBuffer();
+        while(m.find()){
+            long n;try{n=Long.parseLong(m.group(2)!=null&&!m.group(2).equals("00")?m.group(2):m.group(1));}catch(NumberFormatException e){continue;}
+            String w=n%10!=0?new String[]{"","de","de","te","te","te","da","de","de","da"}[(int)(n%10)]:n%100!=0?new String[]{"","da","de","da","ta","de","ta","te","de","da"}[(int)(n/10%10)]:n==0?"da":"de";
+            m.appendReplacement(out,Matcher.quoteReplacement(s.substring(m.start(),m.start(3))+m.group(3)+w+m.group(6)));}
+        return m.appendTail(out).toString();
     }
     /** Metindeki sayılar: "14.500" ve "14500" aynı, "09:00" saat olarak, "2027-01-18" gün, ay ve yıl olarak. */
     static Set<String> numbers(String s){

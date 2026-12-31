@@ -65,7 +65,7 @@ function askResult() {
   return asked + '<div class="ask-answer"><p>' + esc(r.text) + "</p></div>" + (r.unsure && r.unsure.length ? '<p class="small-info">' + esc(r.unsure.join(", ")) + (" notlarında yazmıyor, ben hesapladım. Kontrol et.") + "</p>" : "") + '<div class="float-label">Buradan buldum</div>' + r.sources.map(askSource).join("");
 }
 function askNear(title, list) { return list && list.length ? '<div class="float-label">' + title + "</div>" + list.map(askSource).join("") : ""; }
-function askStepText() { const p = ask.percent; return p >= 100 ? "Cevabı yazıyorum" : p > 0 ? "Okuyorum, %" + p : ask.noteId ? "Notuna bakıyorum" : "Notlarına bakıyorum"; }
+function askStepText() { const p = ask.percent; return p > 100 ? "Cevabı kontrol ediyorum" : p === 100 ? "Cevabı yazıyorum" : p > 0 ? "Okuyorum, %" + p : ask.noteId ? "Notuna bakıyorum" : "Notlarına bakıyorum"; }
 function drawAsk() {
   modal = "ask";
   overlay.hidden = false;
