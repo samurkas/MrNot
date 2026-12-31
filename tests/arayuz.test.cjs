@@ -11,7 +11,7 @@ const ok = (v, what) => { assert.ok(v, what); n++; }, eq = (a, b, what) => { ass
 function app(features = ["voice", "camera", "record"]) {
   const html = fs.readFileSync(A + "index.html", "utf8").replace(/<script.*<\/script>/, "");
   const dom = new JSDOM(html, { url: "https://katman.invalid/index.html", runScripts: "outside-only", pretendToBeVisual: true }), w = dom.window, sent = [], errors = [];
-  w.Katman = { state: () => call("state"), mutate: (op, a) => call(op, a), request: (a) => sent.push(a), reminder: () => "Her akşam 21:00", can: (x) => features.includes(x), stash: (t) => call("stash", t), takeStash: () => call("takeStash"), noteTasks: (t) => sent.push("noteTasks:" + t), prepareSuggest: () => {}, suggest: (t, d, i) => sent.push("suggest:" + i + ":" + t) };
+  w.Katman = { state: () => call("state"), mutate: (op, a) => call(op, a), request: (a) => sent.push(a), reminder: () => "Her akşam 21:00", can: (x) => /^ask/.test(x) ? call("can", x) === "true" : features.includes(x), ask: (j) => { sent.push("ask"); w.asked = j; }, askCancel: () => sent.push("askCancel"), stash: (t) => call("stash", t), takeStash: () => call("takeStash"), noteTasks: (t) => sent.push("noteTasks:" + t), prepareSuggest: () => {}, suggest: (t, d, i) => sent.push("suggest:" + i + ":" + t) };
   w.Element.prototype.scrollIntoView = () => {};
   const g = new Proxy({}, { get: (t, k) => t[k] || (() => {}), set: (t, k, v) => { t[k] = v; return true; } });
   w.HTMLCanvasElement.prototype.getContext = () => g;
@@ -19,7 +19,7 @@ function app(features = ["voice", "camera", "record"]) {
   w.HTMLCanvasElement.prototype.getBoundingClientRect = () => ({ left: 0, top: 0, width: 500, height: 700 });
   w.Path2D = class { constructor(d) { this.d = d; } };
   w.addEventListener("error", (e) => errors.push(e.message));
-  for (const f of ["icons.js", "draw.js", "extras.js", "ui.js"]) new vm.Script(fs.readFileSync(A + f, "utf8"), { filename: f }).runInContext(dom.getInternalVMContext());
+  for (const f of ["icons.js", "draw.js", "extras.js", "ask.js", "ui.js"]) new vm.Script(fs.readFileSync(A + f, "utf8"), { filename: f }).runInContext(dom.getInternalVMContext());
   const q = (s) => w.document.querySelector(s), all = (s) => [...w.document.querySelectorAll(s)];
   const tap = (s, i = 0) => { const e = typeof s === "string" ? all(s)[i] : s; assert.ok(e, "düğme yok: " + s); assert.ok(!e.disabled, "düğme kapalı: " + s); e.dispatchEvent(new w.MouseEvent("click", { bubbles: true })); };
   const type = (s, v) => { q(s).value = v; q(s).dispatchEvent(new w.Event("input", { bubbles: true })); };
@@ -138,4 +138,38 @@ async function noteTasks() {
   const s = p.state(); eq(s.tasks.map((t) => [t.title, t.day, t.time, t.repeat]), [["Spor", "2027-01-05", "19:00", "weekly"]], "yalnız seçilen eklendi"); eq(p.q("#nb").value, text, "not değişmedi"); ok(p.q("#found").textContent.includes("1 görev bulundu"), "kalan durur");
   p.act("saveNote"); p.act("editNote", p.state().notes[0].id); p.ev("noteTasks", { text, items }); ok(p.q("#found").textContent.includes("1 görev bulundu"), "eklenen yeniden önerilmez"); eq(p.errors, [], "hata yok");
 }
-(async () => { for (const t of [tasks, trash, media, noteTasks, idle, stash]) await t(); console.log("GEÇTİ: " + n + " arayüz denetimi (tekrar, çöp kutusu, yedek, ekler, çizim, nottan görev)"); process.exit(0); })().catch((e) => { console.error(e); process.exit(1); });
+/* Asistan: sahte modelle, gerçek arama, denetim ve onay koduyla. */
+async function assistant() {
+  call("reset"); call("askSet", "off"); call("askModel", "yok"); let p = app(["voice"]); const answer = () => p.ev("ask", call("ask", p.w.asked));
+  ok(!p.q('[data-a="ask"]'), "model yokken görünmez"); p.act("account"); ok(!p.q('[data-a="askSwitch"]'), "ayarda da yok");
+  const sc = JSON.parse(call("state")).scope, note = (title, body) => call("note", JSON.stringify({ scope: sc, title, body, tag: "Okul" })), D = iso(3);
+  note("Final programı", "Fizik finali 18 Ocak 10:00, B Blok 204."); note("Ev wifi", "Ağ adı Cinar, şifre: limon-4821"); note("Uzun not", "yarın nermin hanıma aidatı sor bide kapı zili bozuk"); call("task", JSON.stringify({ scope: sc, title: "Bisikleti tamir et", day: iso(1), priority: 1 }));
+  const reply = (cevap, metin, key = "K1") => JSON.stringify({ durum: "cevap", cevap, kaynaklar: [key], alinti: [{ kaynak: key, metin }] });
+  const model = (o) => call("askModel", JSON.stringify({ sor: reply("18 Ocak saat 10:00, B Blok 204.", "Fizik finali 18 Ocak 10:00"), ...o }));
+  model({}); call("askSet", "on"); p = app(["voice"]); eq(p.all('[data-a="ask"]').length, 1, "masada tek giriş"); p.tap('[data-a="ask"]'); eq(p.all('[data-a="askReady"]').length, 3, "üç hazır soru");
+  p.tap('[data-a="askSend"]'); ok(p.toast().includes("Sorunu yaz"), "boş soru gitmez"); p.type("#askText", "Fizik finali ne zaman?"); p.tap('[data-a="askSend"]'); ok(p.q(".ask-wait") && p.q('[data-a="askSend"]').disabled, "bekleme"); answer();
+  ok(p.q("#overlay").textContent.includes("internetteki bir yapay zekâ"), "önce onay"); eq(call("askSeen"), "[]", "onaysız hiçbir şey gitmez"); p.tap('[data-a="close"]'); ok(p.q("#askText"), "vazgeçince soru ekranı"); eq(call("askSeen"), "[]", "vazgeçince de gitmez");
+  p.type("#askText", "Fizik finali ne zaman?"); p.tap('[data-a="askSend"]'); answer(); p.tap('[data-a="askAccept"]'); eq(p.sent.filter((x) => x.startsWith("ask:")).pop(), "ask:accept"); call("askSet", "accept"); await wait(20); answer();
+  ok(p.q(".ask-answer").textContent.includes("18 Ocak saat 10:00"), "cevap"); eq(p.all(".ask-source").length, 1, "kaynak kartı"); ok(p.q(".ask-asked").textContent.includes("Fizik"), "soru görünür");
+  p.tap(".ask-source"); eq(p.q("#nt").value, "Final programı", "kaynak not açılır"); p.w.kBack(); ok(p.q(".ask-answer"), "geri dönünce cevap durur");
+  p.tap('[data-a="askSent"]'); ok(p.q("#overlay").textContent.includes("B Blok 204"), "ne gönderildiği görünür"); p.w.kBack();
+  p.ev("ask", { id: 9999, state: "cevap", text: "eski", sources: [] }); ok(!p.q(".ask-answer").textContent.includes("eski"), "eski cevap yok sayılır");
+  // şifre gizlenir ve telefonda geri konur
+  model({ sor: reply("Şifren [SIFRE_1]", "şifre: [SIFRE_1]") }); p.type("#askText", "wifi şifresi ne"); p.tap('[data-a="askSend"]'); answer(); ok(p.q(".ask-answer").textContent.includes("limon-4821"), "şifre geri kondu"); ok(!call("askSeen").includes("limon-4821"), "şifre gitmedi"); ok(call("askSeen").includes("onceki"), "önceki soru bağlam olarak gider");
+  model({ sor: '{"durum":"yok"}' }); p.type("#askText", "Fizik kaç kredi?"); p.tap('[data-a="askSend"]'); answer(); ok(p.q(".ask-answer").textContent.includes("Notlarında bulamadım"), "bulamadım");
+  model({ offline: true }); p.type("#askText", "Fizik finali?"); p.tap('[data-a="askSend"]'); answer(); ok(p.q(".ask-answer").textContent.includes("İnternet bağlantısı"), "çevrimdışı"); ok(p.q('[data-a="askAgain"]'), "yeniden dene");
+  model({ sor: reply("<img src=x onerror=alert(1)> 18 Ocak", "18 Ocak") }); p.tap('[data-a="askAgain"]'); answer(); ok(!p.q(".ask-answer img"), "cevap düz yazıdır");
+  p.ev("voice", { text: "yarın ne var" }); eq(p.q("#askText").value, "yarın ne var", "konuşarak sorma"); p.w.kBack(); ok(p.q("#overlay").hidden, "kapanır");
+  // not içinden
+  const id = p.state().notes.find((n) => n.title === "Uzun not").id, tidy = "Yarın Nermin Hanım'a aidatı sor.\nBir de kapı zili bozuk.";
+  model({ duzelt: JSON.stringify({ metin: tidy }), ozet: JSON.stringify({ maddeler: ["Aidat sorulacak", "Zil bozuk"] }), plan: JSON.stringify({ gorevler: [{ baslik: "Aidatı sor", gun: iso(1), saat: "" }, { baslik: "Zili söyle", gun: "", saat: "" }] }) });
+  p.act("editNote", id); eq(p.all('[data-a="askNote"]').length, 1, "notta tek satır"); p.type("#nb", "yarın nermin hanıma aidatı sor bide kapı zili bozuk "); p.tap('[data-a="askNote"]'); ok(p.q("#overlay").textContent.includes("Not kaydedilsin mi"), "kaydetmeden önce sorar"); p.tap('[data-a="accept"]'); eq(p.all('[data-a="askKind"]').length, 3, "üç iş");
+  const body = () => p.state().notes.find((n) => n.id === id).body, before = body(); p.tap('[data-a="askKind"]', 1); answer(); eq(body(), before, "düğmesiz değişmez"); p.tap('[data-a="askReplace"]'); eq(body(), tidy, "yerine kondu"); p.tap('[data-a="askUndo"]'); eq(body(), before, "geri alındı");
+  p.tap('[data-a="askKind"]', 2); answer(); eq(p.state().tasks.length, 1, "görev kendiliğinden eklenmez"); p.tap('[data-a="askPick"]', 1); p.tap('[data-a="askTasks"]'); eq(p.state().tasks.map((t) => t.title), ["Bisikleti tamir et", "Aidatı sor"], "yalnız seçilen eklenir");
+  p.act("editNote", id); p.tap('[data-a="askNote"]'); p.tap('[data-a="askKind"]', 0); answer(); eq(p.all(".ask-answer li").length, 2, "özet"); p.tap('[data-a="askNew"]'); ok(p.state().notes.some((n) => n.title === "Uzun not (özet)"), "özet yeni not");
+  // kasa
+  call("unlock"); p.ev("unlocked", ""); p.act("newHidden"); ok(!p.q('[data-a="askNote"]'), "gizli notta yok"); p.w.kBack(); model({}); p.act("ask"); p.type("#askText", "Fizik finali?"); p.tap('[data-a="askSend"]'); answer(); ok(p.q(".ask-answer").textContent.includes("Kasa açıkken"), "kasa açıkken çalışmaz"); eq(call("askSeen"), "[]", "kasa açıkken istek yok"); call("lock");
+  call("askSet", "off"); p = app([]); ok(!p.q('[data-a="ask"]'), "kapatınca kaybolur"); p.act("account"); ok(p.q('[data-a="askSwitch"]'), "ayardan açılır"); p.tap('[data-a="askSwitch"]'); eq(p.sent.pop(), "ask:on"); call("askSet", "on"); ok(call("ask", JSON.stringify({ id: 1, kind: "sor", question: "Fizik finali" })).includes('"onay"'), "kapatınca onay da silinir"); eq(p.errors, [], "hata yok");
+  call("askModel", "yok");
+}
+(async () => { for (const t of [tasks, trash, media, noteTasks, idle, stash, assistant]) await t(); console.log("GEÇTİ: " + n + " arayüz denetimi (tekrar, çöp kutusu, yedek, ekler, çizim, nottan görev, asistan)"); process.exit(0); })().catch((e) => { console.error(e); process.exit(1); });

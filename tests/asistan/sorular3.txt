@@ -1,0 +1,41 @@
+# Sözlük genişletildikten sonra yazılan üçüncü set; aramaya bakılmadan yazıldı.
+sor|Algoritma dersinin sınavı hangi gün?|N01|veri yapilari|
+sor|Final haftasında İngilizce kaçta başlıyor?|N01|15:00|
+sor|Vizelerde kaldığım ders var mıydı?|N02|diferansiyel|
+sor|Yapay zekâ projesinde kaç fotoğraf olacak?|N04|2.000/2000|
+sor|Reddedildiğim yer neresiydi?|N05|demir|
+sor|Hafta sonu kütüphaneye gidebilir miyim?|N06|cumartesi|
+sor|Aylin Hanım'a ne zaman gidiyorum?|N07|19 ocak|
+sor|Otomobilin kilometresi son serviste kaçtı?|N08|84.300/84300|
+sor|TÜVTÜRK'e tekrar ne zaman gitmeliyim?|N09|2028|
+sor|Ev kirası her ay hangi gün yatacak?|N10|5|
+sor|Kombinin suyu azalınca ne yapıyordum?|N12|musluk|
+sor|Yaşlı babamın doktor raporu hangi ay yenilenecek?|N14|mart|
+sor|Zeynep'in düğünü nerede yapılacak?|N15|safir|
+sor|Bulaşık için ne alacaktım?|N16|deterjan|
+sor|Kedimin bir sonraki aşısı ne zaman?|N17|2 aralik/2027|
+sor|Mercimeği ne kadar pişiriyoruz?|N18|25|
+sor|Fırını kaç dereceye ayarlıyordum?|N19|180|
+sor|Spora her ay ne kadar veriyorum?|N21|750|
+sor|İzleme listemde hangi diziler var?|N22|sahsiyet;dark|
+sor|Hangi kitabı bitirip beğenmiştim?|N23|saatleri ayarlama|
+sor|Trabzon'dan hangi gün dönüyoruz?|N25|4 subat|
+sor|Kafede saat başı ne kazanıyorum?|N26|160|
+sor|Kahve makinesinin temizliği nasıl yapılıyor?|N27|ters yikama|
+sor|Deniz Hanım bana ne gönderecekti?|N28|logo|
+sor|Komşularla ilgili bir uygulama düşünmüştüm, neydi?|N29|alet/ortak raf|
+sor|Fesleğeni nereye koymalıyım?|N30|gunes|
+sor|YouTube için aklıma gelen videolar?|N31|ucuz yemek/kedi|
+sor|Raporu iki gün geciktirirsem kaç puan gider?|N33|20|
+sor|Eksi ağırlıklı kenarda hangi algoritma çalışmaz?|N34|dijkstra|
+sor|Kartın ekstresi ne kadar geldi?|N36|4.280/4280|
+sor|Yılbaşında kimler gelmişti?|N40|can;zeynep|
+sor|Öğrenim kredim ne zaman yatıyor?|N41|8|
+sor|Kerem hangi kulübün başkanıydı?|N42|robotik|
+sor|Mülakatta ben onlara ne sorabilirim?|N43|mentor/kac kisi|
+sor|Pedal Atölyesi hangi gün kapalı?|N44|pazartesi|
+sor|Aylık bina parası ne kadar?|N45|650|
+sor|Erasmus dil sınavı ne zaman?|N48|13 subat|
+sor|Hocanın istediği kaynakça türü ne?|N50|ieee|
+sor|Taslağın yenisi ne zamana yetişmeli?|N50|22 ocak|
+sor|Tarihi belli olmayan işlerim hangileri?|G14,G17|sigorta;telefon|

@@ -1,0 +1,6 @@
+# ad|depo|dosya kalıbı. Bu dosya değişince "Asistan ölçümü" çalışır. Boş depo: kalıba uyan en çok indirilen GGUF deposu aranır.
+gemma4-e2b|unsloth/gemma-4-E2B-it-GGUF|gemma-4-E2B-it-Q4_K_M.gguf
+qwen35-2b|unsloth/Qwen3.5-2B-GGUF|Qwen3.5-2B-Q4_K_M.gguf
+qwen35-08b|unsloth/Qwen3.5-0.8B-GGUF|Qwen3.5-0.8B-Q8_0.gguf
+gemma3-1b|ggml-org/gemma-3-1b-it-GGUF|Q8_0.gguf
+kumru-2b||Kumru-2B|Q4_K_M.gguf

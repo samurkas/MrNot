@@ -33,6 +33,7 @@ const paths={
  speak:'<path d="M4 5h16v11H11l-4 4v-4H4V5Zm4 4h8m-8 3h5"/>',
  pen:'<path d="m4 20 1.2-4.8L16 4.4a2 2 0 0 1 2.8 0l.8.8a2 2 0 0 1 0 2.8L8.8 18.8 4 20Zm10.5-14 3.5 3.5"/>',
  eraser:'<path d="m8 19-4.5-4.5a1.5 1.5 0 0 1 0-2L12 4a1.5 1.5 0 0 1 2 0l5.5 5.5a1.5 1.5 0 0 1 0 2L12 19H8Zm-.500-10.5 7.5 7.5M8 19h12"/>',
+ spark:'<path d="M11 3.5 13 10l6.500 2-6.500 2-2 6.500-2-6.500L2.500 12 9 10l2-6.500ZM19 3v4m-2-2h4"/>',
  play:'<path d="M7 4.5v15l12-7.5L7 4.5Z"/>', pause:'<path d="M8 5v14M16 5v14"/>'
 };
 function ico(n,s=24){return '<svg aria-hidden="true" class="ico" width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">'+(paths[n]||'')+'</svg>'}

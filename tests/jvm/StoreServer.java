@@ -25,6 +25,11 @@ public final class StoreServer {
                     case "google":db.connect("google","u1","Test","t@example.com");db.enableSync(db.scope());out="{}";break;
                     case "image":out=db.addMedia(new JSONObject().put("type","image").put("w",8).put("h",6),StoreTest.JPG,StoreTest.THUMB,in.equals("1")).toString();break;
                     case "audio":out=db.addMedia(new JSONObject().put("type","audio").put("ms",65000),StoreTest.M4A,null,in.equals("1")).toString();break;
+                    case "can":out=String.valueOf(in.trim().equals("ask")?AskDesk.on(android()):AskDesk.ready());break;
+                    case "askSet":AskDesk.set(android(),in.trim());out="{}";break;
+                    case "askModel":AskDesk.model=in.trim().equals("yok")?null:new Canned(new JSONObject(in));out="{}";break;
+                    case "askSeen":out=((Canned)AskDesk.model).seen.toString();break;
+                    case "ask":{java.util.concurrent.SynchronousQueue<String> q=new java.util.concurrent.SynchronousQueue<>();AskDesk.run(android(),db,in,r->{try{q.offer(r,5,java.util.concurrent.TimeUnit.SECONDS);}catch(InterruptedException e){}});out=q.poll(5,java.util.concurrent.TimeUnit.SECONDS);if(out==null)out="{}";break;}
                     case "pending":out=db.pending(db.scope()).toString();break;
                     default:db.change(p,new JSONObject(in));out="{\"ok\":true}";
                 }
@@ -34,5 +39,10 @@ public final class StoreServer {
         });
         s.start();System.out.println("hazır");
     }
+    private static final FakeAndroid phone=new FakeAndroid(null);private static android.content.Context android(){return phone;}
+    /** Sahte model: kaynak başlığına göre hazır cevap verir ve kendisine giden her şeyi saklar. */
+    static final class Canned implements AskModel{final JSONObject a;final org.json.JSONArray seen=new org.json.JSONArray();Canned(JSONObject a){this.a=a;}
+        public boolean online(){return a.optBoolean("online",true);}public int limit(){return 12000;}
+        public String complete(String rules,String input) throws Exception{seen.put(input);if(a.optBoolean("offline"))throw new java.io.IOException("ağ yok");String k=rules.startsWith(Ask.SUM)?"ozet":rules.startsWith(Ask.TIDY)?"duzelt":rules.startsWith(Ask.PLAN)?"plan":rules.startsWith(Ask.WORDS)?"words":"sor";return a.optString(k,"{}");}}
     private static void reset() throws Exception {db=StoreTest.fresh(Files.createTempDirectory("mrnot-ui").toFile());}
 }

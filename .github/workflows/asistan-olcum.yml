@@ -1,0 +1,53 @@
+# Telefonda çalışabilecek açık modelleri uydurma defterdeki sorularla ölçer. Sonuçlar bu dala olcum/ klasörüne yazılır.
+name: Asistan ölçümü
+on:
+  push: { branches: [asistan], paths: ['tests/asistan/modeller.txt'] }
+permissions: { contents: read }
+concurrency: { group: asistan-olcum, cancel-in-progress: true }
+defaults: { run: { shell: bash } }
+jobs:
+  liste:
+    runs-on: ubuntu-latest
+    outputs: { adlar: '${{ steps.a.outputs.adlar }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - id: a
+        run: echo "adlar=$(grep -v '^#' tests/asistan/modeller.txt | cut -d'|' -f1 | jq -Rnc '[inputs|select(length>0)]')" >> "$GITHUB_OUTPUT"
+  olc:
+    needs: liste
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    strategy: { fail-fast: false, matrix: { ad: '${{ fromJSON(needs.liste.outputs.adlar) }}' } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - name: Araçlar
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          curl -sfL -o "$RUNNER_TEMP/android-all.jar" https://repo1.maven.org/maven2/org/robolectric/android-all/16-robolectric-13921718/android-all-16-robolectric-13921718.jar
+          mkdir -p "$RUNNER_TEMP/llama" && cd "$RUNNER_TEMP/llama"
+          U=$(gh api repos/ggml-org/llama.cpp/releases/latest --jq '[.assets[]|select(.name|test("bin-ubuntu-x64\\.(zip|tar.gz)$"))][0].browser_download_url'); echo "$U"
+          curl -sfL -o l "$U"; case "$U" in *.zip) unzip -q l;; *) tar xzf l;; esac
+          find . -name llama-server -type f | head -1
+      - name: Ölç
+        run: |
+          export ANDROID_JAR="$RUNNER_TEMP/android-all.jar" CIKTI="$RUNNER_TEMP/cikti"; mkdir -p "$CIKTI"
+          S=$(find "$RUNNER_TEMP/llama" -name llama-server -type f | head -1); export LD_LIBRARY_PATH="$(dirname "$S")"; chmod +x "$S"
+          python3 tests/asistan/olc.py '${{ matrix.ad }}' "$S" || { mkdir -p olcum; { echo "OLMADI"; tail -30 olcum-is/sunucu.log; } > 'olcum/${{ matrix.ad }}.txt'; }
+          cp olcum-is/cevaplar.jsonl 'olcum/${{ matrix.ad }}.jsonl' || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'olcum-${{ matrix.ad }}', path: olcum, retention-days: 7 }
+  yaz:
+    needs: olc
+    if: always() && !cancelled()
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: asistan }
+      - uses: actions/download-artifact@v4
+        with: { path: olcum, pattern: olcum-*, merge-multiple: true }
+      - run: |
+          git add olcum && git -c user.name="github-actions" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Asistan ölçüm sonuçları (${{ github.sha }})" && git pull -q --rebase origin asistan && git push -q origin asistan
