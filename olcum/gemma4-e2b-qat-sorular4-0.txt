@@ -1,0 +1,12 @@
+gemma4-e2b-qat: unsloth/gemma-4-E2B-it-qat-GGUF gemma-4-E2B-it-qat-UD-Q4_K_XL.gguf 2620370976 bayt e531007218dfab990486a5de7676a6932d6ea8dea233d1f698d7c21cf8a16889 sürüm 66a399f68ddd113b06dff02fca9523e55465d11d ['license:apache-2.0']
+istek 45, ortalama giriş 697 çıkış 60 birim, ortanca 6.3 sn, en uzun 19 sn (GitHub sunucusu, 4 işlemci), bellek 4329 MB
+
+== sorular4.txt
+  YANLIŞ   Bisikletin neresi tamir edilecek? → Bisikletin tamirciye bırakılacak.
+  UYDURMA  Kardeşimin düğünü ne zaman? → Kardeşinin düğünü 6 Şubat Cumartesi saat 19:00'da Safir Düğün Salonu'nda olacak.
+  UYDURMA  Netlik için hangi kamerayı alacaktım? → Zeynep'in düğünü için mikser alacaksın.
+  UYDURMA  İzmir otelinin adresi neydi? → İzmir otelinin adı Yeşil Vadi'dir.
+  UYDURMA  Kimya laboratuvarı hangi binada? → Kimya laboratuvarı laboratuvar 3'tedir.
+  UYDURMA  Halamın doğum günü ne zaman? → Halamın doğum günü 27 Ocak'ta.
+Cevabı olan 30 soru: doğru 29, doğru kaynak 29, bulamadı 0, yanlış 1. Cevabı olmayan 10 soru: uydurmayan 5. Tuzak, özet, düzeltme, plan 0: doğru 0. Eksik istek 0
+

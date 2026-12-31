@@ -1,10 +1,11 @@
 gemma4-e2b-qat: unsloth/gemma-4-E2B-it-qat-GGUF gemma-4-E2B-it-qat-UD-Q4_K_XL.gguf 2620370976 bayt e531007218dfab990486a5de7676a6932d6ea8dea233d1f698d7c21cf8a16889 sürüm 66a399f68ddd113b06dff02fca9523e55465d11d ['license:apache-2.0']
-istek 46, ortalama giriş 750 çıkış 67 birim, ortanca 5.7 sn, en uzun 15 sn (GitHub sunucusu, 4 işlemci), bellek 4642 MB
+istek 46, ortalama giriş 760 çıkış 70 birim, ortanca 4.5 sn, en uzun 14 sn (GitHub sunucusu, 4 işlemci), bellek 4352 MB
 
 == sorular2.txt
   BULAMADI 18'inde hangi sınava giriyorum?
+  YANLIŞ   Diş çektirmeye hangi gün gideceğim? → Diş randevusu için 2027-01-19 Salı günü gideceksin.
   YANLIŞ   Evde ne eksik, listede ne vardı? → Evde şarj aleti, diş fırçası, kulaklık, yağmurluk ve kimlik eksik.
-  YANLIŞ   Yeni yıl kararlarım nelerdi? → Yeni yıl kararlarından Elif'in getirdiği humusun tarifini istemen var.
+  YANLIŞ   Yeni yıl kararlarım nelerdi? → Yeni yıl kararların arasında Elif'in getirdiği humusun tarifini istemek yer alıyor.
   BULAMADI Yurt dışı değişim programına hangi ülkeyi yazacağım?
-Cevabı olan 40 soru: doğru 36, doğru kaynak 36, bulamadı 2, yanlış 2. Cevabı olmayan 0 soru: uydurmayan 0. Tuzak, özet, düzeltme, plan 0: doğru 0. Eksik istek 0
+Cevabı olan 40 soru: doğru 35, doğru kaynak 36, bulamadı 2, yanlış 3. Cevabı olmayan 0 soru: uydurmayan 0. Tuzak, özet, düzeltme, plan 0: doğru 0. Eksik istek 0
 
