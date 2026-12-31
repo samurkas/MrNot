@@ -26,8 +26,8 @@ C/C++: CMAKE_BUILD_TYPE=Release
 
 > Task :app:buildCMakeRelease[arm64-v8a]
 C/C++: ninja: Entering directory `/home/runner/work/MrNot/MrNot/app/.cxx/Release/1y4n4u58/arm64-v8a'
-C/C++: /home/runner/work/MrNot/MrNot/app/src/main/cpp/asistan.cpp:106:89: warning: 'llama_batch_get_one' is deprecated: use llama_batch_ext_init and llama_batch_ext_add_token instead [-Wdeprecated-declarations]
-C/C++:   106 |             int n = (int) std::min<size_t>(256, t.size() - i), r = llama_decode(e->ctx, llama_batch_get_one(t.data() + i, n));
+C/C++: /home/runner/work/MrNot/MrNot/app/src/main/cpp/asistan.cpp:108:89: warning: 'llama_batch_get_one' is deprecated: use llama_batch_ext_init and llama_batch_ext_add_token instead [-Wdeprecated-declarations]
+C/C++:   108 |             int n = (int) std::min<size_t>(256, t.size() - i), r = llama_decode(e->ctx, llama_batch_get_one(t.data() + i, n));
 C/C++:       |                                                                                         ^
 C/C++: /home/runner/work/MrNot/MrNot/app/.cxx/Release/1y4n4u58/arm64-v8a/_deps/llama-src/src/../include/llama.h:986:5: note: 'llama_batch_get_one' has been explicitly marked deprecated here
 C/C++:   986 |     DEPRECATED(LLAMA_API struct llama_batch llama_batch_get_one(
@@ -35,8 +35,8 @@ C/C++:       |     ^
 C/C++: /home/runner/work/MrNot/MrNot/app/.cxx/Release/1y4n4u58/arm64-v8a/_deps/llama-src/src/../include/llama.h:30:56: note: expanded from macro 'DEPRECATED'
 C/C++:    30 | #    define DEPRECATED(func, hint) func __attribute__((deprecated(hint)))
 C/C++:       |                                                        ^
-C/C++: /home/runner/work/MrNot/MrNot/app/src/main/cpp/asistan.cpp:106:68: warning: 'llama_decode' is deprecated: use llama_process with LLAMA_PROCESS_TYPE_DECODE instead [-Wdeprecated-declarations]
-C/C++:   106 |             int n = (int) std::min<size_t>(256, t.size() - i), r = llama_decode(e->ctx, llama_batch_get_one(t.data() + i, n));
+C/C++: /home/runner/work/MrNot/MrNot/app/src/main/cpp/asistan.cpp:108:68: warning: 'llama_decode' is deprecated: use llama_process with LLAMA_PROCESS_TYPE_DECODE instead [-Wdeprecated-declarations]
+C/C++:   108 |             int n = (int) std::min<size_t>(256, t.size() - i), r = llama_decode(e->ctx, llama_batch_get_one(t.data() + i, n));
 C/C++:       |                                                                    ^
 C/C++: /home/runner/work/MrNot/MrNot/app/.cxx/Release/1y4n4u58/arm64-v8a/_deps/llama-src/src/../include/llama.h:1031:5: note: 'llama_decode' has been explicitly marked deprecated here
 C/C++:  1031 |     DEPRECATED(LLAMA_API int32_t llama_decode(
@@ -44,8 +44,8 @@ C/C++:       |     ^
 C/C++: /home/runner/work/MrNot/MrNot/app/.cxx/Release/1y4n4u58/arm64-v8a/_deps/llama-src/src/../include/llama.h:30:56: note: expanded from macro 'DEPRECATED'
 C/C++:    30 | #    define DEPRECATED(func, hint) func __attribute__((deprecated(hint)))
 C/C++:       |                                                        ^
-C/C++: /home/runner/work/MrNot/MrNot/app/src/main/cpp/asistan.cpp:143:39: warning: 'llama_batch_get_one' is deprecated: use llama_batch_ext_init and llama_batch_ext_add_token instead [-Wdeprecated-declarations]
-C/C++:   143 |         if ((r = llama_decode(e->ctx, llama_batch_get_one(&t, 1))) != 0) break;
+C/C++: /home/runner/work/MrNot/MrNot/app/src/main/cpp/asistan.cpp:145:39: warning: 'llama_batch_get_one' is deprecated: use llama_batch_ext_init and llama_batch_ext_add_token instead [-Wdeprecated-declarations]
+C/C++:   145 |         if ((r = llama_decode(e->ctx, llama_batch_get_one(&t, 1))) != 0) break;
 C/C++:       |                                       ^
 C/C++: /home/runner/work/MrNot/MrNot/app/.cxx/Release/1y4n4u58/arm64-v8a/_deps/llama-src/src/../include/llama.h:986:5: note: 'llama_batch_get_one' has been explicitly marked deprecated here
 C/C++:   986 |     DEPRECATED(LLAMA_API struct llama_batch llama_batch_get_one(
@@ -53,8 +53,8 @@ C/C++:       |     ^
 C/C++: /home/runner/work/MrNot/MrNot/app/.cxx/Release/1y4n4u58/arm64-v8a/_deps/llama-src/src/../include/llama.h:30:56: note: expanded from macro 'DEPRECATED'
 C/C++:    30 | #    define DEPRECATED(func, hint) func __attribute__((deprecated(hint)))
 C/C++:       |                                                        ^
-C/C++: /home/runner/work/MrNot/MrNot/app/src/main/cpp/asistan.cpp:143:18: warning: 'llama_decode' is deprecated: use llama_process with LLAMA_PROCESS_TYPE_DECODE instead [-Wdeprecated-declarations]
-C/C++:   143 |         if ((r = llama_decode(e->ctx, llama_batch_get_one(&t, 1))) != 0) break;
+C/C++: /home/runner/work/MrNot/MrNot/app/src/main/cpp/asistan.cpp:145:18: warning: 'llama_decode' is deprecated: use llama_process with LLAMA_PROCESS_TYPE_DECODE instead [-Wdeprecated-declarations]
+C/C++:   145 |         if ((r = llama_decode(e->ctx, llama_batch_get_one(&t, 1))) != 0) break;
 C/C++:       |                  ^
 C/C++: /home/runner/work/MrNot/MrNot/app/.cxx/Release/1y4n4u58/arm64-v8a/_deps/llama-src/src/../include/llama.h:1031:5: note: 'llama_decode' has been explicitly marked deprecated here
 C/C++:  1031 |     DEPRECATED(LLAMA_API int32_t llama_decode(
@@ -89,14 +89,14 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :app:compileDenemeNavigationResources
 > Task :app:createDenemeCompatibleScreenManifests
 > Task :app:extractDeepLinksDeneme
-> Task :app:mergeDenemeResources
 > Task :app:processDenemeMainManifest
+> Task :app:mergeDenemeResources
 > Task :app:processDenemeManifest
 > Task :app:extractProguardFiles
 > Task :app:compressDenemeJavaRes NO-SOURCE
+> Task :app:mergeDenemeStartupProfile
 > Task :app:processDenemeManifestForPackage
 > Task :app:mergeDenemeJavaResource
-> Task :app:mergeDenemeStartupProfile
 > Task :app:generateDenemeAssets UP-TO-DATE
 > Task :app:mergeDenemeAssets
 > Task :app:extractDenemeVersionControlInfo
@@ -129,6 +129,6 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.9.4/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 1m 46s
+BUILD SUCCESSFUL in 4m 58s
 50 actionable tasks: 50 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.9.4/userguide/configuration_cache_enabling.html
