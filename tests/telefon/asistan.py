@@ -1,9 +1,9 @@
 """Asistanlı deneme sürümünü emülatörde gerçek modelle dolaşır: modelsiz liste, indirme, cevap, özet, düzeltme, görev, silme.
-Kullanım: python3 tests/telefon/asistan.py YENI.apk CIKTI_KLASORU   (adb ile bağlı tek cihaz, en az 8 GB bellekli)"""
-import pathlib, re, subprocess, sys, time, traceback, xml.etree.ElementTree as ET
+Kullanım: python3 tests/telefon/asistan.py YENI.apk CIKTI_KLASORU   (adb ile bağlı tek cihaz, en az 6 GB bellekli)"""
+import os, pathlib, re, subprocess, sys, time, traceback, xml.etree.ElementTree as ET
 
 APK, OUT = sys.argv[1], pathlib.Path(sys.argv[2]); OUT.mkdir(parents=True, exist_ok=True)
-PKG = "app.katman.notes.asistan"; results = []; shot = 0
+PKG = os.environ.get("PAKET", "app.katman.notes.asistan"); results = []; shot = 0
 def adb(*a, ok=True, raw=False, timeout=120):
     r = subprocess.run(["adb", *a], capture_output=True, timeout=timeout)
     if ok and r.returncode: raise RuntimeError(" ".join(a)[:120] + ": " + (r.stderr or r.stdout).decode(errors="replace")[:300])
@@ -92,7 +92,13 @@ def question(q, need):
     def f():
         home(); ask(q); s = reply(END); assert re.search(need, s), s; return s
     return f
-def memory(): return " ".join(re.findall(r"TOTAL PSS:\s+\d+|TOTAL RSS:\s+\d+", sh(f"dumpsys meminfo {PKG}:asistan", ok=False))) + " KB, " + (re.findall(r"kitaplik \S+", adb("logcat", "-d", "-s", "Asistan", ok=False)) or ["?"])[-1]
+def ozel():                                             # Play'in 15 Şubat 2027 bellek sınırı bu sayıya bakar: dosyadan geri okunamayan bellek + takas
+    adb("root", ok=False); time.sleep(4); adb("wait-for-device"); out = []
+    for ad, p in (("model", PKG + ":asistan"), ("uygulama", PKG)):
+        pid = sh("pidof " + p, ok=False).split(); d = dict(re.findall(r"(RssAnon|RssFile|VmSwap):\s+(\d+)", sh(f"cat /proc/{pid[0]}/status", ok=False))) if pid else {}
+        out.append(ad + " " + ", ".join(f"{k} {int(v)//1024} MB" for k, v in d.items()))
+    return "; ".join(out)
+def memory(): return ozel() + "; " + " ".join(re.findall(r"TOTAL PSS:\s+\d+|TOTAL RSS:\s+\d+", sh(f"dumpsys meminfo {PKG}:asistan", ok=False))) + " KB, " + (re.findall(r"kitaplik \S+", adb("logcat", "-d", "-s", "Asistan", ok=False)) or ["?"])[-1]
 def on_note(button, done):
     def f():
         home(); tap("nermin"); hide(); tap("Özetle, düzelt"); tap(button); return reply(done)

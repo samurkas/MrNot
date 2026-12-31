@@ -2,12 +2,16 @@ Uygulama adı
 MrNot
 
 Kısa açıklama
-Notlarını düzenle, görevlerini takip et ve ekibinle ortak defter kullan.
+Not al, görevlerini takip et, sorunun cevabını kendi notlarından bul.
 
 Tam açıklama
 MrNot, günün görevlerini ve notlarını tek bir çalışma masasında toplar. Notlarını renk ve etiketlerle düzenle, sık kullandıklarını üste sabitle. Görevlere tarih, saat ve öncelik ver, saati gelmeden 30 dakika önce bildirim al, tamamladıklarını işaretle. "Yarın akşam 7'de toplantı" yazdığında gün ve saati uygulama önerir, tek dokunuşla uygularsın.
 
 Notlarına resim, ses kaydı ve kalemle çizim ekleyebilirsin. Yazmak yerine konuşabilir, uzun bir notun içindeki işleri tek tek seçip göreve çevirebilirsin. Her hafta ya da her ay yaptığın işleri tekrarlayan görev olarak kaydet; tamamladığında sıradaki kendiliğinden gelir.
+
+"Fizik finali ne zaman?" ya da "Evin Wi-Fi şifresi neydi?" diye sor. Defterine sor, cevabı kendi notlarından bulur ve hangi nottan aldığını gösterir. Uzun bir notu özetleyebilir, yazım hatalarını düzeltebilir, içindeki işleri görev olarak önerebilir. Notunda hiçbir şey sen dokunmadan değişmez.
+
+Asistan telefonunun içinde çalışır; notların ve soruların hiçbir yere gönderilmez, gizli kasana bakmaz. Yazılı cevap için 2,6 GB’lık modeli bir kez indirmen gerekir. Bunun için Android 9 ve en az 6 GB bellek ister. Modeli indirmezsen ya da telefonun uygun değilse sorduğunla ilgili notlar ve günün işleri yine listelenir. Cevapları yapay zekâ yazar ve yanlış olabilir, önemli olanı notundan kontrol et.
 
 Sildiğin not ve görevler 30 gün çöp kutusunda bekler. Defterini resimleri ve ses kayıtlarıyla birlikte tek dosyaya yedekleyebilir, yeni telefonunda geri yükleyebilirsin. Resimler ve ses kayıtları hesabına gönderilmez, telefonunda ve yedek dosyanda kalır.
 
@@ -18,12 +22,9 @@ Google hesabınla giriş yaparak normal notlarına ve görevlerine diğer Androi
 Misafir olarak başlamak için hesap açman gerekmez. Ekibinle çalışmak istediğinde Google hesabınla giriş yap, bir ekip defteri oluştur ve arkadaşlarını Google e-posta adresleriyle davet et. Davet edilenler uygulamayı açtığında ekip kendiliğinden listelerinde görünür. Ekipte yeni not veya anket paylaşıldığında üyelere bildirim gelir. Her akşam yarının planını yapman için hatırlatma alırsın. Defterde paylaşılan notları üyeler okuyabilir, önemli olarak işaretleyebilir ve yorumlayabilir. Anketlerde kişi başına bir oy kullanılır.
 
 Sürüm notları (tr-TR)
-Notların artık yalnızca yazı değil.
-• Nota resim, ses kaydı ve kalemle çizim ekle.
-• Tekrarlayan görev: her gün, hafta içi, her hafta, her ay.
-• Bildirimden tamamla ya da 1 saat ertele.
-• Konuşarak görev ve not yaz.
-• Uzun nottaki işleri bul, seçtiklerini görev yap.
-• Silinenler 30 gün çöp kutusunda, tek dokunuşla geri gelir.
-• Defterini dosyaya yedekle, yeni telefonda geri yükle.
-Resimler ve sesler telefonunda kalır, hesabına eşitlenmez.
+Defterin artık sorularını cevaplıyor.
+• "Fizik finali ne zaman?" diye sor, cevabı notlarından bulsun ve hangi nottan aldığını göstersin.
+• Uzun notunu özetle, yazısını düzelt, içindeki işleri görev yap.
+• Asistan telefonunda çalışır, notlarını hiçbir yere göndermez.
+• Yazılı cevap için 2,6 GB'lık model bir kez iner, en az 6 GB bellek ister. İndirmezsen ilgili notlar listelenir.
+Cevaplar yanlış olabilir, önemli olanı notundan kontrol et.
