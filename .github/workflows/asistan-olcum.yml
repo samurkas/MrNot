@@ -1,7 +1,7 @@
 # Telefonda çalışabilecek açık modelleri uydurma defterdeki sorularla ölçer. Sonuçlar bu dala olcum/ klasörüne yazılır.
 name: Asistan ölçümü
 on:
-  push: { branches: [asistan], paths: ['tests/asistan/modeller.txt'] }
+  push: { branches: [asistan], paths: ['tests/asistan/modeller.txt', 'tests/asistan/olc.py', '.github/workflows/asistan-olcum.yml'] }
 permissions: { contents: read }
 concurrency: { group: asistan-olcum, cancel-in-progress: true }
 defaults: { run: { shell: bash } }
@@ -27,8 +27,12 @@ jobs:
         run: |
           curl -sfL -o "$RUNNER_TEMP/android-all.jar" https://repo1.maven.org/maven2/org/robolectric/android-all/16-robolectric-13921718/android-all-16-robolectric-13921718.jar
           mkdir -p "$RUNNER_TEMP/llama" && cd "$RUNNER_TEMP/llama"
-          U=$(gh api repos/ggml-org/llama.cpp/releases/latest --jq '[.assets[]|select(.name|test("bin-ubuntu-x64\\.(zip|tar.gz)$"))][0].browser_download_url'); echo "$U"
-          curl -sfL -o l "$U"; case "$U" in *.zip) unzip -q l;; *) tar xzf l;; esac
+          U=$(gh api 'repos/ggml-org/llama.cpp/releases?per_page=30' --jq '[.[].assets[]|select(.name|test("bin-ubuntu-(cpu-)?x64\\.(zip|tar\\.gz)$"))][0].browser_download_url // empty')
+          if [ -n "$U" ]; then echo "$U"; curl -sfL -o l "$U"; case "$U" in *.zip) unzip -q l;; *) tar xzf l;; esac
+          else
+            gh api 'repos/ggml-org/llama.cpp/releases?per_page=3' --jq '.[]|.tag_name+": "+([.assets[].name]|join(" "))' | cut -c1-1500
+            git clone -q --depth 1 https://github.com/ggml-org/llama.cpp k && git -C k log -1 --format=%H && cmake -S k -B b -DCMAKE_BUILD_TYPE=Release -DLLAMA_CURL=OFF -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF > /dev/null && cmake --build b -j4 --target llama-server > yapim.log 2>&1 || tail -20 yapim.log
+          fi
           find . -name llama-server -type f | head -1
       - name: Ölç
         run: |
