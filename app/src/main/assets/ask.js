@@ -21,7 +21,7 @@ const askBusy = (k) => ["iniyor", "bekliyor", "denetleniyor"].includes(k.state);
 function askPackBody(k) {
   if (k.state === "hazir") return "";
   if (k.state === "olmaz") return '<p class="small-info">' + esc(k.why) + " Sorunla ilgili notlarını yine bulup gösterir.</p>";
-  if (!askBusy(k)) return '<div class="ask-pack"><strong>Cevabı da yazsın</strong><p>Şimdi sorunla ilgili notları bulup gösteriyor. Asistanı bir kez indirirsen cevabı kendi yazar, not özetler ve düzeltir.</p>' + (k.error ? '<p class="ask-error">' + esc(k.error) + "</p>" : "") + '<button class="outline-cta" data-a="askGet">' + ico("download", 22) + "Asistanı indir (" + askGb(k.size) + ")</button></div>";
+  if (!askBusy(k)) return '<div class="ask-pack"><strong>Cevabı da yazsın</strong><p>Şu an yalnızca ilgili notlarını bulup gösterir. Asistanı bir kez indirirsen cevabı da yazar, notlarını özetler ve düzeltir.</p>' + (k.error ? '<p class="ask-error">' + esc(k.error) + "</p>" : "") + '<button class="outline-cta" data-a="askGet">' + ico("download", 22) + "Asistanı indir (" + askGb(k.size) + ")</button></div>";
   const p = Math.min(99, Math.floor(100 * (k.done || 0) / k.size));
   return '<div class="ask-pack" role="status"><strong>' + (k.state === "denetleniyor" ? "İnen dosya denetleniyor" : k.state === "bekliyor" ? "Wi-Fi bekleniyor" : "Asistan iniyor, %" + p) + '</strong><div class="ask-bar"><i style="width:' + (k.state === "denetleniyor" ? 100 : p) + '%"></i></div>' + (k.state === "denetleniyor" ? "" : "<p>" + askGb(k.done || 0) + " / " + askGb(k.size) + ". Uygulamadan çıksan da sürer.</p>" + (k.state === "bekliyor" ? '<button class="outline-cta" data-a="askGetAny">Mobil veriyle indir</button>' : "") + '<button class="textbtn" data-a="askStop">İndirmeyi durdur</button>') + "</div>";
 }
@@ -39,7 +39,7 @@ function askWatch() {
 }
 function askGetSheet() {
   const k = askPack();
-  sheet("askGet", "Asistanı indir", '<p class="place">Asistan bir kez, ' + askGb(k.size) + ' olarak iner. Sonra telefonunda, internetsiz çalışır.</p><p class="place"><strong>Notların telefonundan çıkmaz.</strong> Asistanın notlarını gönderebileceği bir hizmet yoktur. Gizli kasana hiç bakmaz.</p><p class="place">Cevabı telefonun hızına göre biraz bekleyebilirsin. Cevaplar yanlış olabilir, önemli olanı notundan kontrol et.</p><p class="small-info">Dosya ' + esc(k.site) + " sitesinden iner. İstediğin zaman Profil ve ayarlar bölümünden silebilirsin.</p>" + '<div class="stack-buttons">' + (k.metered ? '<button class="big-cta green" data-a="askGetWifi">Wi-Fi\'ye bağlanınca indir</button><button class="outline-cta" data-a="askGetAny">Mobil veriyle şimdi indir</button>' : '<button class="big-cta green" data-a="askGetWifi">' + ico("download", 20) + 'İndir</button>') + '<button class="outline-cta" data-a="close">Şimdi değil</button></div>');
+  sheet("askGet", "Asistanı indir", '<p class="place">Asistan bir kez, ' + askGb(k.size) + ' olarak iner. Sonra telefonunda, internetsiz çalışır.</p><p class="place"><strong>Asistan notlarını hiçbir yere göndermez.</strong> Cevabı telefonunda yazar, gizli kasana hiç bakmaz.</p><p class="place">Cevabı telefonun hızına göre biraz bekleyebilirsin. Cevaplar yanlış olabilir, önemli olanı notundan kontrol et.</p><p class="small-info">Dosya ' + esc(k.site) + " sitesinden iner. İstediğin zaman Profil ve ayarlar bölümünden silebilirsin.</p>" + '<div class="stack-buttons">' + (k.metered ? '<button class="big-cta green" data-a="askGetWifi">Wi-Fi\'ye bağlanınca indir</button><button class="outline-cta" data-a="askGetAny">Mobil veriyle şimdi indir</button>' : '<button class="big-cta green" data-a="askGetWifi">' + ico("download", 20) + 'İndir</button>') + '<button class="outline-cta" data-a="close">Şimdi değil</button></div>');
 }
 function askSource(s) {
   return '<button class="result ask-source" data-a="askOpen" data-id="' + esc(s.kind + ":" + s.id) + '">' + ico(s.kind === "tasks" ? "tasks" : "notes", 22) + "<span>" + esc(s.title || "Not") + (s.line && s.line !== s.title ? "<small>" + esc(s.line) + "</small>" : "") + '</span><small class="push">' + (s.kind === "tasks" ? "Görev" : "Not") + "</small></button>";
@@ -52,6 +52,7 @@ function askResult() {
   const asked = ask.asked ? '<p class="ask-asked">' + esc(ask.asked) + "</p>" : "", part = r.partial ? '<p class="small-info">Not çok uzun olduğu için yalnızca ilk bölümüne baktım.</p>' : "";
   if (r.state === "hata") return asked + '<div class="ask-answer"><p>' + esc(r.message) + '</p></div><div class="stack-buttons"><button class="outline-cta" data-a="askAgain">Yeniden dene</button></div>';
   if (r.state === "yok") return asked + '<div class="ask-answer"><p>' + (r.kind === "plan" ? "Yapılacak bir iş bulamadım." : "Notlarında bulamadım.") + '</p></div><p class="small-info">Başka sözcüklerle sormayı deneyebilirsin.</p>' + askNear("En yakın kayıtlar", (r.near || []).slice(0, 3));
+  if (r.state === "liste") return asked + '<div class="ask-answer"><p>' + esc(r.text) + "</p></div>" + (r.near.length ? askNear("Kayıtlar", r.near) : "") + pack;
   if (r.state === "bulundu") return asked + (askPack().state === "hazir" ? '<div class="ask-answer"><p>' + (r.down ? "Telefonunda yeterli boş bellek olmadığı için cevabı yazamadım. Cevap aşağıdaki kayıtlarda olabilir." : "Emin olduğum bir cevap yazamadım. Cevap aşağıdaki kayıtlarda olabilir.") + "</p></div>" : "") + askNear("Bunları buldum", r.near) + pack;
   if (r.state !== "cevap") return asked + '<div class="ask-answer"><p>Güvenilir bir sonuç çıkaramadım, notun olduğu gibi duruyor.</p></div><div class="stack-buttons"><button class="outline-cta" data-a="askAgain">Yeniden dene</button></div>';
   if (r.kind === "ozet") return '<div class="ask-answer"><ul>' + r.lines.map((l) => "<li>" + esc(l) + "</li>").join("") + "</ul></div>" + part + '<div class="stack-buttons"><button class="big-cta green" data-a="askNew">' + ico("plus", 20) + "Yeni not yap</button></div>";
@@ -76,6 +77,11 @@ function drawAsk() {
 function askSetting() {
   const k = askPack(), on = askOn();
   return setting("spark", "Defterine sor", on ? "Açık" : "Kapalı", "askSwitch", '<i class="switch ' + (on ? "on" : "") + '"></i>') + (k.state === "hazir" ? setting("trash", "Asistanı telefondan sil", askGb(k.size) + " yer açılır", "askDelete") : on && k.state !== "olmaz" ? '<div id="askPack"></div>' : "");
+}
+/** Uygulamayla dağıtılan kitaplığın lisans metni; MIT lisansı metnin uygulamada bulunmasını ister. */
+const askMit = "MIT License\n\nCopyright (c) 2023-2026 The ggml authors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.";
+function askLicenseSheet() {
+  sheet("askLicense", "Açık kaynak lisansları", '<p class="place"><strong>Asistanın modeli:</strong> ' + esc(askPack().name || "") + ', Apache 2.0. Telefonuna kendi sitesinden iner.</p><p class="place"><strong>Modeli çalıştıran kitaplık:</strong> llama.cpp</p><p class="small-info ask-license">' + esc(askMit) + "</p>");
 }
 function sendAsk(kind, question) {
   ask.asked = kind === "sor" ? question : "";
@@ -120,6 +126,7 @@ function askAct(a, id) {
       else editorNote(ref);
       break;
     }
+    case "askLicense": askLicenseSheet(); break;
     case "askGet": askGetSheet(); break;
     case "askGetWifi": case "askGetAny": case "askStop":
       command(a === "askStop" ? "pack:stop" : a === "askGetAny" ? "pack:any" : "pack:wifi");
@@ -154,6 +161,7 @@ function askAct(a, id) {
 /** Kaynak nota bakıp kapatınca cevaba dönülür. */
 let askBack = null;
 function askClose() {
+  if (modal === "askLicense") { legal(); return true; }
   if (modal === "askGet") { if (ask) drawAsk(); else account(); return true; }
   if (modal === "ask") {
     if (window.Katman.askCancel) window.Katman.askCancel();
@@ -184,7 +192,7 @@ function askEvent(e, msg) {
   ask.wait = false;
   if (r.tasks) r.tasks.forEach((t) => { t.on = true; });
   ask.res = r;
-  if (r.kind === "sor" && (r.state === "cevap" || r.state === "bulundu")) { ask.prev = ask.asked; ask.prevAnswer = r.text || ""; }
+  if (r.kind === "sor" && ["cevap", "bulundu", "liste"].includes(r.state)) { ask.prev = ask.asked; ask.prevAnswer = r.text || ""; }
   if (modal === "ask") { const t = $("#askText"); if (t) ask.text = t.value; drawAsk(); }
   return true;
 }

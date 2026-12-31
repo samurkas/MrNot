@@ -11,11 +11,12 @@ import org.json.*;
 
 /** Asistanın modeli: bu telefon çalıştırabilir mi, indirme, doğrulama ve silme. İndirmeyi sistemin indirme yöneticisi yapar; uygulama kapansa da sürer. */
 final class AskPack {
-    static final String NAME="Qwen3.5 2B",SITE="Hugging Face",
-        URL="https://huggingface.co/unsloth/Qwen3.5-2B-GGUF/resolve/main/Qwen3.5-2B-Q4_K_M.gguf",SHA="";
-    static final long SIZE=1_281_000_000L,RAM=5_000_000_000L,SPARE=400_000_000L;
+    static final String NAME="Gemma 4 E2B",SITE="Hugging Face",   // Google, Apache 2.0; 4 bit için eğitilmiş (QAT) dosya
+        URL="https://huggingface.co/unsloth/gemma-4-E2B-it-qat-GGUF/resolve/66a399f68ddd113b06dff02fca9523e55465d11d/gemma-4-E2B-it-qat-UD-Q4_K_XL.gguf",
+        SHA="e531007218dfab990486a5de7676a6932d6ea8dea233d1f698d7c21cf8a16889";
+    static final long SIZE=2_620_370_976L,RAM=5_000_000_000L,SPARE=400_000_000L;
     /** Modelin konuşma işaretleri: kuralların önü, kural ile veri arası, verinin sonu. */
-    static final String HEAD="<|im_start|>system\n",MID="<|im_end|>\n<|im_start|>user\n",TAIL="<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n";
+    static final String HEAD="<|turn>system\n",MID="<turn|>\n<|turn>user\n",TAIL="<turn|>\n<|turn>model\n";
     private static volatile boolean checking;
     private AskPack(){}
     private static SharedPreferences prefs(Context c){return c.getSharedPreferences("asistan",Context.MODE_PRIVATE);}

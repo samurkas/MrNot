@@ -26,6 +26,15 @@ public final class AskTest {
         r=run(null,"sor","Evin internet şifresi neydi?","");eq(r.getString("state"),"bulundu","modelsiz");eq(r.getJSONArray("near").getJSONObject(0).getString("id"),"N11","modelsiz ilk kayıt");ok(r.getJSONArray("near").getJSONObject(0).getString("line").contains("limon-4821"),"ilgili satır: "+r.getJSONArray("near").getJSONObject(0));
         ok(r.getJSONArray("near").length()<=6,"en çok altı kayıt");eq(run(null,"sor","zxcvb qwrtp?","").getString("state"),"yok","modelsiz bulunamadı");
         try{run(null,"ozet","","N50");ok(false,"modelsiz özet");}catch(IllegalArgumentException e){n++;}
+        // konusu olmayan gün soruları: modele gidilmez, kayıtlar eksiksiz sayılır
+        f=new Fake((x,in)->"{}");r=run(f,"sor","Geciken işlerim hangileri?","");eq(r.getString("state")+r.getString("text")+r.getJSONArray("near").length(),"listeGeciken 2 görevin var.2","geciken");
+        r=run(f,"sor","Yarın ne yapmam lazım?","");eq(r.getString("text"),"Yarın için 1 görev ve 3 not buldum.","yarın");eq(r.getJSONArray("near").getJSONObject(0).getString("line"),"14 Ocak Perşembe","görev önce");ok(r.toString().contains("mülakat 14 Ocak Perşembe 16:00"),"nottaki satır");
+        eq(run(f,"sor","Bugün yapılacak ne kaldı?","").toString().contains("Kedi kumu"),false,"biten görev listelenmez");eq(run(f,"sor","Görevlerim neler?","").getString("text"),"Açık 16 görevin var.","açık görevler");eq(run(f,"sor","Mayısta neler var?","").getString("text"),"Mayıs için kayıtlı bir şey yok.","boş ay");eq(f.seen.size(),0,"modele gidilmez");
+        for(String q:new String[]{"Haftaya sınavım var mı?","Bu hafta kafeden ne kadar kazanırım?","Bugün salonda ne çalışacağım?"})ok(!run(null,"sor",q,"").getString("state").equals("liste"),"konusu olan soru: "+q);
+        // "belirtilmemiş" diyen cümle cevap sayılmaz
+        eq(run(says("Göz numaram","Kan grubun kaynaklarda belirtilmemiştir.","Sağ -1,25"),"sor","Göz numaram kaç?","").getString("state"),"yok","bilgi yok cümlesi");
+        // özet ve düzeltmede modele yalnızca not gider
+        f=new Fake((x,in)->"{}");run(f,"ozet","","N50");ok(!f.seen.get(0).contains("takvim")&&f.seen.get(0).contains("metin"),"özete yalnız not gider");
         // kayıtlar model cevap vermeden ekrana verilir
         List<Integer> order=new ArrayList<>();Ask.run(new Fake((x,in)->{order.add(2);return "{}";}),AskBench.notes,AskBench.tasks,new JSONObject().put("question","Fizik finali ne zaman?"),AskBench.NOW,AskBench.ZONE,items->order.add(items.length()>0?1:0));eq(order.get(0),1,"önce kayıtlar");
         // uydurma: kaynaksız, yanlış alıntılı, notta olmayan saatli cevap gösterilmez

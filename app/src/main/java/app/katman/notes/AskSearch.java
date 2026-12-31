@@ -14,7 +14,7 @@ final class AskSearch {
     static final class Hit{String kind;JSONObject item;double score;String text;boolean dated;
         String id(){return item.optString("id");}}
     /** Soruda geçen zaman aralığı. late: geciken görevler soruluyor. */
-    static final class Range{LocalDate from,to;boolean late;}
+    static final class Range{LocalDate from,to;boolean late;String name="";}
     static final int MAX_NOTES=6,MAX_TASKS=15,MAX_TEXT=1200;
     private static final String[] MONTHS={"ocak","subat","mart","nisan","mayis","haziran","temmuz","agustos","eylul","ekim","kasim","aralik"},
         DAYS={"pazartesi","sali","carsamba","persembe","cuma","cumartesi","pazar"};
@@ -76,15 +76,15 @@ final class AskSearch {
         String q=" "+String.join(" ",words(question))+" ";Range r=new Range();
         if(q.matches(".* (gecik|geciken|gecikmis|kacird|suresi gec).*"))r.late=true;
         LocalDate monday=today.minusDays(today.getDayOfWeek().getValue()-1);
-        if(q.contains(" bu hafta sonu ")||q.contains(" hafta sonu ")){r.from=monday.plusDays(5);r.to=monday.plusDays(6);}
-        else if(q.matches(".* (haftaya|gelecek hafta|onumuzdeki hafta|obur hafta) .*")){r.from=monday.plusDays(7);r.to=monday.plusDays(13);}
-        else if(q.contains(" bu hafta ")){r.from=today;r.to=monday.plusDays(6);}
-        else if(q.matches(".* bugun[a-z]* .*")||q.contains(" bu aksam ")||q.contains(" bu gece "))r.from=r.to=today;
-        else if(q.matches(".* yarin[a-z]* .*")&&!q.contains(" yarin degil "))r.from=r.to=today.plusDays(1);
-        else if(q.matches(".* (obur gun|ertesi gun) .*"))r.from=r.to=today.plusDays(2);
-        else if(q.contains(" dun "))r.from=r.to=today.minusDays(1);
-        else if(q.contains(" bu ay ")){r.from=today;r.to=YearMonth.from(today).atEndOfMonth();}
-        else if(q.matches(".* (gelecek|onumuzdeki) ay .*")){YearMonth m=YearMonth.from(today).plusMonths(1);r.from=m.atDay(1);r.to=m.atEndOfMonth();}
+        if(q.contains(" bu hafta sonu ")||q.contains(" hafta sonu ")){r.from=monday.plusDays(5);r.to=monday.plusDays(6);r.name="Hafta sonu";}
+        else if(q.matches(".* (haftaya|gelecek hafta|onumuzdeki hafta|obur hafta) .*")){r.from=monday.plusDays(7);r.to=monday.plusDays(13);r.name="Haftaya";}
+        else if(q.contains(" bu hafta ")){r.from=today;r.to=monday.plusDays(6);r.name="Bu hafta";}
+        else if(q.matches(".* bugun[a-z]* .*")||q.contains(" bu aksam ")||q.contains(" bu gece ")){r.from=r.to=today;r.name="Bugün";}
+        else if(q.matches(".* yarin[a-z]* .*")&&!q.contains(" yarin degil ")){r.from=r.to=today.plusDays(1);r.name="Yarın";}
+        else if(q.matches(".* (obur gun|ertesi gun) .*")){r.from=r.to=today.plusDays(2);r.name="Öbür gün";}
+        else if(q.contains(" dun ")){r.from=r.to=today.minusDays(1);r.name="Dün";}
+        else if(q.contains(" bu ay ")){r.from=today;r.to=YearMonth.from(today).atEndOfMonth();r.name="Bu ay";}
+        else if(q.matches(".* (gelecek|onumuzdeki) ay .*")){YearMonth m=YearMonth.from(today).plusMonths(1);r.from=m.atDay(1);r.to=m.atEndOfMonth();r.name="Gelecek ay";}
         if(r.from!=null)return r;
         Matcher m=DAY_MONTH.matcher(q);if(m.find()){r.from=r.to=date(today,today,m.group(1),m.group(3),m.group(4));return r;}
         m=MONTHLY.matcher(q);if(m.find()){int d=Integer.parseInt(m.group(1));if(d>=1&&d<=28){LocalDate x=today.withDayOfMonth(d);r.from=r.to=x.isBefore(today)?x.plusMonths(1):x;return r;}}
@@ -114,6 +114,19 @@ final class AskSearch {
         return false;
     }
 
+    private static final Pattern PLAIN=Pattern.compile("hafta(ya|nin|da)?|sonu|bugun[a-z]*|yarin[a-z]*|gecik[a-z]*|kacird[a-z]*|tarihsiz|tarih[a-z]*|belli|belirsiz|gorev[a-z]*|is|isim|isler[a-z]*|yap[a-z]*|plan[a-z]*|program[a-z]*|unut[a-z]*|gelecek|onumuzdeki|obur|ertesi|aksam|gece|sabah|kalan|acik|listele|sirala|hangileri|olmayan|olan|vardi|varmis|bekleyen|[su]?[iu]?nd[ae]|\\d{1,2}|"
+        +String.join("[a-z]*|",DAYS)+"[a-z]*|"+String.join("[a-z]*|",MONTHS)+"[a-z]*");
+    /** "Yarın ne var?", "geciken işlerim" gibi, konusu olmayan sorular: cevabı model yazmaz, günü tutan kayıtlar sayılır. */
+    static boolean listing(String question,LocalDate today){
+        boolean asks=false;for(String w:words(question)){boolean p=PLAIN.matcher(w).matches();if(!p&&!STOP.contains(w))return false;asks|=p;}
+        return asks;
+    }
+    /** Notta aralığa düşen günün geçtiği ilk satır ya da cümle. */
+    static String dayLine(String body,LocalDate written,Range r){
+        if(r.from!=null)for(String x:body.split("(?<=[.!?])\\s+(?=[^\\d\\s])|\\n+"))if(touches(x,written,r.from,r.to))return x.trim().length()>160?x.trim().substring(0,157).trim()+"…":x.trim();
+        return "";
+    }
+
     // ---------- arama ----------
     private static final class Doc{Hit hit;Map<String,Double> tf=new HashMap<>();double len;String raw;}
     private static Doc doc(String kind,JSONObject o,ZoneId zone){
@@ -125,7 +138,8 @@ final class AskSearch {
     static LocalDate written(JSONObject note,ZoneId zone){return Instant.ofEpochMilli(note.optLong("updated")).atZone(zone).toLocalDate();}
 
     /** extra: modelin önerdiği ek arama sözcükleri (yoksa boş). previous: bir önceki soru; "peki saat kaçta?" gibi kısa sorularda kullanılır. */
-    static List<Hit> find(JSONArray notes,JSONArray tasks,String question,String previous,List<String> extra,LocalDateTime now,ZoneId zone) throws Exception {
+    static List<Hit> find(JSONArray notes,JSONArray tasks,String question,String previous,List<String> extra,LocalDateTime now,ZoneId zone) throws Exception {return find(notes,tasks,question,previous,extra,now,zone,MAX_NOTES,MAX_TASKS);}
+    static List<Hit> find(JSONArray notes,JSONArray tasks,String question,String previous,List<String> extra,LocalDateTime now,ZoneId zone,int maxNotes,int maxTasks) throws Exception {
         LocalDate today=now.toLocalDate();Range r=range(question,today);Map<String,Double> q=terms(question,1);
         if(q.size()<2&&previous!=null&&!previous.isEmpty()){for(Map.Entry<String,Double> e:terms(previous,0.6).entrySet())q.merge(e.getKey(),e.getValue(),Math::max);if(r.from==null&&!r.late)r=range(previous,today);}
         for(String x:extra)for(Map.Entry<String,Double> e:terms(x,0.6).entrySet())q.merge(e.getKey(),e.getValue(),Math::max);
@@ -162,9 +176,9 @@ final class AskSearch {
         open.sort(Comparator.comparing((Hit h)->h.item.optString("day").isEmpty()?"9":h.item.optString("day")));
         if(fq.matches(".* (tarihsiz|tarihi (belli olmayan|yok|olmayan)|gunu (belli olmayan|olmayan)) .*"))for(Doc d:docs)if(d.hit.kind.equals("tasks")&&!d.hit.item.optBoolean("done")&&d.hit.item.optString("day").isEmpty())byDay.add(d.hit);
         LinkedHashSet<Hit> out=new LinkedHashSet<>();int n=0,t=0;
-        for(Hit h:byWord)if(h.kind.equals("notes")?n<MAX_NOTES:t<MAX_NOTES){out.add(h);if(h.kind.equals("notes"))n++;else t++;}
-        n=0;for(Hit h:byDay){h.dated=true;if(h.kind.equals("notes")?n++<MAX_NOTES:t++<MAX_TASKS)out.add(h);}
-        for(Hit h:open)if(t++<MAX_TASKS)out.add(h);
+        for(Hit h:byWord)if(h.kind.equals("notes")?n<maxNotes:t<maxNotes){out.add(h);if(h.kind.equals("notes"))n++;else t++;}
+        n=0;for(Hit h:byDay){h.dated=true;if(h.kind.equals("notes")?n++<maxNotes:t++<maxTasks)out.add(h);}
+        for(Hit h:open)if(t++<maxTasks)out.add(h);
         for(Hit h:out)if(h.kind.equals("notes"))h.text=passage(h.item.optString("body"),q.keySet());
         return new ArrayList<>(out);
     }

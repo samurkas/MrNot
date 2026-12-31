@@ -64,9 +64,10 @@ def setup():
     adb("install", "-r", "-g", APK, timeout=180); start()
     for t in NOTES: tap("^Not yaz"); write(t); hide(); tap("^Kaydet"); time.sleep(1)
 def ask(q): tap("^Defterine sor|Defterine sor"); write(q); hide(); tap("^Sor$")
+def today(): tap("^Defterine sor|Defterine sor"); tap("Bu hafta neler var"); see("Bu hafta için", 10); home()
 def without():
     ask("fizik finali ne zaman"); see("Bunları buldum", 10); see("18 Ocak"); see("Asistanı indir")
-def info(): tap("Asistanı indir"); see("telefonundan çıkmaz")
+def info(): tap("Asistanı indir"); see("hiçbir yere göndermez")
 def download():
     t = time.time(); tap("^İndir$|Mobil veriyle şimdi|bağlanınca indir"); see("iniyor|bekleniyor", 20); time.sleep(4); snap("iniyor"); last = ""
     while time.time() - t < 900:
@@ -103,7 +104,7 @@ def cancel():
 def delete():
     home(); tap("Profil ve ayarlar"); tap("Asistanı telefondan sil"); tap("^Sil$"); see("Asistanı indir"); return sh(f"ls -la /sdcard/Android/data/{PKG}/files/asistan", ok=False).strip().replace("\n", " ; ")
 
-step("Kurulum ve notlar", setup); step("Modelsiz: bulunan kayıtlar", without); step("İndirme bilgisi", info); step("İndirme", download)
+step("Kurulum ve notlar", setup); step("Modelsiz: gün listesi", today); step("Modelsiz: bulunan kayıtlar", without); step("İndirme bilgisi", info); step("İndirme", download)
 step("Soru: fizik finali", question("fizik finali ne zaman", "18 Ocak")); step("Bellek", memory); step("Soru: wifi", question("evin internet sifresi neydi", "limon4821")); step("Soru: cevabı yok", question("pasaport ne zaman bitiyor", "bulamadım"))
 step("Vazgeçip yeniden sorma", cancel); step("Özet", on_note("Notu özetle", "Yeni not yap|çıkaramadım")); step("Düzeltme", on_note("Yazıyı düzelt", "Notun yerine koy|çıkaramadım|düzeltilecek")); step("Notun yerine koyma ve geri alma", replace); step("Görev çıkarma", on_note("Görevleri çıkar", "görevi ekle|çıkaramadım|bulamadım")); step("Modeli silme", delete)
 bad = [n for n, e in results if e]; (OUT / "asistan-log.txt").write_text(adb("logcat", "-d", "-s", "Asistan", ok=False)); print(f"{len(results)-len(bad)}/{len(results)} adım geçti"); sys.exit(1 if bad else 0)
