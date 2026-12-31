@@ -1,0 +1,2 @@
+90650ea2c265857fb80fe8bccd5e7cff0abd328e79ca67a49e9e0cdf9d249850  MrNot-Asistan-arm64-v8a.apk
+7f98d4154099bef757fdb15f65fe59e89c2fea8ebf26336c8fbf110386947f33  MrNot-2.0.0-imzasiz.aab
