@@ -1,0 +1,41 @@
+# Beşinci set: "kayıtta geçmeyen ad" denetimi eklendikten sonra, denenmeden yazıldı. Yarısının cevabı defterde yok. Sonuca bakıp değiştirilmez.
+sor|Veri yapıları finali nerede?|N01|laboratuvar|
+sor|İngilizce vizesinden kaç almıştım?|N02|90|
+sor|Ara raporu ne zamana kadar vermem gerekiyor?|N04/G16|29|
+sor|Kuzey Otomasyon görüşmesinde beni kim arayacak?|N05|selin|
+sor|Kütüphane hafta içi kaçta kapanıyor?|N06|22|
+sor|Araba kaç kilometredeyken yağı değişti?|N08|84.300/84300|
+sor|Kirayı ayın kaçında yatırıyorum?|N10/G18|5|
+sor|Babam sabahları hangi ilacı alıyor?|N14|tansiyon|
+sor|Zeynep'in düğünü hangi salonda?|N15|safir|
+sor|Kek fırında kaç dakika kalacak?|N19|40|
+sor|Salon üyeliği ayda ne kadar?|N21|750|
+sor|Trabzon'dan ne zaman dönüyoruz?|N25|4 subat|
+sor|Kasada fark çıkarsa kime haber vereceğim?|N27|berk|
+sor|Fesleğen güneş sever mi?|N30|gunes|
+sor|Elif'e ne kadar borcum var?|N36|350|
+sor|Kargo iade kodum neydi?|N39|7781204|
+sor|Robotik topluluğunun başkanı kim?|N42|kerem|
+sor|Apartman aidatı kaç lira?|N45|650|
+sor|Dil sınavım hangi gün?|N48|13 subat|
+sor|Halı saha için kişi başı ne ödüyoruz?|N49|120|
+yok|Teyzemin telefon numarası ne?|||
+yok|Matematik hocası ödevi ne zaman istiyor?|||
+yok|Uçak biletimi kaça aldım?|||
+yok|Ankara'da hangi otelde kalacağım?|||
+yok|Elif'in düğünü hangi gün?|||
+yok|Köpeğimin aşısı ne zaman?|||
+yok|Buzdolabının garantisi ne zaman bitiyor?|||
+yok|Yüksek lisans başvurusu ne zaman?|||
+yok|Kuzenimin borcu ne kadar?|||
+yok|Hangi şampuanı alacaktım?|||
+yok|Motosiklet ehliyetimi ne zaman aldım?|||
+yok|Tansiyonum kaç çıkmıştı?|||
+yok|Amcamın ameliyatı hangi hastanede?|||
+yok|Netflix aboneliği kaç lira?|||
+yok|Bilgisayarımın seri numarası ne?|||
+yok|Kaç kilo vermiştim?|||
+yok|Tez danışmanımın odası kaç numara?|||
+yok|Antalya otobüsü saat kaçta kalkıyor?|||
+yok|Can'ın evinin adresi ne?|||
+yok|Gitar kursu hangi günler?|||

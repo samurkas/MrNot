@@ -127,6 +127,27 @@ final class AskSearch {
         return "";
     }
 
+    private static final Pattern VERB=Pattern.compile(".*(yor(um|sun|uz|du|dum|duk|lar)?|[ae]ca[gk](im|iz|ti|tim|sin)?|[ae]ce[gk](im|iz|ti|tim|sin)?|mist?i(m|k|n)?|mustu(m|k|n)?|[dt][iu](m|k|n|niz|nuz|ler|lar)?|m[ae]l[iu](yim|yiz|y[dt]i[mk]?)?|m[ae][mk]|[iu]rs[ae]m?|[ae]rs[ae]m?|[ae]yim|[ae]lim|[iu]yim|m[ae]y[iu]|m[ae]si)$");
+    /** Soruda geçip cevabın dayandığı kayıtlarda hiç geçmeyen adlar ("halamın", "kimya"). Fiiller ve gün sözleri sayılmaz. */
+    static List<String> missing(String question,List<String> sources){
+        Set<String> have=new HashSet<>();for(String t:sources)for(String w:words(t)){have.add(stem(w));have.add(head(w));}
+        List<String> out=new ArrayList<>();
+        for(String raw:question.split("[^\\p{L}\\p{N}'’]+")){
+            List<String> w=words(raw.replaceAll("['’].*",""));if(w.size()!=1)continue;String x=w.get(0);
+            if(x.length()<3||Character.isDigit(x.charAt(0))||STOP.contains(x)||PLAIN.matcher(x).matches()||VERB.matcher(x).matches())continue;
+            String s=stem(x),h=head(x);boolean found=have.contains(s)||have.contains(h);
+            for(String k:new String[]{s,h})for(String n:NEAR.getOrDefault(k,Collections.emptySet()))found|=have.contains(n);
+            for(String v:have)if(!found&&v.length()>=4&&s.length()>=4&&near(s,v))found=true;
+            if(!found)out.add(raw);
+        }
+        return out;
+    }
+    private static final Pattern KIN=Pattern.compile("(anne|baba|kardes|abla|abi|agabey|hala|teyze|dayi|amca|kuzen|dede|nine|yenge|eniste|yegen|kayin|esim|karim|kocam|oglum|kizim|sevgili|nisanli)[a-z]*");
+    /** missing içindeki söz bir yakını ya da özel adı gösteriyor mu? "Halamın doğum günü" sorusu annenin doğum günüyle cevaplanamaz. */
+    static boolean named(String question,List<String> missing){
+        for(String w:missing){if(KIN.matcher(SmartDate.fold(w)).matches())return true;boolean first=question.trim().startsWith(w);if(w.matches(".*['’].*")||!first&&Character.isUpperCase(w.charAt(0)))return true;}
+        return false;
+    }
     /** "yarın", "pazar günü", "22 Ocak'a kadar", "ayın 22'si" gibi bir sözün günü; notun yazıldığı güne göre. Gün yoksa null. */
     static LocalDate when(String phrase,LocalDate written){
         String s=SmartDate.fold(phrase).replaceAll("['’]"," ");

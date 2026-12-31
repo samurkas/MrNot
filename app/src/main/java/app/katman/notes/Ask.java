@@ -24,7 +24,7 @@ final class Ask {
         +"Biçim: {\"gorevler\":[{\"baslik\":\"kısa, fiille biten iş\",\"zaman\":\"nottaki gün sözü ya da boş\",\"saat\":\"SS:DD ya da boş\"}]}";
     private static final Pattern EMPTY=Pattern.compile("kaynakla|kaynakta|belirtilme|bilgi (yok|bulunm|verilm|verem)|bilgiye (ulas|yer)|yer almamakta|notlar(in|im)?da (yok|gecmiyor|yazmiyor|bulunm)");
     static final String VERIFY="Bir not asistanının cevabını denetliyorsun. \"cevap\", sorulan kişi, şey ve zamanla ilgili mi ve \"kayit\"ta yazanla aynı mı? Kayıt başka bir kişiyi, dersi, olayı ya da zamanı anlatıyorsa ya da soru cevapsız kalıyorsa hayir, yoksa evet yaz. Biçim: {\"sonuc\":\"evet\"}";
-    /** Kabul edilen cevap modele bir kez de denetletilir. Ölçümde etkisini görmek için kapatılabilir. */
+    /** Sorudaki bir ad kayıtta geçmiyorsa cevap kabul edilmez ya da modele bir kez daha denetletilir. Ölçümde etkisini görmek için kapatılabilir. */
     static volatile boolean verify=true;
     private Ask(){}
 
@@ -65,7 +65,9 @@ final class Ask {
         return result.put("kind",kind).put("near",items).put("partial",partial).put("noteId",noteId);
     }
     private static boolean agrees(AskModel model,String question,String previous,JSONObject result,Map<String,AskSearch.Hit> byKey) throws Exception {
-        JSONArray seen=new JSONArray(),from=result.getJSONArray("sources");
+        JSONArray seen=new JSONArray(),from=result.getJSONArray("sources");List<String> texts=new ArrayList<>();
+        for(AskSearch.Hit h:byKey.values())for(int i=0;i<from.length();i++)if(h.id().equals(from.getJSONObject(i).getString("id")))texts.add(all(h)+" "+h.item.optString("tag"));
+        List<String> missing=AskSearch.missing(question,texts);if(missing.isEmpty())return true;if(AskSearch.named(question,missing))return false;
         for(AskSearch.Hit h:byKey.values())for(int i=0;i<from.length();i++)if(h.id().equals(from.getJSONObject(i).getString("id"))){JSONObject o=h.item;String when=o.optString("day")+" "+o.optString("time");seen.put(o.optString("title")+": "+(h.kind.equals("notes")?h.text:when.trim()));}
         JSONObject in=new JSONObject().put("kayit",seen).put("soru",previous.isEmpty()?question:previous+" "+question).put("cevap",result.getString("text"));
         try{return !parse(model.complete("denetim",VERIFY,in.toString())).optString("sonuc").startsWith("hay");}catch(JSONException e){return true;}
