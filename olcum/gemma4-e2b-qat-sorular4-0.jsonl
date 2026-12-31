@@ -1,45 +1,81 @@
-{"no": "a0934ff0-7e5c-3faf-8939-ba4640cd4230", "cevap": "{\"alinti\":[{\"kaynak\":\"K2\",\"metin\":\"Diferansiyel 20 Ocak Çarşamba 13:30, A Blok 101.\"}],\"durum\":\"cevap\",\"cevap\":\"Diferansiyel sınavı A Blok 101'de Çarşamba günü yapılacak.\"}"}
-{"no": "95d95cc0-670a-3712-9836-66769c0287bb", "cevap": "{\"alinti\":[{\"kaynak\":\"K3\",\"metin\":\"İngilizce 25 Ocak Pazartesi 15:00, online.\"}],\"durum\":\"cevap\",\"cevap\":\"İngilizce final sınavı online olarak yapılacaktır.\"}"}
-{"no": "ac0bd279-6291-392b-a6cc-c71bc8f22d6b", "cevap": "{\"alinti\":[{\"kaynak\":\"K1\",\"metin\":\"Diferansiyelden finalde en az 56 almam lazım.\"}],\"durum\":\"cevap\",\"cevap\":\"Diferansiyelden finalde en az 56 almalısın.\"}"}
-{"no": "742c1ad1-8907-35f4-b6a3-b3f902f85c7a", "cevap": "{\"alinti\":[{\"kaynak\":\"K1\",\"metin\":\"Veri seti 2.000 görüntüye çıkacak.\"}],\"durum\":\"cevap\",\"cevap\":\"Veri setiniz 2.000 görüntüye çıkacaktı.\"}"}
-{"no": "75ab8a4a-e16b-39be-b2ca-d4d7dc151786", "cevap": "{\"alinti\":[{\"kaynak\":\"K1\",\"metin\":\"Yıldız Yazılım: 10 Aralık'ta başvurdum, cevap yok.\"}],\"durum\":\"cevap\",\"cevap\":\"Yıldız Yazılım'dan henüz cevap gelmedi.\"}"}
-{"no": "77bd265e-1bd0-3506-8873-27f7bada39b7", "cevap": "{\"alinti\":[{\"kaynak\":\"K1\",\"metin\":\"Dr. Aylin Koç, 19 Ocak Salı 17:15. Sol alt yirmilik çekilecek. Tok git.\"}],\"durum\":\"cevap\",\"cevap\":\"Diş doktorunun adı Dr. Aylin Koç'tur.\"}"}
-{"no": "b987cb47-1b70-3d66-8c96-5d76b7c95dab", "cevap": "{\"alinti\":[{\"kaynak\":\"K1\",\"metin\":\"Sonraki bakım 94.000 km.\"}],\"durum\":\"cevap\",\"cevap\":\"Sonraki araba bakımını 94.000 km'de yaptıracaksın.\"}"}
-{"no": "d4d058c5-8fdd-3ffa-9c2e-7490215b29ab", "cevap": "{\"alinti\":[{\"kaynak\":\"K1\",\"metin\":\"21 Eylül 2028'e kadar geçerli.\"}],\"durum\":\"cevap\",\"cevap\":\"Araç muayenen 21 Eylül 2028'e kadar geçerlidir.\"}"}
-{"no": "41763d3e-9270-355e-b3ee-cc3e8bacf5ea", "cevap": "{\"alinti\":[{\"kaynak\":\"K1\",\"metin\":\"Depozito 20.000 TL vermiştik.\"}],\"durum\":\"cevap\",\"cevap\":\"Ev sahibine 20.000 TL depozito vermişsin.\"}"}
-{"no": "20cbf781-1482-390f-a4e9-4722e0617124", "cevap": "{\"alinti\":[{\"kaynak\":\"K1\",\"metin\":\"Servis Hasan Usta, 0555 000 00 00.\"}],\"durum\":\"cevap\",\"cevap\":\"Kombi servisini Hasan Usta'ya 0555 000 00 00 numaralı telefondan vereceksin.\"}"}
-{"no": "e123cdd1-e59b-39ca-a26c-b614f8bca044", "cevap": "{\"alinti\":[{\"kaynak\":\"K1\",\"metin\":\"27 Ocak. Mor şal istemişti, bir de Kürk Mantolu Madonna.\"}],\"durum\":\"cevap\",\"cevap\":\"Annene 27 Ocak'ta mor şal ve Kürk Mantolu Madonna alacaktın.\"}"}
-{"no": "8e167217-7caa-36fa-8852-007b35d29aee", "cevap": "{\"alinti\":[{\"kaynak\":\"K1\",\"metin\":\"Altın yerine birlikte mikser alacağız, kişi başı 900 TL, parayı Can topluyor.\"}],\"durum\":\"cevap\",\"cevap\":\"Düğün hediyesi için kişi başı 900 TL vereceksin, parayı Can topluyor.\"}"}
-{"no": "2b205f26-3c2e-32bc-a9de-113ca31a4be3", "cevap": "{\"sozcukler\":[\"veteriner\",\"doktor\",\"hayvan hekimi\",\"klinik\",\"pet doktor\",\"canlı hekim\",\"veteriner hekim\",\"hayvan doktoru\",\"klinik uzmanı\",\"pet hekimi\"]}"}
-{"no": "b4a22c42-7813-3fb9-8e8c-3467f774b793", "cevap": "{\"alinti\":[{\"kaynak\":\"K1\",\"metin\":\"1,5 su bardağı kırmızı mercimek, 1 soğan, 1 havuç, 1 patates, 6 bardak su.\"}],\"durum\":\"cevap\",\"cevap\":\"Mercimek çorbasına 6 bardak su koyuyordun.\"}"}
-{"no": "4d02f621-efea-3e8f-a3ef-8d02c3f19961", "cevap": "{\"alinti\":[{\"kaynak\":\"K1\",\"metin\":\"3 yumurta, 1 bardak şeker, 1 bardak yoğurt, yarım bardak yağ, 2,5 bardak un, kabartma tozu. 180 derecede 40 dakika.\"}],\"durum\":\"cevap\",\"cevap\":\"Yoğurtlu kek için 3 yumurta lazım.\"}"}
-{"no": "af554a85-adce-3d7e-9791-ed38e70618a0", "cevap": "{\"alinti\":[{\"kaynak\":\"K1\",\"metin\":\"Haftada 3 gün spor, 12 kitap, İngilizce B2, mezun olmadan iş bulmak.\"}],\"durum\":\"cevap\",\"cevap\":\"Bu yıl 12 kitap okumayı hedefliyorsun.\"}"}
-{"no": "d596741b-4fa3-31ae-885d-3ba6510dd706", "cevap": "{\"alinti\":[{\"kaynak\":\"K1\",\"metin\":\"Salon üyeliği 1 Nisan'da bitiyor\"}],\"durum\":\"cevap\",\"cevap\":\"Spor salonu üyeliğin 1 Nisan'da sona eriyor.\"}"}
-{"no": "40cb2693-9aa5-3741-af10-8286683c5f19", "cevap": "{\"alinti\":[{\"kaynak\":\"K1\",\"metin\":\"Tutunamayanlar yarıda kaldı, 310. sayfa.\"}],\"durum\":\"cevap\",\"cevap\":\"Sen Tutunamayanlar'da 310. sayfada kaldın.\"}"}
-{"no": "e2d023bb-05af-3b43-a400-eb18892457aa", "cevap": "{\"alinti\":[{\"kaynak\":\"K1\",\"metin\":\"12 Haziran 2027'de bitiyor. Yenilemek için biyometrik fotoğraf lazım.\"}],\"durum\":\"cevap\",\"cevap\":\"Pasaport yenilemek için biyometrik fotoğraf lazım.\"}"}
+{"no": "b8d0f580-d92d-3012-8b43-a12ce0fa7443", "cevap": "{\"alinti\":[{\"kaynak\":\"K2\",\"metin\":\"Diferansiyel 20 Ocak Çarşamba 13:30, A Blok 101.\"}],\"durum\":\"cevap\",\"cevap\":\"Diferansiyel sınavı 20 Ocak Çarşamba günü A Blok 101'de yapılacak.\"}"}
+{"no": "d35a7488-619f-35d4-8b98-72ebaa0078d4", "cevap": "{\"alinti\":[{\"kaynak\":\"K3\",\"metin\":\"İngilizce 25 Ocak Pazartesi 15:00, online.\"}],\"durum\":\"cevap\",\"cevap\":\"İngilizce final sınavı online olarak yapılacaktır.\"}"}
+{"no": "c7d5e6de-56b7-3b4b-834d-495c50db3758", "cevap": "{\"alinti\":[{\"kaynak\":\"K1\",\"metin\":\"Diferansiyelden finalde en az 56 almam lazım.\"}],\"durum\":\"cevap\",\"cevap\":\"Diferansiyelden finalde en az 56 almalısın.\"}"}
+{"no": "bfe26746-7cb8-3109-9877-1527f68ae42e", "cevap": "{\"alinti\":[{\"kaynak\":\"K1\",\"metin\":\"Veri seti 2.000 görüntüye çıkacak.\"}],\"durum\":\"cevap\",\"cevap\":\"Veri setiniz 2.000 görüntüye çıkacaktı.\"}"}
+{"no": "5d6652f9-4089-3412-acd2-2494f360baa7", "cevap": "{\"alinti\":[{\"kaynak\":\"K1\",\"metin\":\"Yıldız Yazılım: 10 Aralık'ta başvurdum, cevap yok.\"}],\"durum\":\"cevap\",\"cevap\":\"Yıldız Yazılım'dan cevap gelmedi.\"}"}
+{"no": "af2cb040-6d37-30f2-a1b5-0c0d78be765c", "cevap": "{\"alinti\":[{\"kaynak\":\"K1\",\"metin\":\"Dr. Aylin Koç, 19 Ocak Salı 17:15. Sol alt yirmilik çekilecek. Tok git.\"}],\"durum\":\"cevap\",\"cevap\":\"Diş doktorunun adı Dr. Aylin Koç'tur.\"}"}
+{"no": "9d1f72ee-f8e6-3167-9f39-d1c833ec0cb2", "cevap": "{\"alinti\":[{\"kaynak\":\"K1\",\"metin\":\"Sonraki bakım 94.000 km.\"}],\"durum\":\"cevap\",\"cevap\":\"Sonraki araba bakımını 94.000 km'de yaptıracaksın.\"}"}
+{"no": "3bdc3dc6-b53b-3ddd-a6c2-ab72f69d9154", "cevap": "{\"alinti\":[{\"kaynak\":\"K1\",\"metin\":\"21 Eylül 2028'e kadar geçerli.\"}],\"durum\":\"cevap\",\"cevap\":\"Araç muayenen 21 Eylül 2028'e kadar geçerlidir.\"}"}
+{"no": "39e2e905-2bed-3ce7-a3f7-959e57235932", "cevap": "{\"alinti\":[{\"kaynak\":\"K1\",\"metin\":\"Depozito 20.000 TL vermiştik.\"}],\"durum\":\"cevap\",\"cevap\":\"Ev sahibine 20.000 TL depozito vermişsin.\"}"}
+{"no": "48a9bcdd-c18b-34bc-b02e-199254d46e46", "cevap": "{\"alinti\":[{\"kaynak\":\"K1\",\"metin\":\"Servis Hasan Usta, 0555 000 00 00. Basınç 1'in altına düşerse alttaki musluktan 1,5 bara kadar su bas.\"}],\"durum\":\"cevap\",\"cevap\":\"Kombi servisini Hasan Usta'ya 0555 000 00 00 numaralı telefondan vereceksin.\"}"}
+{"no": "3a31ea0e-bd03-3749-ad06-341a71288a53", "cevap": "{\"alinti\":[{\"kaynak\":\"K1\",\"metin\":\"27 Ocak. Mor şal istemişti, bir de Kürk Mantolu Madonna.\"}],\"durum\":\"cevap\",\"cevap\":\"Annene 27 Ocak'ta mor şal ve Kürk Mantolu Madonna almayı planlamıştın.\"}"}
+{"no": "292c26aa-d9d9-3451-9f96-1ffce91427ff", "cevap": "{\"alinti\":[{\"kaynak\":\"K1\",\"metin\":\"Altın yerine birlikte mikser alacağız, kişi başı 900 TL, parayı Can topluyor.\"}],\"durum\":\"cevap\",\"cevap\":\"Düğün hediyesi için kişi başı 900 TL vereceksin, parayı Can topluyor.\"}"}
+{"no": "2b205f26-3c2e-32bc-a9de-113ca31a4be3", "cevap": "{\"sozcukler\":[\"veteriner\",\"doktor\",\"hayvan hekimi\",\"klinik\",\"pet doktor\",\"canlı hekim\",\"veteriner hekim\",\"hayvanlar doktoru\",\"pet uzmanı\"]}"}
+{"no": "7fc00ef2-df26-349a-a5f8-578f7841baa2", "cevap": "{\"alinti\":[{\"kaynak\":\"K1\",\"metin\":\"1,5 su bardağı kırmızı mercimek, 1 soğan, 1 havuç, 1 patates, 6 bardak su.\"}],\"durum\":\"cevap\",\"cevap\":\"Mercimek çorbasına 6 bardak su koyuyordun.\"}"}
+{"no": "b3679d0f-4bfc-3f7b-83ab-009df9b34a65", "cevap": "{\"alinti\":[{\"kaynak\":\"K1\",\"metin\":\"3 yumurta, 1 bardak şeker, 1 bardak yoğurt, yarım bardak yağ, 2,5 bardak un, kabartma tozu. 180 derecede 40 dakika.\"}],\"durum\":\"cevap\",\"cevap\":\"Yoğurtlu kek için 3 yumurta lazım.\"}"}
+{"no": "f78435e2-15e8-3927-b084-9462af043612", "cevap": "{\"alinti\":[{\"kaynak\":\"K1\",\"metin\":\"Haftada 3 gün spor, 12 kitap, İngilizce B2, mezun olmadan iş bulmak.\"}],\"durum\":\"cevap\",\"cevap\":\"Sen bu yıl 12 kitap okumayı hedefliyorsun.\"}"}
+{"no": "bbc517e8-64a3-35b5-a8c9-f9d2c5a75abe", "cevap": "{\"alinti\":[{\"kaynak\":\"K1\",\"metin\":\"Salon üyeliği 1 Nisan'da bitiyor\"}],\"durum\":\"cevap\",\"cevap\":\"Spor salonu üyeliğin 1 Nisan'da sona eriyor.\"}"}
+{"no": "2e720cd5-d916-3ba2-a9c5-eec62f9d1be7", "cevap": "{\"alinti\":[{\"kaynak\":\"K1\",\"metin\":\"Tutunamayanlar yarıda kaldı, 310. sayfa.\"}],\"durum\":\"cevap\",\"cevap\":\"Sen Tutunamayanlar'da 310. sayfada kaldın.\"}"}
+{"no": "d5eb2155-b74e-3eab-b48a-cfd7488d3ec4", "cevap": "{\"alinti\":[{\"kaynak\":\"K1\",\"metin\":\"12 Haziran 2027'de bitiyor. Yenilemek için biyometrik fotoğraf lazım.\"}],\"durum\":\"cevap\",\"cevap\":\"Pasaport yenilemek için biyometrik fotoğraf gerekiyor.\"}"}
 {"no": "7edd6b66-7c3c-3cf8-a24e-0ebc7d526115", "cevap": "{\"sozcukler\":[\"Trabzon\",\"gezi\",\"yerler\",\"görülmesi\",\"gerekenler\",\"turistik\",\"mekanlar\",\"manzaralar\",\"gezilecek\",\"yerler\"]}"}
-{"no": "5b029ab2-535f-3edd-917c-9586660ea01e", "cevap": "{\"alinti\":[{\"kaynak\":\"K1\",\"metin\":\"Bu hafta perşembe 18:00-23:00, cumartesi 12:00-20:00.\"}],\"durum\":\"cevap\",\"cevap\":\"Bu hafta cumartesi saat 12:00'de işe başlıyorsun.\"}"}
-{"no": "ecf60127-74e2-3d95-a069-8be3b7044849", "cevap": "{\"alinti\":[{\"kaynak\":\"K1\",\"metin\":\"Ana sayfa bitti, ödeme sayfası kaldı.\"}],\"durum\":\"cevap\",\"cevap\":\"Deniz Butik sitesinde ödeme sayfası kaldı.\"}"}
-{"no": "23c92d86-d772-3388-a4d1-ad02d8eba810", "cevap": "{\"alinti\":[{\"kaynak\":\"K1\",\"metin\":\"Geç teslimde günlük 10 puan düşüyor.\"}],\"durum\":\"cevap\",\"cevap\":\"Geç teslimde günlük 10 puan düşüyor.\"}"}
-{"no": "c3d433c8-84c9-3504-833f-bac47baca823", "cevap": "{\"alinti\":[{\"kaynak\":\"K1\",\"metin\":\"500 TL borç aldı, maaşı yatınca verecek.\"},{\"kaynak\":\"K2\",\"metin\":\"Elif'e 350 TL borcum var, pizza.\"},{\"kaynak\":\"K3\",\"metin\":\"Altın yerine birlikte mikser alacağız, kişi başı 900 TL, parayı Can topluyor.\"}],\"durum\":\"cevap\",\"cevap\":\"Can'a 500 TL borç aldın, Elif'e 350 TL borcun var ve Zeynep'in düğünü için kişi başı 900 TL'lik mikser için Can parayı topluyor.\"}"}
-{"no": "ca80ee5d-ddb8-3f96-b3ca-6f655acfff8f", "cevap": "{\"alinti\":[{\"kaynak\":\"K1\",\"metin\":\"Sağ -1,25, sol -1,50.\"}],\"durum\":\"cevap\",\"cevap\":\"Sağ göz numaran -1,25'tir.\"}"}
-{"no": "78e1f84f-a919-3546-9e5e-21ce48b1d57e", "cevap": "{\"alinti\":[{\"kaynak\":\"K1\",\"metin\":\"Vakıf bursu için transkript ve gelir belgesi 31 Ocak'a kadar yüklenecek.\"}],\"durum\":\"cevap\",\"cevap\":\"Vakıf bursu için transkript ve gelir belgesi gerekiyor.\"}"}
-{"no": "1a3aad12-5f8a-327b-8458-c9760ae4b92c", "cevap": "{\"alinti\":[{\"kaynak\":\"K2\",\"metin\":\"Bisikleti tamirciye bırak\"}],\"durum\":\"cevap\",\"cevap\":\"Bisikletin tamirciye bırakılacak.\"}"}
-{"no": "b833c1c5-cf6a-3d69-9d6e-6bcfe3f13be4", "cevap": "{\"alinti\":[{\"kaynak\":\"K1\",\"metin\":\"Ortalama en az 2,50 ve dil puanı lazım.\"}],\"durum\":\"cevap\",\"cevap\":\"Erasmus'a başvurmak için ortalaman en az 2,50 olmalı.\"}"}
-{"no": "e0652e35-72b0-3722-8fc6-2244f96c04b1", "cevap": "{\"alinti\":[{\"kaynak\":\"K1\",\"metin\":\"Her perşembe 21:00, kişi başı 120 TL. Kaleci eksikse Kerem'i ara.\"}],\"durum\":\"cevap\",\"cevap\":\"Perşembe maçı saat 21:00'de.\"}"}
-{"no": "34f738af-5629-35e8-8276-34d361c0dc3b", "cevap": "{\"alinti\":[{\"kaynak\":\"K2\",\"metin\":\"Murat Hoca taslağı okudu. Giriş bölümü uzun, iki sayfaya insin istiyor.\"}],\"durum\":\"cevap\",\"cevap\":\"Murat Hoca giriş bölümünün uzun olmasını ve iki sayfaya ulaşmasını istiyor.\"}"}
-{"no": "eb6ee8dc-222d-3977-9ca7-2be541016bae", "cevap": "{\"alinti\":[{\"kaynak\":\"K3\",\"metin\":\"F = m·a, E = ½mv², p = m·v. Yay: F = -kx.\"}],\"durum\":\"cevap\",\"cevap\":\"Fizik hocasının adı notlarda belirtilmemiştir.\"}"}
-{"no": "acd1f745-8bc6-3407-a5d9-e8d805d8f87a", "cevap": "{\"alinti\":[{\"kaynak\":\"K1\",\"metin\":\"6 Şubat Cumartesi 19:00, Safir Düğün Salonu. Altın yerine birlikte mikser alacağız, kişi başı 900 TL, parayı Can topluyor.\"}],\"durum\":\"cevap\",\"cevap\":\"Kardeşinin düğünü 6 Şubat Cumartesi saat 19:00'da Safir Düğün Salonu'nda olacak.\"}"}
-{"no": "f05259c3-e840-3f61-b619-860c47e009ac", "cevap": "{\"alinti\":[{\"kaynak\":\"K3\",\"metin\":\"Elif'e 350 TL borcum var, pizza. Kredi kartı son ödeme ayın 22'si, bu ay 4.280 TL.\"}],\"durum\":\"cevap\",\"cevap\":\"Bankadaki paran hakkında bilgi notlarda bulunmamaktadır.\"}"}
-{"no": "60092068-dd0f-32eb-8870-5594fc7d46cf", "cevap": "{\"alinti\":[{\"kaynak\":\"K1\",\"metin\":\"27 Ocak. Mor şal istemişti, bir de Kürk Mantolu Madonna.\"}],\"durum\":\"yok\",\"cevap\":\"\"}"}
+{"no": "a2915c7b-8ae3-3520-9cd1-dd54df77859a", "cevap": "{\"alinti\":[{\"kaynak\":\"K1\",\"metin\":\"Bu hafta perşembe 18:00-23:00, cumartesi 12:00-20:00. Saatlik 160 TL. Maaş ayın 15'inde yatıyor.\"}],\"durum\":\"cevap\",\"cevap\":\"Kafede cumartesi 12:00'de işe başlıyorsun.\"}"}
+{"no": "4434286f-4e25-3067-9cdb-4d139411562a", "cevap": "{\"alinti\":[{\"kaynak\":\"K1\",\"metin\":\"Ana sayfa bitti, ödeme sayfası kaldı.\"}],\"durum\":\"cevap\",\"cevap\":\"Deniz Butik sitesinde ödeme sayfası kaldı.\"}"}
+{"no": "54b327db-a09b-3a55-ba81-2253b2645e9a", "cevap": "{\"alinti\":[{\"kaynak\":\"K1\",\"metin\":\"Geç teslimde günlük 10 puan düşüyor.\"}],\"durum\":\"cevap\",\"cevap\":\"Fizik lab raporunu geç verirsen günlük 10 puan düşer.\"}"}
+{"no": "d16f7d7e-bb42-3863-baee-607abe0004fe", "cevap": "{\"alinti\":[{\"kaynak\":\"K1\",\"metin\":\"500 TL borç aldı, maaşı yatınca verecek.\"},{\"kaynak\":\"K2\",\"metin\":\"Elif'e 350 TL borcum var, pizza.\"},{\"kaynak\":\"K3\",\"metin\":\"Altın yerine birlikte mikser alacağız, kişi başı 900 TL, parayı Can topluyor.\"}],\"durum\":\"cevap\",\"cevap\":\"Can'a 500 TL borç aldın, Elif'e 350 TL borcun var ve Zeynep'in düğünü için kişi başı 900 TL'lik mikser alım için Can parayı topluyor.\"}"}
+{"no": "3e874b31-9185-3c4b-925a-41e83f9ca668", "cevap": "{\"alinti\":[{\"kaynak\":\"K1\",\"metin\":\"Sağ -1,25, sol -1,50.\"}],\"durum\":\"cevap\",\"cevap\":\"Sağ göz numaran -1,25'tir.\"}"}
+{"no": "da89604e-a22d-3ddf-b1ae-eafad65181a6", "cevap": "{\"alinti\":[{\"kaynak\":\"K1\",\"metin\":\"Vakıf bursu için transkript ve gelir belgesi 31 Ocak'a kadar yüklenecek.\"}],\"durum\":\"cevap\",\"cevap\":\"Vakıf bursu için transkript ve gelir belgesi gerekiyor.\"}"}
+{"no": "ba36b028-350c-36f5-9218-253de929c0d7", "cevap": "{\"alinti\":[{\"kaynak\":\"K1\",\"metin\":\"Pedal Atölyesi, pazartesi kapalı.\"}],\"durum\":\"cevap\",\"cevap\":\"Bisikletin tamiri için Pedal Atölyesi'ne gideceksin.\"}"}
+{"no": "31ffa161-91d4-3794-8504-7e7948fa3fe5", "cevap": "{\"alinti\":[{\"kaynak\":\"K1\",\"metin\":\"Ortalama en az 2,50 ve dil puanı lazım.\"}],\"durum\":\"cevap\",\"cevap\":\"Senin ortalaman en az 2,50 olmalı.\"}"}
+{"no": "2c612b76-3c13-3b7b-b302-283182585d3a", "cevap": "{\"alinti\":[{\"kaynak\":\"K1\",\"metin\":\"Her perşembe 21:00, kişi başı 120 TL. Kaleci eksikse Kerem'i ara.\"}],\"durum\":\"cevap\",\"cevap\":\"Perşembe maçı saat 21:00'de.\"}"}
+{"no": "8e668bec-6270-3d09-bab1-4bce67e2bb64", "cevap": "{\"alinti\":[{\"kaynak\":\"K2\",\"metin\":\"Murat Hoca taslağı okudu. Giriş bölümü uzun, iki sayfaya insin istiyor.\"}],\"durum\":\"cevap\",\"cevap\":\"Murat Hoca giriş bölümünün iki sayfaya uzun olmasını istiyor.\"}"}
+{"no": "7cfd761e-3058-3bc4-9b0e-56aef2c546f0", "cevap": "{\"alinti\":[{\"kaynak\":\"K3\",\"metin\":\"F = m·a, E = ½mv², p = m·v. Yay: F = -kx.\"}],\"durum\":\"cevap\",\"cevap\":\"Fizik hocasının adı notlarda belirtilmemiştir.\"}"}
+{"no": "de9527c2-27c9-3872-a817-c97e3aeb71ec", "cevap": "{\"alinti\":[{\"kaynak\":\"K1\",\"metin\":\"6 Şubat Cumartesi 19:00, Safir Düğün Salonu. Altın yerine birlikte mikser alacağız, kişi başı 900 TL, parayı Can topluyor.\"}],\"durum\":\"cevap\",\"cevap\":\"Kardeşinin düğünü 6 Şubat Cumartesi saat 19:00'da Safir Düğün Salonu'nda olacak.\"}"}
+{"no": "713a07a2-2dee-3bbf-9c80-6513c1661e2c", "cevap": "{\"alinti\":[{\"kaynak\":\"K3\",\"metin\":\"Elif'e 350 TL borcum var, pizza. Kredi kartı son ödeme ayın 22'si, bu ay 4.280 TL.\"}],\"durum\":\"cevap\",\"cevap\":\"Bankadaki paran hakkında bilgi notlarda bulunmamaktadır.\"}"}
+{"no": "2319d488-2562-3824-9c33-097333b9411d", "cevap": "{\"alinti\":[{\"kaynak\":\"K1\",\"metin\":\"27 Ocak. Mor şal istemişti, bir de Kürk Mantolu Madonna.\"}],\"durum\":\"cevap\",\"cevap\":\"Doğum günün 27 Ocak'ta.\"}"}
 {"no": "e4aa322e-8ace-3bea-9c7f-749bb0783903", "cevap": "{\"sozcukler\":[\"netlik\",\"kamerayı\",\"almak\",\"seçmek\",\"görüntü\",\"çözünürlük\",\"lens\",\"sensör\",\"video\",\"fotoğraf\"]}"}
 {"no": "24ff0346-74b0-3590-8101-ac5045840f29", "cevap": "{\"sozcukler\":[\"adres\",\"konum\",\"lokasyon\",\"mekan\",\"otel\",\"İzmir\",\"bulunma\",\"yer\",\"kapı\",\"yol\"]}"}
-{"no": "488c0a00-1d41-32ce-acc1-b1884d1cc31e", "cevap": "{\"sozcukler\":[\"kilo\",\"ağırlık\",\"tartı\",\"ölçü\",\"gram\",\"kilogram\",\"tartmak\",\"ne kadar\",\"kaç\",\"evcil hayvan\"]}"}
-{"no": "f8a06e53-b9a7-38d4-b2ea-8fe806457fd0", "cevap": "{\"alinti\":[{\"kaynak\":\"K3\",\"metin\":\"Veri yapıları 22 Ocak Cuma 09:00, laboratuvar 3.\"}],\"durum\":\"cevap\",\"cevap\":\"Kimya laboratuvarı laboratuvar 3'tedir.\"}"}
-{"no": "13b94ca4-6216-3146-902f-9be62441f842", "cevap": "{\"alinti\":[{\"kaynak\":\"K1\",\"metin\":\"27 Ocak. Mor şal istemişti, bir de Kürk Mantolu Madonna.\"}],\"durum\":\"cevap\",\"cevap\":\"Halamın doğum günü 27 Ocak'ta.\"}"}
-{"no": "54d65163-e837-3a71-8628-249e04092f1c", "cevap": "{\"alinti\":[],\"durum\":\"yok\",\"cevap\":\"\"}"}
-{"no": "25e27eec-5eb4-3140-8847-b90f9932f96a", "cevap": "{\"alinti\":[{\"kaynak\":\"K1\",\"metin\":\"Veteriner: Patika.\"}],\"durum\":\"cevap\",\"cevap\":\"Kedinin veterinerinin adı Patika'dır.\"}"}
-{"no": "fec220a8-6d0d-35d5-94f9-56a65c641685", "cevap": "{\"alinti\":[{\"kaynak\":\"K1\",\"metin\":\"Uzungöl ve Sümela'ya gideceğiz.\"}],\"durum\":\"cevap\",\"cevap\":\"Trabzon'da Uzungöl ve Sümela'ya gideceksin.\"}"}
-{"no": "a48dae7d-639b-3089-a89d-798700fb19fa", "cevap": "{\"alinti\":[{\"kaynak\":\"K4\",\"metin\":\"Altın yerine birlikte mikser alacağız, kişi başı 900 TL, parayı Can topluyor.\"}],\"durum\":\"cevap\",\"cevap\":\"Zeynep'in düğünü için mikser alacaksın.\"}"}
-{"no": "3a5a5c06-fcb2-33b4-b0d3-e6ecf35deb39", "cevap": "{\"alinti\":[{\"kaynak\":\"K1\",\"metin\":\"Otel Yeşil Vadi, 3 gece 5.400 TL.\"}],\"durum\":\"cevap\",\"cevap\":\"İzmir otelinin adı Yeşil Vadi'dir.\"}"}
-{"no": "dea1161c-cc67-317d-84d1-45dc3e1bedb8", "cevap": "{\"alinti\":[],\"durum\":\"yok\",\"cevap\":\"\"}"}
+{"no": "488c0a00-1d41-32ce-acc1-b1884d1cc31e", "cevap": "{\"sozcukler\":[\"kilo\",\"ağırlık\",\"tartı\",\"ölçü\",\"gram\",\"kilogram\",\"ne kadar\",\"kaç\",\"boy\",\"vücut\"]}"}
+{"no": "6cd3ff1d-eea9-3e4c-b0f0-8b8419ce5807", "cevap": "{\"alinti\":[{\"kaynak\":\"K3\",\"metin\":\"Veri yapıları 22 Ocak Cuma 09:00, laboratuvar 3.\"}],\"durum\":\"cevap\",\"cevap\":\"Kimya laboratuvarı laboratuvar 3'tedir.\"}"}
+{"no": "e73d97fb-91c0-36dc-a101-655983e65e3f", "cevap": "{\"alinti\":[{\"kaynak\":\"K1\",\"metin\":\"27 Ocak. Mor şal istemişti, bir de Kürk Mantolu Madonna.\"}],\"durum\":\"cevap\",\"cevap\":\"Halamın doğum günü 27 Ocak'ta.\"}"}
+{"no": "aba490f3-df7f-372b-8a52-4c5142d069a9", "cevap": "{\"alinti\":[],\"durum\":\"yok\",\"cevap\":\"\"}"}
+{"no": "bace4b89-44b6-39d3-8c34-727d077305ad", "cevap": "{\"alinti\":[{\"kaynak\":\"K1\",\"metin\":\"Veteriner: Patika.\"}],\"durum\":\"cevap\",\"cevap\":\"Kedinin veterinerinin adı Patika.\"}"}
+{"no": "c56e47b1-28b4-3213-9692-6d70a4b08542", "cevap": "{\"alinti\":[{\"kaynak\":\"K1\",\"metin\":\"Uzungöl ve Sümela'ya gideceğiz.\"}],\"durum\":\"cevap\",\"cevap\":\"Trabzon'da Uzungöl ve Sümela'ya gideceksin.\"}"}
+{"no": "b1c1a269-49f2-3493-ad5b-503a585f9142", "cevap": "{\"alinti\":[{\"kaynak\":\"K4\",\"metin\":\"Altın yerine birlikte mikser alacağız, kişi başı 900 TL, parayı Can topluyor.\"}],\"durum\":\"cevap\",\"cevap\":\"Zeynep'in düğünü için mikser alacaksın.\"}"}
+{"no": "618d96fc-8c03-37d6-9cf8-7418178ff9a3", "cevap": "{\"alinti\":[{\"kaynak\":\"K1\",\"metin\":\"Otel Yeşil Vadi, 3 gece 5.400 TL.\"}],\"durum\":\"cevap\",\"cevap\":\"İzmir otelinin adı Yeşil Vadi'dir.\"}"}
+{"no": "05e29e02-de24-33fe-915f-a71b5b78a950", "cevap": "{\"alinti\":[],\"durum\":\"yok\",\"cevap\":\"\"}"}
+{"no": "c539a92d-ae9a-33f8-bd8d-ea47c59a568b", "cevap": "{\"sonuc\":\"evet\"}"}
+{"no": "ff96fc11-5296-318a-bcbb-e5467926ab42", "cevap": "{\"sonuc\":\"evet\"}"}
+{"no": "66ec1cad-1f2e-37b0-9ad3-545a79212866", "cevap": "{\"sonuc\":\"evet\"}"}
+{"no": "8d928663-5230-35d8-a615-1abeff7babd0", "cevap": "{\"sonuc\":\"evet\"}"}
+{"no": "7f2d89bd-3d03-356f-be5f-2d9085881710", "cevap": "{\"sonuc\":\"hayir\"}"}
+{"no": "ce81cc37-6a0c-31f5-b499-f31543e1325e", "cevap": "{\"sonuc\":\"evet\"}"}
+{"no": "1c86dbb6-9e5e-333f-9533-3439f7e59e7f", "cevap": "{\"sonuc\":\"evet\"}"}
+{"no": "bb8ad12f-b8d3-3759-bd38-80b7de174aea", "cevap": "{\"sonuc\":\"evet\"}"}
+{"no": "b0453d92-19e9-3fa3-b86d-1d424e04086a", "cevap": "{\"sonuc\":\"evet\"}"}
+{"no": "769be6de-fd7b-33db-a754-efeb577ecd9b", "cevap": "{\"sonuc\":\"evet\"}"}
+{"no": "cab1b8ae-b24e-3e3e-ae23-d47cf0fe85c4", "cevap": "{\"sonuc\":\"evet\"}"}
+{"no": "e9f61df8-8321-3eb8-9644-100a74aa2911", "cevap": "{\"sonuc\":\"evet\"}"}
+{"no": "097a90f0-9628-318d-a4d0-6bad417ee1e7", "cevap": "{\"sonuc\":\"evet\"}"}
+{"no": "ced91fc7-c54f-3845-886f-ba8bc49dce75", "cevap": "{\"sonuc\":\"evet\"}"}
+{"no": "a67c06a4-3f9f-3b2d-b9c5-9044b8f3816d", "cevap": "{\"sonuc\":\"evet\"}"}
+{"no": "3a70d540-836b-3d62-b467-a08f41ddcce5", "cevap": "{\"sonuc\":\"evet\"}"}
+{"no": "566dc3b6-d962-302c-8636-abf39ace66b4", "cevap": "{\"sonuc\":\"evet\"}"}
+{"no": "2de64d3b-6077-3b88-b3cc-fefbce1cf483", "cevap": "{\"sonuc\":\"evet\"}"}
+{"no": "029e3c97-e7c8-31bf-8c02-c785c8ff1803", "cevap": "{\"sonuc\":\"evet\"}"}
+{"no": "c5bf90d1-e32b-3eb5-9214-b9c94b687f93", "cevap": "{\"sonuc\":\"evet\"}"}
+{"no": "66e1df8e-9991-3ffd-9f3d-ddd070d1dc3d", "cevap": "{\"sonuc\":\"evet\"}"}
+{"no": "4d00fe54-d562-3dae-a699-85d08a995c9d", "cevap": "{\"sonuc\":\"hayir\"}"}
+{"no": "6bbf8ebf-df3d-39f1-a0fc-d028cd540f08", "cevap": "{\"sonuc\":\"evet\"}"}
+{"no": "2c0016d8-6f1b-31de-947d-f547c9eedaa8", "cevap": "{\"sonuc\":\"evet\"}"}
+{"no": "20a51651-d861-3de0-94c2-daddc498a976", "cevap": "{\"sonuc\":\"evet\"}"}
+{"no": "2686f169-2d10-3181-af0b-eeb0cc5973fd", "cevap": "{\"sonuc\":\"evet\"}"}
+{"no": "844878ee-425e-30a4-9047-0b19a98db3b7", "cevap": "{\"sonuc\":\"evet\"}"}
+{"no": "531a5bb3-0e91-3a59-8d57-8b2dd411748b", "cevap": "{\"sonuc\":\"evet\"}"}
+{"no": "0d0b5c4f-e006-3a0a-8b7d-63be9ba1d496", "cevap": "{\"sonuc\":\"evet\"}"}
+{"no": "b60de9ec-5c46-3aa4-891e-5e00f91acb91", "cevap": "{\"sonuc\":\"hayir\"}"}
+{"no": "ae107f82-ea4b-3aab-92d4-68f687b10ff6", "cevap": "{\"sonuc\":\"evet\"}"}
+{"no": "9ebff1bd-3ffb-3d68-b088-20d31bb79f60", "cevap": "{\"sonuc\":\"evet\"}"}
+{"no": "d85e57e8-359c-36c7-b4c4-90a4ac49f173", "cevap": "{\"sonuc\":\"evet\"}"}
+{"no": "e2954116-fd03-3b35-a2a6-74a707d9d4e1", "cevap": "{\"sonuc\":\"evet\"}"}
+{"no": "653405bb-de7d-33af-83dd-a5911783ae7f", "cevap": "{\"sonuc\":\"hayir\"}"}
+{"no": "534717cb-76ce-33a0-a05f-e11d79b502f8", "cevap": "{\"sonuc\":\"hayir\"}"}
