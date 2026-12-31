@@ -24,7 +24,7 @@ jobs:
         run: set +o pipefail; yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0" > /dev/null
       - name: Derle
         run: |
-          mkdir -p cikti; sh ./gradlew --no-daemon --console=plain assembleDeneme -Pabi='${{ matrix.abi }}' 2>&1 | tee cikti/derle.log
+          rm -rf cikti; mkdir cikti; sh ./gradlew --no-daemon --console=plain assembleDeneme -Pabi='${{ matrix.abi }}' 2>&1 | tee cikti/derle.log
           cp app/build/outputs/apk/deneme/*.apk 'cikti/MrNot-Asistan-${{ matrix.abi }}.apk'; unzip -l cikti/*.apk | grep -E "lib/|gbnf"; ls -l cikti
       # Güncelleme denemesi aynı imzayı ve aynı paket adını ister: Play'deki 1.9.0 da burada derlenir.
       - name: 1.9.0
@@ -49,7 +49,7 @@ jobs:
         run: set +o pipefail; yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0" > /dev/null
       - name: Derle
         run: |
-          mkdir -p cikti; sh ./gradlew --no-daemon --console=plain lintRelease bundleRelease 2>&1 | tee cikti/derle.log
+          rm -rf cikti; mkdir cikti; sh ./gradlew --no-daemon --console=plain lintRelease bundleRelease 2>&1 | tee cikti/derle.log
           cp app/build/outputs/bundle/release/*.aab cikti/uygulama.aab; cp app/build/reports/lint-results-release.txt cikti/ || true
       - name: Denetle
         run: |
