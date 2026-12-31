@@ -26,6 +26,8 @@ final class Ask {
     static final String VERIFY="Bir not asistanının cevabını denetliyorsun. \"cevap\", sorulan kişi, şey ve zamanla ilgili mi ve \"kayit\"ta yazanla aynı mı? Kayıt başka bir kişiyi, dersi, olayı ya da zamanı anlatıyorsa ya da soru cevapsız kalıyorsa hayir, yoksa evet yaz. Biçim: {\"sonuc\":\"evet\"}";
     /** Sorudaki bir ad kayıtta geçmiyorsa cevap kabul edilmez ya da modele bir kez daha denetletilir. Ölçümde etkisini görmek için kapatılabilir. */
     static volatile boolean verify=true;
+    /** Bunun altındaki benzerlik rastlantıdır ("bitiyor" ile "bisiklet" gibi). */
+    private static final double NEAR=1;
     private Ask(){}
 
     /** Aranan notlar, model cevabı yazmadan önce ekrana verilir. */
@@ -45,7 +47,7 @@ final class Ask {
             if(question.length()<2)throw new IllegalArgumentException("Sorunu yaz.");
             hits=AskSearch.find(notes,tasks,question,previous,Collections.emptyList(),now,zone);
             if(kind.equals("sor")&&AskSearch.listing(question,now.toLocalDate()))return list(AskSearch.find(notes,tasks,question,"",Collections.emptyList(),now,zone,500,500),AskSearch.range(question,now.toLocalDate()),question,now.toLocalDate(),zone);
-            for(AskSearch.Hit h:hits)own.add(h.id());
+            for(AskSearch.Hit h:hits)if(h.dated||h.score>=NEAR)own.add(h.id());
             if(model!=null&&weak(hits)){List<String> more=words(model,question);if(!more.isEmpty())hits=AskSearch.find(notes,tasks,question,previous,more,now,zone);}
             for(AskSearch.Hit h:hits)if(items.length()<6)items.put(card(h).put("line",AskSearch.line(h.item.optString("body"),question,previous)));
             if(hits.isEmpty())return new JSONObject().put("kind",kind).put("state","yok").put("near",items);
@@ -142,7 +144,8 @@ final class Ask {
                 Set<String> known=numbers(text.toString());
                 for(int i=0;i<tasks.length();i++){JSONObject t=tasks.getJSONObject(i);if(!t.optBoolean("done"))seen.add(SmartDate.fold(t.optString("title")).trim()+t.optString("day"));}
                 for(int i=0;i<a.length()&&list.length()<10;i++){JSONObject g=a.optJSONObject(i);if(g==null)continue;
-                    String title=cut(clean(g.optString("baslik"),text.toString()),180),said=g.optString("zaman").trim(),day="",time=g.optString("saat").trim();if(title.length()<3)continue;
+                    String title=order(cut(clean(g.optString("baslik"),text.toString()),180)),said=g.optString("zaman").trim(),day="",time=g.optString("saat").trim();if(title.length()<3)continue;
+                    if(said.isEmpty())said=dayIn(title);
                     // Günü model değil kod hesaplar; notta geçmeyen gün sözü sayılmaz.
                     LocalDate d=said.isEmpty()||!flat(text.toString()).contains(flat(said))?null:AskSearch.when(said,only.kind.equals("notes")?AskSearch.written(only.item,zone):now.toLocalDate());
                     if(d!=null&&!d.isBefore(now.toLocalDate())&&!d.isAfter(now.toLocalDate().plusYears(2)))day=d.toString();
@@ -168,6 +171,17 @@ final class Ask {
                 return new JSONObject().put("state","cevap").put("text",answer).put("sources",from).put("unsure",unsure);
             }
         }
+    }
+    /** "Aidatı sormak" → "Aidatı sor": görev adı defterdeki gibi buyruk biçiminde olur. */
+    static String order(String s){
+        Matcher m=Pattern.compile("([\\p{L}]{2,})m[ae]k$").matcher(s);if(!m.find()||SmartDate.fold(m.group()).matches("yemek|ekmek|cakmak|kaymak|parmak|tokmak|irmak|basamak"))return s;
+        return s.substring(0,m.end(1));
+    }
+    /** Model gün sözünü ayrı yazmayıp görev adına kattıysa o söz: "Cumartesi markete uğra" → "Cumartesi". */
+    static String dayIn(String title){
+        String[] w=title.split("\\s+");LocalDate any=LocalDate.of(2027,1,1);
+        for(int n=1;n<=2;n++)for(int i=0;i+n<=w.length;i++){String x=String.join(" ",Arrays.copyOfRange(w,i,i+n));if(AskSearch.when(x,any)!=null)return x;}
+        return "";
     }
     private static boolean quoted(AskSearch.Hit h,String quote){
         if(flat(all(h)).contains(quote))return true;if(h.kind.equals("notes"))return false;

@@ -6,7 +6,7 @@ final class AskLlama {
     interface Step{void at(int percent);}
     private AskLlama(){}
     static native boolean ready();
-    static native long open(String path,int context,int threads);
+    static native long open(String path,int context,int threads,boolean roomy);
     static native void stop(long engine);
     static native void close(long engine);
     /** Durdurulursa null döner. */

@@ -65,10 +65,12 @@ JNIEXPORT jboolean JNICALL Java_app_katman_notes_AskLlama_ready(JNIEnv *, jclass
     static const bool ok = [] { llama_log_set(note, nullptr); ggml_log_set(note, nullptr); bool b = backend(); if (b) llama_backend_init(); return b; }();
     return ok;
 }
-JNIEXPORT jlong JNICALL Java_app_katman_notes_AskLlama_open(JNIEnv *env, jclass, jstring path, jint ctx, jint threads) {
+JNIEXPORT jlong JNICALL Java_app_katman_notes_AskLlama_open(JNIEnv *env, jclass, jstring path, jint ctx, jint threads, jboolean roomy) {
     auto *e = new Engine();
     const char *p = env->GetStringUTFChars(path, nullptr);
-    e->model = llama_model_load_from_file(p, llama_model_default_params());
+    // Bellek boldaysa ağırlıklar işlemciye göre yeniden dizilir: daha hızlı, ama 1 GB kadar geri alınamayan bellek ister.
+    llama_model_params m = llama_model_default_params(); m.use_extra_bufts = roomy;
+    e->model = llama_model_load_from_file(p, m);
     env->ReleaseStringUTFChars(path, p);
     if (e->model) {
         llama_context_params c = llama_context_default_params();

@@ -27,7 +27,8 @@ public final class AskService extends Service {
         if(engine==0){
             System.loadLibrary("asistan");if(!AskLlama.ready())throw new IOException("işlemci");
             try(InputStream in=getAssets().open("asistan.gbnf")){ByteArrayOutputStream b=new ByteArrayOutputStream();byte[] x=new byte[4096];for(int n;(n=in.read(x))>0;)b.write(x,0,n);grammar=b.toByteArray();}
-            engine=AskLlama.open(model,CONTEXT,threads());
+            android.app.ActivityManager.MemoryInfo m=new android.app.ActivityManager.MemoryInfo();getSystemService(android.app.ActivityManager.class).getMemoryInfo(m);
+            engine=AskLlama.open(model,CONTEXT,threads(),m.totalMem>=7_000_000_000L);
         }
         if(stopped)return null;
         File dir=new File(getCacheDir(),"asistan");dir.mkdirs();byte[] rules=head.getBytes(StandardCharsets.UTF_8);
