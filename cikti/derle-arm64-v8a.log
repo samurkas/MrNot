@@ -96,22 +96,22 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :app:processDenemeManifest
 > Task :app:extractProguardFiles
 > Task :app:compressDenemeJavaRes NO-SOURCE
-> Task :app:processDenemeManifestForPackage
-> Task :app:mergeDenemeJavaResource
 > Task :app:mergeDenemeStartupProfile
 > Task :app:generateDenemeAssets UP-TO-DATE
+> Task :app:mergeDenemeJavaResource
 > Task :app:mergeDenemeAssets
 > Task :app:extractDenemeVersionControlInfo
-> Task :app:processDenemeResources
 > Task :app:compressDenemeAssets
 > Task :app:generateDenemeLintVitalReportModel
-> Task :app:mergeDenemeGeneratedProguardFiles
-> Task :app:expandDenemeArtProfileWildcards
+> Task :app:processDenemeManifestForPackage
 > Task :app:collectDenemeDependencies
 > Task :app:sdkDenemeDependencyData
+> Task :app:processDenemeResources
 > Task :app:validateSigningDeneme
+> Task :app:mergeDenemeGeneratedProguardFiles
 > Task :app:writeDenemeAppMetadata
 > Task :app:writeDenemeSigningConfigVersions
+> Task :app:expandDenemeArtProfileWildcards
 > Task :app:lintVitalAnalyzeDeneme
 > Task :app:lintVitalReportDeneme
 > Task :app:lintVitalDeneme
@@ -131,6 +131,6 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.9.4/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 3m 39s
+BUILD SUCCESSFUL in 3m 28s
 50 actionable tasks: 50 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.9.4/userguide/configuration_cache_enabling.html

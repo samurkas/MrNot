@@ -1,9 +1,9 @@
 d/apk-arm64-v8a/:
 total 25504
--rw-r--r-- 1 runner runner 26101153 Dec 31 05:53 MrNot-Asistan-arm64-v8a.apk
--rw-r--r-- 1 runner runner     8286 Dec 31 05:53 derle.log
+-rw-r--r-- 1 runner runner 26101165 Dec 31 05:55 MrNot-Asistan-arm64-v8a.apk
+-rw-r--r-- 1 runner runner     8286 Dec 31 05:55 derle.log
 
 d/apk-x86_64/:
 total 40200
--rw-r--r-- 1 runner runner 41149249 Dec 31 05:53 MrNot-Asistan-x86_64.apk
--rw-r--r-- 1 runner runner     8253 Dec 31 05:53 derle.log
+-rw-r--r-- 1 runner runner 41149261 Dec 31 05:55 MrNot-Asistan-x86_64.apk
+-rw-r--r-- 1 runner runner     8253 Dec 31 05:55 derle.log
