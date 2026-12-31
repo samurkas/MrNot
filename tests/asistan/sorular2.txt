@@ -1,0 +1,41 @@
+# Arama yazıldıktan sonra, bilerek başka sözcüklerle yazılan ikinci set. İlk çalıştırmanın sonucu DURUM.md'de.
+sor|18'inde hangi sınava giriyorum?|N01/G08|fizik|
+sor|imtihan takvimim nasıl|N01|fizik|
+sor|Hocanın çıkmaz dediği konu hangisiydi?|N03|kirmizi siyah|
+sor|Tez danışmanımla buluşma ne zaman?|N04/G03|11:00|
+sor|Etiketleme işi kimde?|N04|elif|
+sor|Perşembe online görüşmem hangi firmayla?|N05|kuzey|
+sor|Okulda ders çalışılan yer akşam kaça kadar açık?|N06|22:00|
+sor|Diş çektirmeye hangi gün gideceğim?|N07/G09|19 ocak|
+sor|Arabaya en son ne kadar masraf yaptım?|N08|3.450/3450|
+sor|Ev sahibine aylık ne ödüyorum?|N10|14.500/14500|
+sor|kiraciyken verdigimiz teminat kac liraydi|N10|20.000/20000|
+sor|Misafir geldi, kablosuz ağın parolası ne?|N11|limon-4821-kapi|
+sor|Ev soğuk, ustanın numarası neydi?|N12|0555|
+sor|Annem hangi kitabı istiyordu?|N13|kurk mantolu|
+sor|Babam akşamları hangi hapı içiyor?|N14|kolesterol|
+sor|Nikâha ne takıyoruz?|N15|mikser|
+sor|Evde ne eksik, listede ne vardı?|N16|sut|
+sor|Pamuk'u hangi kliniğe götürüyoruz?|N17|patika|
+sor|Çorbaya ne kadar su koyuyorum?|N18|6|
+sor|Keke kaç yumurta giriyor?|N19|3|
+sor|Yeni yıl kararlarım nelerdi?|N20|spor;kitap|
+sor|Bacak antrenmanı hangi gün?|N21|cuma|
+sor|Akşama ne izlesek?|N22|kis uykusu/ayla/dark/sahsiyet|
+sor|Yarım bıraktığım roman hangisi?|N23|tutunamayanlar|
+sor|Yurt dışına çıkmak için belgemi ne zaman yenilemeliyim?|N24|haziran|
+sor|Karadeniz gezisinde nereleri göreceğiz?|N25|uzungol|
+sor|Cumartesi mesaim kaçta bitiyor?|N26|20:00|
+sor|Müşteriden kapora aldım mı?|N28|6.000/6000|
+sor|Saksılar ne kadar derin olmalı?|N30|30|
+sor|Deney raporunda bölümler hangi sırada olmalı?|N33|amac|
+sor|Kuyruk kullanan arama hangisiydi?|N34|bfs|
+sor|Can benden kaç lira almıştı?|N35|500|
+sor|Pizza parasını kime verecektim?|N36|elif|
+sor|Miyop derecem kaçtı?|N38|1,25|
+sor|Tatile giderken yanıma ne alacaktım?|N37|sarj|
+sor|Vakıf hangi evrakları istiyor?|N41|transkript|
+sor|Bisikletin nesi bozuktu?|N44|fren|
+sor|Bina giriş kodu kaçtı?|N45|3907|
+sor|Yurt dışı değişim programına hangi ülkeyi yazacağım?|N48|polonya|
+sor|Futbol maçı kişi başı kaça geliyor?|N49|120|

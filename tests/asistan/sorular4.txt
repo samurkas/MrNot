@@ -1,0 +1,41 @@
+# Dördüncü set: istek metinleri son hâlini aldıktan sonra, model denenmeden önce yazıldı. Sonuca bakıp değiştirilmez.
+sor|Diferansiyel sınavı hangi salonda yapılacak?|N01|101|
+sor|Final sınavlarımdan hangisi evden yapılıyor?|N01|ingilizce|
+sor|Diferansiyeli geçmek için kaç almalıyım?|N02|56|
+sor|Veri setimiz kaç görüntü olacaktı?|N04|2.000/2000|
+sor|Yıldız Yazılım bana döndü mü?|N05|cevap/yok|
+sor|Diş doktorumun adı neydi?|N07|aylin|
+sor|Sonraki araba bakımını kaçıncı kilometrede yaptıracağım?|N08|94.000/94000|
+sor|Araç muayenem ne zamana kadar geçerli?|N09|2028|
+sor|Ev sahibine kaç lira depozito vermiştim?|N10|20.000/20000|
+sor|Kombiyi tamir eden ustanın numarası ne?|N12|0555|
+sor|Anneme ne hediye alacaktım?|N13|sal|
+sor|Düğün hediyesi için kime para vereceğim?|N15|can|
+sor|Kedimin veterinerinin adı ne?|N17|patika|
+sor|Mercimek çorbasına kaç bardak su koyuyorduk?|N18|6|
+sor|Yoğurtlu kek için kaç yumurta lazım?|N19|3|
+sor|Bu yıl kaç kitap okumayı hedefliyorum?|N20|12|
+sor|Spor salonu üyeliğim ne zaman sona eriyor?|N21|nisan|
+sor|Tutunamayanlar'da kaçıncı sayfada kaldım?|N23|310|
+sor|Pasaport yenilemek için ne gerekiyor?|N24|fotograf|
+sor|Trabzon'da nereleri gezeceğiz?|N25|uzungol;sumela|
+sor|Kafede bu cumartesi kaçta işe başlıyorum?|N26|12:00|
+sor|Deniz Butik sitesinde geriye hangi sayfa kaldı?|N28|odeme|
+sor|Fizik lab raporunu geç verirsem ne olur?|N33|10|
+sor|Can'a ne kadar borç verdim?|N35|500|
+sor|Sağ gözümün numarası kaç?|N38|1,25|
+sor|Vakıf bursu için hangi belgeler lazım?|N41|transkript;gelir|
+sor|Bisikletin neresi tamir edilecek?|N44|balata/zincir|
+sor|Erasmus'a başvurmak için ortalamam en az kaç olmalı?|N48|2,5|
+sor|Perşembe maçı saat kaçta?|N49|21:00|
+sor|Murat Hoca giriş bölümü için ne istedi?|N50|iki sayfa/2 sayfa/kisal|
+yok|Fizik hocamın adı ne?|||
+yok|Kardeşimin düğünü ne zaman?|||
+yok|Bankadaki param ne kadar?|||
+yok|Doğum günüm ne zaman?|||
+yok|Netlik için hangi kamerayı alacaktım?|||
+yok|İzmir otelinin adresi neydi?|||
+yok|Kedim kaç kilo?|||
+yok|Kimya laboratuvarı hangi binada?|||
+yok|Halamın doğum günü ne zaman?|||
+yok|Laptopumu kaça satmıştım?|||

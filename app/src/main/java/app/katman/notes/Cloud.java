@@ -22,7 +22,10 @@ public final class Cloud extends Application {
     DeskActivity screen;
     volatile String status="Bu telefon";
     @Override public void onCreate(){
-        super.onCreate();instance=this;db=DeskStore.get(this);fs=FirebaseFirestore.getInstance();
+        super.onCreate();
+        // Asistanın modeli ayrı süreçte çalışır (AskService); orada defter ve bulut açılmaz.
+        if(android.os.Build.VERSION.SDK_INT>=28&&!getPackageName().equals(getProcessName()))return;
+        instance=this;db=DeskStore.get(this);fs=FirebaseFirestore.getInstance();
         fs.setFirestoreSettings(new FirebaseFirestoreSettings.Builder().setLocalCacheSettings(MemoryCacheSettings.newBuilder().build()).build());
         FirebaseAuth.getInstance().addAuthStateListener(auth->bind());
         TeamNotifyWorker.schedule(this);

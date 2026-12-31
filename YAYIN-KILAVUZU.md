@@ -1,6 +1,16 @@
-# MrNot 1.9.0 yayına hazırlık
+# MrNot 2.0.0 yayına hazırlık
 
-Bu sürüm mevcut MrNot mağaza kaydını günceller. Paket adı `app.katman.notes`, sürüm kodu 13 ve hedef SDK 36'dır. Uygulama Android 8.0 ve üstünü destekler. Testten üretime geçiş iznini Play Console'da alabilirsin.
+Bu sürüm mevcut MrNot mağaza kaydını günceller. Paket adı `app.katman.notes`, sürüm kodu 14 ve hedef SDK 36'dır. Uygulama Android 8.0 ve üstünü destekler. Testten üretime geçiş iznini Play Console'da alabilirsin.
+
+## 2.0.0'da değişen
+
+- Yeni özellik **Defterine sor**: telefonda çalışan yapay zekâ asistanı. Firestore kuralları 1.9.0 ile aynıdır, yeniden yayınlanmaz.
+- **Veri güvenliği formu değişmez.** Notlar ve sorular telefonda işlenir. Google'ın [tanımında](https://support.google.com/googleplay/android-developer/answer/10787469?hl=tr) telefondan çıkmayan veri "toplanan veri" değildir. Model dosyası Hugging Face'ten kullanıcı isteyince iner, bu sırada not gönderilmez.
+- **Yeni izin yok.** Model bir veri dosyasıdır, çalıştırılabilir kod değildir; onu çalıştıran kitaplık paketin içindedir ([Cihaz ve ağın kötüye kullanımı](https://support.google.com/googleplay/android-developer/answer/16559646?hl=tr) kuralı).
+- **Yapay zekâ içerik kuralı:** [kural](https://support.google.com/googleplay/android-developer/answer/14094294?hl=tr) sohbetin uygulamanın merkezinde olduğu uygulamaları kapsar, var olan özelliği yapay zekâyla geliştiren verimlilik uygulamalarını kapsam dışında sayar. MrNot bir not defteridir ve cevaplar yalnızca kullanıcının kendi notlarından gelir. Play yine de sorarsa bu cevap verilir; ısrar ederse uygulama içine "cevabı bildir" düğmesi eklemek gerekir.
+- **Gizlilik sayfası** yeni bölümle birlikte, paket incelemeye gönderilmeden önce yayınlanmalıdır.
+- **Bellek:** Play 15 Şubat 2027'den sonra geri okunamayan belleğe [sınır](https://support.google.com/googleplay/android-developer/answer/18852573?hl=tr) koyuyor (6 ve 8 GB telefonda ön planda 2,25 GB). Model ağırlıkları dosyadan okunduğu için bu sayıya girmez; 7 GB ve üstü telefonda hız için kullanılan ek dizilim girer. Ölçüm `tests/telefon/asistan.py` içindeki "Bellek" adımında.
+- **Sonraki sürümlere:** Play, Nisan 2027'den sonra girişi olan uygulamalardan yeni telefonda dokunmadan oturum açmayı (Restore Credentials) isteyecek.
 
 ## 1. Ekip defterlerini etkinleştir
 
@@ -23,7 +33,7 @@ Mevcut mağaza girişindeki gizlilik ve hesap silme bağlantılarını gizli sek
 
 ## 3. İki hesapla kısa kabul testi
 
-- Play Console'da mevcut MrNot kaydında bir test sürümü oluştur. 1.9.0 AAB'sini yükle. Önceki sürümde örnek kişisel not yazdığın telefona güncellemeyi Play'den kur. Aynı profilde notu aç. Gizli kasayı önceden kullandıysan cihaz kilidiyle açıp içeriği kontrol et.
+- Play Console'da mevcut MrNot kaydında bir test sürümü oluştur. 2.0.0 AAB'sini yükle. Önceki sürümde örnek kişisel not yazdığın telefona güncellemeyi Play'den kur. Aynı profilde notu aç. Gizli kasayı önceden kullandıysan cihaz kilidiyle açıp içeriği kontrol et.
 - A ve B iki ayrı Google hesabıyla oturum açsın. A, **Masa → Ekip defterleri → Ekip oluştur** ile defteri oluştururken B'nin Google e-posta adresini yazsın (veya sonradan **Ekibi yönet → Kişi ekle**). B, **Ekip defterleri** ekranını açıp kuralları kabul edince ekip kendiliğinden listesinde görünsün. A'nın üye listesinde B'nin e-postası görünmeli; bekleyen davetler "Davet bekliyor" olarak listelenmeli.
 - B bildirim iznini versin. A yeni bir not veya anket paylaşsın; B'nin telefonunda en geç 15-20 dakika içinde bildirim görünmeli ve dokununca paylaşım açılmalı. A, **Ekibi yönet** ekranında adı değiştirsin; sonra **Ekibi sil** ile silsin. Ekip B'nin listesinden kalkmalı.
 - **Önce Firestore kurallarını yayınla:** 1.9.0 görevlere `repeat`, notlara `draw` alanı ekler. Eski kurallar bu alanları reddeder; kurallar yayınlanmadan tekrarlı görevler ve çizimli notlar Google hesabına eşitlenmez. Yeni kurallar eski sürümlerin kayıtlarını da kabul eder.
@@ -50,7 +60,7 @@ Mevcut mağaza girişindeki gizlilik ve hesap silme bağlantılarını gizli sek
 
 ## 4. Yayın
 
-Mevcut uygulamada **Üretime başvur** etkinse başvuruyu gerçek kapalı test sonuçlarınla gönder. Erişim onaylandıktan ve test sürümü doğrulandıktan sonra aynı paketi üretime yükseltebilirsin. Sürüm kodu 13 Play tarafından zaten başka bir paket için kullanılmışsa kodu artırıp yeniden imzala. Play'e yüklenen dosya AAB, elle kurulum için APK'dır. Play'in dağıtım imzası doğrudan APK imzasından farklı olabilir. Verili test telefonunda uygulamayı kaldırmadan Play üzerinden güncelle.
+Mevcut uygulamada **Üretime başvur** etkinse başvuruyu gerçek kapalı test sonuçlarınla gönder. Erişim onaylandıktan ve test sürümü doğrulandıktan sonra aynı paketi üretime yükseltebilirsin. Sürüm kodu 14 Play tarafından zaten başka bir paket için kullanılmışsa kodu artırıp yeniden imzala. Play'e yüklenen dosya AAB, elle kurulum için APK'dır. Play'in dağıtım imzası doğrudan APK imzasından farklı olabilir. Verili test telefonunda uygulamayı kaldırmadan Play üzerinden güncelle.
 
 ## Bakım ve yeniden derleme
 

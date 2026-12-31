@@ -253,4 +253,4 @@ function leavePad() {
     drawNote();
   }, drawPad, "Eklemeden çık");
 }
-window.addEventListener("resize", () => { if (modal === "draw" && pad) fitPad(); });
+window.addEventListener("resize", () => { if (typeof modal !== "undefined" && modal === "draw" && pad) fitPad(); });

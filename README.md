@@ -2,7 +2,7 @@
 
 Notlarını, görevlerini ve ekip defterlerini tek bir çalışma masasında toplayan Android uygulaması.
 
-**Sürüm:** 1.9.0 (sürüm kodu 13) · **Paket:** `app.katman.notes` · **Android 8.0+** (minSdk 26, targetSdk 36)
+**Sürüm:** 2.0.0 (sürüm kodu 14) · **Paket:** `app.katman.notes` · **Android 8.0+** (minSdk 26, targetSdk 36)
 
 ## Özellikler
 
@@ -15,6 +15,7 @@ Notlarını, görevlerini ve ekip defterlerini tek bir çalışma masasında top
 - **Çöp kutusu:** silinen not ve görevler 30 gün boyunca telefonda bekler, tek dokunuşla geri alınır.
 - **Yedek:** defter, resimler ve ses kayıtları tek bir ZIP dosyasına kaydedilir. Geri yüklerken defterdeki hiçbir kayıt silinmez. Gizli kasa yedeğe girmez.
 - **Akıllı öneriler:** görev adına "yarın akşam 7'de Ahmet'le toplantı" yazınca gün ve saat, notlarda etiket önerilir. Dokunmadan hiçbir şey değişmez. Model telefonda çalışır, yazılanlar bunun için hiçbir yere gönderilmez.
+- **Defterine sor (asistan):** "Fizik finali ne zaman?" diye sorunca cevabı kendi notlarından bulur ve hangi nottan aldığını gösterir. Notu özetler, yazısını düzeltir, içindeki işleri görev olarak önerir. Dil modeli (Gemma 4 E2B, Apache 2.0) isteğe bağlıdır, bir kez 2,6 GB olarak iner ve [llama.cpp](https://github.com/ggml-org/llama.cpp) ile telefonda çalışır; notlar ve sorular hiçbir yere gönderilmez. 64 bit işlemci, Android 9 ve en az 6 GB bellek ister. Uymayan telefonda ve model inmeden ilgili kayıtlar listelenir. Gizli kasa asistana verilmez.
 - **Çevrimdışı çalışma:** internet yokken yaz, bağlantı gelince Google hesabına eşitlensin.
 - **Gizli kasa:** cihaz kilidiyle açılan, sadece telefonda kalan şifreli notlar.
 - **Ana ekran widget'ları:** hızlı not ve görev panosu.
