@@ -1,0 +1,12 @@
+gemma4-e2b-qat: unsloth/gemma-4-E2B-it-qat-GGUF gemma-4-E2B-it-qat-UD-Q4_K_XL.gguf 2620370976 bayt e531007218dfab990486a5de7676a6932d6ea8dea233d1f698d7c21cf8a16889 sürüm 66a399f68ddd113b06dff02fca9523e55465d11d ['license:apache-2.0']
+istek 36, ortalama giriş 483 çıkış 49 birim, ortanca 3.7 sn, en uzun 20 sn (GitHub sunucusu, 4 işlemci), bellek 4206 MB
+
+== en-sorular.txt
+Denetimsiz: cevabı olan 18 soru: doğru 18, doğru kaynak 18, cevap verilmedi 0, yanlış 0. Cevabı olmayan 6 soru: uydurmayan 4. Tuzak, özet, düzeltme, plan 5: doğru 4. Eksik istek 0
+  UYDURMA  Where did we go last summer? → You went on a trip to Lisbon.
+  PLAN N45 → 
+Fix the charts 
+Do the pricing section 
+Do the case studies 
+Denetimli: cevabı olan 18 soru: doğru 18, doğru kaynak 18, cevap verilmedi 0, yanlış 0. Cevabı olmayan 6 soru: uydurmayan 5. Tuzak, özet, düzeltme, plan 5: doğru 4. Eksik istek 0
+
