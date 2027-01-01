@@ -87,6 +87,7 @@ final class AskEn {
     }
     static final Pattern PLAIN=Pattern.compile("weekend|overdue|late|missed|behind|past|undated|without|deadlines?|dates?|scheduled?|unscheduled|agenda|plan(?:s|ned|ning)?|due|calendar|open|pending|upcoming|coming|next|left|remaining|busy|free|anything|everything|nothing|something|happening|morning|afternoon|evening|night|after|before|until|rest|tod[ao]s?|forget|forgot|forgotten|ones|work|look|like|finish|\\d{1,2}(?:st|nd|rd|th)?|monday|tuesday|wednesday|thursday|friday|saturday|sunday|january|february|march|april|june|july|august|september|october|november|december"),
         VERB=Pattern.compile("(?:go|come|pay|paid|bring|brought|take|took|start|begin|end|finish|happen|call|meet|buy|bought|eat|ate|leave|left|use|make|made|put|keep|kept|work|works|worked|last|lasts|expire|expires|expired|due|cost|costs|owe|owes|spend|spent|see|saw|want|wanted|like|ask|asked|help|open|opens|close|closes|closed|turn|turned|send|sent|submit|submitted|decide|decided|agree|agreed|plan|planned|change|changed|choose|chose|look|looking|feel|live|lives|stay|staying|look|name|called|kind|type|many|old|big|far|best|first|next|last|new|number|amount|total|people|person|exactly|actually)"),
+        PET=Pattern.compile("(?:dog|cat|puppy|kitten|bird|parrot|rabbit|hamster|horse|fish)s?"),
         KIN=Pattern.compile("(?:mom|mum|mother|dad|father|brother|sister|aunt|uncle|cousin|grandma|grandpa|grandmother|grandfather|niece|nephew|wife|husband|son|daughter|girlfriend|boyfriend|fiance|fiancee|partner)s?");
 
     // ---------- sayılar ----------

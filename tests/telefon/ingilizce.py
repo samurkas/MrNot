@@ -28,7 +28,7 @@ def found():
     home(); tap("^" + T("Not yaz")); write("Trip. Book the hotel by January 15. The weather was nice. Call the vet tomorrow at 3 pm."); hide(); see("2 tasks found", 25); s = clean("nottan görev"); tap("2 tasks found"); time.sleep(1); clean("bulunan görevler"); snap("nottan-gorev"); return s[:200]
 def notice():                                           # bildirim kanalları ve kutucuk adı da İngilizce
     s = sh("dumpsys notification --noredact", ok=False); names = sorted(set(re.findall(r"mName=([^,}]+)", s[s.find(PKG):][:20000]))); bad = [x for x in names if re.search("[çğışöüÇĞİŞÖÜ]", x)]; assert not bad, bad; return ", ".join(names)[:200]
-def choose(name): home(); tap(T("Profil ve ayarlar")) if not find("Profil ve ayarlar", 1) else tap("Profil ve ayarlar"); bring("Dil · Language"); tap("Dil · Language"); time.sleep(1); snap("dil"); tap("^" + name + "$"); time.sleep(5)
+def choose(name): home(); tap(T("Profil ve ayarlar") + "|Profil ve ayarlar"); bring("Language"); tap("Dil · Language|Language · Dil"); time.sleep(1); snap("dil"); tap("^" + name + "$"); time.sleep(5)
 def bring(p):
     for _ in range(8):
         if find(p, 2): return
@@ -44,7 +44,7 @@ def shop():
     sh("pm clear " + PKG); sh(f"appops set {PKG} SCHEDULE_EXACT_ALARM allow", ok=False)
     for p in ("RECORD_AUDIO", "POST_NOTIFICATIONS"): sh(f"pm grant {PKG} android.permission.{p}", ok=False)
     sh("wm size 1080x2160; wm density 420; settings put global sysui_demo_allowed 1; cmd statusbar collapse"); start()
-    say("tomorrow at 7 pm I have a meeting and tomorrow evening I have a shift at the workshop|I need to finish the report by the 23rd|-|-"); tap("^" + T("Sesle planla")); see("3 tasks", 40); snap("MAGAZA-plan"); home()
+    say("tomorrow at 7 pm I have a meeting and tomorrow evening I have a shift at the workshop I need to finish the report by the 23rd|-|-"); tap("^" + T("Sesle planla")); see("3 tasks", 40); snap("MAGAZA-plan"); home()
     for t in NOTES: tap("^" + T("Not yaz")); write(t); hide(); tap("^" + T("Kaydet")); time.sleep(1); home()
     for t in TASKS:
         tap("^" + T("Görev ekle")); write(t); hide(); n = find(", \\d+:\\d\\d|^Every |^Fri", 6)

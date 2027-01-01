@@ -74,7 +74,7 @@ final class Ask {
     private static boolean agrees(AskModel model,String question,String previous,JSONObject result,Map<String,AskSearch.Hit> byKey) throws Exception {
         JSONArray seen=new JSONArray(),from=result.getJSONArray("sources");List<String> texts=new ArrayList<>();
         for(AskSearch.Hit h:byKey.values())for(int i=0;i<from.length();i++)if(h.id().equals(from.getJSONObject(i).getString("id")))texts.add(all(h)+" "+h.item.optString("tag"));
-        List<String> missing=AskSearch.missing(question,texts);if(missing.isEmpty())return true;if(AskSearch.named(question,missing))return false;
+        List<String> missing=AskSearch.missing(question,texts);if(missing.isEmpty())return true;if(AskSearch.named(question,missing)||AskSearch.unrelated(question,missing))return false;
         for(AskSearch.Hit h:byKey.values())for(int i=0;i<from.length();i++)if(h.id().equals(from.getJSONObject(i).getString("id"))){JSONObject o=h.item;String when=o.optString("day")+" "+o.optString("time");seen.put(o.optString("title")+": "+(h.kind.equals("notes")?h.text:when.trim()));}
         JSONObject in=new JSONObject().put(AskEn.key("kayit"),seen).put(AskEn.key("soru"),previous.isEmpty()?question:previous+" "+question).put(AskEn.key("cevap"),result.getString("text"));
         try{return !parse(model.complete(job("denetim"),Dil.en?AskEn.VERIFY:VERIFY,in.toString())).optString("sonuc").startsWith("hay");}catch(JSONException e){return true;}

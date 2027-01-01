@@ -143,16 +143,21 @@ final class AskSearch {
             List<String> w=words(raw.replaceAll("['’].*",""));if(w.size()!=1)continue;String x=w.get(0);
             if(x.length()<3||Character.isDigit(x.charAt(0))||stop().contains(x)||(Dil.en?x.matches("mr|mrs|ms|miss|dr|prof|sir")||AskEn.VERB.matcher(x).matches():x.matches("(hanim|bey|hoca|hocam|usta)[a-z]{0,3}")||VERB.matcher(x).matches())||plain(x))continue;
             String s=stem(x),h=head(x);boolean found=have.contains(s)||have.contains(h);
-            for(String k:new String[]{s,h})for(String n:like().getOrDefault(k,Collections.emptySet()))found|=have.contains(n);
+            if(!Dil.en||!AskEn.PET.matcher(x).matches())for(String k:new String[]{s,h})for(String n:like().getOrDefault(k,Collections.emptySet()))found|=have.contains(n);
             for(String v:have)if(!found&&v.length()>=4&&s.length()>=4&&near(s,v))found=true;
             if(!found)out.add(raw);
         }
         return out;
     }
     private static final Pattern KIN=Pattern.compile("(anne|baba|kardes|abla|abi|agabey|hala|teyze|dayi|amca|kuzen|dede|nine|yenge|eniste|yegen|kayin|esim|karim|kocam|oglum|kizim|sevgili|nisanli)[a-z]*");
+    /** İngilizce soruda en az iki ad sözcüğü var ve kayıtta hiçbiri geçmiyorsa ("fridge warranty") cevap başka bir şey hakkındadır. */
+    static boolean unrelated(String question,List<String> missing){
+        if(!Dil.en||missing.size()<2)return false;int n=0;for(String raw:question.split("[^\\p{L}\\p{N}'’]+")){String x=raw.replaceAll("['’].*","").toLowerCase(Locale.ROOT);if(x.length()>2&&!stop().contains(x)&&!AskEn.VERB.matcher(x).matches()&&!plain(x))n++;}
+        return missing.size()>=n;
+    }
     /** missing içindeki söz bir yakını ya da özel adı gösteriyor mu? "Halamın doğum günü" sorusu annenin doğum günüyle cevaplanamaz. */
     static boolean named(String question,List<String> missing){
-        for(String w:missing){if((Dil.en?AskEn.KIN:KIN).matcher(SmartDate.fold(Dil.en?w.replaceAll("['’]s?$",""):w)).matches())return true;boolean first=question.trim().startsWith(w);if(w.matches(".*['’].*")||!first&&Character.isUpperCase(w.charAt(0)))return true;}
+        for(String w:missing){if(Dil.en&&AskEn.PET.matcher(w.toLowerCase(Locale.ROOT).replaceAll("['’]s?$","")).matches())return true;if((Dil.en?AskEn.KIN:KIN).matcher(SmartDate.fold(Dil.en?w.replaceAll("['’]s?$",""):w)).matches())return true;boolean first=question.trim().startsWith(w);if(w.matches(".*['’].*")||!first&&Character.isUpperCase(w.charAt(0)))return true;}
         return false;
     }
     /** "yarın", "pazar günü", "22 Ocak'a kadar", "ayın 22'si" gibi bir sözün günü; notun yazıldığı güne göre. Gün yoksa null. */
