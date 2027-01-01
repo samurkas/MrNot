@@ -6,6 +6,6 @@ R8      {'Obfuscation': 94.5, 'Optimization': 94.0, 'Shrinking': 94.6}
 simge   18 MB; dex 3467 KB; aab 50 MB
 GEÇTİ   paket denetimi
 MIN,MAX
-17500320,17500320
+17500343,17500343
 MIN,MAX
-12369535,12369535
+12369534,12369534
