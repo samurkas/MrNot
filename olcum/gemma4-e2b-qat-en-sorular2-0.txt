@@ -1,0 +1,11 @@
+gemma4-e2b-qat: unsloth/gemma-4-E2B-it-qat-GGUF gemma-4-E2B-it-qat-UD-Q4_K_XL.gguf 2620370976 bayt e531007218dfab990486a5de7676a6932d6ea8dea233d1f698d7c21cf8a16889 sürüm 66a399f68ddd113b06dff02fca9523e55465d11d ['license:apache-2.0']
+istek 60, ortalama giriş 471 çıkış 36 birim, ortanca 2.2 sn, en uzun 16 sn (GitHub sunucusu, 4 işlemci), bellek 4263 MB
+
+== en-sorular2.txt
+Denetimsiz: cevabı olan 20 soru: doğru 20, doğru kaynak 20, cevap verilmedi 0, yanlış 0. Cevabı olmayan 20 soru: uydurmayan 11. Tuzak, özet, düzeltme, plan 0: doğru 0. Eksik istek 0
+  UYDURMA  How much was my plane ticket to Lisbon? → Your plane ticket to Lisbon was $610.
+  UYDURMA  What day is Carla's wedding? → Carla's wedding is on Saturday, February 6, at 4 PM at Lakeside Barn.
+  UYDURMA  When is my dog's vaccination? → The next rabies shot is due in a year.
+  UYDURMA  When does the fridge warranty end? → The membership ends on April 1.
+Denetimli: cevabı olan 20 soru: doğru 20, doğru kaynak 20, cevap verilmedi 0, yanlış 0. Cevabı olmayan 20 soru: uydurmayan 16. Tuzak, özet, düzeltme, plan 0: doğru 0. Eksik istek 0
+
