@@ -45,7 +45,7 @@ final class DeskExtras {
     private void error(String s){a.event("error",s);}
     private static JSONObject json(){return new JSONObject();}
     private void send(String event,JSONObject o){main.post(()->a.event(event,o.toString()));}
-    private void fail(Exception e,String message){Log.w("MrNot",message,e);main.post(()->error(e instanceof IllegalArgumentException||e instanceof IllegalStateException?e.getMessage():message));}
+    private void fail(Exception e,String message){Log.w("MrNot",message,e);main.post(()->error(e instanceof IllegalArgumentException||e instanceof IllegalStateException?Dil.t(e.getMessage()):message));}
 
     boolean can(String what){
         PackageManager p=a.getPackageManager();
@@ -62,7 +62,7 @@ final class DeskExtras {
     boolean command(String action) throws Exception {
         String[] x=action.split(":");
         switch(x[0]){
-            case "backup":open(new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("application/zip").putExtra(Intent.EXTRA_TITLE,"MrNot-yedek-"+LocalDate.now()+".zip"),SAVE,false);return true;
+            case "backup":open(new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("application/zip").putExtra(Intent.EXTRA_TITLE,Dil.t("MrNot-yedek-{0}",LocalDate.now())+".zip"),SAVE,false);return true;
             case "restoreBackup":open(new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*"),OPEN,false);return true;
             case "pick":pick(x[1].equals("1"),Integer.parseInt(x[2]));return true;
             case "camera":camera(x[1].equals("1"));return true;
@@ -84,10 +84,10 @@ final class DeskExtras {
         away=vault;
         try{a.startActivityForResult(i,code);return true;}catch(ActivityNotFoundException|SecurityException e){away=false;return false;}
     }
-    private void open(Intent i,int code,boolean vault){if(!launch(i,code,vault))error("Bu telefonda bunu açacak bir uygulama bulunamadı.");}
+    private void open(Intent i,int code,boolean vault){if(!launch(i,code,vault))error(Dil.t("Bu telefonda bunu açacak bir uygulama bulunamadı."));}
     private static Intent speech(){
         return new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL,RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
-            .putExtra(RecognizerIntent.EXTRA_LANGUAGE,"tr-TR").putExtra(RecognizerIntent.EXTRA_PROMPT,"Şimdi konuş");
+            .putExtra(RecognizerIntent.EXTRA_LANGUAGE,Dil.speech()).putExtra(RecognizerIntent.EXTRA_PROMPT,Dil.t("Şimdi konuş"));
     }
 
     /** Sonuç buraya aitse true. */
@@ -118,37 +118,37 @@ final class DeskExtras {
             try{
                 String json=Backup.write(store.bookForBackup(),a.getPackageManager().getPackageInfo(a.getPackageName(),0).versionName,System.currentTimeMillis());int missing;
                 OutputStream out;try{out=a.getContentResolver().openOutputStream(to,"wt");}catch(FileNotFoundException|IllegalArgumentException e){out=a.getContentResolver().openOutputStream(to,"w");}
-                if(out==null)throw new IOException("Dosya açılamadı.");
+                if(out==null)throw new IOException("dosya");
                 missing=BackupZip.write(new BufferedOutputStream(out,1<<16),json,store::openMedia);
                 store.backedUp(scope);JSONObject b=new JSONObject(json);
-                send("backedUp",json().put("message","Yedek kaydedildi: "+b.getJSONArray("notes").length()+" not, "+b.getJSONArray("tasks").length()+" görev."+(missing>0?" "+missing+" ek okunamadığı için eklenemedi.":"")));
+                send("backedUp",json().put("message",Dil.t("Yedek kaydedildi: {0}, {1}.",Dil.n(b.getJSONArray("notes").length(),Dil.t("{0} not")),Dil.n(b.getJSONArray("tasks").length(),Dil.t("{0} görev")))+(missing>0?" "+Dil.n(missing,"{0} ek okunamadığı için eklenemedi."):"")));
             }catch(Exception e){
                 try{DocumentsContract.deleteDocument(a.getContentResolver(),to);}catch(Exception ignored){}   // yarım dosya kalmasın
-                fail(e,"Yedek kaydedilemedi. Başka bir klasör seçip dene.");
+                fail(e,Dil.t("Yedek kaydedilemedi. Başka bir klasör seçip dene."));
             }
         });
     }
     private InputStream read(Uri from) throws IOException {
-        InputStream in=a.getContentResolver().openInputStream(from);if(in==null)throw new IOException("Dosya açılamadı.");return new BufferedInputStream(in,1<<16);
+        InputStream in=a.getContentResolver().openInputStream(from);if(in==null)throw new IOException("dosya");return new BufferedInputStream(in,1<<16);
     }
     private void inspect(Uri from){
         String scope=store.scope();
         IO.execute(()->{
             try{
                 JSONObject backup=Backup.read(BackupZip.readBook(read(from)));Backup.Plan p=store.planRestore(backup);
-                if(p.total()==0){main.post(()->a.event("message","Bu yedekteki kayıtların hepsi zaten defterinde."));return;}
-                List<String> parts=new ArrayList<>();if(p.notes>0)parts.add(p.notes+" not");if(p.tasks>0)parts.add(p.tasks+" görev");
-                String text=(parts.isEmpty()?"":String.join(" ve ",parts)+" eklenecek. ")+(p.updated>0?p.updated+" kayıt yedekten güncellenecek. ":"")+(p.skipped>0?p.skipped+" kayıt okunamadığı için atlanacak. ":"")+"Defterindeki hiçbir kayıt silinmez.";
-                main.post(()->{if(!a.isDestroyed()&&!a.isFinishing())new AlertDialog.Builder(a).setTitle("Yedekten geri yükle").setMessage(text).setNegativeButton("Vazgeç",null).setPositiveButton("Geri yükle",(d,w)->restore(from,scope,backup,p)).show();});
-            }catch(Exception e){fail(e,"Yedek dosyası açılamadı. Dosyayı telefona indirip yeniden dene.");}
+                if(p.total()==0){main.post(()->a.event("message",Dil.t("Bu yedekteki kayıtların hepsi zaten defterinde.")));return;}
+                List<String> parts=new ArrayList<>();if(p.notes>0)parts.add(Dil.n(p.notes,"{0} not"));if(p.tasks>0)parts.add(Dil.n(p.tasks,"{0} görev"));
+                String text=(parts.isEmpty()?"":Dil.n(p.notes+p.tasks,"{1} eklenecek.",String.join(Dil.t(" ve "),parts))+" ")+(p.updated>0?Dil.n(p.updated,"{0} kayıt yedekten güncellenecek.")+" ":"")+(p.skipped>0?Dil.n(p.skipped,"{0} kayıt okunamadığı için atlanacak.")+" ":"")+Dil.t("Defterindeki hiçbir kayıt silinmez.");
+                main.post(()->{if(!a.isDestroyed()&&!a.isFinishing())new AlertDialog.Builder(a).setTitle(Dil.t("Yedekten geri yükle")).setMessage(text).setNegativeButton(Dil.t("Vazgeç"),null).setPositiveButton(Dil.t("Geri yükle"),(d,w)->restore(from,scope,backup,p)).show();});
+            }catch(Exception e){fail(e,Dil.t("Yedek dosyası açılamadı. Dosyayı telefona indirip yeniden dene."));}
         });
     }
     private void restore(Uri from,String scope,JSONObject backup,Backup.Plan p){
         IO.execute(()->{
             try{
                 BackupZip.readMedia(read(from),p.media(),store::restoreMedia);int missing=store.restore(scope,backup);Widgets.refresh(a);
-                send("restored",json().put("message",p.total()+" kayıt geri yüklendi."+(missing>0?" "+missing+" resim ya da ses yedekte bulunamadı.":"")));
-            }catch(Exception e){fail(e,"Geri yükleme tamamlanamadı. Telefonda yer açıp yeniden dene.");}
+                send("restored",json().put("message",Dil.n(p.total(),"{0} kayıt geri yüklendi.")+(missing>0?" "+Dil.n(missing,"{0} resim ya da ses yedekte bulunamadı."):"")));
+            }catch(Exception e){fail(e,Dil.t("Geri yükleme tamamlanamadı. Telefonda yer açıp yeniden dene."));}
         });
     }
 
@@ -186,7 +186,7 @@ final class DeskExtras {
 
     // ---- Sesle plan ----
     private final PlanEar ear;
-    void planAnswer(boolean granted){if(granted)ear.start();else try{a.event("plan",json().put("state","error").put("text","Mikrofon izni verilmedi. İzni telefonun ayarlarından açabilirsin.").toString());}catch(Exception ignored){}}
+    void planAnswer(boolean granted){if(granted)ear.start();else try{a.event("plan",json().put("state","error").put("text",Dil.t("Mikrofon izni verilmedi. İzni telefonun ayarlarından açabilirsin.")).toString());}catch(Exception ignored){}}
 
     // ---- Ses kaydı ----
     private MediaRecorder recorder;private ParcelFileDescriptor tape;private long started;private AudioFocusRequest focus;
@@ -195,7 +195,7 @@ final class DeskExtras {
         if(on){focus=new AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT).build();m.requestAudioFocus(focus);}
         else if(focus!=null){m.abandonAudioFocusRequest(focus);focus=null;}
     }
-    void micAnswer(boolean granted){if(granted)record();else error("Ses kaydı için mikrofon izni gerekiyor. İzni telefonun ayarlarından açabilirsin.");}
+    void micAnswer(boolean granted){if(granted)record();else error(Dil.t("Ses kaydı için mikrofon izni gerekiyor. İzni telefonun ayarlarından açabilirsin."));}
     @SuppressWarnings("deprecation")
     private void record(){
         if(recorder!=null)return;
@@ -207,10 +207,10 @@ final class DeskExtras {
             recorder.setAudioSource(MediaRecorder.AudioSource.MIC);recorder.setOutputFormat(MediaRecorder.OutputFormat.MPEG_4);recorder.setAudioEncoder(MediaRecorder.AudioEncoder.AAC);
             recorder.setAudioChannels(1);recorder.setAudioSamplingRate(44100);recorder.setAudioEncodingBitRate(64000);recorder.setMaxDuration(LIMIT);
             recorder.setOnInfoListener((r,what,extra)->{if(what==MediaRecorder.MEDIA_RECORDER_INFO_MAX_DURATION_REACHED)main.post(()->finishRecording(true));});
-            recorder.setOnErrorListener((r,what,extra)->main.post(()->{finishRecording(false);error("Ses kaydı kesildi.");}));
+            recorder.setOnErrorListener((r,what,extra)->main.post(()->{finishRecording(false);error(Dil.t("Ses kaydı kesildi."));}));
             recorder.setOutputFile(tape.getFileDescriptor());hush(true);recorder.prepare();recorder.start();started=SystemClock.elapsedRealtime();
             a.getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);a.event("record","{\"on\":true}");
-        }catch(Exception e){Log.w("MrNot","kayıt",e);drop();error("Ses kaydı başlatılamadı. Mikrofonu kullanan başka uygulama varsa kapat.");}
+        }catch(Exception e){Log.w("MrNot","kayıt",e);drop();error(Dil.t("Ses kaydı başlatılamadı. Mikrofonu kullanan başka uygulama varsa kapat."));}
     }
     private void drop(){
         if(recorder!=null)recorder.release();recorder=null;hush(false);a.getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
@@ -224,9 +224,9 @@ final class DeskExtras {
         catch(Exception e){Log.w("MrNot","kayıt",e);}       // çok kısa kayıtta stop() hata verir
         drop();
         if(!keep){a.event("record","{\"on\":false}");return;}
-        if(sound==null||!BackupZip.sound(sound)||ms<500){a.event("record","{\"on\":false}");error("Kayıt çok kısa oldu. Yeniden dene.");return;}
+        if(sound==null||!BackupZip.sound(sound)||ms<500){a.event("record","{\"on\":false}");error(Dil.t("Kayıt çok kısa oldu. Yeniden dene."));return;}
         try{a.event("media",json().put("files",new JSONArray().put(store.addMedia(json().put("type","audio").put("ms",Math.min(ms,LIMIT)),sound,null,secret))).toString());}
-        catch(Exception e){a.event("record","{\"on\":false}");fail(e,"Ses kaydı saklanamadı.");}
+        catch(Exception e){a.event("record","{\"on\":false}");fail(e,Dil.t("Ses kaydı saklanamadı."));}
     }
 
     // ---- Ses çalma ----
@@ -235,7 +235,7 @@ final class DeskExtras {
     private void sound(boolean on){try{a.event("audio",json().put("id",playing).put("on",on).put("pos",player==null?0:player.getCurrentPosition()).toString());}catch(Exception ignored){}}
     private void play(String id) throws Exception {
         if(player!=null&&playing.equals(id)){if(player.isPlaying()){player.pause();sound(false);}else{hush(true);player.start();tick.run();}return;}
-        stopSound();byte[] b=store.openMedia(id,false);if(b==null){error("Ses kaydı bulunamadı.");return;}
+        stopSound();byte[] b=store.openMedia(id,false);if(b==null){error(Dil.t("Ses kaydı bulunamadı."));return;}
         playing=id;player=new MediaPlayer();
         player.setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build());
         player.setDataSource(new MediaDataSource(){
@@ -243,8 +243,8 @@ final class DeskExtras {
             @Override public long getSize(){return b.length;}
             @Override public void close(){}
         });
-        player.setOnCompletionListener(p->stopSound());player.setOnErrorListener((p,what,extra)->{stopSound();error("Ses kaydı çalınamadı.");return true;});
-        try{player.prepare();}catch(IOException e){stopSound();error("Ses kaydı çalınamadı.");return;}
+        player.setOnCompletionListener(p->stopSound());player.setOnErrorListener((p,what,extra)->{stopSound();error(Dil.t("Ses kaydı çalınamadı."));return true;});
+        try{player.prepare();}catch(IOException e){stopSound();error(Dil.t("Ses kaydı çalınamadı."));return;}
         hush(true);player.start();tick.run();
     }
     private void stopSound(){

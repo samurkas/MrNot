@@ -1,25 +1,34 @@
 "use strict";
 /* 1.9 ekranları: tekrar, çöp kutusu, yedek, nota eklenen resim-ses-çizim, sesle yazma, nottan görev. */
 const can = (what) => { try { return !!window.Katman.can(what); } catch (e) { return false; } };
-const plural = (n, one) => n + " " + one;
+const plural = (n, one) => Ln(n, "{0} " + one);
 
 /* ---- Tekrarlayan görev ---- */
-const repeats = [["", "Tekrar yok"], ["daily", "Her gün"], ["weekdays", "Hafta içi"], ["weekly", "Her hafta"], ["monthly", "Her ay"]];
+const repeats = [["", L("Tekrar yok")], ["daily", L("Her gün")], ["weekdays", L("Hafta içi")], ["weekly", L("Her hafta")], ["monthly", L("Her ay")]];
 let repeatOpen = false;
 function dayOf(iso) { return new Date(iso + "T12:00:00"); }
 function repeatLabel(repeat, day) {
   if (!repeat || !day) return "";
-  if (repeat === "daily") return "Her gün";
-  if (repeat === "weekdays") return "Hafta içi her gün";
-  if (repeat === "weekly") return "Her " + new Intl.DateTimeFormat("tr-TR", { weekday: "long" }).format(dayOf(day)).toLocaleLowerCase("tr-TR");
+  if (EN) return repeatEnglish(repeat, day);
+  if (repeat === "daily") return "Her gün"; /*kimlik*/
+  if (repeat === "weekdays") return "Hafta içi her gün"; /*kimlik*/
+  if (repeat === "weekly") return "Her " /*kimlik*/ + new Intl.DateTimeFormat("tr-TR", { weekday: "long" }).format(dayOf(day)).toLocaleLowerCase("tr-TR");
   if (!repeat.startsWith("monthly")) return "";
   const n = Number(repeat.slice(8)) || dayOf(day).getDate();
   const end = { 10: "u", 20: "si", 30: "u" }[n] || ["", "i", "si", "ü", "ü", "i", "sı", "si", "i", "u"][n % 10];
-  return "Her ayın " + n + "'" + end;
+  return "Her ayın " /*kimlik*/ + n + "'" + end;
+}
+function repeatEnglish(repeat, day) {
+  if (repeat === "daily") return "Every day";
+  if (repeat === "weekdays") return "Every weekday";
+  if (repeat === "weekly") return "Every " + new Intl.DateTimeFormat(LOC, { weekday: "long" }).format(dayOf(day));
+  if (!repeat.startsWith("monthly")) return "";
+  const n = Number(repeat.slice(8)) || dayOf(day).getDate();
+  return "Monthly on the " + n + ({ 1: "st", 2: "nd", 3: "rd", 21: "st", 22: "nd", 23: "rd", 31: "st" }[n] || "th");
 }
 function repeatRow(t) {
-  const now = t.repeat ? repeatLabel(t.repeat, t.day) : "Tekrar yok", kind = t.repeat.split("-")[0];
-  return '<button class="setting options" id="repeatRow" data-a="repeatOpen" aria-expanded="' + repeatOpen + '"><span class="si">' + ico("repeat", 23) + '</span><span class="txt"><strong>Tekrar</strong><small>' + now + "</small></span>" + ico("right", 20) + "</button>" + (repeatOpen ? '<div class="chips repeat-chips">' + repeats.map(([v, l]) => '<button class="pill ' + (v === kind ? "on" : "") + '" data-a="repeat" data-id="' + v + '">' + l + "</button>").join("") + "</div>" : "");
+  const now = t.repeat ? repeatLabel(t.repeat, t.day) : L("Tekrar yok"), kind = t.repeat.split("-")[0];
+  return '<button class="setting options" id="repeatRow" data-a="repeatOpen" aria-expanded="' + repeatOpen + '"><span class="si">' + ico("repeat", 23) + '</span><span class="txt"><strong>' + L("Tekrar") + '</strong><small>' + now + "</small></span>" + ico("right", 20) + "</button>" + (repeatOpen ? '<div class="chips repeat-chips">' + repeats.map(([v, l]) => '<button class="pill ' + (v === kind ? "on" : "") + '" data-a="repeat" data-id="' + v + '">' + l + "</button>").join("") + "</div>" : "");
 }
 function setRepeat(choice) {
   if (choice && !draft.day) draft.day = today();
@@ -33,11 +42,11 @@ function setRepeat(choice) {
 
 /* ---- Çöp kutusu ---- */
 function trashSummary() {
-  return data.trash && data.trash.length ? plural(data.trash.length, "kayıt") + ", 30 gün saklanır" : "Silinenler 30 gün burada kalır";
+  return data.trash && data.trash.length ? Ln(data.trash.length, "{0} kayıt, 30 gün saklanır") : L("Silinenler 30 gün burada kalır");
 }
 function trashSheet(secret = false) {
   const rows = (secret ? data.hiddenTrash : data.trash) || [], mark = secret ? "v:" : "";
-  sheet(secret ? "vaultTrash" : "trash", secret ? "Kasa çöp kutusu" : "Çöp kutusu", (rows.length ? '<p class="small-info">Silinenler bu telefonda 30 gün durur, sonra kalıcı olarak silinir.</p>' + rows.map((r) => '<div class="trash-row"><span class="si">' + ico(r.kind === "tasks" ? "tasks" : "notes", 23) + '</span><span class="txt"><strong>' + esc(r.title || (r.kind === "tasks" ? "Görev" : "Başlıksız not")) + "</strong><small>" + (r.days === 1 ? "Son gün" : r.days + " gün kaldı") + '</small></span><button class="pill back" data-a="untrash" data-id="' + mark + esc(r.id) + '" aria-label="' + esc(r.title || "Kaydı") + ' geri al">Geri al</button></div>').join("") + '<div class="stack-buttons"><button class="outline-cta danger" data-a="emptyTrash" data-id="' + mark + '">' + ico("trash", 20) + "Çöp kutusunu boşalt</button></div>" : '<div class="center-empty">' + ico("trash", 27) + "<h3>Çöp kutusu boş</h3><p>Sildiğin not ve görevler 30 gün burada bekler. Tek dokunuşla geri alabilirsin.</p></div>"));
+  sheet(secret ? "vaultTrash" : "trash", secret ? L("Kasa çöp kutusu") : L("Çöp kutusu"), (rows.length ? '<p class="small-info">' + L("Silinenler bu telefonda 30 gün durur, sonra kalıcı olarak silinir.") + '</p>' + rows.map((r) => '<div class="trash-row"><span class="si">' + ico(r.kind === "tasks" ? "tasks" : "notes", 23) + '</span><span class="txt"><strong>' + esc(r.title || (r.kind === "tasks" ? L("Görev") : L("Başlıksız not"))) + "</strong><small>" + (r.days === 1 ? L("Son gün") : plural(r.days, "gün kaldı")) + '</small></span><button class="pill back" data-a="untrash" data-id="' + mark + esc(r.id) + '" aria-label="' + L("{0} geri al", esc(r.title || L("Kaydı"))) + '">' + (EN ? "Restore" : L("Geri al")) /*geri*/ + '</button></div>').join("") + '<div class="stack-buttons"><button class="outline-cta danger" data-a="emptyTrash" data-id="' + mark + '">' + ico("trash", 20) + L("Çöp kutusunu boşalt") + "</button></div>" : '<div class="center-empty">' + ico("trash", 27) + "<h3>" + L("Çöp kutusu boş") + "</h3><p>" + L("Sildiğin not ve görevler 30 gün burada bekler. Tek dokunuşla geri alabilirsin.") + "</p></div>"));
 }
 function untrash(ref) {
   const secret = ref.startsWith("v:"), id = secret ? ref.slice(2) : ref, from = modal;
@@ -45,15 +54,15 @@ function untrash(ref) {
   if (!mutate("restore", { id, fromVault: secret })) return;
   if (from === "trash" || from === "vaultTrash") trashSheet(secret);
   else if (!modal) render();
-  notify(row && row.kind === "tasks" ? "Görev geri alındı." : "Not geri alındı.");
+  notify(row && row.kind === "tasks" ? L("Görev geri alındı.") : L("Not geri alındı."));
 }
 
 /* ---- Yedek ---- */
 function backupSummary() {
-  return data.lastBackup ? "Son yedek: " + new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "long" }).format(new Date(data.lastBackup)) : "Defterini dosya olarak sakla";
+  return data.lastBackup ? L("Son yedek: {0}", new Intl.DateTimeFormat(LOC, { day: "numeric", month: "long" }).format(new Date(data.lastBackup))) : L("Defterini dosya olarak sakla");
 }
 function backupSheet() {
-  sheet("backup", "Yedekle ve geri yükle", '<p class="place">Notların, görevlerin, resimlerin, seslerin ve çizimlerin tek dosyaya kaydedilir. Telefonun değişirse bu dosyadan geri yüklersin.</p><div class="stack-buttons"><button class="big-cta green" data-a="backup">' + ico("download", 22) + 'Yedek al</button><button class="outline-cta" data-a="restoreBackup">' + ico("undo", 22) + 'Yedekten geri yükle</button></div><p class="small-info">Gizli kasa yedeğe girmez. Dosya şifreli değildir, açan herkes notlarını okuyabilir. Google Drive gibi sana ait bir yere kaydet.</p>');
+  sheet("backup", L("Yedekle ve geri yükle"), '<p class="place">' + L("Notların, görevlerin, resimlerin, seslerin ve çizimlerin tek dosyaya kaydedilir. Telefonun değişirse bu dosyadan geri yüklersin.") + '</p><div class="stack-buttons"><button class="big-cta green" data-a="backup">' + ico("download", 22) + L("Yedek al") + '</button><button class="outline-cta" data-a="restoreBackup">' + ico("undo", 22) + L("Yedekten geri yükle") + '</button></div><p class="small-info">' + L("Gizli kasa yedeğe girmez. Dosya şifreli değildir, açan herkes notlarını okuyabilir. Google Drive gibi sana ait bir yere kaydet.") + '</p>');
 }
 
 /* ---- Notun ekleri ---- */
@@ -70,42 +79,42 @@ function mediaCounts(n) {
 }
 function mediaTitle(n) {
   const c = mediaCounts(n);
-  return c.image ? "Resimli not" : c.draw ? "Çizim" : c.audio ? "Ses kaydı" : "";
+  return c.image ? L("Resimli not") : c.draw ? L("Çizim") : c.audio ? L("Ses kaydı") : "";
 }
 function mediaBadges(n) {
-  const c = mediaCounts(n), names = { image: "resim", draw: "çizim", audio: "ses kaydı" };
-  const out = ["image", "draw", "audio"].filter((k) => c[k]).map((k) => '<span aria-label="' + c[k] + " " + names[k] + '">' + ico({ image: "image", draw: "pen", audio: "mic" }[k], 19) + (c[k] > 1 ? c[k] : "") + "</span>").join("");
+  const c = mediaCounts(n), names = { image: "resim", draw: "çizim", audio: "ses kaydı" }; /*kimlik*/
+  const out = ["image", "draw", "audio"].filter((k) => c[k]).map((k) => '<span aria-label="' + plural(c[k], names[k]) + '">' + ico({ image: "image", draw: "pen", audio: "mic" }[k], 19) + (c[k] > 1 ? c[k] : "") + "</span>").join("");
   return out ? '<span class="badges">' + out + "</span>" : "";
 }
 function mediaStrip(n) {
   const images = noteFiles(n).filter((f) => f.type === "image"), sounds = noteFiles(n).filter((f) => f.type === "audio");
-  const tiles = images.map((f) => '<button class="tile" data-a="viewImage" data-id="' + esc(f.id) + '" aria-label="Resmi aç"><img alt="" src="ek/' + esc(f.id) + '.k"></button>').join("") + n.draws.map((d, i) => '<button class="tile sheet-tile" data-a="viewDraw" data-id="' + i + '" aria-label="Çizimi aç">' + drawingSvg(d) + "</button>").join("");
-  return (tiles ? '<div class="tiles">' + tiles + "</div>" : "") + sounds.map(soundRow).join("") + (images.length + sounds.length && data.kind === "google" && !n.toVault ? '<p class="small-info">Resimler ve ses kayıtları hesabına eşitlenmez. Yalnızca bu telefonda ve aldığın yedekte durur.</p>' : "");
+  const tiles = images.map((f) => '<button class="tile" data-a="viewImage" data-id="' + esc(f.id) + '" aria-label="' + L("Resmi aç") + '"><img alt="" src="ek/' + esc(f.id) + '.k"></button>').join("") + n.draws.map((d, i) => '<button class="tile sheet-tile" data-a="viewDraw" data-id="' + i + '" aria-label="' + L("Çizimi aç") + '">' + drawingSvg(d) + "</button>").join("");
+  return (tiles ? '<div class="tiles">' + tiles + "</div>" : "") + sounds.map(soundRow).join("") + (images.length + sounds.length && data.kind === "google" && !n.toVault ? '<p class="small-info">' + L("Resimler ve ses kayıtları hesabına eşitlenmez. Yalnızca bu telefonda ve aldığın yedekte durur.") + '</p>' : "");
 }
 function soundRow(f) {
   const on = playing.id === f.id && playing.on;
-  return '<div class="sound"><button class="play" data-a="play" data-id="' + esc(f.id) + '" aria-label="' + (on ? "Duraklat" : "Ses kaydını çal") + '">' + ico(on ? "pause" : "play", 24) + '</button><span class="txt"><strong>Ses kaydı</strong><small id="t-' + esc(f.id) + '">' + (playing.id === f.id ? clock(playing.pos) + " / " : "") + clock(f.ms || 0) + '</small></span><button class="ib" data-a="dropFile" data-id="' + esc(f.id) + '" aria-label="Ses kaydını kaldır">' + ico("cross", 22) + "</button></div>";
+  return '<div class="sound"><button class="play" data-a="play" data-id="' + esc(f.id) + '" aria-label="' + (on ? L("Duraklat") : L("Ses kaydını çal")) + '">' + ico(on ? "pause" : "play", 24) + '</button><span class="txt"><strong>' + L("Ses kaydı") + '</strong><small id="t-' + esc(f.id) + '">' + (playing.id === f.id ? clock(playing.pos) + " / " : "") + clock(f.ms || 0) + '</small></span><button class="ib" data-a="dropFile" data-id="' + esc(f.id) + '" aria-label="' + L("Ses kaydını kaldır") + '">' + ico("cross", 22) + "</button></div>";
 }
 function addRow() {
-  return setting("plus", "Ekle", "Resim, ses kaydı, çizim", "add");
+  return setting("plus", L("Ekle"), L("Resim, ses kaydı, çizim"), "add");
 }
 function addSheet() {
-  sheet("add", "Nota ekle", setting("image", "Galeriden resim seç", "", "pick") + (can("camera") ? setting("camera", "Fotoğraf çek", "", "camera") : "") + (can("record") ? setting("mic", "Ses kaydet", "", "record") : "") + setting("pen", "Kalemle çiz", "", "draw") + (can("voice") && !draft.toVault ? setting("speak", "Konuşarak yaz", "Söylediklerin yazıya çevrilir", "voice") : "") + (draft.toVault ? '<p class="small-info">Seçtiğin ya da çektiğin resmin aslı galeride kalabilir. Kasadaki kopyası şifrelidir.</p>' : ""));
+  sheet("add", L("Nota ekle"), setting("image", L("Galeriden resim seç"), "", "pick") + (can("camera") ? setting("camera", L("Fotoğraf çek"), "", "camera") : "") + (can("record") ? setting("mic", L("Ses kaydet"), "", "record") : "") + setting("pen", L("Kalemle çiz"), "", "draw") + (can("voice") && !draft.toVault ? setting("speak", L("Konuşarak yaz"), L("Söylediklerin yazıya çevrilir"), "voice") : "") + (draft.toVault ? '<p class="small-info">' + L("Seçtiğin ya da çektiğin resmin aslı galeride kalabilir. Kasadaki kopyası şifrelidir.") + '</p>' : ""));
 }
 function roomForFile() {
   if (draft.files.length < MAX_FILES) return true;
-  notify("Bir nota en çok " + MAX_FILES + " resim ve ses eklenebilir.");
+  notify(L("Bir nota en çok {0} resim ve ses eklenebilir.", MAX_FILES));
   return false;
 }
 const secretFlag = () => draft.toVault ? ":1" : ":0";
 function viewImage(id) {
-  sheet("viewImage", "Resim", '<img class="full-image" alt="Nottaki resim" src="ek/' + esc(id) + '"><div class="stack-buttons"><button class="outline-cta danger" data-a="dropFile" data-id="' + esc(id) + '">' + ico("trash", 20) + "Nottan kaldır</button></div>");
+  sheet("viewImage", L("Resim"), '<img class="full-image" alt="' + L("Nottaki resim") + '" src="ek/' + esc(id) + '"><div class="stack-buttons"><button class="outline-cta danger" data-a="dropFile" data-id="' + esc(id) + '">' + ico("trash", 20) + L("Nottan kaldır") + "</button></div>");
 }
 function viewDraw(i) {
-  sheet("viewDraw", "Çizim", '<div class="full-drawing">' + drawingSvg(draft.draws[i]) + '</div><div class="stack-buttons"><button class="big-cta green" data-a="editDraw" data-id="' + i + '">' + ico("pen", 20) + 'Düzenle</button><button class="outline-cta danger" data-a="dropDraw" data-id="' + i + '">' + ico("trash", 20) + "Nottan kaldır</button></div>");
+  sheet("viewDraw", L("Çizim"), '<div class="full-drawing">' + drawingSvg(draft.draws[i]) + '</div><div class="stack-buttons"><button class="big-cta green" data-a="editDraw" data-id="' + i + '">' + ico("pen", 20) + L("Düzenle") + '</button><button class="outline-cta danger" data-a="dropDraw" data-id="' + i + '">' + ico("trash", 20) + L("Nottan kaldır") + "</button></div>");
 }
 function recordSheet() {
-  sheet("record", "Ses kaydı", '<div class="recording"><span class="rec-dot"></span><strong id="recTime" role="timer">0:00</strong><p>Kaydediliyor. En çok 10 dakika sürer.</p></div><div class="stack-buttons"><button class="big-cta green" data-a="recordStop">' + ico("check", 20) + 'Bitir ve ekle</button><button class="outline-cta" data-a="close">Vazgeç</button></div>');
+  sheet("record", L("Ses kaydı"), '<div class="recording"><span class="rec-dot"></span><strong id="recTime" role="timer">0:00</strong><p>' + L("Kaydediliyor. En çok 10 dakika sürer.") + '</p></div><div class="stack-buttons"><button class="big-cta green" data-a="recordStop">' + ico("check", 20) + L("Bitir ve ekle") + '</button><button class="outline-cta" data-a="close">' + L("Vazgeç") + '</button></div>');
   recordStart = Date.now();
   clearInterval(recordTimer);
   recordTimer = setInterval(() => {
@@ -147,14 +156,14 @@ function setFound(text, list) {
   if (box) box.innerHTML = foundRow();
 }
 function foundRow() {
-  return found.length && draft && !draft.toVault ? setting("tasks", plural(found.length, "görev bulundu"), "Görev yapmak için dokun", "found") : "";
+  return found.length && draft && !draft.toVault ? setting("tasks", Ln(found.length, "{0} görev bulundu"), L("Görev yapmak için dokun"), "found") : "";
 }
 function when(t) {
-  return [t.repeat ? repeatLabel(t.repeat, t.day) : t.day ? dayLabel(t.day) : "", t.time].filter(Boolean).join(", ");
+  return [t.repeat ? repeatLabel(t.repeat, t.day) : t.day ? dayLabel(t.day) : "", clockOf(t.time)].filter(Boolean).join(", ");
 }
 function foundSheet() {
   const n = found.filter((f) => f.on).length;
-  sheet("found", "Nottaki görevler", found.map((f, i) => '<button class="setting pick-row" data-a="foundPick" data-id="' + i + '" aria-pressed="' + f.on + '"><span class="tick ' + (f.on ? "done" : "") + '"><span class="box">' + (f.on ? ico("check", 19) : "") + '</span></span><span class="txt"><strong>' + esc(f.title) + "</strong><small>" + esc(when(f) || "Tarih yok") + "</small></span></button>").join("") + '<p class="small-info">Notun değişmez, seçtiklerin görevlerine eklenir.</p><div class="stack-buttons"><button class="big-cta green" data-a="foundSave" ' + (n ? "" : "disabled") + ">" + ico("check", 20) + (n ? plural(n, "görevi ekle") : "Görev seç") + "</button></div>");
+  sheet("found", L("Nottaki görevler"), found.map((f, i) => '<button class="setting pick-row" data-a="foundPick" data-id="' + i + '" aria-pressed="' + f.on + '"><span class="tick ' + (f.on ? "done" : "") + '"><span class="box">' + (f.on ? ico("check", 19) : "") + '</span></span><span class="txt"><strong>' + esc(f.title) + "</strong><small>" + esc(when(f) || L("Tarih yok")) + "</small></span></button>").join("") + '<p class="small-info">' + L("Notun değişmez, seçtiklerin görevlerine eklenir.") + '</p><div class="stack-buttons"><button class="big-cta green" data-a="foundSave" ' + (n ? "" : "disabled") + ">" + ico("check", 20) + (n ? Ln(n, "{0} görevi ekle") : L("Görev seç")) + "</button></div>");
 }
 
 /** Puan penceresi yalnızca ekranda form, pencere ya da yarım yazı yokken gösterilir. */
@@ -207,7 +216,7 @@ function extraAct(a, id) {
     case "untrash": untrash(id); break;
     case "emptyTrash": {
       const secret = id === "v:";
-      confirmBox("Çöp kutusu boşaltılsın mı?", "İçindeki kayıtlar kalıcı olarak silinir, geri alınamaz.", () => {
+      confirmBox(L("Çöp kutusu boşaltılsın mı?"), L("İçindeki kayıtlar kalıcı olarak silinir, geri alınamaz."), () => {
         mutate("emptyTrash", { fromVault: secret });
         trashSheet(secret);
       }, () => trashSheet(secret));
@@ -233,7 +242,7 @@ function extraAct(a, id) {
       break;
     case "recordStop": command("recordStop"); break;
     case "draw":
-      if (draft.draws.length >= MAX_DRAWS) notify("Bir nota en çok " + MAX_DRAWS + " çizim eklenebilir.");
+      if (draft.draws.length >= MAX_DRAWS) notify(L("Bir nota en çok {0} çizim eklenebilir.", MAX_DRAWS));
       else openPad();
       break;
     case "voice":
@@ -276,7 +285,7 @@ function extraAct(a, id) {
       if (!added) return;
       found = found.filter((f) => !f.on);
       drawNote();
-      notify(plural(added, "görev eklendi."));
+      notify(Ln(added, "{0} görev eklendi."));
       break;
     }
   }
@@ -302,12 +311,12 @@ function extraEvent(e, msg) {
   try { m = JSON.parse(msg || "{}"); } catch (x) { return true; }
   if (e === "media") {
     clearInterval(recordTimer);
-    if (!draft || !draft.files) { notify("Not kapandığı için eklenemedi. Notu açıp yeniden dene."); return true; }
+    if (!draft || !draft.files) { notify(L("Not kapandığı için eklenemedi. Notu açıp yeniden dene.")); return true; }
     if (modal === "editNote") readDraft();
     draft.files = draft.files.concat(m.files || []);
     if ((m.files || []).length) dirty = true;
     drawNote();
-    if (m.failed) notify(plural(m.failed, "resim açılamadı."));
+    if (m.failed) notify(Ln(m.failed, "{0} resim açılamadı."));
   } else if (e === "record") {
     if (m.on && draft) recordSheet();
     else if (modal === "record") { clearInterval(recordTimer); drawNote(); }
@@ -338,7 +347,7 @@ function extraEvent(e, msg) {
     read();
     if (modal === "backup") backupSheet();
     else if (!modal) render();
-    notify(m.message || "Tamam.");
+    notify(m.message || L("Tamam."));
   }
   return true;
 }

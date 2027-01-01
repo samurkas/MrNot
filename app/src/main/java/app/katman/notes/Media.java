@@ -26,7 +26,7 @@ final class Media {
     static boolean validId(String id){return id!=null&&id.matches("[A-Za-z0-9-]{8,64}");}
     private File folder(String vault){return new File(root,vault==null?"n":"k-"+vault);}
     private File file(String id,boolean small,String vault){
-        if(!validId(id))throw new IllegalArgumentException("Ek kimliği geçersiz.");
+        if(!validId(id))throw new IllegalArgumentException(Dil.t("Ek kimliği geçersiz."));
         return new File(folder(vault),small?id+".k":id);
     }
     private static byte[] label(File f){return ("ek."+f.getParentFile().getName()+"."+f.getName()).getBytes(StandardCharsets.UTF_8);}
@@ -34,9 +34,9 @@ final class Media {
     boolean has(String id,String vault){return file(id,false,vault).isFile();}
 
     void write(String id,boolean small,String vault,SecretKey key,byte[] plain) throws Exception {
-        if(plain.length>MAX_BYTES)throw new IllegalArgumentException("Bu dosya çok büyük.");
+        if(plain.length>MAX_BYTES)throw new IllegalArgumentException(Dil.t("Bu dosya çok büyük."));
         File target=file(id,small,vault),dir=target.getParentFile();
-        if(!dir.isDirectory()&&!dir.mkdirs()&&!dir.isDirectory())throw new IOException("Klasör oluşturulamadı.");
+        if(!dir.isDirectory()&&!dir.mkdirs()&&!dir.isDirectory())throw new IOException(Dil.t("Klasör oluşturulamadı."));
         byte[] iv=new byte[12];new SecureRandom().nextBytes(iv);
         Cipher c=Cipher.getInstance("AES/GCM/NoPadding");c.init(Cipher.ENCRYPT_MODE,key,new GCMParameterSpec(128,iv));c.updateAAD(label(target));
         byte[] sealed=c.doFinal(plain),out=new byte[13+sealed.length];
@@ -45,11 +45,11 @@ final class Media {
         try{
             Files.write(part.toPath(),out);
             Files.move(part.toPath(),target.toPath(),StandardCopyOption.REPLACE_EXISTING,StandardCopyOption.ATOMIC_MOVE);
-        }catch(IOException e){part.delete();throw new IllegalStateException("Ek için telefonda yeterli yer yok.");}
+        }catch(IOException e){part.delete();throw new IllegalStateException(Dil.t("Ek için telefonda yeterli yer yok."));}
     }
     byte[] read(String id,boolean small,String vault,SecretKey key) throws Exception {
         File f=file(id,small,vault);byte[] in=Files.readAllBytes(f.toPath());
-        if(in.length<29||in[0]!=VERSION)throw new IOException("Ek okunamadı.");
+        if(in.length<29||in[0]!=VERSION)throw new IOException(Dil.t("Ek okunamadı."));
         Cipher c=Cipher.getInstance("AES/GCM/NoPadding");c.init(Cipher.DECRYPT_MODE,key,new GCMParameterSpec(128,in,1,12));c.updateAAD(label(f));
         return c.doFinal(in,13,in.length-13);
     }

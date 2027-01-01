@@ -10,6 +10,7 @@ import java.util.*;
 public final class NoteTasksTest {
     static final LocalDateTime NOW=LocalDateTime.parse("2026-12-28T10:00");   // pazartesi
     public static void main(String[] a) throws Exception {
+        if(System.getProperty("notlar").contains("en-")){Dil.english("{}",Locale.US,true);measure(null);return;}
         SmartTask model;try(InputStream in=new FileInputStream(System.getProperty("model"))){model=new SmartTask(in);}
         // bölme
         eq(NoteTasks.split("Dr. Ayşe ile görüş. Saat 9.30'da çık!\n- süt al\n2) 15.01.2027 sunum\n"),"[Dr. Ayşe ile görüş., Saat 9.30'da çık!, süt al, 15.01.2027 sunum]");
@@ -18,6 +19,9 @@ public final class NoteTasksTest {
             {"hafta içi her gün 7'de uyan","weekdays 2026-12-29 07:00 Uyan"},{"her ayın 15'inde kira öde","monthly-15 2027-01-15  Kira öde"},{"her cuma ders çalış","weekly 2027-01-01  Ders çalış"},{"yarın 9'da toplantı"," 2026-12-29 09:00 Toplantı"}};
         int right=0;for(String[] r:rep){SmartDate.When w=SmartDate.of(r[0],model.read(r[0]).spans,NOW,"");String got=w.repeat+" "+w.day+" "+w.time+" "+w.rest;boolean ok=got.equals(r[1]);if(ok)right++;else{StringBuilder s=new StringBuilder();for(SmartTask.Span x:model.read(r[0]).spans)s.append(x.type+"="+x.text+"; ");System.out.println("  tekrar farklı: "+r[0]+" -> ["+got+"] beklenen ["+r[1]+"]  "+s);}}
         System.out.println("Tekrar ifadeleri: "+right+"/"+rep.length);
+        measure(model);
+    }
+    private static void measure(SmartTask model) throws Exception {
         int found=0,good=0,want=0,exact=0;long t=System.nanoTime();int notes=0;
         for(String block:Files.readString(Path.of(System.getProperty("notlar"))).split("\n===\n")){
             notes++;List<String> expected=new ArrayList<>();StringBuilder text=new StringBuilder();

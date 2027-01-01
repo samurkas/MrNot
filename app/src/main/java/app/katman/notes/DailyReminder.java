@@ -15,7 +15,6 @@ import java.time.Duration;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
-import java.util.Locale;
 import java.util.concurrent.TimeUnit;
 
 /**
@@ -33,7 +32,7 @@ public final class DailyReminder extends Worker {
     static int hour(Context c){return prefs(c).getInt("hour",21);}
     static int minute(Context c){return prefs(c).getInt("minute",0);}
     static String label(Context c){
-        return enabled(c)?String.format(Locale.ROOT,"Her akşam %02d:%02d · Açık",hour(c),minute(c)):"Kapalı";
+        return enabled(c)?Dil.t("Her akşam {0} · Açık",Dil.time(hour(c),minute(c))):Dil.t("Kapalı");
     }
 
     /** Uygulama açılışında çağrılır: plan zaten varsa dokunmaz. */
@@ -72,15 +71,15 @@ public final class DailyReminder extends Worker {
         for(int i=0;i<tasks.length();i++){JSONObject t=tasks.getJSONObject(i);
             if(!t.optBoolean("done")&&tomorrow.equals(t.optString("day"))){if(count++==0)first=t.optString("title");}}
         String title,text;
-        if(count>0){title="Yarın "+count+" görevin var";text=count==1?first+". Hazırlığını şimdiden yap.":first+" ve "+(count-1)+" görev daha. Sırasını şimdiden belirle.";}
+        if(count>0){title=Dil.n(count,"Yarın {0} görevin var");text=count==1?Dil.t("{0}. Hazırlığını şimdiden yap.",first):Dil.n(count-1,"{1} ve {0} görev daha. Sırasını şimdiden belirle.",first);}
         else{
-            String[][] ideas={{"Yarının planını yap","Yarın için henüz görev yok. Birkaç dakikanı ayır, yarınki görevlerini yaz."},
-                {"Yarın neler var?","Yarın yapacaklarını şimdi yaz, sabah güne hazır başla."},
-                {"Güne hazır başla","Yarınki görevlerini MrNot'a ekle, aklında tutmak zorunda kalma."}};
+            String[][] ideas={{Dil.t("Yarının planını yap"),Dil.t("Yarın için henüz görev yok. Birkaç dakikanı ayır, yarınki görevlerini yaz.")},
+                {Dil.t("Yarın neler var?"),Dil.t("Yarın yapacaklarını şimdi yaz, sabah güne hazır başla.")},
+                {Dil.t("Güne hazır başla"),Dil.t("Yarınki görevlerini MrNot'a ekle, aklında tutmak zorunda kalma.")}};
             String[] pick=ideas[LocalDate.now().getDayOfYear()%ideas.length];title=pick[0];text=pick[1];
         }
         NotificationManager nm=c.getSystemService(NotificationManager.class);
-        nm.createNotificationChannel(new NotificationChannel(CHANNEL,"Günlük plan hatırlatması",NotificationManager.IMPORTANCE_DEFAULT));
+        nm.createNotificationChannel(new NotificationChannel(CHANNEL,Dil.t("Günlük plan hatırlatması"),NotificationManager.IMPORTANCE_DEFAULT));
         nm.notify(NOTIFICATION_ID,new android.app.Notification.Builder(c,CHANNEL).setSmallIcon(R.drawable.mark).setContentTitle(title)
             .setContentText(text).setStyle(new android.app.Notification.BigTextStyle().bigText(text))
             .setContentIntent(Widgets.launch(c,count>0?"tasks":"newTask","",data.optString("scope"))).setAutoCancel(true).build());

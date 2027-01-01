@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Uygulama açılmadan görünen yazılar: araç adları, kutucuk. Ekran yazıları assets/dil/en.json içindedir. -->
+<resources>
+<string name="task_desc">See your next three tasks, tick them off and add a new one.</string>
+<string name="note_desc">Open your pinned or latest note and write a quick one.</string>
+<string name="task_widget">MrNot · Task board</string>
+<string name="note_widget">MrNot · Quick note</string>
+<string name="quick_note">Quick note</string>
+<string name="new_note">Write a new note</string>
+<string name="write_note">Write a note</string>
+<string name="add_task">Add a task</string>
+<string name="tasks_here">See your tasks here</string>
+<string name="plan_tile">Plan by voice</string>
+</resources>

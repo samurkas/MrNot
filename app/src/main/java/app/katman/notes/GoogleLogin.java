@@ -42,24 +42,24 @@ final class GoogleLogin {
                         active=null;
                         if(activity.isDestroyed())return;
                         if(!task.isSuccessful() || task.getResult().getUser()==null) {
-                            fail("Google oturumu doğrulanamadı. Bağlantını kontrol edip tekrar dene.");return;
+                            fail(Dil.t("Google oturumu doğrulanamadı. Bağlantını kontrol edip tekrar dene."));return;
                         }
                         for(com.google.firebase.auth.UserInfo profile:task.getResult().getUser().getProviderData()) {
                             if(!"google.com".equals(profile.getProviderId()))continue;
                             try {
                                 JSONObject identity=new JSONObject().put("sub",profile.getUid()).put("email",profile.getEmail()).put("name",profile.getDisplayName());
                                 activity.googleConnected(identity);
-                            } catch(org.json.JSONException ex){fail("Profil okunamadı.");}
+                            } catch(org.json.JSONException ex){fail(Dil.t("Profil okunamadı."));}
                             return;
                         }
-                        fail("Google profili bulunamadı.");
+                        fail(Dil.t("Google profili bulunamadı."));
                     });
-                } catch(Exception e) { fail("Google tarafından geçerli bir kimlik döndürülmedi."); }
+                } catch(Exception e) { fail(Dil.t("Google tarafından geçerli bir kimlik döndürülmedi.")); }
             }
             public void onError(GetCredentialException e) {
-                if(e instanceof NoCredentialException) fail("Google hesabı bulunamadı. Telefon ayarlarında bir Google hesabı ekleyip tekrar dene.");
-                else if(e instanceof GetCredentialCancellationException) fail("Google girişi tamamlanmadı. Hesap seçimini yeniden açabilirsin.");
-                else fail("Google girişi açılamadı. Google Play Hizmetleri, cihazdaki Google hesabı ve bu sürümün OAuth kaydı gerekli. (Hata: "+e.getClass().getSimpleName()+")");
+                if(e instanceof NoCredentialException) fail(Dil.t("Google hesabı bulunamadı. Telefon ayarlarında bir Google hesabı ekleyip tekrar dene."));
+                else if(e instanceof GetCredentialCancellationException) fail(Dil.t("Google girişi tamamlanmadı. Hesap seçimini yeniden açabilirsin."));
+                else fail(Dil.t("Google girişi açılamadı. Google Play Hizmetleri, cihazdaki Google hesabı ve bu sürümün OAuth kaydı gerekli. (Hata: {0})",e.getClass().getSimpleName()));
             }
         });
     }

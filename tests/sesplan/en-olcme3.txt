@@ -1,0 +1,21 @@
+# İngilizce sesle plan, üçüncü ölçme kümesi. Bugün: 6 Ocak 2027 Çarşamba 21:00.
+I've got a meeting with the accountant on Tuesday at 11 and I have to gather all the receipts before that => G|01-12|11:00|meeting accountant ; G|01-12||gather receipts
+tomorrow get up early do some stretching make breakfast for everyone => G|01-07||get up early ; G|01-07||stretching ; G|01-07||make breakfast everyone
+my daughter's recital is this Saturday at 6 in the evening => G|01-09|18:00|recital
+Ben's flight lands at 10:20 pm on Friday I'm picking him up => G|01-08|22:20|flight lands ; G|01-08||pick him up
+remind me in 20 minutes to turn off the sprinkler => G|01-06|21:20|turn off sprinkler
+need to buy new running shoes and a raincoat => G|||buy new running shoes raincoat
+the doctor told me to cut down on salt => N|doctor salt
+Tomorrow: 9 am call with the Tokyo office, 11 am one on one with Priya, 3 pm review budget. => G|01-07|09:00|call tokyo ; G|01-07|11:00|one priya ; G|01-07|15:00|review budget
+water bill is due on the 25th electricity on the 28th => G|01-25||water bill ; G|01-28||electricity
+we need to decide on the wedding venue by the end of January => G|01-31||decide wedding venue
+tomorrow night I'm babysitting for the Johnsons from 7 to 10 => G|01-07|19:00|babysit
+I lost my umbrella on the bus => N|lost umbrella
+take my car in for service next Thursday at 8 am and ask them to check the brakes => G|01-14|08:00|take car service ; G|01-14||ask check brakes
+every Sunday call grandpa at 5 => G|01-10|17:00|call grandpa
+note to self the best pizza place is on Elm Street => N|best pizza elm
+plan for tomorrow finish the essay hit the gym return Maya's book => G|01-07||finish essay ; G|01-07||gym ; G|01-07||return maya book
+on Friday there's a concert at 8:30 tickets are in my email => G|01-08|20:30|concert ; N|tickets email
+I'd like to start learning Spanish in February => G|02-01||learn spanish
+the day after tomorrow I have a test in biology so tomorrow I have to study => G|01-08||test biology ; G|01-07||study
+pay rent tomorrow don't forget => G|01-07||pay rent

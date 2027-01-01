@@ -21,6 +21,8 @@ android {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
     }
+    // Dil ayarlardan da seçilebildiği için iki dil de her telefona iner.
+    bundle { language { enableSplit = false } }
     buildTypes {
         release { minifyEnabled true; shrinkResources true; proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro' }
         // Play'deki uygulamanın ve 1.9 denemesinin ve asistan denemesinin yanına kurulan 2.0 denemesi: ayrı paket, ayrı veri. Google ile giriş çalışmaz.

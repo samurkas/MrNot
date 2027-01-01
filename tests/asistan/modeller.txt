@@ -8,3 +8,4 @@
 # Uygulamadaki model. "telefon": istek, uygulamanın kurduğu metnin aynısıyla sorulur.
 gemma4-e2b-qat|unsloth/gemma-4-E2B-it-qat-GGUF|UD-Q4_K_XL.gguf|telefon
 # ölçüm 4: kayıtta geçmeyen ad denetimi, beşinci set
+# ölçüm 5: İngilizce defter, birinci küme

@@ -45,7 +45,10 @@ final class AskSearch {
         NUMERIC=Pattern.compile("\\b(\\d{1,2})[./](\\d{1,2})[./](20\\d\\d)\\b"),MONTHLY=Pattern.compile("\\bayin (\\d{1,2})"),CLOCK=Pattern.compile("\\b\\d{1,2}[:.]\\d{2}\\b");
     private AskSearch(){}
 
+    private static Set<String> stop(){return Dil.en?AskEn.STOP:STOP;}
+    private static Map<String,Set<String>> like(){return Dil.en?AskEn.NEAR:NEAR;}
     static String stem(String t){
+        if(Dil.en)return AskEn.stem(t);
         if(t.isEmpty()||Character.isDigit(t.charAt(0)))return t;
         for(int round=0;round<3;round++){boolean cut=false;
             for(String s:SUFFIX)if(t.length()-s.length()>=(s.length()==1?4:3)&&t.endsWith(s)){t=t.substring(0,t.length()-s.length());cut=true;break;}
@@ -54,25 +57,27 @@ final class AskSearch {
     }
     /** İlk beş harf; sondaki yumuşamış ünsüz sertine çevrilir (kitab → kitap, reng → renk). */
     private static String head(String t){
+        if(Dil.en)return AskEn.stem(t);
         if(t.isEmpty()||Character.isDigit(t.charAt(0)))return t;
         if(t.length()>5)t=t.substring(0,5);
         char c=t.charAt(t.length()-1);
         return c=='b'?t.substring(0,t.length()-1)+'p':c=='d'?t.substring(0,t.length()-1)+'t':c=='g'?t.substring(0,t.length()-1)+'k':t;
     }
     static List<String> words(String s){
-        List<String> out=new ArrayList<>();for(String w:THOUSANDS.matcher(SmartDate.fold(s)).replaceAll("$1$2").split("[^a-z0-9]+"))if(!w.isEmpty())out.add(w);return out;
+        List<String> out=new ArrayList<>();for(String w:(Dil.en?AskEn.digits(SmartDate.fold(s)):THOUSANDS.matcher(SmartDate.fold(s)).replaceAll("$1$2")).split("[^a-z0-9]+"))if(!w.isEmpty())out.add(w);return out;
     }
     private static Map<String,Double> terms(String question,double weight){
         Map<String,Double> out=new LinkedHashMap<>();
         for(String w:words(question)){
-            if(STOP.contains(w)||w.length()<2)continue;String s=stem(w),h=head(w);out.merge(s,weight,Math::max);if(!h.equals(s))out.merge(h,weight*0.6,Math::max);
-            for(String k:new String[]{s,h})for(String n:NEAR.getOrDefault(k,Collections.emptySet()))out.merge(n,weight*0.45,Math::max);
+            if(stop().contains(w)||w.length()<2)continue;String s=stem(w),h=head(w);out.merge(s,weight,Math::max);if(!h.equals(s))out.merge(h,weight*0.6,Math::max);
+            for(String k:new String[]{s,h})for(String n:like().getOrDefault(k,Collections.emptySet()))out.merge(n,weight*0.45,Math::max);
         }
         return out;
     }
 
     // ---------- soru zamanı ----------
     static Range range(String question,LocalDate today){
+        if(Dil.en)return AskEn.range(question,today);
         String q=" "+String.join(" ",words(question))+" ";Range r=new Range();
         if(q.matches(".* (gecik|geciken|gecikmis|kacird|suresi gec).*"))r.late=true;
         LocalDate monday=today.minusDays(today.getDayOfWeek().getValue()-1);
@@ -98,6 +103,7 @@ final class AskSearch {
     }
     /** Not metninde aralığa düşen bir gün geçiyor mu? "18 Ocak", "18.01.2027", "ayın 22'si", "her perşembe" ve taze notlarda "cuma akşamı" tanınır. */
     static boolean touches(String text,LocalDate written,LocalDate from,LocalDate to){
+        if(Dil.en)return AskEn.touches(text,written,from,to);
         String s=SmartDate.fold(text).replaceAll("['’]"," ");long span=to.toEpochDay()-from.toEpochDay();
         Matcher m=DAY_MONTH.matcher(s);
         while(m.find()){LocalDate a=date(written,null,m.group(1),m.group(3),m.group(4)),b=m.group(2)==null?a:date(written,null,m.group(2),m.group(3),m.group(4));if(a!=null&&b!=null&&!b.isBefore(from)&&!a.isAfter(to))return true;}
@@ -117,8 +123,9 @@ final class AskSearch {
     private static final Pattern PLAIN=Pattern.compile("hafta(ya|nin|da)?|sonu|bugun[a-z]*|yarin[a-z]*|gecik[a-z]*|kacird[a-z]*|tarihsiz|tarih[a-z]*|belli|belirsiz|gorev[a-z]*|is|isim|isler[a-z]*|yap[a-z]*|plan[a-z]*|program[a-z]*|unut[a-z]*|gelecek|onumuzdeki|obur|ertesi|aksam|gece|sabah|kalan|acik|listele|sirala|hangileri|olmayan|olan|vardi|varmis|bekleyen|[su]?[iu]?nd[ae]|\\d{1,2}|"
         +String.join("[a-z]*|",DAYS)+"[a-z]*|"+String.join("[a-z]*|",MONTHS)+"[a-z]*");
     /** "Yarın ne var?", "geciken işlerim" gibi, konusu olmayan sorular: cevabı model yazmaz, günü tutan kayıtlar sayılır. */
+    private static boolean plain(String w){return (Dil.en?AskEn.PLAIN:PLAIN).matcher(w).matches()||Dil.en&&w.matches("today|tomorrow|tonight|week|month|tasks?|time|yesterday");}
     static boolean listing(String question,LocalDate today){
-        boolean asks=false;for(String w:words(question)){boolean p=PLAIN.matcher(w).matches();if(!p&&!STOP.contains(w))return false;asks|=p;}
+        boolean asks=false;for(String w:words(question)){boolean p=plain(w);if(!p&&!stop().contains(w))return false;asks|=p;}
         return asks;
     }
     /** Notta aralığa düşen günün geçtiği ilk satır ya da cümle. */
@@ -134,9 +141,9 @@ final class AskSearch {
         List<String> out=new ArrayList<>();
         for(String raw:question.split("[^\\p{L}\\p{N}'’]+")){
             List<String> w=words(raw.replaceAll("['’].*",""));if(w.size()!=1)continue;String x=w.get(0);
-            if(x.length()<3||Character.isDigit(x.charAt(0))||STOP.contains(x)||x.matches("(hanim|bey|hoca|hocam|usta)[a-z]{0,3}")||PLAIN.matcher(x).matches()||VERB.matcher(x).matches())continue;
+            if(x.length()<3||Character.isDigit(x.charAt(0))||stop().contains(x)||(Dil.en?x.matches("mr|mrs|ms|miss|dr|prof|sir")||AskEn.VERB.matcher(x).matches():x.matches("(hanim|bey|hoca|hocam|usta)[a-z]{0,3}")||VERB.matcher(x).matches())||plain(x))continue;
             String s=stem(x),h=head(x);boolean found=have.contains(s)||have.contains(h);
-            for(String k:new String[]{s,h})for(String n:NEAR.getOrDefault(k,Collections.emptySet()))found|=have.contains(n);
+            for(String k:new String[]{s,h})for(String n:like().getOrDefault(k,Collections.emptySet()))found|=have.contains(n);
             for(String v:have)if(!found&&v.length()>=4&&s.length()>=4&&near(s,v))found=true;
             if(!found)out.add(raw);
         }
@@ -145,11 +152,12 @@ final class AskSearch {
     private static final Pattern KIN=Pattern.compile("(anne|baba|kardes|abla|abi|agabey|hala|teyze|dayi|amca|kuzen|dede|nine|yenge|eniste|yegen|kayin|esim|karim|kocam|oglum|kizim|sevgili|nisanli)[a-z]*");
     /** missing içindeki söz bir yakını ya da özel adı gösteriyor mu? "Halamın doğum günü" sorusu annenin doğum günüyle cevaplanamaz. */
     static boolean named(String question,List<String> missing){
-        for(String w:missing){if(KIN.matcher(SmartDate.fold(w)).matches())return true;boolean first=question.trim().startsWith(w);if(w.matches(".*['’].*")||!first&&Character.isUpperCase(w.charAt(0)))return true;}
+        for(String w:missing){if((Dil.en?AskEn.KIN:KIN).matcher(SmartDate.fold(Dil.en?w.replaceAll("['’]s?$",""):w)).matches())return true;boolean first=question.trim().startsWith(w);if(w.matches(".*['’].*")||!first&&Character.isUpperCase(w.charAt(0)))return true;}
         return false;
     }
     /** "yarın", "pazar günü", "22 Ocak'a kadar", "ayın 22'si" gibi bir sözün günü; notun yazıldığı güne göre. Gün yoksa null. */
     static LocalDate when(String phrase,LocalDate written){
+        if(Dil.en)return AskEn.when(phrase,written);
         String s=SmartDate.fold(phrase).replaceAll("['’]"," ");
         Matcher m=DAY_MONTH.matcher(s);if(m.find())return date(written,null,m.group(1),m.group(3),m.group(4));
         m=NUMERIC.matcher(s);if(m.find())try{return LocalDate.of(Integer.parseInt(m.group(3)),Integer.parseInt(m.group(2)),Integer.parseInt(m.group(1)));}catch(DateTimeException e){return null;}
@@ -188,18 +196,20 @@ final class AskSearch {
         for(String t:new ArrayList<>(q.keySet()))if(!df.containsKey(t)&&t.length()>=4&&!Character.isDigit(t.charAt(0)))for(String v:df.keySet())if(v.length()>=4&&near(t,v))q.merge(v,q.get(t)*0.6,Math::max);
         String fq=" "+String.join(" ",words(question))+" ";
         boolean money=fq.matches(".* (ne kadar|kaca|mal oldu|ucret|fiyat|borc[a-z]*|odeme[a-z]*|alacagim) .*"),when=fq.matches(".* (ne zaman|saat kac[a-z]*|kacta|hangi gun[a-z]*) .*");
+        if(Dil.en){money=AskEn.MONEY.matcher(fq).matches();when=AskEn.WHEN.matcher(fq).matches();}
         double top=0;
         for(Doc d:docs){double s=0;
             for(Map.Entry<String,Double> e:q.entrySet()){double tf=d.tf.getOrDefault(e.getKey(),0.0);if(tf==0)continue;int n=df.get(e.getKey());
                 s+=e.getValue()*Math.log(1+(docs.size()-n+0.5)/(n+0.5))*tf*2.2/(tf+1.2*(0.4+0.6*d.len/avg));}
             if(s>0){String f=SmartDate.fold(d.raw);
-                if(money&&f.matches("(?s).*\\d ?tl\\b.*"))s*=1.15;
-                if(when&&(d.hit.item.optString("day").length()>0||CLOCK.matcher(f).find()||DAY_MONTH.matcher(f).find()))s*=1.15;
+                if(money&&f.matches(Dil.en?"(?s).*(?:[$€£] ?\\d|\\d ?(?:dollars?|euros?|pounds?|usd|eur|gbp|bucks)).*":"(?s).*\\d ?tl\\b.*"))s*=1.15;
+                if(when&&(d.hit.item.optString("day").length()>0||CLOCK.matcher(f).find()||(Dil.en?AskEn.when(d.raw,today)!=null:DAY_MONTH.matcher(f).find())))s*=1.15;
                 if(d.hit.item.optBoolean("done"))s*=0.5;}
             d.hit.score=s;top=Math.max(top,s);
         }
         List<Hit> byWord=new ArrayList<>(),byDay=new ArrayList<>(),open=new ArrayList<>();
         boolean listing=fq.matches(".* (gorev[a-z]*|islerim|isim|yapmam|yapacag[a-z]*|yapilacak[a-z]*|planim|programim|ne var|neler var|ne kaldi|unut[a-z]*) .*");
+        if(Dil.en)listing=AskEn.LISTING.matcher(fq).matches();
         for(Doc d:docs){Hit h=d.hit;String day=h.item.optString("day");boolean task=h.kind.equals("tasks"),done=h.item.optBoolean("done");
             if(h.score>0&&h.score>=top*0.3)byWord.add(h);
             if(task){
@@ -211,7 +221,7 @@ final class AskSearch {
         byWord.sort((a,b)->Double.compare(b.score,a.score));
         byDay.sort(Comparator.comparing((Hit h)->h.item.optString("day","")).thenComparing(h->h.item.optString("time","")).thenComparing(h->-h.score));
         open.sort(Comparator.comparing((Hit h)->h.item.optString("day").isEmpty()?"9":h.item.optString("day")));
-        if(fq.matches(".* (tarihsiz|tarihi (belli olmayan|yok|olmayan)|gunu (belli olmayan|olmayan)) .*"))for(Doc d:docs)if(d.hit.kind.equals("tasks")&&!d.hit.item.optBoolean("done")&&d.hit.item.optString("day").isEmpty())byDay.add(d.hit);
+        if(Dil.en?AskEn.UNDATED.matcher(fq).matches():fq.matches(".* (tarihsiz|tarihi (belli olmayan|yok|olmayan)|gunu (belli olmayan|olmayan)) .*"))for(Doc d:docs)if(d.hit.kind.equals("tasks")&&!d.hit.item.optBoolean("done")&&d.hit.item.optString("day").isEmpty())byDay.add(d.hit);
         LinkedHashSet<Hit> out=new LinkedHashSet<>();int n=0,t=0;
         for(Hit h:byWord)if(h.kind.equals("notes")?n<maxNotes:t<maxNotes){out.add(h);if(h.kind.equals("notes"))n++;else t++;}
         n=0;for(Hit h:byDay){h.dated=true;if(h.kind.equals("notes")?n++<maxNotes:t++<maxTasks)out.add(h);}

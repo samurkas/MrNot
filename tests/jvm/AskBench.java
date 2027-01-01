@@ -9,8 +9,11 @@ import java.util.*;
 public final class AskBench {
     static final LocalDateTime NOW=LocalDateTime.parse("2027-01-13T10:00");static final ZoneId ZONE=ZoneId.of("Europe/Istanbul");
     static final JSONArray notes=new JSONArray(),tasks=new JSONArray();static JSONObject vault;
+    /** Soru dosyasının adı "en-" ile başlıyorsa İngilizce defter ve kurallar kullanılır. */
+    static boolean en(){return System.getProperty("sorular","").startsWith("en-");}
     static void load(Path dir) throws Exception {
-        for(String l:Files.readAllLines(dir.resolve("defter.txt"))){if(l.startsWith("#")||l.isBlank())continue;String[] p=l.split("\\|",-1);
+        if(en())Dil.english("{}",Locale.US,true);
+        for(String l:Files.readAllLines(dir.resolve(en()?"en-defter.txt":"defter.txt"))){if(l.startsWith("#")||l.isBlank())continue;String[] p=l.split("\\|",-1);
             if(p[0].startsWith("G")){JSONObject t=new JSONObject().put("id",p[0]).put("day",p[1]).put("priority",Integer.parseInt(p[3])).put("done",p[4].equals("1")).put("title",p[6]);if(!p[2].isEmpty())t.put("time",p[2]);if(!p[5].isEmpty())t.put("repeat",p[5]);tasks.put(t);}
             else{JSONObject n=new JSONObject().put("id",p[0]).put("updated",LocalDate.parse(p[1]).atTime(12,0).atZone(ZONE).toInstant().toEpochMilli()).put("tag",p[2]).put("title",p[3]).put("body",p[4].replace("\\n","\n"));if(p[0].startsWith("K"))vault=n;else notes.put(n);}}
     }

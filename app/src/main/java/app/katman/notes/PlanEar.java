@@ -28,9 +28,9 @@ final class PlanEar implements RecognitionListener {
         try{
             if(ear==null){ear=SpeechRecognizer.createSpeechRecognizer(a);ear.setRecognitionListener(this);}
             ear.startListening(new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL,RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
-                .putExtra(RecognizerIntent.EXTRA_LANGUAGE,"tr-TR").putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS,true).putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE,a.getPackageName())
+                .putExtra(RecognizerIntent.EXTRA_LANGUAGE,Dil.speech()).putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS,true).putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE,a.getPackageName())
                 .putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS,3000L).putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS,3000L));
-        }catch(RuntimeException e){Log.w("MrNot","dinleme",e);over("Konuşma tanıma başlatılamadı. Planını yazabilirsin.");}
+        }catch(RuntimeException e){Log.w("MrNot","dinleme",e);over(Dil.t("Konuşma tanıma başlatılamadı. Planını yazabilirsin."));}
     }
     private void drop(){if(ear!=null){try{ear.destroy();}catch(RuntimeException ignored){}ear=null;}}
     private void again(long wait){main.removeCallbacksAndMessages(null);main.postDelayed(this::listen,wait);}
@@ -61,11 +61,11 @@ final class PlanEar implements RecognitionListener {
             case SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS:
                 // İzin penceresi kapanırken uygulama bir an arka planda sayılabilir; izin varsa kısa süre sonra yeniden denenir.
                 if(++failed<=2&&a.checkSelfPermission(android.Manifest.permission.RECORD_AUDIO)==android.content.pm.PackageManager.PERMISSION_GRANTED){drop();again(600);return;}
-                over("Dinlemek için mikrofon izni gerekiyor. İzni telefonun ayarlarından açabilirsin.");return;
-            case SpeechRecognizer.ERROR_NETWORK: case SpeechRecognizer.ERROR_NETWORK_TIMEOUT: case SpeechRecognizer.ERROR_SERVER:over("Konuşma tanıma internete ulaşamadı.");return;
-            case 12: case 13:over("Telefonunun konuşma tanıması Türkçeyi desteklemiyor ya da Türkçe paketi inmemiş.");return;
+                over(Dil.t("Dinlemek için mikrofon izni gerekiyor. İzni telefonun ayarlarından açabilirsin."));return;
+            case SpeechRecognizer.ERROR_NETWORK: case SpeechRecognizer.ERROR_NETWORK_TIMEOUT: case SpeechRecognizer.ERROR_SERVER:over(Dil.t("Konuşma tanıma internete ulaşamadı."));return;
+            case 12: case 13:over(Dil.t("Telefonunun konuşma tanıması Türkçeyi desteklemiyor ya da Türkçe paketi inmemiş."));return;
             default:                                     // meşgul ya da geçici hata: yeni tanıyıcıyla iki kez daha denenir
-                if(++failed>2)over("Konuşma tanıma şu an çalışmıyor. Biraz sonra yeniden dene.");else{drop();again(500);}
+                if(++failed>2)over(Dil.t("Konuşma tanıma şu an çalışmıyor. Biraz sonra yeniden dene."));else{drop();again(500);}
         }
     }
     @Override public void onRmsChanged(float db){}

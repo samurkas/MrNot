@@ -1,0 +1,26 @@
+# İngilizce sesle plan, ikinci ölçme kümesi: birinci ölçmeden sonraki düzeltmelerin ardından yazıldı. Bugün: 6 Ocak 2027 Çarşamba 21:00.
+tomorrow at quarter past nine I've got physiotherapy and at noon I'm having coffee with Liam => G|01-07|09:15|physiotherapy ; G|01-07|12:00|coffee liam
+I need to return the blue jacket and pick up a parcel from the post office on Friday => G|||return blue jacket ; G|01-08||pick up parcel
+we have guests on Sunday so I have to clean the house on Saturday and buy snacks => G|01-10||guests ; G|01-09||clean house ; G|01-09||buy snacks
+set an alarm for 6 am tomorrow => G|01-07|06:00|alarm
+the boiler man said he can't come until February => N|boiler man february
+book club is on the last Thursday of the month at 7 => G|01-28|19:00|book club
+back up my laptop tonight => G|01-06||back up laptop
+make an appointment with the eye doctor sometime next week => G|01-13||appointment eye doctor
+tomorrow after work swing by the pharmacy and then cook something for the potluck => G|01-07||swing pharmacy ; G|01-07||cook potluck
+physics homework due Monday essay due Wednesday => G|01-11||physics homework ; G|01-13||essay
+Oliver owes me 40 dollars from last week => N|oliver owes 40
+I want to call my sister at 8 tonight no wait 9 => G|01-06|21:00|call sister
+take out the trash every Wednesday night => G|01-06|22:00|take out trash
+I have work from 9 to 5 tomorrow and then drinks with colleagues at 7 => G|01-07|09:00|work ; G|01-07|19:00|drinks colleagues
+send mom the photos reply to Jake's email and finish chapter four all by Friday => G|||send mom photos ; G|||reply jake email ; G|01-08||finish chapter four
+we should plan the summer trip soon => G|||plan summer trip
+the train leaves at 7:42 tomorrow morning from platform 3 => G|01-07|07:42|train leaves
+I had a great idea today an app that waters your plants => N|app water plants
+in half an hour take the bread out of the oven => G|01-06|21:30|take bread oven
+on the 10th I have a blood test at 8 don't eat after midnight => G|01-10|08:00|blood test ; G|01-10||eat after midnight
+Monday gym at 6 pm Tuesday language class at 7 pm Wednesday nothing Thursday dinner with parents => G|01-11|18:00|gym ; G|01-12|19:00|language class ; G|01-14||dinner parents
+I still haven't called the landlord so do that tomorrow => G|01-07||landlord
+tomorrow buy a charger for the car => G|01-07||buy charger car
+wake me up at 7 and remind me that it's Sam's birthday => G|01-07|07:00|wake ; G|01-07||sam birthday
+from next week I'm going to walk to work => G|01-13||walk work

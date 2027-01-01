@@ -6,7 +6,6 @@ import android.net.*;
 import android.os.*;
 import java.io.*;
 import java.security.MessageDigest;
-import java.util.Locale;
 import org.json.*;
 
 /** Asistanın modeli: bu telefon çalıştırabilir mi, indirme, doğrulama ve silme. İndirmeyi sistemin indirme yöneticisi yapar; uygulama kapansa da sürer. */
@@ -24,9 +23,9 @@ final class AskPack {
     static File file(Context c){File d=c.getExternalFilesDir("asistan");return d==null?null:new File(d,mark().substring(Math.max(0,mark().length()-12)).replaceAll("[^A-Za-z0-9]","")+".gguf");}
     /** Boşsa bu telefon modeli çalıştırabilir; değilse kullanıcıya gösterilecek neden. */
     static String why(Context c){
-        if(Build.VERSION.SDK_INT<28||!android.os.Process.is64Bit())return "Bu telefonun işlemcisi ya da Android sürümü yazılı cevap için yeterli değil.";
+        if(Build.VERSION.SDK_INT<28||!android.os.Process.is64Bit())return Dil.t("Bu telefonun işlemcisi ya da Android sürümü yazılı cevap için yeterli değil.");
         ActivityManager.MemoryInfo m=new ActivityManager.MemoryInfo();ActivityManager a=c.getSystemService(ActivityManager.class);a.getMemoryInfo(m);
-        return m.totalMem<RAM||a.isLowRamDevice()?"Yazılı cevap için en az 6 GB bellekli bir telefon gerekiyor.":"";
+        return m.totalMem<RAM||a.isLowRamDevice()?Dil.t("Yazılı cevap için en az 6 GB bellekli bir telefon gerekiyor."):"";
     }
     static boolean ready(Context c){File f=file(c);return f!=null&&prefs(c).getString("packReady","").equals(mark())&&f.isFile();}
     /** Ekran için durum. state: yok, iniyor, bekliyor (Wi-Fi bekleniyor), denetleniyor, hazir, olmaz. */
@@ -42,15 +41,15 @@ final class AskPack {
                 long done=q.getLong(q.getColumnIndexOrThrow(DownloadManager.COLUMN_BYTES_DOWNLOADED_SO_FAR));o.put("done",Math.max(0,done));
                 if(s==DownloadManager.STATUS_SUCCESSFUL){check(c.getApplicationContext());return o.put("state","denetleniyor");}
                 if(s!=DownloadManager.STATUS_FAILED)return o.put("state",s==DownloadManager.STATUS_PAUSED&&r!=DownloadManager.PAUSED_WAITING_TO_RETRY||s==DownloadManager.STATUS_PENDING&&metered(c)&&!prefs(c).getBoolean("packAny",false)?"bekliyor":"iniyor");
-                error=r==DownloadManager.ERROR_INSUFFICIENT_SPACE?room():"İndirme tamamlanamadı. Bağlantını kontrol edip yeniden dene.";
+                error=r==DownloadManager.ERROR_INSUFFICIENT_SPACE?room():Dil.t("İndirme tamamlanamadı. Bağlantını kontrol edip yeniden dene.");
             }
             // İndirme bildirimden iptal edildiyse kayıt da silinmiştir.
             stop(c);if(!error.isEmpty())prefs(c).edit().putString("packError",error).apply();
         }
         return o.put("state","yok").put("metered",metered(c)).put("error",error);
     }
-    private static String room(){return "Telefonda yer yok. En az "+gb(SIZE+SPARE)+" boş yer aç ve yeniden dene.";}
-    static String gb(long n){return String.format(new Locale("tr","TR"),"%.1f GB",Math.ceil(n/1e8)/10);}
+    private static String room(){return Dil.t("Telefonda yer yok. En az {0} boş yer aç ve yeniden dene.",gb(SIZE+SPARE));}
+    static String gb(long n){return String.format(Dil.locale,"%.1f GB",Math.ceil(n/1e8)/10);}
     private static boolean metered(Context c){ConnectivityManager m=c.getSystemService(ConnectivityManager.class);return m.getActiveNetwork()!=null&&m.isActiveNetworkMetered();}
     /** any: mobil veriyle de insin. */
     static void get(Context c,boolean any){
@@ -59,10 +58,10 @@ final class AskPack {
             if(!why(c).isEmpty())return;
             if(f==null||f.getParentFile().getUsableSpace()+f.length()<SIZE+SPARE){e.putString("packError",room());return;}
             clean(f.getParentFile());
-            DownloadManager.Request r=new DownloadManager.Request(Uri.parse(URL)).setTitle("MrNot asistanı").setDescription("Bir kez indirilir").setAllowedOverMetered(any).setAllowedOverRoaming(false)
+            DownloadManager.Request r=new DownloadManager.Request(Uri.parse(URL)).setTitle(Dil.t("MrNot asistanı")).setDescription(Dil.t("Bir kez indirilir")).setAllowedOverMetered(any).setAllowedOverRoaming(false)
                 .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE).setDestinationUri(Uri.fromFile(f));
             e.putLong("packId",c.getSystemService(DownloadManager.class).enqueue(r));
-        }catch(RuntimeException x){e.putString("packError","İndirme başlatılamadı. Telefonun indirme yöneticisi kapalı olabilir.");}
+        }catch(RuntimeException x){e.putString("packError",Dil.t("İndirme başlatılamadı. Telefonun indirme yöneticisi kapalı olabilir."));}
         finally{e.apply();}
     }
     static void stop(Context c){long id=prefs(c).getLong("packId",-1);if(id>=0)try{c.getSystemService(DownloadManager.class).remove(id);}catch(RuntimeException ignored){}prefs(c).edit().remove("packId").apply();}
@@ -82,8 +81,8 @@ final class AskPack {
                 }
                 // Kayıt silinirse sistem dosyayı da siler; bu yüzden yalnızca bozuk dosyada kaldırılır.
                 if(ok)prefs(c).edit().putString("packReady",mark()).remove("packId").putString("packError","").apply();
-                else{stop(c);if(f!=null)f.delete();prefs(c).edit().putString("packError","İnen dosya bozuk çıktı. Yeniden indir.").apply();}
-            }catch(Exception e){prefs(c).edit().putString("packError","İnen dosya açılamadı. Yeniden indir.").apply();stop(c);}
+                else{stop(c);if(f!=null)f.delete();prefs(c).edit().putString("packError",Dil.t("İnen dosya bozuk çıktı. Yeniden indir.")).apply();}
+            }catch(Exception e){prefs(c).edit().putString("packError",Dil.t("İnen dosya açılamadı. Yeniden indir.")).apply();stop(c);}
             finally{checking=false;}
         },"asistan-denetim").start();
     }

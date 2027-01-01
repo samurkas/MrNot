@@ -1,0 +1,26 @@
+# İngilizce sesle plan, ikinci geliştirme kümesi: konuşma tanımanın verdiği gibi noktasız, uzun ve dağınık. Bugün: 6 Ocak 2027 Çarşamba 21:00.
+okay so tomorrow I'm going to wake up at 6:30 then go for a run and after that I have a call with Mark at 9 => G|01-07|06:30|wake up ; G|01-07||go run ; G|01-07|09:00|call mark
+I need to do laundry tomorrow and also pay the electricity bill before Friday => G|01-07||laundry ; G|01-08||pay electricity bill
+parent teacher meeting on Thursday at 5:30 pm and football practice right after that => G|01-07|17:30|parent teacher meeting ; G|01-07||football practice
+remind me to take my medicine every day at 8 in the morning => G|01-07|08:00|take medicine
+we ran out of milk so I need to buy some tomorrow => N|ran out milk ; G|01-07||buy
+the rent went up to 900 a month => N|rent 900
+I have a doctor's appointment on January 20th at 2:15 pm bring the test results => G|01-20|14:15|doctor appointment ; G|01-20||bring test results
+tomorrow lunch with Anna at 1 and then shopping at 4 => G|01-07|13:00|lunch anna ; G|01-07|16:00|shopping
+by the way mom's surgery went well note that down and call her on Sunday => N|mom surgery ; G|01-10||call her
+Friday movie night with friends at 9 Saturday hiking at 7 am Sunday rest => G|01-08|21:00|movie night friends ; G|01-09|07:00|hiking ; G|01-10||rest
+I should probably send the invoice to the client on Monday morning => G|01-11|09:00|send invoice client
+submit the assignment by midnight tomorrow => G|01-07|23:59|submit assignment
+idea for the blog write about morning routines => N|blog morning routines
+no gym this week => N|gym
+next week on Wednesday I'm flying to Berlin at 6:45 am I need to check in the day before => G|01-13|06:45|fly berlin ; G|01-12||check in
+my passport expires in March => N|passport expires
+set up the new printer then print the tickets => G|||set up printer ; G|||print tickets
+the meeting with the bank is cancelled => N|meeting bank cancel
+I want to start reading the new book this weekend => G|01-09||start reading book
+pick up the dry cleaning at 5 and get some flowers on the way home => G|01-07|17:00|pick up dry cleaning ; G|01-07||get flowers
+every month on the 1st transfer money to savings => G|02-01||transfer money savings
+tomorrow is my dad's birthday I have to call him => G|01-07||dad birthday ; G|01-07||call him
+ask Kevin if he can fix the sink on Saturday => G|01-09||ask kevin fix sink
+exam on the 18th at 10 presentation on the 20th at 2 pm => G|01-18|10:00|exam ; G|01-20|14:00|presentation
+I told Lisa I would water her plants on Friday and Sunday => G|01-08||water plants ; G|01-10||water plants

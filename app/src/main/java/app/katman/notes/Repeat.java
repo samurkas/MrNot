@@ -29,7 +29,7 @@ final class Repeat {
             if(oldRepeat.startsWith("monthly-")&&valid(oldRepeat)&&day.toString().equals(oldDay))return oldRepeat;
             return String.format(java.util.Locale.ROOT,"monthly-%02d",day.getDayOfMonth());
         }
-        if(!valid(choice))throw new IllegalArgumentException("Tekrar seçeneği tanınmadı.");
+        if(!valid(choice))throw new IllegalArgumentException(Dil.t("Tekrar seçeneği tanınmadı."));
         return choice;
     }
 

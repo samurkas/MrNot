@@ -1,0 +1,26 @@
+# İngilizce sesle plan, geliştirirken kullanılan cümleler. Bugün: 6 Ocak 2027 Çarşamba 21:00. Biçim Türkçe dosyalarla aynı.
+tomorrow at 7 pm I have a meeting I need to finish the report by the 23rd => G|01-07|19:00|meeting ; G|01-23||finish report
+I have a dentist appointment tomorrow at 10 and then I have to pick up the kids at 3 => G|01-07|10:00|dentist appointment ; G|01-07|15:00|pick up kids
+tomorrow morning go to the bank and buy milk call mom in the evening => G|01-07|09:00|go bank ; G|01-07||buy milk ; G|01-07|19:00|call mom
+remind me to pay the rent on the 5th of every month => G|02-05||pay rent
+the wifi password is 4821 write that down => N|wifi password 4821
+tomorrow I have to study for the math exam the exam is on Friday at 9 am => G|01-07||study math exam ; G|01-08|09:00|exam
+meeting at 10 dentist at 2 gym at 6 => G|01-07|10:00|meeting ; G|01-07|14:00|dentist ; G|01-07|18:00|gym
+on Monday I'm meeting Sarah for lunch at noon and on Tuesday I need to submit my homework => G|01-11|12:00|meet sarah lunch ; G|01-12||submit homework
+I went to the doctor today my blood pressure was fine => N|doctor blood pressure
+don't forget to buy a birthday present for Tom by Saturday => G|01-09||buy birthday present tom
+next Friday we have a team dinner at 8 => G|01-15|20:00|team dinner
+every Tuesday and Thursday at 7 pm I have basketball practice => G|01-12|19:00|basketball practice ; G|01-07|19:00|basketball practice
+tomorrow I have a few things to do first take the car to the mechanic then pick up my suit and then cook dinner => G|01-07||take car mechanic ; G|01-07||pick up suit ; G|01-07||cook dinner
+meeting tomorrow at 3 sorry 4 pm => G|01-07|16:00|meeting
+I'm not going to the gym tomorrow => N|gym
+my flight is on the 14th at 6 am I need to pack my bags the night before => G|01-14|06:00|flight ; G|01-13||pack bags
+take a note the landlord's number is 555 1234 tomorrow call the plumber => N|landlord number 555 ; G|01-07||call plumber
+in two hours check the oven => G|01-06|23:00|check oven
+this weekend clean the garage and take out the old bikes => G|01-09||clean garage ; G|01-09||take out old bikes
+tomorrow evening my sister is coming at 8 I'll make pasta => G|01-07|20:00|sister coming ; G|01-07||make pasta
+buy eggs and bread => G|||buy eggs bread
+Tomorrow at 9 a.m. I have a job interview. After that, I want to visit grandma. On Sunday, laundry. => G|01-07|09:00|job interview ; G|01-07||visit grandma ; G|01-10||laundry
+I need to renew my passport before the end of the month and book a hotel for February 12 => G|01-31||renew passport ; G|02-12||book hotel
+the car makes a strange noise tomorrow I'm taking it to the garage at half past 8 => N|car noise ; G|01-07|08:30|take garage
+call the electrician email the contract to Jane and water the plants tomorrow => G|||call electrician ; G|||email contract jane ; G|01-07||water plants

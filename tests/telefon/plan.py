@@ -25,7 +25,7 @@ def titles(*need):
     return s[:500]
 def setup():
     sh("settings put global animator_duration_scale 0; settings put global window_animation_scale 0; settings put global transition_animation_scale 0")
-    adb("install", "-r", "-g", sys.argv[3], timeout=180); adb("install", "-r", "-g", APK, timeout=180); sh(f"appops set {PKG} SCHEDULE_EXACT_ALARM allow", ok=False)
+    adb("install", "-r", "-g", sys.argv[3], timeout=180); adb("install", "-r", "-g", APK, timeout=180); sh(f"cmd locale set-app-locales {PKG} --user 0 --locales tr", ok=False); sh(f"appops set {PKG} SCHEDULE_EXACT_ALARM allow", ok=False)
     sh("settings put secure voice_recognition_service app.sahte/.Ses"); sh("am start -W -n app.sahte/.Ac"); time.sleep(4); sh(f"pm revoke {PKG} android.permission.RECORD_AUDIO"); start(); see("Sesle planla")
 def add_tile():
     tap("Profil ve ayarlar"); tap("Sesle planla kutucuğu"); time.sleep(2); snap("kutucuk-sorusu"); tap("^(Add tile|Kutu ekle|Kutucuk ekle|Ekle)$", 8); time.sleep(2)

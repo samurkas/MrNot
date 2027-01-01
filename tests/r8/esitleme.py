@@ -20,7 +20,7 @@ def komut(k): sh(f"am broadcast -n {PKG}/app.katman.notes.DenemeKomut --es komut
 uid = ""
 def basliklar(): return {d["fields"]["title"]["stringValue"]: d for d in http(f"/{uid}/records?pageSize=100").get("documents", [])}
 def kur():
-    adb("install", "-r", "-g", APK, timeout=180); sh("pm clear " + PKG); sh(f"pm grant {PKG} android.permission.POST_NOTIFICATIONS", ok=False); start(); komut("yerel"); time.sleep(2); home(); assert "yerel sunucu açık" in gunluk(), "öykünücüye bağlanmadı"
+    adb("install", "-r", "-g", APK, timeout=180); sh("pm clear " + PKG); sh(f"cmd locale set-app-locales {PKG} --user 0 --locales tr", ok=False); sh(f"pm grant {PKG} android.permission.POST_NOTIFICATIONS", ok=False); start(); komut("yerel"); time.sleep(2); home(); assert "yerel sunucu açık" in gunluk(), "öykünücüye bağlanmadı"
 def giris():
     global uid
     komut("giris"); assert bekle(lambda: "giriş tamam" in gunluk() or "giriş olmadı" in gunluk(), 40), "giriş yanıtı yok"
@@ -38,7 +38,7 @@ def silinen():
     while time.time() < end and find("Buluttan gelen gorev", 1): time.sleep(1)
     gone("Buluttan gelen gorev")
 def google_penceresi():                                 # sanal telefonda hesap yok: pencere ya da "hesap bulunamadı" yanıtı beklenir, çökme beklenmez
-    sh("pm clear " + PKG); sh(f"pm grant {PKG} android.permission.POST_NOTIFICATIONS", ok=False); start(); tap("Profil ve ayarlar"); tap("Google"); time.sleep(6); snap("google"); print("google ekranı:", [label(n) for n in nodes() if label(n)][:12]); back()
+    sh("pm clear " + PKG); sh(f"cmd locale set-app-locales {PKG} --user 0 --locales tr", ok=False); sh(f"pm grant {PKG} android.permission.POST_NOTIFICATIONS", ok=False); start(); tap("Profil ve ayarlar"); tap("Google"); time.sleep(6); snap("google"); print("google ekranı:", [label(n) for n in nodes() if label(n)][:12]); back()
 def workmanager():
     x = sh("dumpsys jobscheduler " + PKG, ok=False); assert "SystemJobService" in x, "WorkManager işi kurulmadı"
 adb("wait-for-device"); [sh(f"settings put global {a}_animation_scale 0") for a in ("window", "transition")]; sh("settings put global animator_duration_scale 0")

@@ -37,14 +37,14 @@ final class Ask {
         String kind=req.optString("kind","sor"),question=cut(req.optString("question").trim(),500),noteId=req.optString("noteId"),previous=req.optString("previous");
         List<AskSearch.Hit> hits=new ArrayList<>();boolean partial=false;JSONArray items=new JSONArray();Set<String> own=new HashSet<>();
         if(!noteId.isEmpty()){
-            int i=DeskStore.find(notes,noteId);if(i<0)throw new IllegalArgumentException("Bu not defterde bulunmuyor.");
-            if(model==null)throw new IllegalArgumentException("Bunun için asistanın telefonuna inmesi gerekiyor.");
+            int i=DeskStore.find(notes,noteId);if(i<0)throw new IllegalArgumentException(Dil.t("Bu not defterde bulunmuyor."));
+            if(model==null)throw new IllegalArgumentException(Dil.t("Bunun için asistanın telefonuna inmesi gerekiyor."));
             AskSearch.Hit h=new AskSearch.Hit();h.kind="notes";h.item=notes.getJSONObject(i);h.text=h.item.optString("body");
             if(h.text.length()>model.limit()){partial=true;h.text=h.text.substring(0,model.limit());}
             hits.add(h);
         }else{
-            if(!kind.equals("sor")&&!kind.equals("plan"))throw new IllegalArgumentException("Önce bir not seç.");
-            if(question.length()<2)throw new IllegalArgumentException("Sorunu yaz.");
+            if(!kind.equals("sor")&&!kind.equals("plan"))throw new IllegalArgumentException(Dil.t("Önce bir not seç."));
+            if(question.length()<2)throw new IllegalArgumentException(Dil.t("Sorunu yaz."));
             hits=AskSearch.find(notes,tasks,question,previous,Collections.emptyList(),now,zone);
             if(kind.equals("sor")&&AskSearch.listing(question,now.toLocalDate()))return list(AskSearch.find(notes,tasks,question,"",Collections.emptyList(),now,zone,500,500),AskSearch.range(question,now.toLocalDate()),question,now.toLocalDate(),zone);
             for(AskSearch.Hit h:hits)if(h.dated||h.score>=NEAR)own.add(h.id());
@@ -56,39 +56,45 @@ final class Ask {
         }
         hits=fit(hits,model.limit());JSONArray sources=new JSONArray();Map<String,AskSearch.Hit> byKey=new LinkedHashMap<>();
         for(AskSearch.Hit h:hits){String key="K"+(byKey.size()+1);byKey.put(key,h);sources.put(source(key,h,now.toLocalDate(),zone));}
-        JSONObject in=new JSONObject().put("bugun",day(now.toLocalDate(),null)+", saat "+String.format(Locale.ROOT,"%02d:%02d",now.getHour(),now.getMinute())).put("takvim",calendar(now.toLocalDate(),8)).put("kaynaklar",sources);
-        if(!question.isEmpty())in.put("soru",question);
-        if(kind.equals("sor")&&!previous.isEmpty())in.put("onceki",new JSONObject().put("soru",cut(previous,500)).put("cevap",cut(req.optString("previousAnswer"),800)));
-        if(kind.equals("ozet")||kind.equals("duzelt")){AskSearch.Hit h=hits.get(0);in=new JSONObject().put("baslik",h.item.optString("title")).put("metin",h.text);}
-        String rules=kind.equals("ozet")?SUM:kind.equals("duzelt")?TIDY:kind.equals("plan")?PLAN:ASK,input=in.toString();JSONObject result=null;
+        JSONObject in=new JSONObject().put(AskEn.key("bugun"),day(now.toLocalDate(),null)+(Dil.en?", ":", saat ")+String.format(Locale.ROOT,"%02d:%02d",now.getHour(),now.getMinute())).put(AskEn.key("takvim"),calendar(now.toLocalDate(),8)).put(AskEn.key("kaynaklar"),sources);
+        if(!question.isEmpty())in.put(AskEn.key("soru"),question);
+        if(kind.equals("sor")&&!previous.isEmpty())in.put(AskEn.key("onceki"),new JSONObject().put(AskEn.key("soru"),cut(previous,500)).put(AskEn.key("cevap"),cut(req.optString("previousAnswer"),800)));
+        if(kind.equals("ozet")||kind.equals("duzelt")){AskSearch.Hit h=hits.get(0);in=new JSONObject().put(AskEn.key("baslik"),h.item.optString("title")).put(AskEn.key("metin"),h.text);}
+        String rules=Dil.en?(kind.equals("ozet")?AskEn.SUM:kind.equals("duzelt")?AskEn.TIDY:kind.equals("plan")?AskEn.PLAN:AskEn.ASK):kind.equals("ozet")?SUM:kind.equals("duzelt")?TIDY:kind.equals("plan")?PLAN:ASK,input=in.toString();JSONObject result=null;
         // Denetimden geçmeyen cevap bir kez daha istenir; yine geçmezse kullanıcıya gösterilmez, bulunan kayıtlar gösterilir.
-        for(int turn=0;turn<2&&result==null;turn++)result=check(kind,model.complete(kind,rules,turn==0?input:new JSONObject(input).put("uyari","Önceki cevabın denetimden geçmedi: kaynak numarasını, harfi harfine alıntıyı ve sayıları dikkatle yaz.").toString()),byKey,question,tasks,now,zone);
+        for(int turn=0;turn<2&&result==null;turn++)result=check(kind,model.complete(job(kind),rules,turn==0?input:new JSONObject(input).put(AskEn.key("uyari"),Dil.en?AskEn.AGAIN:"Önceki cevabın denetimden geçmedi: kaynak numarasını, harfi harfine alıntıyı ve sayıları dikkatle yaz.").toString()),byKey,question,tasks,now,zone);
         if(result!=null&&verify&&kind.equals("sor")&&result.getString("state").equals("cevap")&&!agrees(model,question,previous,result,byKey))result=null;
         if(result==null)result=new JSONObject().put("state",kind.equals("sor")?"bulundu":"olmadi");
         // Cevap yoksa yalnızca kullanıcının kendi sözcükleriyle bulunan kayıtlar gösterilir; yardımcı sözcüklerin getirdikleri ilgisiz olabilir.
         if(result.getString("state").equals("yok")){JSONArray a=new JSONArray();for(int i=0;i<items.length();i++)if(own.contains(items.getJSONObject(i).getString("id")))a.put(items.get(i));items=a;}
         return result.put("kind",kind).put("near",items).put("partial",partial).put("noteId",noteId);
     }
+    /** Modelin yazabileceği biçimin adı (asistan.gbnf). */
+    private static String job(String kind){return Dil.en?kind+"-en":kind;}
     private static boolean agrees(AskModel model,String question,String previous,JSONObject result,Map<String,AskSearch.Hit> byKey) throws Exception {
         JSONArray seen=new JSONArray(),from=result.getJSONArray("sources");List<String> texts=new ArrayList<>();
         for(AskSearch.Hit h:byKey.values())for(int i=0;i<from.length();i++)if(h.id().equals(from.getJSONObject(i).getString("id")))texts.add(all(h)+" "+h.item.optString("tag"));
         List<String> missing=AskSearch.missing(question,texts);if(missing.isEmpty())return true;if(AskSearch.named(question,missing))return false;
         for(AskSearch.Hit h:byKey.values())for(int i=0;i<from.length();i++)if(h.id().equals(from.getJSONObject(i).getString("id"))){JSONObject o=h.item;String when=o.optString("day")+" "+o.optString("time");seen.put(o.optString("title")+": "+(h.kind.equals("notes")?h.text:when.trim()));}
-        JSONObject in=new JSONObject().put("kayit",seen).put("soru",previous.isEmpty()?question:previous+" "+question).put("cevap",result.getString("text"));
-        try{return !parse(model.complete("denetim",VERIFY,in.toString())).optString("sonuc").startsWith("hay");}catch(JSONException e){return true;}
+        JSONObject in=new JSONObject().put(AskEn.key("kayit"),seen).put(AskEn.key("soru"),previous.isEmpty()?question:previous+" "+question).put(AskEn.key("cevap"),result.getString("text"));
+        try{return !parse(model.complete(job("denetim"),Dil.en?AskEn.VERIFY:VERIFY,in.toString())).optString("sonuc").startsWith("hay");}catch(JSONException e){return true;}
     }
     /** Konusu olmayan gün sorularının cevabı: günü tutan görevler ve notlar, sırayla. */
     private static JSONObject list(List<AskSearch.Hit> hits,AskSearch.Range r,String question,LocalDate today,ZoneId zone) throws JSONException {
-        JSONArray a=new JSONArray(),fromNotes=new JSONArray();int t=0,n=0;boolean undated=!r.late&&r.from==null&&SmartDate.fold(question).contains("tarih");
+        JSONArray a=new JSONArray(),fromNotes=new JSONArray();int t=0,n=0;boolean undated=!r.late&&r.from==null&&(Dil.en?AskEn.UNDATED.matcher(" "+String.join(" ",AskSearch.words(question))+" ").matches():SmartDate.fold(question).contains("tarih"));
         for(AskSearch.Hit h:hits){
             JSONObject o=h.item;boolean task=h.kind.equals("tasks");String day=o.optString("day");
             if(task){if(o.optBoolean("done")&&(r.to==null||!r.to.isBefore(today))||undated&&!day.isEmpty()||r.from!=null&&!h.dated)continue;
                 LocalDate d=day.isEmpty()?null:LocalDate.parse(day);
-                a.put(card(h).put("line",(d==null?"Tarih yok":d.getDayOfMonth()+" "+d.getMonth().getDisplayName(TextStyle.FULL,TR)+" "+d.getDayOfWeek().getDisplayName(TextStyle.FULL,TR)+(o.optString("time").isEmpty()?"":", "+o.optString("time")))+(!o.optBoolean("done")&&d!=null&&d.isBefore(today)?", gecikti":"")));t++;}
+                a.put(card(h).put("line",Dil.en?(d==null?"No date":Dil.dayName(d)+(o.optString("time").isEmpty()?"":", "+Dil.time(o.optString("time"))))+(!o.optBoolean("done")&&d!=null&&d.isBefore(today)?", overdue":""):(d==null?"Tarih yok":d.getDayOfMonth()+" "+d.getMonth().getDisplayName(TextStyle.FULL,TR)+" "+d.getDayOfWeek().getDisplayName(TextStyle.FULL,TR)+(o.optString("time").isEmpty()?"":", "+o.optString("time")))+(!o.optBoolean("done")&&d!=null&&d.isBefore(today)?", gecikti":"")));t++;}
             else if(h.dated&&r.from!=null){fromNotes.put(card(h).put("line",AskSearch.dayLine(o.optString("body"),AskSearch.written(o,zone),r)));n++;}
         }
         for(int i=0;i<fromNotes.length();i++)a.put(fromNotes.get(i));   // önce görevler, sonra notlar
         while(a.length()>40)a.remove(a.length()-1);
+        if(Dil.en){
+            String both=(t>0?t+(t==1?" task":" tasks"):"")+(t>0&&n>0?" and ":"")+(n>0?n+(n==1?" note":" notes"):""),at=!r.name.isEmpty()?r.name:r.from==null?"":r.from.equals(r.to)?Dil.dayName(r.from):Dil.monthName(r.from),s;
+            s=r.late?(t==0?"You have no overdue tasks.":"You have "+t+" overdue "+(t==1?"task.":"tasks.")):r.from==null?(t==0?"You have no open tasks.":"You have "+t+(undated?" undated ":" open ")+(t==1?"task.":"tasks.")):t+n==0?"Nothing is saved for "+at+".":"I found "+both+" for "+at+".";
+            return new JSONObject().put("kind","sor").put("state","liste").put("text",s).put("near",a);}
         String count=(t>0?t+" görev":"")+(t>0&&n>0?" ve ":"")+(n>0?n+" not":""),name=!r.name.isEmpty()?r.name:r.from==null?"":r.from.equals(r.to)?r.from.getDayOfMonth()+" "+r.from.getMonth().getDisplayName(TextStyle.FULL,TR)+" "+r.from.getDayOfWeek().getDisplayName(TextStyle.FULL,TR):r.from.getMonth().getDisplayName(TextStyle.FULL_STANDALONE,TR);
         String text=r.late?(t==0?"Geciken görevin yok.":"Geciken "+t+" görevin var."):r.from==null?(t==0?"Açık görevin yok.":(undated?"Tarihi olmayan ":"Açık ")+t+" görevin var."):t+n==0?name+" için kayıtlı bir şey yok.":name+" için "+count+" buldum.";
         return new JSONObject().put("kind","sor").put("state","liste").put("text",text).put("near",a);
@@ -105,25 +111,26 @@ final class Ask {
     static boolean weak(List<AskSearch.Hit> hits){double top=0;for(AskSearch.Hit h:hits){if(h.dated)return false;top=Math.max(top,h.score);}return top<4;}
     private static List<String> words(AskModel model,String question) throws Exception {
         List<String> out=new ArrayList<>();
-        try{JSONArray a=parse(model.complete("sozcuk",WORDS,new JSONObject().put("soru",question).toString())).optJSONArray("sozcukler");
+        try{JSONArray a=parse(model.complete(job("sozcuk"),Dil.en?AskEn.WORDS:WORDS,new JSONObject().put(AskEn.key("soru"),question).toString())).optJSONArray("sozcukler");
             for(int i=0;a!=null&&i<a.length()&&i<10;i++)out.add(cut(a.optString(i),40));}catch(JSONException ignored){}
         return out;
     }
     private static String day(LocalDate d,LocalDate today){
+        if(Dil.en){String s=d.format(java.time.format.DateTimeFormatter.ofPattern(Dil.monthFirst?"EEEE, MMMM d, yyyy":"EEEE d MMMM yyyy",Locale.ENGLISH));if(today==null)return s;long n=d.toEpochDay()-today.toEpochDay();return s+(n==0?" (today)":n==1?" (tomorrow)":n==-1?" (yesterday)":n>0?" (in "+n+" days)":" ("+(-n)+" days ago)");}
         String s=d.getDayOfMonth()+" "+d.getMonth().getDisplayName(TextStyle.FULL,TR)+" "+d.getYear()+" "+d.getDayOfWeek().getDisplayName(TextStyle.FULL,TR);if(today==null)return s;long n=d.toEpochDay()-today.toEpochDay();
         return s+(n==0?" (bugün)":n==1?" (yarın)":n==-1?" (dün)":n>0?" ("+n+" gün sonra)":" ("+(-n)+" gün önce)");
     }
     private static JSONArray calendar(LocalDate today,int days){JSONArray a=new JSONArray();for(int i=0;i<days;i++)a.put(day(today.plusDays(i),null));return a;}
     private static JSONObject source(String key,AskSearch.Hit h,LocalDate today,ZoneId zone) throws JSONException {
         JSONObject o=h.item,s=new JSONObject().put("no",key);
-        if(h.kind.equals("notes"))return s.put("tur","not").put("baslik",o.optString("title")).put("yazildi",day(AskSearch.written(o,zone),today)).put("metin",h.text);
-        String d=o.optString("day");s.put("tur","görev").put("baslik",o.optString("title")).put("durum",o.optBoolean("done")?"bitti":!d.isEmpty()&&LocalDate.parse(d).isBefore(today)?"gecikti":"açık").put("gun",d.isEmpty()?"tarihsiz":day(LocalDate.parse(d),today));
-        if(!o.optString("time").isEmpty())s.put("saat",o.optString("time"));if(!o.optString("repeat").isEmpty())s.put("tekrar",o.optString("repeat"));return s;
+        if(h.kind.equals("notes"))return s.put(AskEn.key("tur"),Dil.en?"note":"not").put(AskEn.key("baslik"),o.optString("title")).put(AskEn.key("yazildi"),day(AskSearch.written(o,zone),today)).put(AskEn.key("metin"),h.text);
+        String d=o.optString("day");s.put(AskEn.key("tur"),Dil.en?"task":"görev").put(AskEn.key("baslik"),o.optString("title")).put(AskEn.key("durum"),o.optBoolean("done")?(Dil.en?"done":"bitti"):!d.isEmpty()&&LocalDate.parse(d).isBefore(today)?(Dil.en?"overdue":"gecikti"):Dil.en?"open":"açık").put(AskEn.key("gun"),d.isEmpty()?(Dil.en?"no date":"tarihsiz"):day(LocalDate.parse(d),today));
+        if(!o.optString("time").isEmpty())s.put(AskEn.key("saat"),o.optString("time"));if(!o.optString("repeat").isEmpty())s.put(AskEn.key("tekrar"),o.optString("repeat"));return s;
     }
 
     // ---------- denetim ----------
     static JSONObject parse(String raw) throws JSONException {
-        int a=raw.indexOf('{'),b=raw.lastIndexOf('}');if(a<0||b<a)throw new JSONException("biçim");return new JSONObject(raw.substring(a,b+1));
+        int a=raw.indexOf('{'),b=raw.lastIndexOf('}');if(a<0||b<a)throw new JSONException("biçim");JSONObject o=new JSONObject(raw.substring(a,b+1));return Dil.en?AskEn.back(o):o;
     }
     private static JSONObject check(String kind,String raw,Map<String,AskSearch.Hit> byKey,String question,JSONArray tasks,LocalDateTime now,ZoneId zone) throws Exception {
         JSONObject r;try{r=parse(raw);}catch(JSONException e){return null;}
@@ -151,7 +158,7 @@ final class Ask {
                     LocalDate d=said.isEmpty()||!flat(text.toString()).contains(flat(said))?null:AskSearch.when(said,only.kind.equals("notes")?AskSearch.written(only.item,zone):now.toLocalDate());
                     if(d!=null&&!d.isBefore(now.toLocalDate())&&!d.isAfter(now.toLocalDate().plusYears(2)))day=d.toString();
                     // Saat notta yazmıyorsa uydurulmuştur; görev saatsiz önerilir.
-                    if(!time.matches("([01]\\d|2[0-3]):[0-5]\\d")||day.isEmpty()||!known.contains(time)&&!known.contains(String.valueOf(Integer.parseInt(time.substring(0,2)))))time="";
+                    if(!time.matches("([01]\\d|2[0-3]):[0-5]\\d")||day.isEmpty()||!known.contains(time)&&!(Dil.en?AskEn.clocks(text.toString()).contains(time):known.contains(String.valueOf(Integer.parseInt(time.substring(0,2))))))time="";
                     if(seen.add(SmartDate.fold(title).trim()+day))list.put(new JSONObject().put("title",title).put("day",day).put("time",time));}
                 return new JSONObject().put("state",list.length()==0?"yok":"cevap").put("tasks",list);
             }
@@ -164,24 +171,25 @@ final class Ask {
                 if(used.isEmpty())return null;
                 StringBuilder text=new StringBuilder(question);JSONArray from=new JSONArray();
                 for(String key:used){AskSearch.Hit h=byKey.get(key);text.append('\n').append(all(h));from.put(card(h));}
-                String answer=suffix(cut(clean(r.optString("cevap"),text.toString()),1500));if(answer.isEmpty())return null;
+                String answer=cut(clean(r.optString("cevap"),text.toString()),1500);if(!Dil.en)answer=suffix(answer);if(answer.isEmpty())return null;
                 // "Kaynaklarda belirtilmemiştir" gibi bir cümle cevap değildir.
-                if(EMPTY.matcher(SmartDate.fold(answer)).find())return new JSONObject().put("state","yok");
+                if(Dil.en?AskEn.empty(answer):EMPTY.matcher(SmartDate.fold(answer)).find())return new JSONObject().put("state","yok");
                 Set<String> known=numbers(text.toString()),extra=new LinkedHashSet<>(numbers(answer));extra.removeAll(known);JSONArray unsure=new JSONArray();
-                for(String x:extra){if(x.contains(":"))return null;if(!x.equals(String.valueOf(used.size())))unsure.put(x);}   // saat hesaplanmaz; notta yoksa uydurmadır
+                for(String x:extra){if(x.contains(":")&&!(Dil.en&&AskEn.clocks(text.toString()).contains(x)))return null;if(x.contains(":"))continue;if(!x.equals(String.valueOf(used.size())))unsure.put(x);}   // saat hesaplanmaz; notta yoksa uydurmadır
                 return new JSONObject().put("state","cevap").put("text",answer).put("sources",from).put("unsure",unsure);
             }
         }
     }
     /** "Aidatı sormak" → "Aidatı sor": görev adı defterdeki gibi buyruk biçiminde olur. */
     static String order(String s){
+        if(Dil.en)return PlanEn.title(s);
         Matcher m=Pattern.compile("([\\p{L}]{2,})m[ae]k$").matcher(s);if(!m.find()||SmartDate.fold(m.group()).matches("yemek|ekmek|cakmak|kaymak|parmak|tokmak|irmak|basamak"))return s;
         return s.substring(0,m.end(1));
     }
     /** Model gün sözünü ayrı yazmayıp görev adına kattıysa o söz: "Cumartesi markete uğra" → "Cumartesi". */
     static String dayIn(String title){
         String[] w=title.split("\\s+");LocalDate any=LocalDate.of(2027,1,1);
-        for(int n=1;n<=2;n++)for(int i=0;i+n<=w.length;i++){String x=String.join(" ",Arrays.copyOfRange(w,i,i+n));if(AskSearch.when(x,any)!=null)return x;}
+        for(int n=1;n<=(Dil.en?4:2);n++)for(int i=0;i+n<=w.length;i++){String x=String.join(" ",Arrays.copyOfRange(w,i,i+n));if(AskSearch.when(x,any)!=null)return x;}
         return "";
     }
     private static boolean quoted(AskSearch.Hit h,String quote){
@@ -191,7 +199,7 @@ final class Ask {
     }
     /** Kaynağın denetimde kullanılan tam metni: not başlığı ve gövdesi ya da görevin adı, günü, saati. */
     private static String all(AskSearch.Hit h){
-        JSONObject o=h.item;return h.kind.equals("notes")?o.optString("title")+"\n"+o.optString("body"):o.optString("title")+" "+(o.optString("day").isEmpty()?"tarihsiz":day(LocalDate.parse(o.optString("day")),null))+" "+o.optString("time")+(o.optBoolean("done")?" bitti":" açık gecikti");
+        JSONObject o=h.item;return h.kind.equals("notes")?o.optString("title")+"\n"+o.optString("body"):o.optString("title")+" "+(o.optString("day").isEmpty()?(Dil.en?"no date":"tarihsiz"):day(LocalDate.parse(o.optString("day")),null))+" "+o.optString("time")+(o.optBoolean("done")?(Dil.en?" done":" bitti"):Dil.en?" open overdue":" açık gecikti");
     }
     private static String flat(String s){return SmartDate.fold(s).replaceAll("[^a-z0-9]+"," ").trim();}
     /** Kaynakta olmayan bağlantılar ve biçim işaretleri cevaba girmez. */
@@ -210,9 +218,10 @@ final class Ask {
     }
     /** Metindeki sayılar: "14.500" ve "14500" aynı, "09:00" saat olarak, "2027-01-18" gün, ay ve yıl olarak. */
     static Set<String> numbers(String s){
-        Set<String> out=new TreeSet<>();String t=s.replaceAll("(\\d)\\.(?=\\d{3}(?!\\d))","$1").replaceAll("\\b(\\d{1,2})[:.](\\d{2})\\b(?![./]\\d)","$1:$2");
+        Set<String> out=new TreeSet<>();String t=Dil.en?AskEn.digits(s):s.replaceAll("(\\d)\\.(?=\\d{3}(?!\\d))","$1").replaceAll("\\b(\\d{1,2})[:.](\\d{2})\\b(?![./]\\d)","$1:$2");
         Matcher m=Pattern.compile("\\d{1,2}:\\d{2}|\\d+(?:,\\d+)?").matcher(t);
         while(m.find()){String x=m.group();if(x.contains(":")){out.add((x.indexOf(':')==1?"0":"")+x);continue;}x=x.replaceFirst("^0+(?=\\d)","");if(x.contains(","))x=x.replaceAll("0+$","").replaceAll(",$","");out.add(x);}
+        
         return out;
     }
     /** a metnindeki sözcük köklerinin ne kadarı b'de var? */

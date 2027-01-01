@@ -217,6 +217,8 @@ final class PlanTalk {
         String a=s.substring(0,1);return (a.equals("i")?"İ":a.equals("ı")?"I":a.toUpperCase(Locale.ROOT))+s.substring(1);
     }
 
+    /** Ekranın diline göre: Türkçe buradaki, İngilizce PlanEn'deki kurallarla. */
+    static JSONArray hear(String said,LocalDateTime now) throws JSONException {return Dil.en?PlanEn.read(said,now):read(said,now);}
     /** Sonuç: {"kind":"task","title","day","time","repeat"} ve {"kind":"note","body"} kayıtları, söylendiği sırayla. */
     static JSONArray read(String said,LocalDateTime now) throws JSONException {
         List<Word> w=new ArrayList<>();

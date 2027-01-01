@@ -1,9 +1,9 @@
-# Sesle planlı 2.0'ı derler ve sanal telefonda dolaşır. Yalnızca sesle-plan dalında çalışır; Play'e hiçbir şey göndermez, hiçbir şeyi yayın anahtarıyla imzalamaz.
-name: Sesle plan
+# İngilizcesi olan 2.0'ı derler ve sanal telefonda Türkçe ve İngilizce dolaşır. Yalnızca ingilizce dalında çalışır; Play'e hiçbir şey göndermez, hiçbir şeyi yayın anahtarıyla imzalamaz.
+name: İngilizce
 on:
-  push: { branches: [sesle-plan], paths: ['app/**', 'build.gradle', 'store/**', 'tests/telefon/**', '.github/workflows/sesle-plan.yml'] }
+  push: { branches: [ingilizce], paths: ['app/**', 'build.gradle', 'store/**', 'tests/telefon/**', '.github/workflows/ingilizce.yml'] }
 permissions: { contents: read }
-concurrency: { group: 'sesle-plan-${{ github.sha }}' }
+concurrency: { group: 'ingilizce-${{ github.sha }}' }
 defaults: { run: { shell: bash } }
 jobs:
   derle:
@@ -86,6 +86,25 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: ekranlar-plan, path: ekranlar, retention-days: 7 }
+  # Dili İngilizce olan telefon: her gönderimde ekranlar, [tam] ile asistan da gerçek modelle.
+  ingilizce:
+    needs: derle
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env: { BELLEK: "${{ contains(github.event.head_commit.message, '[tam]') && '8192' || '4096' }}", HIZLI: "${{ contains(github.event.head_commit.message, '[tam]') && '1' || '' }}", MODEL: "${{ contains(github.event.head_commit.message, '[tam]') && '1' || '' }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: apk-x86_64, path: d }
+      - run: bash tests/telefon/ac.sh
+      - name: Dolaş
+        run: |
+          export PATH="$ANDROID_HOME/platform-tools:$PATH"; python3 tests/telefon/ingilizce.py d/MrNot-2.0-deneme-x86_64.apk ekranlar d/sahte.apk 2>&1 | tee sonuc.txt
+      - if: always()
+        run: mkdir -p ekranlar && cp sonuc.txt emulator.log ekranlar/ || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: ekranlar-ingilizce, path: ekranlar, retention-days: 7 }
   telefon:
     if: contains(github.event.head_commit.message, '[tam]')
     needs: [derle, yayin]
@@ -140,21 +159,21 @@ jobs:
         with: { name: 'gerileme-${{ matrix.is }}', path: ekranlar, retention-days: 7 }
   # Sonuçlar ve ekranlar bu dalda cikti/ klasörüne yazılır; uygulama dosyaları yalnızca iletisinde [apk] geçen gönderimde ve bütün adımlar geçtiyse eklenir.
   sakla:
-    needs: [derle, yayin, plan, telefon, gerileme]
+    needs: [derle, yayin, plan, ingilizce, telefon, gerileme]
     if: always() && !cancelled()
     runs-on: ubuntu-latest
     permissions: { contents: write }
     env: { ILETI: '${{ github.event.head_commit.message }}' }
     steps:
       - uses: actions/checkout@v4
-        with: { ref: sesle-plan }
+        with: { ref: ingilizce }
       - uses: actions/download-artifact@v4
         with: { path: d }
       - run: |
-          rm -rf cikti; mkdir -p cikti/hata; mkdir -p cikti/plan cikti/asistan; cp -r d/ekranlar-plan/. cikti/plan/ || true; cp -r d/ekranlar-8192/. cikti/asistan/ || true
-          for x in ekranlar-plan ekranlar-6144 ekranlar-8192 gerileme-dolas gerileme-esitle; do cp d/$x/sonuc.txt cikti/sonuc-$x.txt || true; cp d/$x/*HATA* d/$x/*ekran.txt cikti/hata/ 2>/dev/null || true; done
+          rm -rf cikti; mkdir -p cikti/hata; mkdir -p cikti/plan cikti/asistan cikti/ingilizce; cp -r d/ekranlar-ingilizce/. cikti/ingilizce/ || true; cp -r d/ekranlar-plan/. cikti/plan/ || true; cp -r d/ekranlar-8192/. cikti/asistan/ || true
+          for x in ekranlar-plan ekranlar-ingilizce ekranlar-6144 ekranlar-8192 gerileme-dolas gerileme-esitle; do cp d/$x/sonuc.txt cikti/sonuc-$x.txt || true; cp d/$x/*HATA* d/$x/*ekran.txt cikti/hata/ 2>/dev/null || true; done
           cp d/yayin/paket.txt d/yayin/lint-results-release.txt cikti/ || true
-          case "$ILETI" in *"[apk]"*) if [ -f cikti/paket.txt ] && [ $(ls cikti/sonuc-*.txt | wc -l) = 5 ] && ! grep -q "^HATA" cikti/sonuc-*.txt cikti/paket.txt; then cp d/apk-arm64-v8a/*.apk cikti/; cp d/yayin/uygulama.aab cikti/MrNot-2.0.0-imzasiz.aab; (cd cikti && sha256sum *.apk *.aab > SHA256.txt); fi;; esac
+          case "$ILETI" in *"[apk]"*) if [ -f cikti/paket.txt ] && [ $(ls cikti/sonuc-*.txt | wc -l) = 6 ] && ! grep -q "^HATA" cikti/sonuc-*.txt cikti/paket.txt; then cp d/apk-arm64-v8a/*.apk cikti/; cp d/yayin/uygulama.aab cikti/MrNot-2.0.0-imzasiz.aab; (cd cikti && sha256sum *.apk *.aab > SHA256.txt); fi;; esac
           echo "${{ github.sha }}" > cikti/KAYNAK.txt; git add -f cikti   # .gitignore apk ve aab dosyalarını atlar
-          git -c user.name="github-actions" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Sesle plan denemesi çıktısı (${{ github.sha }})"
-          for i in 1 2 3; do git pull -q --rebase origin sesle-plan && git push -q origin HEAD:sesle-plan && break; sleep 5; done
+          git -c user.name="github-actions" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "İngilizce denemesi çıktısı (${{ github.sha }})"
+          for i in 1 2 3; do git pull -q --rebase origin ingilizce && git push -q origin HEAD:ingilizce && break; sleep 5; done

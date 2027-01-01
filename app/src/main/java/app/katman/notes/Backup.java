@@ -34,9 +34,9 @@ final class Backup {
             Object root=new JSONTokener(text.startsWith("\uFEFF")?text.substring(1):text).nextValue();
             if(!(root instanceof JSONObject))throw new JSONException("kök");
             file=(JSONObject)root;
-        }catch(JSONException e){throw new IllegalArgumentException("Bu dosya okunamadı. MrNot'un kaydettiği yedek dosyasını seç.");}
-        if(!"MrNot".equals(file.optString("app"))||file.optInt("format",0)<1)throw new IllegalArgumentException("Bu dosya bir MrNot yedeği değil.");
-        if(file.optInt("format")>FORMAT)throw new IllegalArgumentException("Bu yedek daha yeni bir MrNot sürümünden. Önce uygulamayı güncelle.");
+        }catch(JSONException e){throw new IllegalArgumentException(Dil.t("Bu dosya okunamadı. MrNot'un kaydettiği yedek dosyasını seç."));}
+        if(!"MrNot".equals(file.optString("app"))||file.optInt("format",0)<1)throw new IllegalArgumentException(Dil.t("Bu dosya bir MrNot yedeği değil."));
+        if(file.optInt("format")>FORMAT)throw new IllegalArgumentException(Dil.t("Bu yedek daha yeni bir MrNot sürümünden. Önce uygulamayı güncelle."));
         JSONObject out=new JSONObject();int skipped=0;
         for(String kind:KINDS){
             JSONArray source=file.optJSONArray(kind),items=new JSONArray();

@@ -18,12 +18,14 @@ final class NoteTasks {
     private static final int MAX_SENTENCES=80,MAX_FOUND=20;
     // Nokta; "9.30", "15.01", "Dr.", "vb." gibi yerlerde cümle bitirmez.
     private static final Pattern END=Pattern.compile("[!?;]+(?=\\s|$)|(?<![0-9])\\.+(?=\\s|$)|(?<=[0-9])\\.(?=\\s+\\p{Lu}|\\s*$)");
-    private static final List<String> SHORT=Arrays.asList("dr","prof","doc","av","sn","no","vb","vs","örn","saat","tel","bkz","mah","cad","sok","apt","öğr","gör");
+    private static final List<String> SHORT=Arrays.asList("dr","prof","doc","av","sn","no","vb","vs","örn","saat","tel","bkz","mah","cad","sok","apt","öğr","gör"),
+        SHORT_EN=Arrays.asList("mr","mrs","ms","dr","prof","st","no","vs","etc","approx","apt","ave","jr","sr","dept","ext","tel","e.g","i.e","a.m","p.m");
     private static final Pattern BULLET=Pattern.compile("^\\s*(?:[-*•·–>✓☐□]+|\\(?\\d{1,2}[.)](?=\\s))\\s*"),
         PAST=Pattern.compile("(?:[dt][iu](?:m|n|k|niz|nuz|ler|lar)?|m[iu]s(?:[iu]m|[dt][iu]r?|[iu]z|l[ae]r)?)$"),
         NOT_NOW=Pattern.compile("(?:^|\\s)(?:yok|yoktu|degil|iptal|iptaldi|ertelendi|tatil|gecti|bitti)$"),
         TAIL=Pattern.compile("\\s+(?:var|olacak|yapılacak|lazım|gerek|gerekiyor)$");
     private static final List<String> NOT_PAST=Arrays.asList("yedi","simdi","kendi","kedi","yemis","gumus","hadi","haydi","yeni","adi");
+    private static final Pattern OVER_EN=Pattern.compile("(?i)\\b(?:yesterday|last (?:week|month|year|night|time)|ago|was|were|cancell?ed|delayed|postponed|called off|valid until|valid through|since)\\b");
     private NoteTasks(){}
 
     static List<String> split(String text){
@@ -33,7 +35,7 @@ final class NoteTasks {
             while(m.find()){
                 if(line.charAt(m.start())=='.'){
                     int a=m.start();while(a>from&&Character.isLetter(line.charAt(a-1)))a--;
-                    if(SHORT.contains(SmartTask.lower(line.substring(a,m.start()))))continue;
+                    if((Dil.en?SHORT_EN:SHORT).contains(SmartTask.lower(line.substring(a,m.start()))))continue;
                 }
                 add(out,line.substring(from,m.end()));from=m.end();
             }
@@ -59,6 +61,7 @@ final class NoteTasks {
     }
 
     static JSONArray find(SmartTask model,String text,LocalDateTime now,BooleanSupplier stop) throws Exception {
+        if(Dil.en)return english(text,now,stop);
         JSONArray out=new JSONArray();List<String> seen=new ArrayList<>();
         for(String s:split(text)){
             if(stop.getAsBoolean()||out.length()>=MAX_FOUND)break;
@@ -69,6 +72,20 @@ final class NoteTasks {
             if(title.length()<3||title.length()>120||!title.matches(".*\\p{L}{2}.*")||seen.contains(title+w.day))continue;
             seen.add(title+w.day);
             out.put(new JSONObject().put("title",title).put("day",w.day).put("time",w.time).put("repeat",w.repeat));
+        }
+        return out;
+    }
+    /** İngilizcede cümle, sesle planın kurallarıyla okunur: olmuş, iptal edilmiş ya da yapılmayacak olan zaten görev sayılmaz. */
+    private static JSONArray english(String text,LocalDateTime now,BooleanSupplier stop) throws Exception {
+        JSONArray out=new JSONArray();List<String> seen=new ArrayList<>();
+        for(String s:split(text)){
+            if(stop.getAsBoolean())break;boolean dated=false,any=false;for(DateEn.Mark m:DateEn.all(DateEn.words(s),now)){any=true;dated|=!m.kind.equals("TIME")||m.later!=null;}
+            if(!any||s.endsWith("?")||OVER_EN.matcher(s).find()||!dated&&PlanEn.info(s))continue;
+            JSONArray found=PlanEn.read(s,now);
+            for(int i=0;i<found.length()&&out.length()<MAX_FOUND;i++){JSONObject t=found.getJSONObject(i);
+                if(!t.getString("kind").equals("task")||t.getString("day").isEmpty())continue;String title=t.getString("title").replaceAll("[.!;:,\\s]+$","");
+                if(title.length()<5||title.length()>120||seen.contains(title+t.getString("day")))continue;
+                seen.add(title+t.getString("day"));out.put(new JSONObject().put("title",title).put("day",t.getString("day")).put("time",t.getString("time")).put("repeat",t.getString("repeat")));}
         }
         return out;
     }

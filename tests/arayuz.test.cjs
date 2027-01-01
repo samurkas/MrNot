@@ -8,11 +8,12 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 let n = 0;
 const ok = (v, what) => { assert.ok(v, what); n++; }, eq = (a, b, what) => { assert.strictEqual(JSON.stringify(a), JSON.stringify(b), what); n++; };
 
+let english = false;
 function app(features = ["voice", "camera", "record"]) {
   const html = fs.readFileSync(A + "index.html", "utf8").replace(/<script.*<\/script>/, "");
   const dom = new JSDOM(html, { url: "https://katman.invalid/index.html", runScripts: "outside-only", pretendToBeVisual: true }), w = dom.window, sent = [], errors = [];
   w.pack = { state: "hazir", name: "Deneme", site: "Site", size: 1281000000 };
-  w.Katman = { state: () => call("state"), mutate: (op, a) => call(op, a), request: (a) => sent.push(a), reminder: () => "Her akşam 21:00", planAuto: () => !!w.planAutoOn, setPlanAuto: (v) => { w.planAutoOn = v; }, planRead: (t) => call("planRead", t), can: (x) => /^ask/.test(x) ? call("can", x) === "true" : features.includes(x), ask: (j) => { sent.push("ask"); w.asked = j; }, askCancel: () => sent.push("askCancel"), askPack: () => JSON.stringify(w.pack), stash: (t) => call("stash", t), takeStash: () => call("takeStash"), noteTasks: (t) => sent.push("noteTasks:" + t), prepareSuggest: () => {}, suggest: (t, d, i) => sent.push("suggest:" + i + ":" + t) };
+  w.Katman = { texts: () => english ? JSON.stringify({ words: JSON.parse(fs.readFileSync(A + "dil/en.json", "utf8")), locale: "en-US", h12: true }) : "{}", state: () => call("state"), mutate: (op, a) => call(op, a), request: (a) => sent.push(a), reminder: () => english ? "Every evening 9:00 PM" : "Her akşam 21:00", planAuto: () => !!w.planAutoOn, setPlanAuto: (v) => { w.planAutoOn = v; }, planRead: (t) => call("planRead", t), can: (x) => /^ask/.test(x) ? call("can", x) === "true" : features.includes(x), ask: (j) => { sent.push("ask"); w.asked = j; }, askCancel: () => sent.push("askCancel"), askPack: () => JSON.stringify(w.pack), stash: (t) => call("stash", t), takeStash: () => call("takeStash"), noteTasks: (t) => sent.push("noteTasks:" + t), prepareSuggest: () => {}, suggest: (t, d, i) => sent.push("suggest:" + i + ":" + t) };
   w.Element.prototype.scrollIntoView = () => {};
   const g = new Proxy({}, { get: (t, k) => t[k] || (() => {}), set: (t, k, v) => { t[k] = v; return true; } });
   w.HTMLCanvasElement.prototype.getContext = () => g;
@@ -20,7 +21,7 @@ function app(features = ["voice", "camera", "record"]) {
   w.HTMLCanvasElement.prototype.getBoundingClientRect = () => ({ left: 0, top: 0, width: 500, height: 700 });
   w.Path2D = class { constructor(d) { this.d = d; } };
   w.addEventListener("error", (e) => errors.push(e.message));
-  for (const f of ["icons.js", "draw.js", "extras.js", "ask.js", "plan.js", "ui.js"]) new vm.Script(fs.readFileSync(A + f, "utf8"), { filename: f }).runInContext(dom.getInternalVMContext());
+  for (const f of ["dil.js", "icons.js", "draw.js", "extras.js", "ask.js", "plan.js", "ui.js"]) new vm.Script(fs.readFileSync(A + f, "utf8"), { filename: f }).runInContext(dom.getInternalVMContext());
   const q = (s) => w.document.querySelector(s), all = (s) => [...w.document.querySelectorAll(s)];
   const tap = (s, i = 0) => { const e = typeof s === "string" ? all(s)[i] : s; assert.ok(e, "düğme yok: " + s); assert.ok(!e.disabled, "düğme kapalı: " + s); e.dispatchEvent(new w.MouseEvent("click", { bubbles: true })); };
   const type = (s, v) => { q(s).value = v; q(s).dispatchEvent(new w.Event("input", { bubbles: true })); };
@@ -207,4 +208,23 @@ async function plans() {
   p = app([]); p.act("plan"); ok(p.q("#pw") && !p.q('[data-a="planTalk"]'), "konuşma yoksa yalnız yazı");
   p = app(["voice"]); p.act("plan"); eq(p.sent.pop(), "voice", "telefonun konuşma penceresi"); p.ev("voice", { text: "yarın 10'da dişçi" }); eq(p.all(".plan-item").length, 1, "pencereden gelen söz"); eq(p.errors, [], "hata yok");
 }
-(async () => { for (const t of [plans, tasks, trash, media, noteTasks, idle, stash, assistant]) await t(); console.log("GEÇTİ: " + n + " arayüz denetimi (tekrar, çöp kutusu, yedek, ekler, çizim, nottan görev, asistan, sesle plan)"); process.exit(0); })().catch((e) => { console.error(e); process.exit(1); });
+// Aynı ekranlar İngilizce: her ekranda Türkçe yazı kalmamalı, saat ve gün İngilizce biçimde olmalı.
+async function inEnglish() {
+  english = true; call("reset"); const p = app(), D = JSON.parse(fs.readFileSync(A + "dil/en.json", "utf8")), turkish = new Set(Object.entries(D).filter(([k, v]) => k !== v && /^\p{L}/u.test(k) && k.length > 3).map(([k]) => k));
+  const left = new Set(), clean = (where) => {
+    const walk = p.w.document.createTreeWalker(p.w.document.body, 5), seen = [];
+    while (walk.nextNode()) { const e = walk.currentNode; if (e.nodeType === 3) seen.push(e.textContent); else for (const k of ["aria-label", "placeholder", "title"]) if (e.getAttribute(k)) seen.push(e.getAttribute(k)); }
+    for (const t of seen.map((x) => x.trim()).filter(Boolean)) { n++; if ((/[çğışöüÇĞİŞÖÜ]/.test(t) && !/Türkçe/.test(t)) || turkish.has(t)) left.add(`${where}: ${t}`); }
+  };
+  eq(p.w.document.documentElement.lang, "en", "sayfa dili"); clean("masa");
+  p.act("newTask"); clean("yeni görev"); p.type("#tt", "Water the plants"); p.tap('[data-a="repeatOpen"]'); p.date("2027-01-05"); clean("tekrar");
+  p.tap('[data-a="repeat"][data-id="weekly"]'); ok(p.q("#repeatRow").textContent.includes("Every Tuesday"), "gün adı: " + p.q("#repeatRow").textContent); p.tap('[data-a="repeat"][data-id="monthly"]'); ok(/5th/.test(p.q("#repeatRow").textContent), "ayın günü: " + p.q("#repeatRow").textContent); p.type("#tm", "19:00"); p.q("#tm").dispatchEvent(new p.w.Event("change", { bubbles: true })); p.tap('[data-a="saveTask"]');
+  p.act("newTask"); p.type("#tt", "Call Sam"); p.date(iso(1)); p.type("#tm", "19:00"); p.q("#tm").dispatchEvent(new p.w.Event("change", { bubbles: true })); p.tap('[data-a="saveTask"]'); ok(p.q("#main").textContent.includes("7:00 PM"), "12 saatlik saat"); clean("görevler");
+  const t = p.state().tasks.find((x) => x.title === "Call Sam"); p.act("toggle", t.id); clean("tamamlandı"); p.act("toggle", t.id); p.act("editTask", t.id); clean("görev düzenleme"); p.act("close"); 
+  p.act("newNote"); clean("yeni not"); p.act("more"); clean("seçenekler"); p.act("add"); clean("ekle"); p.act("close"); if (!p.q("#nb")) p.act("newNote"); p.type("#nb", "First line\nSecond"); p.tap('[data-a="saveNote"]'); eq(p.state().notes[0].tag, "Genel", "etiket her dilde aynı saklanır"); clean("not kaydedildi");
+  for (const b of p.all('#nav [data-a="go"]').map((e) => e.dataset.id)) { p.tap(`#nav [data-a="go"][data-id="${b}"]`); clean("sekme " + b); }
+  for (const a of ["account", "legal", "trash", "ask", "plan", "search"]) { p.act(a); clean(a); p.act("close"); }
+  p.act("newTask"); p.type("#tt", "every Tuesday 7 pm gym"); p.ev("suggest", { id: p.js("typeof smartId === 'undefined' ? 0 : smartId"), day: "2027-01-05", time: "19:00", rest: "Gym", repeat: "weekly", tag: "Kişisel", tagSure: 1, priority: 2, prioritySure: 1 }); clean("öneri");
+  eq([...left], [], "Türkçe kalan yazılar"); eq(p.errors, [], "hata yok"); english = false;
+}
+(async () => { for (const t of [plans, tasks, trash, media, noteTasks, idle, stash, assistant, inEnglish]) await t(); console.log("GEÇTİ: " + n + " arayüz denetimi (tekrar, çöp kutusu, yedek, ekler, çizim, nottan görev, asistan, sesle plan, İngilizce ekranlar)"); process.exit(0); })().catch((e) => { console.error(e); process.exit(1); });

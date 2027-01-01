@@ -24,6 +24,7 @@ import javax.crypto.spec.SecretKeySpec;
 
 final class DeskStore {
     private static DeskStore instance;
+    static final String GUEST="Misafir"; /*kimlik*/ // saklanan ad; ekranda çevrilir
     private final SharedPreferences prefs;
     private final Media media;
     private byte[] vaultKey;
@@ -41,7 +42,7 @@ final class DeskStore {
         vaultKey=null; openScope=null;
     }
     private static void save(SharedPreferences.Editor edit) {
-        if (!edit.commit()) throw new IllegalStateException("Kayıt için yeterli alan bulunamadı.");
+        if (!edit.commit()) throw new IllegalStateException(Dil.t("Kayıt için yeterli alan bulunamadı."));
     }
     static String hash(String value) throws Exception {
         return Base64.encodeToString(MessageDigest.getInstance("SHA-256").digest(value.getBytes(StandardCharsets.UTF_8)),Base64.NO_WRAP|Base64.NO_PADDING|Base64.URL_SAFE);
@@ -84,7 +85,7 @@ final class DeskStore {
         openScope=id;
     }
     private SecretKey contentKey() {
-        if (!opened()) throw new IllegalStateException("İşlem için kasayı aç.");
+        if (!opened()) throw new IllegalStateException(Dil.t("İşlem için kasayı aç."));
         return new SecretKeySpec(vaultKey,"AES");
     }
     private JSONObject book() throws Exception {
@@ -172,7 +173,7 @@ final class DeskStore {
         return new JSONObject().put("notes",b.getJSONArray("notes")).put("tasks",b.getJSONArray("tasks"))
                 .put("trash",Trash.list(Trash.of(b),now)).put("hiddenTrash",opened()?Trash.list(hiddenTrash(b),now):new JSONArray()).put("lastBackup",b.optLong("lastBackup"))
                 .put("hidden",opened()?hidden(b):new JSONArray()).put("open",opened()).put("scope",scope())
-                .put("profile",prefs.getString("name","Misafir")).put("kind",prefs.getString("kind","guest"))
+                .put("profile",prefs.getString("name",GUEST)).put("kind",prefs.getString("kind","guest"))
                 .put("sync",Cloud.instance.status).put("email",prefs.getString("email","")).put("motion",prefs.getBoolean("motion",true));
     }
     synchronized void connect(String type,String id,String name,String email) throws Exception {
@@ -182,7 +183,7 @@ final class DeskStore {
         if(!scope.equals(scope())) return;
         lock();
         save(prefs.edit().remove("book."+scope).remove("vaultkey."+scope).remove("stash")
-                .putString("session","guest").putString("name","Misafir").putString("email","").putString("kind","guest"));
+                .putString("session","guest").putString("name",GUEST).putString("email","").putString("kind","guest"));
         media.dropVault(scope);sweep(0);
     }
     static int find(JSONArray items,String id) throws Exception {
@@ -191,11 +192,11 @@ final class DeskStore {
     }
     private static String limited(JSONObject a,String name,int max) {
         String v=a.optString(name,"").trim();
-        if(v.length()>max) throw new IllegalArgumentException("Metin izin verilen uzunluğu aşıyor.");
+        if(v.length()>max) throw new IllegalArgumentException(Dil.t("Metin izin verilen uzunluğu aşıyor."));
         return v;
     }
     synchronized void change(String op,JSONObject a) throws Exception {
-        if(!scope().equals(a.optString("scope"))) throw new IllegalStateException("Defter değişti. İşlemi yeniden aç.");
+        if(!scope().equals(a.optString("scope"))) throw new IllegalStateException(Dil.t("Defter değişti. İşlemi yeniden aç."));
         if(op.equals("motion")) { save(prefs.edit().putBoolean("motion",a.getBoolean("enabled"))); return; }
         JSONObject b=book();long now=System.currentTimeMillis();expire(b,now);
         if(op.equals("restore")||op.equals("purge")||op.equals("emptyTrash")){trash(op,a,b);return;}
@@ -204,7 +205,7 @@ final class DeskStore {
         JSONArray vault=(fromVault||toVault)?hidden(b):null;
         JSONArray notes=b.getJSONArray("notes"),tasks=b.getJSONArray("tasks"),from=task?tasks:(fromVault?vault:notes);
         String id=a.optString("id",""); int i=find(from,id);
-        if(!id.isEmpty()&&i==-1) throw new IllegalArgumentException("Bu kayıt artık defterde bulunmuyor.");
+        if(!id.isEmpty()&&i==-1) throw new IllegalArgumentException(Dil.t("Bu kayıt artık defterde bulunmuyor."));
         JSONObject item=i==-1?new JSONObject().put("id",UUID.randomUUID().toString()).put("created",now):from.getJSONObject(i);
         List<String> dropped=new ArrayList<>();
         switch(op) {
@@ -213,7 +214,7 @@ final class DeskStore {
                 // Ekleri göstermeyen ekranlar bu alanları göndermez; o zaman nottakiler olduğu gibi kalır.
                 String draw=Drawing.clean(a.has("draw")?a.getString("draw"):item.optString("draw"));
                 JSONArray files=attach(a.has("files")?a.getJSONArray("files"):filesOf(item),fromVault,toVault);
-                if(title.isEmpty()&&body.isEmpty()&&draw.isEmpty()&&files.length()==0) throw new IllegalArgumentException("Bir başlık veya not yaz.");
+                if(title.isEmpty()&&body.isEmpty()&&draw.isEmpty()&&files.length()==0) throw new IllegalArgumentException(Dil.t("Bir başlık veya not yaz."));
                 dropped.addAll(ids(filesOf(item)));
                 if(files.length()>0||item.has("files"))item.put("files",files);
                 if(draw.isEmpty())item.remove("draw");else item.put("draw",draw);
@@ -223,7 +224,7 @@ final class DeskStore {
                 (toVault?vault:notes).put(item); break;
             case "task":
                 String label=limited(a,"title",180),day=limited(a,"day",10),time=day.isEmpty()?"":limited(a,"time",5);
-                if(label.isEmpty()) throw new IllegalArgumentException("Görevin adını yaz.");
+                if(label.isEmpty()) throw new IllegalArgumentException(Dil.t("Görevin adını yaz."));
                 java.time.LocalDate when=day.isEmpty()?null:java.time.LocalDate.parse(day);
                 if(!time.isEmpty()) java.time.LocalTime.parse(time);
                 // "repeat" göndermeyen eski ekranlar görevin tekrarını bozmasın.
@@ -236,16 +237,16 @@ final class DeskStore {
                 if(time.isEmpty()) item.remove("time"); else item.put("time",time);
                 if(i==-1) tasks.put(item); break;
             case "toggle":
-                if(i==-1) throw new IllegalArgumentException("Görev bulunamadı.");
+                if(i==-1) throw new IllegalArgumentException(Dil.t("Görev bulunamadı."));
                 boolean before=item.optBoolean("done");
                 item.put("done",a.has("done")?a.getBoolean("done"):!before);
                 item.put("completedAt",item.getBoolean("done")?now:0);
                 if(item.getBoolean("done")!=before) advance(b,item,now,a.optString("occurrence")); break;
             case "deleteNote": case "deleteTask":
-                if(i==-1) throw new IllegalArgumentException("Kayıt bulunamadı.");
+                if(i==-1) throw new IllegalArgumentException(Dil.t("Kayıt bulunamadı."));
                 from.remove(i);
                 Trash.add(fromVault?bin(b):Trash.of(b),task?"tasks":"notes",item,now); break;
-            default: throw new IllegalArgumentException("Bilinmeyen işlem.");
+            default: throw new IllegalArgumentException(Dil.t("Bilinmeyen işlem."));
         }
         if(vault!=null) b.put("vault",seal(contentKey(),vault.toString().getBytes(StandardCharsets.UTF_8),"notes."+scope()));
         sealBin(b);
@@ -301,7 +302,7 @@ final class DeskStore {
         if(op.equals("emptyTrash")){gone.addAll(trashFiles(rows));while(rows.length()>0)rows.remove(rows.length()-1);}
         else{
             JSONObject row=Trash.take(rows,a.optString("id"));
-            if(row==null){openBin=null;throw new IllegalArgumentException("Bu kayıt çöp kutusunda bulunmuyor.");}
+            if(row==null){openBin=null;throw new IllegalArgumentException(Dil.t("Bu kayıt çöp kutusunda bulunmuyor."));}
             JSONObject item=row.getJSONObject("item");
             if(op.equals("purge"))gone.addAll(ids(filesOf(item)));
             else{
@@ -343,18 +344,18 @@ final class DeskStore {
     }
     static JSONObject cleanFile(JSONObject f) throws Exception {
         String type=f.optString("type");
-        if(!Media.validId(f.optString("id"))||!(type.equals("image")||type.equals("audio")))throw new IllegalArgumentException("Ek tanınmadı.");
+        if(!Media.validId(f.optString("id"))||!(type.equals("image")||type.equals("audio")))throw new IllegalArgumentException(Dil.t("Ek tanınmadı."));
         JSONObject out=new JSONObject().put("id",f.getString("id")).put("type",type).put("size",Math.max(0,f.optInt("size")));
         return type.equals("image")?out.put("w",Math.max(0,f.optInt("w"))).put("h",Math.max(0,f.optInt("h"))):out.put("ms",Math.max(0,f.optInt("ms")));
     }
     private JSONArray attach(JSONArray files,boolean fromVault,boolean toVault) throws Exception {
-        if(files.length()>20)throw new IllegalArgumentException("Bir nota en çok 20 resim ve ses eklenebilir.");
+        if(files.length()>20)throw new IllegalArgumentException(Dil.t("Bir nota en çok 20 resim ve ses eklenebilir."));
         JSONArray out=new JSONArray();String to=toVault?scope():null,from=toVault?null:scope();
         for(int i=0;i<files.length();i++){
             JSONObject f=cleanFile(files.getJSONObject(i));String id=f.getString("id");
             if(!media.has(id,to)){
                 if((toVault||opened())&&media.has(id,from))media.copy(id,from,toVault?fileKey():contentKey(),to,toVault?contentKey():fileKey());
-                else throw new IllegalArgumentException("Nottaki eklerden biri bu telefonda bulunamadı. Onu kaldırıp yeniden kaydet.");
+                else throw new IllegalArgumentException(Dil.t("Nottaki eklerden biri bu telefonda bulunamadı. Onu kaldırıp yeniden kaydet."));
             }
             out.put(f);
         }
@@ -408,7 +409,7 @@ final class DeskStore {
     }
     /** Onaylanan yedeği deftere ekler. Dosyası bulunamayan ekler nottan düşülür ve sayısı döndürülür. */
     synchronized int restore(String scope,JSONObject backup) throws Exception {
-        if(!scope.equals(scope()))throw new IllegalStateException("Defter değişti. İşlemi yeniden aç.");
+        if(!scope.equals(scope()))throw new IllegalStateException(Dil.t("Defter değişti. İşlemi yeniden aç."));
         JSONObject b=book();Backup.Plan p=Backup.plan(b,backup);int missing=0;
         for(int i=0;i<p.items.size();i++){
             String kind=p.kinds.get(i);JSONObject item=p.items.get(i);JSONArray mine=b.getJSONArray(kind);

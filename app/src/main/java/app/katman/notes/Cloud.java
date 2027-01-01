@@ -20,18 +20,20 @@ public final class Cloud extends Application {
     private boolean writing,scheduled;
     private final Set<String> failed=new HashSet<>(); // bu turda gönderilemeyenler; diğer kayıtlar beklemesin
     DeskActivity screen;
-    volatile String status="Bu telefon";
+    volatile String status=/*durum*/"Bu telefon";
     @Override public void onCreate(){
         super.onCreate();
         // Asistanın modeli ayrı süreçte çalışır (AskService); orada defter ve bulut açılmaz.
         if(android.os.Build.VERSION.SDK_INT>=28&&!getPackageName().equals(getProcessName()))return;
-        instance=this;db=DeskStore.get(this);fs=FirebaseFirestore.getInstance();
+        instance=this;DilSecimi.load(this);db=DeskStore.get(this);fs=FirebaseFirestore.getInstance();
         fs.setFirestoreSettings(new FirebaseFirestoreSettings.Builder().setLocalCacheSettings(MemoryCacheSettings.newBuilder().build()).build());
         FirebaseAuth.getInstance().addAuthStateListener(auth->bind());
         TeamNotifyWorker.schedule(this);
         DailyReminder.ensure(this);
         TaskReminder.refresh(this);
     }
+    /** Telefonun ya da uygulamanın dili değişti: bildirim, widget ve kutucuk yazıları da yenilenir. */
+    @Override public void onConfigurationChanged(android.content.res.Configuration c){super.onConfigurationChanged(c);if(instance==null)return;boolean en=Dil.en,h12=Dil.h12;DilSecimi.load(this);if(en!=Dil.en||h12!=Dil.h12)Widgets.refresh(this);}
     /** Bildirimden yapılan değişiklik açık ekranda da görünsün. */
     static void screenRefresh(){Cloud c=instance;if(c!=null)c.main.post(()->{if(c.screen!=null)c.screen.event("refresh","");});}
     static void changed(){Cloud c=instance;if(c!=null)c.main.post(c::drain);}
@@ -44,21 +46,21 @@ public final class Cloud extends Application {
         if(!matches){if(records!=null)detach();return;}
         if(records!=null&&activeScope.equals(scope)&&activeUid.equals(uid)){drain();return;}
         detach();activeScope=scope;activeUid=uid;records=fs.collection("users").document(uid).collection("records");
-        try{db.enableSync(scope);}catch(Exception e){status="Yerel defter okunamadı";return;}
-        status="Eşitleniyor";int serial=generation;
+        try{db.enableSync(scope);}catch(Exception e){status=/*durum*/"Yerel defter okunamadı";return;}
+        status=/*durum*/"Eşitleniyor";int serial=generation;
         listener=records.addSnapshotListener(MetadataChanges.INCLUDE,(snap,error)->{
             if(serial!=generation)return;
-            if(error!=null){status="Bulut erişimi başarısız";refresh();main.postDelayed(()->{if(serial==generation){detach();bind();}},30000);return;}
+            if(error!=null){status=/*durum*/"Bulut erişimi başarısız";refresh();main.postDelayed(()->{if(serial==generation){detach();bind();}},30000);return;}
             if(snap==null||snap.getMetadata().isFromCache()||snap.getMetadata().hasPendingWrites())return;
             applySnapshot(snap,serial);
         });drain();
     }
-    void detach(){generation++;if(listener!=null)listener.remove();listener=null;records=null;activeScope="";activeUid="";writing=false;scheduled=false;failed.clear();status="Bu telefon";}
+    void detach(){generation++;if(listener!=null)listener.remove();listener=null;records=null;activeScope="";activeUid="";writing=false;scheduled=false;failed.clear();status=/*durum*/"Bu telefon";}
     private void refresh(){Widgets.refresh(this);if(screen!=null)screen.event("refresh","");}
     private void applySnapshot(QuerySnapshot snap,int serial){
         if(serial!=generation||!activeScope.equals(db.scope()))return;
-        try{db.mergeServer(activeScope,snap.getDocuments());status=db.pending(activeScope).length()==0?"Eşitlendi":"Gönderim bekliyor";refresh();}
-        catch(Exception e){status="Eşitleme tamamlanamadı";refresh();}
+        try{db.mergeServer(activeScope,snap.getDocuments());status=db.pending(activeScope).length()==0?"Eşitlendi":"Gönderim bekliyor"/*durum*/;refresh();}
+        catch(Exception e){status=/*durum*/"Eşitleme tamamlanamadı";refresh();}
     }
     private void drain(){
         if(records==null||writing||!activeScope.equals(db.scope()))return;
@@ -67,7 +69,7 @@ public final class Cloud extends Application {
             for(Iterator<String> it=queue.keys();it.hasNext()&&id==null;){String k=it.next();if(!failed.contains(k+queue.getJSONObject(k).getString("revision")))id=k;}
             if(id==null){if(queue.length()>0)retry(generation);return;}
             final String key=id;JSONObject row=queue.getJSONObject(id);String rev=row.getString("revision");
-            int serial=generation;int sequence=++writeSequence;writing=true;status="Gönderim bekliyor";
+            int serial=generation;int sequence=++writeSequence;writing=true;status=/*durum*/"Gönderim bekliyor";
             DocumentReference ref=records.document(id);
             com.google.android.gms.tasks.Task<Void> write;
             if(row.optBoolean("deleted"))write=ref.delete();
@@ -87,5 +89,5 @@ public final class Cloud extends Application {
             });
         }catch(Exception e){writing=false;retry(generation);}
     }
-    private void retry(int serial){status="Gönderim bekliyor";refresh();if(scheduled)return;scheduled=true;main.postDelayed(()->{if(serial==generation){scheduled=false;failed.clear();drain();}},30000);}
+    private void retry(int serial){status=/*durum*/"Gönderim bekliyor";refresh();if(scheduled)return;scheduled=true;main.postDelayed(()->{if(serial==generation){scheduled=false;failed.clear();drain();}},30000);}
 }

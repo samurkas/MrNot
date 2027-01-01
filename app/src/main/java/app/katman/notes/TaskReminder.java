@@ -48,7 +48,7 @@ public final class TaskReminder extends BroadcastReceiver {
         if(day.isEmpty()||time.isEmpty())return "";
         long left=ReminderPlan.start(day,time,ZoneId.systemDefault())-System.currentTimeMillis();
         if(left<=0)return "";
-        return left>LEAD?"30 dakika önce bildirim gelecek: "+LocalTime.parse(time).minusMinutes(30):"30 dakikadan az kaldı, bildirim görev saatinde gelecek: "+time;
+        return left>LEAD?Dil.t("30 dakika önce bildirim gelecek: {0}",Dil.time(LocalTime.parse(time).minusMinutes(30))):Dil.t("30 dakikadan az kaldı, bildirim görev saatinde gelecek: {0}",Dil.time(time));
     }
 
     private static void sync(Context c) throws Exception{
@@ -92,11 +92,11 @@ public final class TaskReminder extends BroadcastReceiver {
     private static void show(Context c,ReminderPlan.Show s,long now,String scope){
         String time=s.task.optString("time");
         NotificationManager nm=c.getSystemService(NotificationManager.class);
-        nm.createNotificationChannel(new NotificationChannel(CHANNEL,"Görev hatırlatması",NotificationManager.IMPORTANCE_HIGH));
+        nm.createNotificationChannel(new NotificationChannel(CHANNEL,Dil.t("Görev hatırlatması"),NotificationManager.IMPORTANCE_HIGH));
         nm.notify(s.key,NOTIFICATION_ID,new Notification.Builder(c,CHANNEL).setSmallIcon(R.drawable.mark)
             .setContentTitle(s.task.optString("title")).setContentText(ReminderPlan.text(time,s.start,now))
             .setCategory(Notification.CATEGORY_REMINDER).setWhen(s.start).setShowWhen(false)
-            .addAction(button(c,"Tamamlandı",DONE,scope,s)).addAction(button(c,"1 saat ertele",SNOOZE,scope,s))
+            .addAction(button(c,Dil.t("Tamamlandı"),DONE,scope,s)).addAction(button(c,Dil.t("1 saat ertele"),SNOOZE,scope,s))
             .setContentIntent(Widgets.launch(c,"tasks","",scope)).setAutoCancel(true).build());
     }
     private static Notification.Action button(Context c,String label,String action,String scope,ReminderPlan.Show s){

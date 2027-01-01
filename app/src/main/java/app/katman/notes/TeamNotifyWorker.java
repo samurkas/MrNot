@@ -59,7 +59,7 @@ public final class TeamNotifyWorker extends Worker {
             if(!mail.isEmpty())try{for(DocumentSnapshot t:Tasks.await(db.collection("teams").whereArrayContains("invited",mail).get(Source.SERVER),30,TimeUnit.SECONDS).getDocuments()){
                 Map<String,Object> m=new HashMap<>();m.put("members",FieldValue.arrayUnion(uid));m.put("invited",FieldValue.arrayRemove(mail));m.put("joined."+uid,mail);
                 Tasks.await(t.getReference().update(m),30,TimeUnit.SECONDS);
-                show(c,t.getId(),null,"Yeni ekip: "+t.getString("name"),"Seni bu ekibe ekledi. Ortak notları görmek için dokun.");
+                show(c,t.getId(),null,Dil.t("Yeni ekip: {0}",t.getString("name")),Dil.t("Seni bu ekibe ekledi. Ortak notları görmek için dokun."));
             }}catch(java.util.concurrent.ExecutionException denied){/* sonraki çalışmada yeniden denenir */}
             Timestamp from=new Timestamp(new Date(since));
             for(DocumentSnapshot t:Tasks.await(db.collection("teams").whereArrayContains("members",uid).get(Source.SERVER),30,TimeUnit.SECONDS).getDocuments()){
@@ -68,7 +68,7 @@ public final class TeamNotifyWorker extends Worker {
                     String author=post.getString("author");
                     if(uid.equals(author)||blocked.contains(author))continue;
                     boolean poll="poll".equals(post.getString("type"));
-                    show(c,t.getId(),post.getId(),team+" · "+(poll?"Yeni anket":"Yeni ortak not"),post.getString("by")+": "+post.getString("title"));
+                    show(c,t.getId(),post.getId(),team+" · "+(poll?Dil.t("Yeni anket"):Dil.t("Yeni ortak not")),post.getString("by")+": "+post.getString("title"));
                 }
             }
             p.edit().putLong("seen",now).apply();
@@ -79,7 +79,7 @@ public final class TeamNotifyWorker extends Worker {
     private static void show(Context c,String team,String post,String title,String text){
         if(Build.VERSION.SDK_INT>=33&&c.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)!=PackageManager.PERMISSION_GRANTED)return;
         NotificationManager nm=c.getSystemService(NotificationManager.class);
-        nm.createNotificationChannel(new NotificationChannel(CHANNEL,"Ekip defterleri",NotificationManager.IMPORTANCE_DEFAULT));
+        nm.createNotificationChannel(new NotificationChannel(CHANNEL,Dil.t("Ekip defterleri"),NotificationManager.IMPORTANCE_DEFAULT));
         Intent open=new Intent(c,TeamActivity.class).putExtra("team",team).setFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_CLEAR_TOP);
         if(post!=null)open.putExtra("post",post);
         int id=(team+"/"+post).hashCode();

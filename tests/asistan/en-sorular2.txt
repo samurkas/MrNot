@@ -1,0 +1,41 @@
+# İngilizce sorular, ölçme kümesi: modelin ilk kümedeki cevapları görülüp düzeltme yapıldıktan sonra bir kez çalıştırılır. Yarısının cevabı defterde yok. Sonuca bakıp değiştirilmez.
+sor|Who is writing the landing page copy?|N01|hannah|
+sor|What's the budget for the launch?|N01|12,500/12500|
+sor|Which room is Spanish in?|N02|12|
+sor|When do the kitchen cabinets arrive?|N04|january 25/25 january|
+sor|How late is the library open on weekdays?|N06|8|
+sor|How much did I pay for the oil change?|N08|145|
+sor|What day is the rent due?|N10/G18|1|
+sor|How heavy is Milo?|N17|11|
+sor|How long should the lentil soup simmer?|N18|25|
+sor|When does my gym membership run out?|N21|april 1/1 april|
+sor|What's our hotel in Lisbon called?|N24|mirador|
+sor|When am I working at the cafe this week?|N25|thursday;saturday|
+sor|How much was paid up front for the Fern Studio job?|N27|800|
+sor|What did I want to name the tool sharing app?|N28|common shelf|
+sor|How long is my first aid certificate valid?|N31|two years/2 years/2028|
+sor|How much money do I owe Eli?|N33|35|
+sor|What day is the bike shop closed?|N40|monday|
+sor|Who manages the building?|N41|nadia|
+sor|When is the final proposal due?|N45/G16|january 29/29 january|
+sor|Anything planned for Friday?|G03,G04|marcus;electric|
+yok|What is my aunt's address?|||
+yok|When does the math teacher want the homework?|||
+yok|How much was my plane ticket to Lisbon?|||
+yok|Which hotel am I staying at in Chicago?|||
+yok|What day is Carla's wedding?|||
+yok|When is my dog's vaccination?|||
+yok|When does the fridge warranty end?|||
+yok|When do I apply for the master's degree?|||
+yok|How much does my cousin owe me?|||
+yok|Which shampoo was I going to buy?|||
+yok|When did I get my motorcycle license?|||
+yok|What was my blood pressure reading?|||
+yok|What time does the Chicago train leave?|||
+yok|Who is Lucia's husband?|||
+yok|What's the password for my laptop?|||
+yok|How much is the parking spot per month?|||
+yok|When is the piano recital?|||
+yok|What size shoes does Milo wear?|||
+yok|Which doctor did I see about my knee?|||
+yok|What's the name of Dave Mills's company?|||

@@ -2,8 +2,8 @@
 /* Kalemle çizim. Kayıt biçimi Drawing.java ile aynıdır: [{"v":1,"s":[[renk,kalınlık,"noktalar"],...]},...] */
 const DW = 1000, DH = 1400, DCODE = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
 const inks = ["#1f2b26", "#2464c4", "#cf3f34", "#22804f", "#d98a12", "#8446b8"];
-const inkNames = ["Siyah", "Mavi", "Kırmızı", "Yeşil", "Turuncu", "Mor"];
-const penSizes = [5, 11, 24], penNames = ["İnce kalem", "Orta kalem", "Kalın kalem"];
+const inkNames = [L("Siyah"), L("Mavi"), L("Kırmızı"), L("Yeşil"), L("Turuncu"), L("Mor")];
+const penSizes = [5, 11, 24], penNames = [L("İnce kalem"), L("Orta kalem"), L("Kalın kalem")];
 const DRAW_LIMIT = 200000, MAX_DRAWS = 10;
 
 function packPoints(xy) {
@@ -103,7 +103,7 @@ function drawPad() {
   modal = "draw";
   overlay.hidden = false;
   const tool = (a, id, label, on, body) => '<button class="tool ' + (on ? "on" : "") + '" data-a="' + a + '" data-id="' + id + '" aria-label="' + label + '" aria-pressed="' + !!on + '">' + body + "</button>";
-  overlay.innerHTML = '<section class="sheet editor pad" role="dialog" aria-modal="true" aria-label="Çizim"><div class="edbar"><button class="ib" data-a="close" aria-label="Geri">' + ico("back") + '</button><span class="ed-name">Çizim</span><button class="save green" data-a="padSave">' + ico("check", 20) + (pad.index < 0 ? "Ekle" : "Tamam") + '</button></div><div class="pad-stage"><canvas id="pad" aria-label="Çizim alanı"></canvas></div><div class="pad-tools"><div class="pad-row">' + inks.map((c, i) => tool("padInk", i, inkNames[i], !pad.erase && pad.color === i, '<i class="ink" style="background:' + c + '"></i>')).join("") + '</div><div class="pad-row">' + penSizes.map((s, i) => tool("padSize", i, penNames[i], !pad.erase && pad.size === i, '<i class="nib" style="width:' + (6 + i * 7) + "px;height:" + (6 + i * 7) + 'px"></i>')).join("") + tool("padErase", "", "Silgi", pad.erase, ico("eraser", 25)) + '<button class="tool" data-a="padUndo" aria-label="Geri al" ' + (pad.history.length ? "" : "disabled") + ">" + ico("undo", 25) + "</button></div></div></section>";
+  overlay.innerHTML = '<section class="sheet editor pad" role="dialog" aria-modal="true" aria-label="' + L("Çizim") + '"><div class="edbar"><button class="ib" data-a="close" aria-label="' + L("Geri") + '">' + ico("back") + '</button><span class="ed-name">' + L("Çizim") + '</span><button class="save green" data-a="padSave">' + ico("check", 20) + (pad.index < 0 ? L("Ekle") : L("Tamam")) + '</button></div><div class="pad-stage"><canvas id="pad" aria-label="' + L("Çizim alanı") + '"></canvas></div><div class="pad-tools"><div class="pad-row">' + inks.map((c, i) => tool("padInk", i, inkNames[i], !pad.erase && pad.color === i, '<i class="ink" style="background:' + c + '"></i>')).join("") + '</div><div class="pad-row">' + penSizes.map((s, i) => tool("padSize", i, penNames[i], !pad.erase && pad.size === i, '<i class="nib" style="width:' + (6 + i * 7) + "px;height:" + (6 + i * 7) + 'px"></i>')).join("") + tool("padErase", "", L("Silgi"), pad.erase, ico("eraser", 25)) + '<button class="tool" data-a="padUndo" aria-label="' + L("Geri al") + '" ' + (pad.history.length ? "" : "disabled") + ">" + ico("undo", 25) + "</button></div></div></section>";
   const canvas = $("#pad");
   fitPad();
   canvas.addEventListener("pointerdown", padDown);
@@ -227,11 +227,11 @@ function padAct(a, id) {
       if (pad.index < 0) next.push(pad.strokes);
       else next[pad.index] = pad.strokes;
       if (!pad.strokes.length && pad.index < 0) {
-        notify("Önce bir şey çiz.");
+        notify(L("Önce bir şey çiz."));
         return;
       }
       if (writeDrawings(next).length > DRAW_LIMIT) {
-        notify("Bu nota daha fazla çizim sığmıyor. Kalanını yeni bir nota çiz.");
+        notify(L("Bu nota daha fazla çizim sığmıyor. Kalanını yeni bir nota çiz."));
         return;
       }
       draft.draws = next.filter((d) => d.length);
@@ -248,9 +248,9 @@ function leavePad() {
     drawNote();
     return;
   }
-  confirmBox("Çizimden çıkılsın mı?", "Eklemeden çıkarsan bu ekranda çizdiklerin kaybolur.", () => {
+  confirmBox(L("Çizimden çıkılsın mı?"), L("Eklemeden çıkarsan bu ekranda çizdiklerin kaybolur."), () => {
     pad = null;
     drawNote();
-  }, drawPad, "Eklemeden çık");
+  }, drawPad, L("Eklemeden çık"));
 }
 window.addEventListener("resize", () => { if (typeof modal !== "undefined" && modal === "draw" && pad) fitPad(); });

@@ -62,7 +62,7 @@ final class BackupZip {
         try(ZipInputStream zip=new ZipInputStream(in,StandardCharsets.UTF_8)){
             for(ZipEntry e;(e=zip.getNextEntry())!=null;)if(BOOK.equals(e.getName()))return new String(all(zip,MAX_JSON),StandardCharsets.UTF_8);
         }catch(ZipException e){throw broken();}
-        throw new IllegalArgumentException("Bu dosya bir MrNot yedeği değil. Adı MrNot-yedek ile başlayan dosyayı seç.");
+        throw new IllegalArgumentException(Dil.t("Bu dosya bir MrNot yedeği değil. Adı MrNot-yedek ile başlayan dosyayı seç."));
     }
     /** Yalnızca istenen ekleri okur; tanınmayan ya da bozuk olanı atlar. */
     static void readMedia(InputStream in,java.util.Set<String> wanted,Sink sink) throws Exception {
@@ -78,10 +78,10 @@ final class BackupZip {
     }
     static boolean picture(byte[] d){return d.length>3&&(d[0]&255)==0xFF&&(d[1]&255)==0xD8&&(d[2]&255)==0xFF;}
     static boolean sound(byte[] d){return d.length>11&&d[4]=='f'&&d[5]=='t'&&d[6]=='y'&&d[7]=='p';}
-    private static IllegalArgumentException broken(){return new IllegalArgumentException("Yedek dosyası bozuk ya da yarım inmiş. Dosyayı yeniden indirip dene.");}
+    private static IllegalArgumentException broken(){return new IllegalArgumentException(Dil.t("Yedek dosyası bozuk ya da yarım inmiş. Dosyayı yeniden indirip dene."));}
     static byte[] all(InputStream in,int max) throws IOException {
         ByteArrayOutputStream out=new ByteArrayOutputStream();byte[] buf=new byte[65536];
-        for(int n;(n=in.read(buf))>0;){if(out.size()+n>max)throw new IllegalArgumentException("Yedek dosyası çok büyük.");out.write(buf,0,n);}
+        for(int n;(n=in.read(buf))>0;){if(out.size()+n>max)throw new IllegalArgumentException(Dil.t("Yedek dosyası çok büyük."));out.write(buf,0,n);}
         return out.toByteArray();
     }
 }

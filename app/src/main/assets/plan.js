@@ -4,13 +4,13 @@ let plan = null;
 function planAuto() { try { return !!window.Katman.planAuto(); } catch (e) { return false; } }
 const planCount = (list) => {
   const t = list.filter((x) => x.kind === "task").length, n = list.length - t;
-  return [t ? t + " görev" : "", n ? n + " not" : ""].filter(Boolean).join(" ve ");
+  return [t ? Ln(t, "{0} görev") : "", n ? Ln(n, "{0} not") : ""].filter(Boolean).join(L(" ve "));
 };
 function planRow() {
-  return '<button class="ask-row plan-row" data-a="plan"><span class="bubble">' + ico("mic", 26) + '</span><span><strong>Sesle planla</strong><small>Anlat, görev ve nota dönüşsün</small></span>' + ico("right", 20) + "</button>";
+  return '<button class="ask-row plan-row" data-a="plan"><span class="bubble">' + ico("mic", 26) + '</span><span><strong>' + L("Sesle planla") + '</strong><small>' + L("Anlat, görev ve nota dönüşsün") + '</small></span>' + ico("right", 20) + "</button>";
 }
 function planSettings() {
-  return setting("mic", "Sesle planı onaysız kaydet", planAuto() ? "Açık, söylediklerin doğrudan kaydedilir" : "Kapalı, önce listeyi görürsün", "planAuto", '<i class="switch ' + (planAuto() ? "on" : "") + '"></i>') + setting("widget", "Sesle planla kutucuğu", "Hızlı ayarlardan tek dokunuşla konuş", "planTile");
+  return setting("mic", L("Sesle planı onaysız kaydet"), planAuto() ? L("Açık, söylediklerin doğrudan kaydedilir") : L("Kapalı, önce listeyi görürsün"), "planAuto", '<i class="switch ' + (planAuto() ? "on" : "") + '"></i>') + setting("widget", L("Sesle planla kutucuğu"), L("Hızlı ayarlardan tek dokunuşla konuş"), "planTile");
 }
 /** listen: kutucuktan ya da düğmeden gelindiyse hemen dinlemeye başlar. */
 function openPlan(listen = true) {
@@ -30,7 +30,7 @@ function planParse(text, auto) {
   let items = [];
   try { items = JSON.parse(window.Katman.planRead(plan.text)); } catch (e) { items = []; }
   plan.items = items.map((x) => ({ ...x, on: true }));
-  if (!plan.items.length) { plan.step = "write"; plan.error = plan.text ? "Bundan bir görev ya da not çıkaramadım. Yazıyı düzeltip yeniden dene." : "Bir şey duyamadım."; drawPlan(); return; }
+  if (!plan.items.length) { plan.step = "write"; plan.error = plan.text ? L("Bundan bir görev ya da not çıkaramadım. Yazıyı düzeltip yeniden dene.") : L("Bir şey duyamadım."); drawPlan(); return; }
   plan.step = "review";
   if (auto && planAuto()) planSave();
   else drawPlan();
@@ -41,7 +41,7 @@ function planSave() {
   const timed = list.filter((x) => x.kind === "task" && x.day && x.time), last = timed[timed.length - 1];
   for (const x of list) {
     const done = x.kind === "task" ? mutate("task", { id: "", title: x.title, day: x.day || "", time: x.day ? x.time || "" : "", repeat: x.day ? x.repeat || "" : "", priority: 1, quiet: x !== last })
-      : mutate("note", { id: "", title: "", body: x.body, tag: "Genel", color: 0, pin: false });
+      : mutate("note", { id: "", title: "", body: x.body, tag: tags[0], color: 0, pin: false });
     if (!done) break;
     const id = ((x.kind === "task" ? data.tasks : data.notes).find((y) => !before.has(y.id)) || {}).id;
     before.add(id);
@@ -61,25 +61,25 @@ function planUndo() {
   plan.saved = [];
   plan.step = "review";
   drawPlan();
-  if (n) notify("Geri alındı. Kayıtlar çöp kutusuna taşındı.");
+  if (n) notify(L("Geri alındı. Kayıtlar çöp kutusuna taşındı."));
 }
 const planName = (x) => x.kind === "task" ? x.title : x.body.split("\n")[0].slice(0, 90);
 function planItem(x, i) {
-  const sub = x.kind === "task" ? esc(when(x) || "Tarih yok") : "Not";
+  const sub = x.kind === "task" ? esc(when(x) || L("Tarih yok")) : L("Not");
   if (plan.step === "saved") return '<div class="plan-item"><span class="si">' + ico(x.kind === "task" ? "tasks" : "notes", 23) + '</span><span class="txt"><strong>' + esc(planName(x)) + "</strong><small>" + sub + "</small></span></div>";
-  if (plan.edit === i) return '<div class="plan-edit"><div class="chips"><button class="pill ' + (x.kind === "task" ? "on" : "") + '" data-a="planKind" data-id="task">Görev</button><button class="pill ' + (x.kind === "note" ? "on" : "") + '" data-a="planKind" data-id="note">Not</button></div>' + (x.kind === "task" ? '<input id="pt" class="field" maxlength="180" aria-label="Görevin adı" value="' + esc(x.title) + '"><div class="plan-when"><input id="pd" class="field" type="date" aria-label="Görev tarihi" value="' + esc(x.day) + '"><input id="pm" class="field" type="time" aria-label="Görev saati" value="' + esc(x.time) + '"></div>' : '<textarea id="pt" class="field" rows="3" aria-label="Not metni">' + esc(x.body) + "</textarea>") + '<button class="outline-cta" data-a="planEditDone">' + ico("check", 20) + "Tamam</button></div>";
-  return '<div class="plan-item"><button class="tick ' + (x.on ? "done" : "") + '" data-a="planPick" data-id="' + i + '" aria-pressed="' + !!x.on + '" aria-label="' + esc(planName(x)) + (x.on ? " kaydedilecek" : " kaydedilmeyecek") + '"><span class="box">' + (x.on ? ico("check", 19) : "") + '</span></button><button class="txt" data-a="planEdit" data-id="' + i + '"><strong>' + esc(planName(x)) + "</strong><small>" + sub + "</small></button>" + '<button class="ib" data-a="planEdit" data-id="' + i + '" aria-label="' + esc(planName(x)) + ' kaydını düzelt">' + ico("edit", 22) + "</button></div>";
+  if (plan.edit === i) return '<div class="plan-edit"><div class="chips"><button class="pill ' + (x.kind === "task" ? "on" : "") + '" data-a="planKind" data-id="task">' + L("Görev") + '</button><button class="pill ' + (x.kind === "note" ? "on" : "") + '" data-a="planKind" data-id="note">' + L("Not") + '</button></div>' + (x.kind === "task" ? '<input id="pt" class="field" maxlength="180" aria-label="' + L("Görevin adı") + '" value="' + esc(x.title) + '"><div class="plan-when"><input id="pd" class="field" type="date" aria-label="' + L("Görev tarihi") + '" value="' + esc(x.day) + '"><input id="pm" class="field" type="time" aria-label="' + L("Görev saati") + '" value="' + esc(x.time) + '"></div>' : '<textarea id="pt" class="field" rows="3" aria-label="' + L("Not metni") + '">' + esc(x.body) + "</textarea>") + '<button class="outline-cta" data-a="planEditDone">' + ico("check", 20) + L("Tamam") + "</button></div>";
+  return '<div class="plan-item"><button class="tick ' + (x.on ? "done" : "") + '" data-a="planPick" data-id="' + i + '" aria-pressed="' + !!x.on + '" aria-label="' + (x.on ? L("{0} kaydedilecek", esc(planName(x))) : L("{0} kaydedilmeyecek", esc(planName(x)))) + '"><span class="box">' + (x.on ? ico("check", 19) : "") + '</span></button><button class="txt" data-a="planEdit" data-id="' + i + '"><strong>' + esc(planName(x)) + "</strong><small>" + sub + "</small></button>" + '<button class="ib" data-a="planEdit" data-id="' + i + '" aria-label="' + L("{0} kaydını düzelt", esc(planName(x))) + '">' + ico("edit", 22) + "</button></div>";
 }
 function planBody() {
   const p = plan, speak = can("listen") || can("voice");
-  if (p.step === "wait" || p.step === "listen") return '<div class="recording"><span class="rec-dot"></span><strong class="plan-state">' + (p.step === "wait" ? "Hazırlanıyor" : "Dinliyorum") + '</strong><p>Planını sırayla anlat. "Yarın 19\'da toplantım var, ayın 23\'üne raporu bitirmem lazım" gibi.</p></div><div id="planLive" class="ask-answer" aria-live="polite" ' + (p.live ? "" : "hidden") + ">" + esc(p.live) + '</div><div class="stack-buttons"><button class="big-cta green" data-a="planStop">' + ico("check", 20) + 'Bitti</button><button class="outline-cta" data-a="close">Vazgeç</button></div><p class="small-info">Sesini telefonundaki konuşma tanıma hizmeti yazıya çevirir. MrNot sesini kaydetmez.</p>';
-  if (p.step === "write") return (p.error ? '<p class="place">' + esc(p.error) + "</p>" : "") + '<textarea id="pw" class="field" rows="5" maxlength="8000" aria-label="Planın" placeholder="Yarın 19\'da toplantım var, akşam spora gideceğim…">' + esc(p.text) + '</textarea><div class="stack-buttons"><button class="big-cta green" data-a="planWrite">' + ico("listPlus", 20) + "Listeye çevir</button>" + (speak ? '<button class="outline-cta" data-a="planTalk">' + ico("mic", 22) + "Konuşarak anlat</button>" : "") + "</div>";
-  if (p.step === "saved") return '<p class="place">' + planCount(p.saved) + ' kaydedildi.</p>' + p.saved.map(planItem).join("") + '<div class="stack-buttons"><button class="big-cta green" data-a="close">Tamam</button><button class="outline-cta" data-a="planUndo">' + ico("undo", 22) + "Hepsini geri al</button></div>";
+  if (p.step === "wait" || p.step === "listen") return '<div class="recording"><span class="rec-dot"></span><strong class="plan-state">' + (p.step === "wait" ? L("Hazırlanıyor") : L("Dinliyorum")) + '</strong><p>' + L("Planını sırayla anlat. \"Yarın 19'da toplantım var, ayın 23'üne raporu bitirmem lazım\" gibi.") + '</p></div><div id="planLive" class="ask-answer" aria-live="polite" ' + (p.live ? "" : "hidden") + ">" + esc(p.live) + '</div><div class="stack-buttons"><button class="big-cta green" data-a="planStop">' + ico("check", 20) + L("Bitti") + '</button><button class="outline-cta" data-a="close">' + L("Vazgeç") + '</button></div><p class="small-info">' + L("Sesini telefonundaki konuşma tanıma hizmeti yazıya çevirir. MrNot sesini kaydetmez.") + '</p>';
+  if (p.step === "write") return (p.error ? '<p class="place">' + esc(p.error) + "</p>" : "") + '<textarea id="pw" class="field" rows="5" maxlength="8000" aria-label="' + L("Planın") + '" placeholder="' + L("Yarın 19'da toplantım var, akşam spora gideceğim…") + '">' + esc(p.text) + '</textarea><div class="stack-buttons"><button class="big-cta green" data-a="planWrite">' + ico("listPlus", 20) + L("Listeye çevir") + "</button>" + (speak ? '<button class="outline-cta" data-a="planTalk">' + ico("mic", 22) + L("Konuşarak anlat") + "</button>" : "") + "</div>";
+  if (p.step === "saved") return '<p class="place">' + L("{0} kaydedildi.", planCount(p.saved)) + '</p>' + p.saved.map(planItem).join("") + '<div class="stack-buttons"><button class="big-cta green" data-a="close">' + L("Tamam") + '</button><button class="outline-cta" data-a="planUndo">' + ico("undo", 22) + L("Hepsini geri al") + "</button></div>";
   const on = p.items.filter((x) => x.on);
-  return (p.saved.length ? '<p class="place">' + planCount(p.saved) + " kaydedildi, kalanlar aşağıda.</p>" : "") + p.items.map(planItem).join("") + '<div class="stack-buttons"><button class="big-cta green" data-a="planSave" ' + (on.length && p.edit < 0 ? "" : "disabled") + ">" + ico("check", 20) + (on.length ? planCount(on) + " kaydet" : "Kayıt seç") + "</button>" + (speak ? '<button class="outline-cta" data-a="planTalk">' + ico("mic", 22) + "Konuşmaya devam et</button>" : "") + '</div><button class="setting" data-a="planText"><span class="si">' + ico("speak", 23) + '</span><span class="txt"><strong>Duyduğum</strong><small class="plan-said">' + esc(p.text) + "</small></span>" + ico("edit", 20) + "</button>" + setting("check", "Bundan sonra onaysız kaydet", "Bu liste çıkmadan doğrudan kaydeder", "planAuto", '<i class="switch ' + (planAuto() ? "on" : "") + '"></i>');
+  return (p.saved.length ? '<p class="place">' + L("{0} kaydedildi, kalanlar aşağıda.", planCount(p.saved)) + "</p>" : "") + p.items.map(planItem).join("") + '<div class="stack-buttons"><button class="big-cta green" data-a="planSave" ' + (on.length && p.edit < 0 ? "" : "disabled") + ">" + ico("check", 20) + (on.length ? L("{0} kaydet", planCount(on)) : L("Kayıt seç")) + "</button>" + (speak ? '<button class="outline-cta" data-a="planTalk">' + ico("mic", 22) + L("Konuşmaya devam et") + "</button>" : "") + '</div><button class="setting" data-a="planText"><span class="si">' + ico("speak", 23) + '</span><span class="txt"><strong>' + L("Duyduğum") + '</strong><small class="plan-said">' + esc(p.text) + "</small></span>" + ico("edit", 20) + "</button>" + setting("check", L("Bundan sonra onaysız kaydet"), L("Bu liste çıkmadan doğrudan kaydeder"), "planAuto", '<i class="switch ' + (planAuto() ? "on" : "") + '"></i>');
 }
 function drawPlan() {
-  sheet("plan", "Sesle planla", '<div id="planBody">' + planBody() + "</div>");
+  sheet("plan", L("Sesle planla"), '<div id="planBody">' + planBody() + "</div>");
 }
 function planRead2() {                                   // açık düzeltmeyi listeye yazar
   const x = plan.items[plan.edit];
@@ -98,7 +98,7 @@ function planAct(a, id) {
   switch (a) {
     case "plan": openPlan(); break;
     case "planTalk": if (plan.step === "write" && $("#pw")) plan.text = $("#pw").value; planRead2(); planListen(); break;
-    case "planStop": command("planStop"); $(".plan-state").textContent = "Son sözler yazılıyor"; break;
+    case "planStop": command("planStop"); $(".plan-state").textContent = L("Son sözler yazılıyor"); break;
     case "planWrite": planParse($("#pw").value, true); break;
     case "planText": planRead2(); plan.step = "write"; plan.error = ""; drawPlan(); break;
     case "planPick": planRead2(); plan.items[Number(id)].on = !plan.items[Number(id)].on; drawPlan(); break;
@@ -131,7 +131,7 @@ function planClose() {
     if (plan.items.length) { plan.step = "review"; drawPlan(); return true; }
   } else if (plan.step === "review" && plan.items.some((x) => x.on)) {
     planRead2();
-    confirmBox("Plan kaydedilmesin mi?", "Çıkarsan anlattıkların kaydedilmez.", () => { plan = null; hide(); render(); }, drawPlan, "Kaydetmeden çık");
+    confirmBox(L("Plan kaydedilmesin mi?"), L("Çıkarsan anlattıkların kaydedilmez."), () => { plan = null; hide(); render(); }, drawPlan, L("Kaydetmeden çık"));
     return true;
   } else if (plan.step === "write" && plan.items.length) { plan.step = "review"; drawPlan(); return true; }
   plan = null;
@@ -155,6 +155,6 @@ function planEvent(e, msg) {
     if (box) { box.hidden = !m.text; box.textContent = m.text; }
   } else if (m.state === "done" || m.state === "left") planHeard(m.text || "", m.state === "done");
   else if (m.state === "quiet") planHeard("", false);
-  else if (m.state === "error") { if (plan.items.length) { plan.step = "review"; drawPlan(); notify(m.text); } else { plan.step = "write"; plan.error = m.text + " Planını aşağıya yazabilirsin."; drawPlan(); } }
+  else if (m.state === "error") { if (plan.items.length) { plan.step = "review"; drawPlan(); notify(m.text); } else { plan.step = "write"; plan.error = m.text + " " + L("Planını aşağıya yazabilirsin."); drawPlan(); } }
   return true;
 }

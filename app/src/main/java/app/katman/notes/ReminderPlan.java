@@ -75,6 +75,6 @@ final class ReminderPlan {
 
     static String text(String time,long start,long now){
         long left=Math.floorDiv(start-now+MINUTE/2,MINUTE);
-        return "Saat "+time+" · "+(left>0?left+" dakika kaldı":left>-5?"Vakti geldi":left>-120?-left+" dakika geçti":"Vakti geçti");
+        return Dil.t("Saat {0}",Dil.time(time))+" · "+(left>0?Dil.n((int)left,"{0} dakika kaldı"):left>-5?Dil.t("Vakti geldi"):left>-120?Dil.n((int)-left,"{0} dakika geçti"):Dil.t("Vakti geçti"));
     }
 }

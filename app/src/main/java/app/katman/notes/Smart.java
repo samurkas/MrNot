@@ -16,12 +16,12 @@ final class Smart {
     private static SmartTask model;private static volatile int latest;
 
     private static void load(Context app) throws Exception{
-        if(model==null)try(InputStream in=app.getAssets().open("akilli-gorev.bin")){model=new SmartTask(in);}
+        if(model==null&&!Dil.en)try(InputStream in=app.getAssets().open("akilli-gorev.bin")){model=new SmartTask(in);}
     }
     /** Düzenleyici açılınca model önceden yüklenir; ilk öneri beklemez. */
     static void prepare(Context c){
         Context app=c.getApplicationContext();
-        IO.execute(()->{try{load(app);model.read("yarın akşam 7'de toplantı");}catch(Exception|LinkageError|OutOfMemoryError e){Log.w("MrNot","model",e);}});
+        IO.execute(()->{try{load(app);if(model!=null)model.read("yarın akşam 7'de toplantı");}catch(Exception|LinkageError|OutOfMemoryError e){Log.w("MrNot","model",e);}});
     }
     /** Sonuç arka plan iş parçacığında döner. Kullanıcı yazmaya devam ettiyse eski istek atlanır. Hata olursa sonuçta "error" bulunur. */
     static void suggest(Context c,String text,String day,int id,Consumer<String> done){
@@ -29,6 +29,7 @@ final class Smart {
         IO.execute(()->{
             if(id!=latest)return;
             try{
+                if(Dil.en){done.accept(SmartEn.suggest(text,LocalDateTime.now(),day).put("id",id).toString());return;}
                 load(app);
                 SmartTask.Result r=model.read(text);SmartDate.When w=SmartDate.of(text,r.spans,LocalDateTime.now(),day);
                 done.accept(new JSONObject().put("id",id).put("day",w.day).put("time",w.time).put("rest",w.rest).put("repeat",w.repeat).put("tag",r.tag).put("tagSure",r.tagSure)

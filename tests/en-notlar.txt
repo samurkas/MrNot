@@ -1,0 +1,77 @@
+Physics class notes
+Force equals mass times acceleration. Hand in the report on Friday. Goggles are mandatory in the lab.
+@2027-01-01 | report
+===
+Groceries: milk, bread, cheese
+meet Ahmed tomorrow at 7 pm
+@2026-12-29 19:00 | Ahmed
+===
+The weather was lovely today. We walked in the park for two hours. Then we watched a film.
+===
+Meeting notes
+- Budget approved
+- Presentation will be on January 5
+- Aisha should finish the design by Wednesday
+@2027-01-05 | presentation
+@2026-12-30 | design
+===
+Swimming every Tuesday at 19:00. Don't forget to wash the towels.
+@2026-12-29 19:00 weekly | swimming
+===
+Went to the dentist yesterday, got a filling. Go back for a check-up on January 12 at 2:30 pm.
+@2027-01-12 14:30 | go back
+===
+Recipe: 2 cups of flour, 1 cup of sugar, 3 eggs. Bake at 350 for 40 minutes.
+===
+Project idea: an irrigation system that runs from a phone. Needs a moisture sensor. Talk to the professor on Thursday at 11.
+@2026-12-31 11:00 | professor
+===
+Math midterm is on January 8. Topics: derivatives, integrals, limits.
+@2027-01-08 | midterm
+===
+Rent is due on the 5th of every month. Pay the electricity bill tomorrow.
+@2027-01-05 monthly-05 | rent
+@2026-12-29 | electricity
+===
+Got 85 on the test last week. Mehmet got 90. I will study harder next time.
+===
+Call mom. Dad's birthday is February 3.
+@2027-02-03 | birthday
+===
+The Friday meeting was cancelled. New date not set yet.
+===
+Mr. Lee called at 3 pm yesterday about the roof.
+===
+Trip plan: fly to Rome on March 4 at 6:20 am, back on March 9. Book the hotel by January 15.
+@2027-03-04 06:20 | rome
+@2027-01-15 | hotel
+===
+The shop opens at 9 and closes at 6. Parking is free after 5 pm.
+===
+Can we meet on Monday? Ask Dana.
+===
+1. Send the contract to legal by Tuesday
+2. Order new chairs
+3. Team lunch Thursday 12:30
+@2026-12-29 | contract
+@2026-12-31 12:30 | lunch
+===
+My flight got delayed two hours on Saturday, we arrived at midnight.
+===
+Take the antibiotics for seven days. Follow-up with Dr. Shah on January 6 at 10 a.m. in room 4.
+@2027-01-06 10:00 | shah
+===
+Car inspection valid until September 21, 2028.
+===
+Water the plants every Sunday. Fertilizer once a month.
+@2027-01-03 weekly | plants
+===
+Interview with Nova Labs next Wednesday 4 PM, online. Prepare questions tonight.
+@2027-01-06 16:00 | nova
+@2026-12-28 19:00 | questions
+===
+The concert was on December 20, it was amazing.
+===
+Passport expires June 12. Renew it in April.
+@2027-06-12 | passport
+@2027-04-01 | renew

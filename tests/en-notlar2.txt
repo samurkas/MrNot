@@ -1,0 +1,52 @@
+Budget review
+We are 4 percent over. Finance wants a new forecast by January 8. Omar will present it on January 11 at 9:30 am.
+@2027-01-08 | forecast
+@2027-01-11 09:30 | omar
+===
+Things to do before the move
+- cancel the internet by January 15
+- pick up boxes on Saturday
+- give Nora the spare key
+@2027-01-15 | internet
+@2027-01-02 | boxes
+===
+Loved the museum. The blue room was the best part. Tickets were 14 euros.
+===
+Choir practice moved to Thursday at 7 pm this week. Bring the black folder.
+@2026-12-31 19:00 | choir
+===
+Landlord visit: he will check the windows next Monday morning.
+@2027-01-04 09:00 | windows
+===
+I ran 5 km on Sunday and my knee hurt afterwards.
+===
+Vet said Milo needs a booster in six weeks. Weight 11 pounds.
+@2027-02-08 | booster
+===
+Book club: finish chapter 9 by Tuesday. Next meeting is on January 19 at Petra's place.
+@2026-12-29 | chapter 9
+@2027-01-19 | meeting
+===
+Password hint: first school plus year.
+===
+Mia's school play is on Friday at 5. I need to buy a white shirt by Wednesday.
+@2027-01-01 17:00 | play
+@2026-12-30 | shirt
+===
+Coffee beans: the Ethiopian one was better. Order again in February.
+@2027-02-01 | order
+===
+Invoices go out every Friday. Chase Hill & Co tomorrow afternoon.
+@2027-01-01 weekly | invoices
+@2026-12-29 15:00 | chase hill
+===
+The train was 40 minutes late on Monday.
+===
+Tax documents must be uploaded by March 31, 2027.
+@2027-03-31 | tax
+===
+Gym: legs on Wednesday, back on Friday.
+@2026-12-30 | legs
+@2027-01-01 | back
+===
+My idea for the garden: a pond near the fence. Ask Theo for a quote.

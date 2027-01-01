@@ -15,7 +15,7 @@ final class Pictures {
 
     static Pictures load(ContentResolver from,Uri uri) throws Exception {
         Bitmap b=Build.VERSION.SDK_INT>=28?modern(from,uri):old(from,uri);
-        if(b==null)throw new java.io.IOException("Resim açılamadı.");
+        if(b==null)throw new java.io.IOException(Dil.t("Resim açılamadı."));
         b=scaled(b,FULL);
         if(b.hasAlpha()){                               // saydam alan JPEG'de siyah çıkmasın
             Bitmap flat=Bitmap.createBitmap(b.getWidth(),b.getHeight(),Bitmap.Config.ARGB_8888);Canvas c=new Canvas(flat);c.drawColor(Color.WHITE);c.drawBitmap(b,0,0,null);b.recycle();b=flat;

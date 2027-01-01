@@ -20,25 +20,25 @@ final class Drawing {
     static int[] decode(String s){
         List<Integer> v=new ArrayList<>();int value=0,shift=0;
         for(int i=0;i<s.length();i++){
-            int c=CODE.indexOf(s.charAt(i));if(c<0||shift>25)throw new IllegalArgumentException("Çizim okunamadı.");
+            int c=CODE.indexOf(s.charAt(i));if(c<0||shift>25)throw new IllegalArgumentException(Dil.t("Çizim okunamadı."));
             value|=(c&31)<<shift;
             if((c&32)!=0)shift+=5;else{v.add((value>>>1)^-(value&1));value=0;shift=0;}
         }
-        if(shift!=0||v.size()<2||v.size()%2!=0)throw new IllegalArgumentException("Çizim okunamadı.");
+        if(shift!=0||v.size()<2||v.size()%2!=0)throw new IllegalArgumentException(Dil.t("Çizim okunamadı."));
         int[] xy=new int[v.size()];int x=0,y=0;
         for(int i=0;i<xy.length;i+=2){
             x+=v.get(i);y+=v.get(i+1);
-            if(x<0||x>WIDTH||y<0||y>HEIGHT)throw new IllegalArgumentException("Çizim okunamadı.");
+            if(x<0||x>WIDTH||y<0||y>HEIGHT)throw new IllegalArgumentException(Dil.t("Çizim okunamadı."));
             xy[i]=x;xy[i+1]=y;
         }
         return xy;
     }
     static List<Stroke> strokes(JSONObject drawing) throws Exception {
-        if(drawing.optInt("v")!=1)throw new IllegalArgumentException("Çizim okunamadı.");
+        if(drawing.optInt("v")!=1)throw new IllegalArgumentException(Dil.t("Çizim okunamadı."));
         List<Stroke> out=new ArrayList<>();JSONArray rows=drawing.getJSONArray("s");
         for(int i=0;i<rows.length();i++){
             JSONArray r=rows.getJSONArray(i);Stroke s=new Stroke();s.color=r.getInt(0);s.width=r.getInt(1);s.xy=decode(r.getString(2));
-            if(s.color<0||s.color>=COLORS||s.width<1||s.width>60)throw new IllegalArgumentException("Çizim okunamadı.");
+            if(s.color<0||s.color>=COLORS||s.width<1||s.width>60)throw new IllegalArgumentException(Dil.t("Çizim okunamadı."));
             out.add(s);
         }
         return out;
@@ -46,13 +46,13 @@ final class Drawing {
     /** Alanı baştan sona denetler; boş çizimleri atar. Geçersizse hata verir. */
     static String clean(String draw) throws Exception {
         if(draw==null||draw.isEmpty())return "";
-        if(draw.length()>MAX_CHARS)throw new IllegalArgumentException("Bu nottaki çizimler çok ayrıntılı. Yeni bir not aç.");
+        if(draw.length()>MAX_CHARS)throw new IllegalArgumentException(Dil.t("Bu nottaki çizimler çok ayrıntılı. Yeni bir not aç."));
         JSONArray all=new JSONArray(draw),out=new JSONArray();
         for(int i=0;i<all.length();i++){
             JSONObject d=all.getJSONObject(i);if(strokes(d).isEmpty())continue;
             out.put(new JSONObject().put("v",1).put("s",d.getJSONArray("s")));
         }
-        if(out.length()>MAX_DRAWINGS)throw new IllegalArgumentException("Bir nota en çok "+MAX_DRAWINGS+" çizim eklenebilir.");
+        if(out.length()>MAX_DRAWINGS)throw new IllegalArgumentException(Dil.t("Bir nota en çok {0} çizim eklenebilir.",MAX_DRAWINGS));
         return out.length()==0?"":out.toString();
     }
     static int count(String draw){try{return draw.isEmpty()?0:new JSONArray(draw).length();}catch(Exception e){return 0;}}

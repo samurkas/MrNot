@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Uygulama açılmadan görünen yazılar: araç adları, kutucuk. Ekran yazıları assets/dil/en.json içindedir. -->
+<resources>
+<string name="task_desc">Sıradaki üç görevi gör, tamamla ve yeni görev ekle.</string>
+<string name="note_desc">Sabitlenen veya son düzenlenen notu aç ve hızlı not yaz.</string>
+<string name="task_widget">MrNot · Görev panosu</string>
+<string name="note_widget">MrNot · Hızlı not</string>
+<string name="quick_note">Hızlı not</string>
+<string name="new_note">Yeni bir not yaz</string>
+<string name="write_note">Not yaz</string>
+<string name="add_task">Görev ekle</string>
+<string name="tasks_here">Görevlerini burada gör</string>
+<string name="plan_tile">Sesle planla</string>
+</resources>

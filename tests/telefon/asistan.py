@@ -61,7 +61,7 @@ def step(name, fn):
 NOTES = ["Final programi. Fizik finali 18 Ocak saat 10:00, B Blok 204. Matematik finali 20 Ocak saat 13:30, Amfi 2.", "Ev wifi. Ag adi Cinar, sifre limon4821", "Bisiklet servisi. Zincir degisti, 850 TL tuttu, usta Ali.",
          "yarin nermin hanima aidati sor bide kapi zili bozuk onu soyle cumartesi markete ugra sut al"]
 def setup():
-    sh("settings put global animator_duration_scale 0; settings put global window_animation_scale 0; settings put global transition_animation_scale 0"); adb("install", "-r", "-g", APK, timeout=180); start()
+    sh("settings put global animator_duration_scale 0; settings put global window_animation_scale 0; settings put global transition_animation_scale 0"); adb("install", "-r", "-g", APK, timeout=180); sh(f"cmd locale set-app-locales {PKG} --user 0 --locales tr", ok=False); start()
     for t in NOTES: tap("^Not yaz"); write(t); hide(); tap("^Kaydet"); time.sleep(1)
 def ask(q): tap("^Defterine sor|Defterine sor"); write(q); hide(); tap("^Sor$")
 def today(): tap("^Defterine sor|Defterine sor"); tap("Bu hafta neler var"); see("Bu hafta için", 10); home()

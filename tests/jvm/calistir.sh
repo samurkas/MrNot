@@ -3,5 +3,5 @@
 set -e
 kok=$(cd "$(dirname "$0")/../.." && pwd); cikti=${CIKTI:-$(mktemp -d)}; J=$kok/app/src/main/java/app/katman/notes
 : "${ANDROID_JAR:?ANDROID_JAR ayarlanmalı}"
-javac -nowarn -encoding UTF-8 -cp "$ANDROID_JAR" -d "$cikti" $(find "$kok/tests/jvm" -name '*.java') $J/DeskStore.java $J/Repeat.java $J/Trash.java $J/Backup.java $J/BackupZip.java $J/Media.java $J/Drawing.java $J/SmartTask.java $J/SmartDate.java $J/NoteTasks.java $J/PlanTalk.java $J/ReminderPlan.java $J/Rating.java $(ls $J/Ask*.java)
+javac -nowarn -encoding UTF-8 -cp "$ANDROID_JAR" -d "$cikti" $(find "$kok/tests/jvm" -name '*.java') $J/DeskStore.java $J/Repeat.java $J/Trash.java $J/Backup.java $J/BackupZip.java $J/Media.java $J/Drawing.java $J/SmartTask.java $J/SmartDate.java $J/NoteTasks.java $J/PlanTalk.java $J/Dil.java $J/DateEn.java $J/PlanEn.java $J/ReminderPlan.java $J/Rating.java $(ls $J/Ask*.java)
 java $SECENEK ${CEVAPLAR:+-Dcevaplar=$CEVAPLAR} ${SORULAR:+-Dsorular=$SORULAR} -Dmodel="$kok/app/src/main/assets/akilli-gorev.bin" -Dsesplan="$kok/tests/sesplan" -Dasistan="$kok/tests/asistan" -Dnotlar="$kok/tests/notlar.txt" -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8 -Dfile.encoding=UTF-8 -cp "$cikti:$ANDROID_JAR" "app.katman.notes.${1:-StoreTest}" 
