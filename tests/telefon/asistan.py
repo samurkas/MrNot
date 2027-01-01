@@ -107,7 +107,7 @@ def replace(): tap("Notun yerine koy"); see("Notun düzeltildi"); snap("duzeltil
 def cancel():
     home(); ask("bisiklet kac para tuttu"); time.sleep(3); sh("input keyevent 4"); time.sleep(2); ask("bisiklet kac para tuttu"); s = reply(END); assert "850" in s, s; return s
 def delete():
-    home(); tap("Profil ve ayarlar"); tap("Asistanı telefondan sil"); tap("^Sil$"); see("Cevabı da yazsın"); return sh(f"ls -la /sdcard/Android/data/{PKG}/files/asistan", ok=False).strip().replace("\n", " ; ")
+    home(); tap("Profil ve ayarlar"); time.sleep(1); sh("input swipe 540 1900 540 700 300"); time.sleep(1); tap("Asistanı telefondan sil"); tap("^Sil$"); see("Cevabı da yazsın"); return sh(f"ls -la /sdcard/Android/data/{PKG}/files/asistan", ok=False).strip().replace("\n", " ; ")
 
 step("Kurulum ve notlar", setup); step("Modelsiz: gün listesi", today); step("Modelsiz: bulunan kayıtlar", without); step("İndirme bilgisi", info); step("İndirme", download)
 step("Soru: fizik finali", question("fizik finali ne zaman", "18 Ocak")); step("Bellek", memory); step("Soru: wifi", question("evin internet sifresi neydi", "limon4821")); step("Soru: cevabı yok", question("pasaport ne zaman bitiyor", "bulamadım"))

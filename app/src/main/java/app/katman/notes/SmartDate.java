@@ -146,7 +146,7 @@ final class SmartDate {
             }
             int next=has("gelecek","onumuzdeki")?1:0;boolean week=false;
             for(int i=0;i<t.size();i++){String s=at(i);
-                if(s.equals("ayin")){int d=number(i+1);if(d>0){LocalDate x=now.withDayOfMonth(1);while(d>x.lengthOfMonth()||x.withDayOfMonth(d).isBefore(now))x=x.plusMonths(1);return x.withDayOfMonth(d);}}
+                if(s.equals("ayin")){int d=number(i+1);if(d>0&&d<32){LocalDate x=now.withDayOfMonth(1);while(d>x.lengthOfMonth()||x.withDayOfMonth(d).isBefore(now))x=x.plusMonths(1);return x.withDayOfMonth(d);}}
                 if(s.equals("ay")&&at(i+1).startsWith("son"))return YearMonth.from(now).plusMonths(next).atEndOfMonth();
                 if(s.equals("ay")&&at(i+1).startsWith("bas"))return now.withDayOfMonth(1).plusMonths(1);
                 if(s.equals("yil")&&at(i+1).startsWith("son"))return now.withMonth(12).withDayOfMonth(31);

@@ -7,6 +7,7 @@ import java.util.*;
 public final class PlanTalkTest {
     static boolean in(String text,String roots){String f=SmartDate.fold(text);for(String r:roots.trim().split(" "))if(!r.isEmpty()&&!f.contains(r))return false;return true;}
     public static void main(String[] a) throws Exception {
+        PlanTalk.read("ayın 99 toplantı var ayın 2027 sunum",LocalDateTime.parse("2027-01-06T21:00"));   // bir zamanlar sonsuz döngüye giriyordu
         int say=0,whole=0,tw=0,tf=0,tx=0,dw=0,dr=0,hr=0,nw=0,nf=0,nx=0;
         for(String l:Files.readAllLines(Path.of(System.getProperty("sesplan"),System.getProperty("set","gelistirme.txt")))){
             if(l.startsWith("#")||l.isBlank())continue;String[] p=l.split(" => ");say++;boolean ok=true;
