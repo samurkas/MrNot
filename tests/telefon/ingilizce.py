@@ -39,18 +39,21 @@ def english(): choose("English"); home(); see(T("Çalışma masam")); return cle
 def legal(): home(); tap(T("Profil ve ayarlar")); bring(T("Gizlilik ve veri silme")); tap(T("Gizlilik ve veri silme")); time.sleep(1); snap("gizlilik"); return clean("gizlilik")[:300]
 # ---- mağaza görüntüleri: gerçek ekranlar, uydurma kayıtlar
 TASKS = ["Send the invoice to Hannah tomorrow at 10 am", "Water the plants every Sunday", "Dentist on Friday at 5:15 pm"]
-NOTES = ["Lisbon trip. Fly out March 12 at 7:40 AM. Hotel Mirador, 5 nights. Day trip to Sintra on the 15th.", "Home wifi. Network Maple, password lemon4821", "Groceries. Milk, eggs, rice, dish soap", "Book ideas. A story about the last ferry captain"]
+NOTES = ["Lisbon trip. Flight to Lisbon on March 12 at 7:40 AM. Hotel Mirador, 5 nights. Day trip to Sintra on the 15th.", "Home wifi. Network Maple, password lemon4821", "Groceries. Milk, eggs, rice, dish soap", "Book ideas. A story about the last ferry captain"]
+KITCHEN = "Kitchen renovation. Pay the deposit by January 20. Measure the counter on Saturday. Dave is the contractor."
 def shop():
     sh("pm clear " + PKG); sh(f"appops set {PKG} SCHEDULE_EXACT_ALARM allow", ok=False)
     for p in ("RECORD_AUDIO", "POST_NOTIFICATIONS"): sh(f"pm grant {PKG} android.permission.{p}", ok=False)
-    sh("wm size 1080x2160; wm density 420; settings put global sysui_demo_allowed 1; cmd statusbar collapse"); start()
-    say("tomorrow at 7 pm I have a meeting and tomorrow evening I have a shift at the workshop I need to finish the report by the 23rd|-|-"); tap("^" + T("Sesle planla")); see("3 tasks", 40); snap("MAGAZA-plan"); home()
+    sh("cmd statusbar collapse"); start()
     for t in NOTES: tap("^" + T("Not yaz")); write(t); hide(); tap("^" + T("Kaydet")); time.sleep(1); home()
     for t in TASKS:
-        tap("^" + T("Görev ekle")); write(t); hide(); n = find(", \\d+:\\d\\d|^Every |^Fri", 6)
+        tap("^" + T("Görev ekle")); write(t); hide(); n = find(", \\d+:\\d\\d|^Every |^Sun", 8)
         if n: touch(n)
         tap("^" + T("Kaydet")); time.sleep(1); home()
-    home(); snap("MAGAZA-masa"); tap("^Notes$"); time.sleep(1); snap("MAGAZA-notlar"); tap("^Tasks$"); time.sleep(1); snap("MAGAZA-gorevler"); home(); tap("^" + T("Not yaz")); write("Kitchen renovation. Pay the deposit by January 20. Measure the counter on Saturday. Dave is the contractor."); hide(); n = find("tasks found", 20); touch(n); time.sleep(1); snap("MAGAZA-nottan-gorev"); home(); tap("^Vault$|^Private"); time.sleep(1); snap("MAGAZA-kasa"); clean("kasa")
+    size(); snap("MAGAZA-masa"); tap("^Notes$"); time.sleep(1); snap("MAGAZA-notlar"); tap("^Tasks$"); time.sleep(1); snap("MAGAZA-gorevler"); home(); tap("^Vault$"); time.sleep(1); snap("MAGAZA-kasa"); clean("kasa"); home()
+    tap("^" + T("Not yaz")); write(KITCHEN); hide(); n = find("tasks found", 20); touch(n); time.sleep(1); snap("MAGAZA-nottan-gorev"); home()
+    say("tomorrow at 7 pm I have a meeting and tomorrow evening I have a shift at the workshop I need to finish the report by the 23rd|-|-"); tap("^" + T("Sesle planla")); see("3 tasks", 40); snap("MAGAZA-plan"); reset(); home()
+def size(): sh("wm size 1080x2160"); time.sleep(3); home()
 def reset(): sh("wm size reset; wm density reset")
 # ---- asistan
 END = "|".join(T(x) for x in D if re.match("Buradan buldum|Bunları buldum|.*bulamadım|Emin olduğum|.*yeterli boş|.*çalışamadı", x))
@@ -70,15 +73,17 @@ def download():
         if m: touch(m)
         time.sleep(6)
     return f"{time.time()-t:.0f} sn"
+def shot2(name):
+    if name: sh("wm size 1080x2160"); time.sleep(3); snap(name); reset(); time.sleep(2)
 def question(q, need, name=""):
     def f():
-        home(); ask(q); s = reply(END); clean("cevap"); assert re.search(need, s, re.I), s; name and snap(name); return s
+        home(); ask(q); s = reply(END); clean("cevap"); assert re.search(need, s, re.I), s; shot2(name); return s
     return f
 def on_note(button, done, need, name=""):
     def f():
-        home(); tap("^Notes$"); tap("Lisbon trip" if button != "Görevleri çıkar" else "Dave is|Kitchen"); hide(); tap(T("Özetle, düzelt, görev çıkar")); tap(T(button)); s = reply(done); clean(button); assert re.search(need, s, re.I), s; name and snap(name); return s
+        home(); tap("^Notes$"); tap("Lisbon trip" if button != "Görevleri çıkar" else "Dave is|Kitchen"); hide(); tap(T("Özetle, düzelt, görev çıkar")); tap(T(button)); s = reply(done); clean(button); assert re.search(need, s, re.I), s; shot2(name); return s
     return f
-def extra(): home(); tap("^" + T("Not yaz")); write("Kitchen renovation. Pay the deposit by January 20. Measure the counter on Saturday. Dave is the contractor."); hide(); tap("^" + T("Kaydet")); time.sleep(1)
+def extra(): home(); tap("^" + T("Not yaz")); write(KITCHEN); hide(); tap("^" + T("Kaydet")); time.sleep(1)
 steps = [("Kurulum, İngilizce açılış", setup), ("Ekranlarda Türkçe kalmaması", menus), ("Sesle plan", plan), ("Yazarken öneri", suggest), ("Nottan görev", found), ("Bildirim kanalları", notice), ("Gizlilik ekranı", legal), ("Türkçeye geçiş", turkish), ("İngilizceye dönüş", english), ("Mağaza görüntüleri", shop)]
 if os.environ.get("MODEL"):
     steps += [("Ek not", extra), ("İndirme", download), ("Soru: uçuş", question("when do we fly to Lisbon", "March 12", "MAGAZA-sor")), ("Soru: wifi", question("what is the home wifi password", "lemon4821")), ("Soru: cevabı yok", question("when does my passport expire", "couldn.t find|not find")),
