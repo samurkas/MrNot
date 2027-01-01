@@ -5,6 +5,14 @@ exec(compile(pathlib.Path(__file__).with_name("asistan.py").read_text(encoding="
 TILE = PKG + "/app.katman.notes.PlanTile"
 def say(t): sh('settings put global sahte_ses "' + t + '"')
 def tile(): sh("cmd statusbar expand-settings"); time.sleep(2); snap("kutucuk"); sh("cmd statusbar click-tile " + TILE); time.sleep(2)
+def home():                                             # kutucuk bağlı kalsın diye uygulama durdurulmadan masaya dönülür
+    sh("cmd statusbar collapse"); start()
+    for _ in range(6):
+        s = texts()
+        if "Kaydetmeden çık" in s: tap("Kaydetmeden çık"); continue
+        if "Çalışma masam" in s and not find("^Kapat$", 1): return
+        sh("input keyevent 4") if "MrNot" in s or "Sesle planla" in s else start(); time.sleep(1)
+    sh("am force-stop " + PKG); start()
 def titles(*need):
     s = texts()
     for n in need: assert re.search(n, s), f"yok: {n} | {s}"
@@ -12,10 +20,10 @@ def titles(*need):
 def setup():
     sh("settings put global animator_duration_scale 0; settings put global window_animation_scale 0; settings put global transition_animation_scale 0")
     adb("install", "-r", "-g", sys.argv[3], timeout=180); adb("install", "-r", "-g", APK, timeout=180); sh(f"appops set {PKG} SCHEDULE_EXACT_ALARM allow", ok=False)
-    sh("settings put secure voice_recognition_service app.sahte/.Ses"); sh(f"pm revoke {PKG} android.permission.RECORD_AUDIO"); start(); see("Sesle planla")
+    sh("settings put secure voice_recognition_service app.sahte/.Ses"); sh("appops set --uid app.sahte RECORD_AUDIO allow"); sh(f"pm revoke {PKG} android.permission.RECORD_AUDIO"); start(); see("Sesle planla")
 def add_tile():
     tap("Profil ve ayarlar"); tap("Sesle planla kutucuğu"); time.sleep(2); snap("kutucuk-sorusu"); tap("^(Add tile|Kutu ekle|Kutucuk ekle|Ekle)$", 8); time.sleep(2)
-    t = sh("settings get secure sysui_qs_tiles"); assert "PlanTile" in t, t; home(); return t.strip()[-80:]
+    t = sh("settings get secure sysui_qs_tiles"); assert "PlanTile" in t, t; sh("input keyevent 4"); return t.strip()[-80:]
 def approve():
     say("yarın 19'da toplantım var yarın akşam atölyede mesaim var|ayın 23'üne raporu bitirmem lazım|-|-"); tile(); tap("^(While using the app|Uygulamayı kullanırken)", 12); see("Dinliyorum", 10); snap("dinliyor")
     see("3 görev kaydet", 30); return titles("Toplantı", "Yarın, 19:00", "Atölyede mesai", "Raporu bitir", "23 Oca")

@@ -5,6 +5,7 @@ Bu sürüm mevcut MrNot mağaza kaydını günceller. Paket adı `app.katman.not
 ## 2.0.0'da değişen
 
 - Yeni özellik **Defterine sor**: telefonda çalışan yapay zekâ asistanı. Firestore kuralları 1.9.0 ile aynıdır, yeniden yayınlanmaz.
+- Yeni özellik **Sesle planla**: hızlı ayarlar kutucuğu ve kesintisiz dinleme. Yeni izin istemez (mikrofon izni 1.9.0'dan beri var). Kutucuk hizmetini yalnızca Android bağlayabilir.
 - **Veri güvenliği formu değişmez.** Notlar ve sorular telefonda işlenir. Google'ın [tanımında](https://support.google.com/googleplay/android-developer/answer/10787469?hl=tr) telefondan çıkmayan veri "toplanan veri" değildir. Model dosyası Hugging Face'ten kullanıcı isteyince iner, bu sırada not gönderilmez.
 - **Yeni izin yok.** Model bir veri dosyasıdır, çalıştırılabilir kod değildir; onu çalıştıran kitaplık paketin içindedir ([Cihaz ve ağın kötüye kullanımı](https://support.google.com/googleplay/android-developer/answer/16559646?hl=tr) kuralı).
 - **Yapay zekâ içerik kuralı:** [kural](https://support.google.com/googleplay/android-developer/answer/14094294?hl=tr) sohbetin uygulamanın merkezinde olduğu uygulamaları kapsar, var olan özelliği yapay zekâyla geliştiren verimlilik uygulamalarını kapsam dışında sayar. MrNot bir not defteridir ve cevaplar yalnızca kullanıcının kendi notlarından gelir. Play yine de sorarsa bu cevap verilir; ısrar ederse uygulama içine "cevabı bildir" düğmesi eklemek gerekir.
@@ -54,6 +55,8 @@ Mevcut mağaza girişindeki gizlilik ve hesap silme bağlantılarını gizli sek
 - **Yedek al** ile dosyayı İndirilenler'e kaydet. Uygulama verisi silinmiş ikinci bir telefonda **Yedekten geri yükle** ile aç; resimler ve sesler de gelmeli.
 - 35 dakika sonrasına tekrarlı bir görev ekle. Bildirim gelince **Tamamlandı**'ya bas; uygulama açılmadan görev bitmeli, sıradaki görünmeli. Başka bir görevde **1 saat ertele**'yi dene.
 - Yeni görevde ve yeni notta mikrofon düğmesiyle konuş; yazı doğru yere gelmeli.
+- **Profil ve ayarlar → Sesle planla kutucuğu** ile kutucuğu ekle. Kutucuğa dokun, iki üç iş anlat, aralarda birkaç saniye sus: dinleme sürmeli. Liste doğru mu, günü ve saati bak, kaydet. Telefon kilitliyken de dene: önce kilit açılmalı.
+- **Sesle planı onaysız kaydet**'i aç, yeniden anlat: doğrudan kaydedilmeli, **Hepsini geri al** kayıtları çöp kutusuna taşımalı. İnternet kapalıyken de dene.
 - Kasadaki nota resim ekle; ekran kilidinden sonra kasa açılmadan resim görünmemeli.
 - 1.8.0 kurulu telefona güncellemeyi kur; eski notlar, görevler ve kasa yerinde durmalı.
 - Play'in puan penceresi yalnızca Play'den kurulan uygulamada çıkar ve çıkıp çıkmayacağına Play karar verir. Denemek için iç test kanalı ya da Play Console'daki dahili uygulama paylaşımı kullanılır.

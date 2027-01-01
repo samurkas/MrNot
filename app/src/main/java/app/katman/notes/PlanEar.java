@@ -58,7 +58,10 @@ final class PlanEar implements RecognitionListener {
         switch(code){
             case SpeechRecognizer.ERROR_NO_MATCH: case SpeechRecognizer.ERROR_SPEECH_TIMEOUT:
                 if(++silent>=2)done(said.length()>0?"done":"quiet");else again(100);return;
-            case SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS:over("Dinlemek için mikrofon izni gerekiyor. İzni telefonun ayarlarından açabilirsin.");return;
+            case SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS:
+                // İzin penceresi kapanırken uygulama bir an arka planda sayılabilir; izin varsa kısa süre sonra yeniden denenir.
+                if(++failed<=2&&a.checkSelfPermission(android.Manifest.permission.RECORD_AUDIO)==android.content.pm.PackageManager.PERMISSION_GRANTED){drop();again(600);return;}
+                over("Dinlemek için mikrofon izni gerekiyor. İzni telefonun ayarlarından açabilirsin.");return;
             case SpeechRecognizer.ERROR_NETWORK: case SpeechRecognizer.ERROR_NETWORK_TIMEOUT: case SpeechRecognizer.ERROR_SERVER:over("Konuşma tanıma internete ulaşamadı.");return;
             case 12: case 13:over("Telefonunun konuşma tanıması Türkçeyi desteklemiyor ya da Türkçe paketi inmemiş.");return;
             default:                                     // meşgul ya da geçici hata: yeni tanıyıcıyla iki kez daha denenir
