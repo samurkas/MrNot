@@ -4,7 +4,13 @@ import pathlib, sys
 exec(compile(pathlib.Path(__file__).with_name("asistan.py").read_text(encoding="utf-8").split("\nNOTES = ")[0], "asistan.py", "exec"))
 TILE = PKG + "/app.katman.notes.PlanTile"
 def say(t): sh('settings put global sahte_ses "' + t + '"')
-def tile(): sh("cmd statusbar expand-settings"); time.sleep(2); snap("kutucuk"); sh("cmd statusbar click-tile " + TILE); time.sleep(2)
+def tile():                                             # kutucuğa gerçekten dokunulur; öteki sayfadaysa kaydırılır
+    sh("cmd statusbar expand-settings"); time.sleep(2)
+    for _ in range(4):
+        n = find("^Sesle planla", 2)
+        if n: snap("kutucuk"); touch(n); return
+        sh("input swipe 900 1000 150 1000 200"); time.sleep(1.5)
+    raise AssertionError("kutucuk panelde yok: " + texts()[:300])
 def home():                                             # kutucuk bağlı kalsın diye uygulama durdurulmadan masaya dönülür
     sh("cmd statusbar collapse"); start()
     for _ in range(6):

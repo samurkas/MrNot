@@ -11,6 +11,7 @@ public final class Ses extends RecognitionService {
     @Override protected void onStartListening(Intent i,Callback c){
         String all=Settings.Global.getString(getContentResolver(),"sahte_ses");if(all==null)all="";if(!all.equals(last)){last=all;at=0;}
         String[] p=all.split("\\|");String s=at<p.length?p[at++]:"-";
+        createContext(new android.content.ContextParams.Builder().setNextAttributionSource(c.getCallingAttributionSource()).build());   // mikrofon açılmadığı için veri teslimi denetimi tanıyıcıya kalır
         try{c.readyForSpeech(new Bundle());}catch(RemoteException e){return;}
         h.postDelayed(()->{try{if(s.equals("-")||s.isEmpty())c.error(SpeechRecognizer.ERROR_SPEECH_TIMEOUT);else if(s.equals("!"))c.error(SpeechRecognizer.ERROR_NETWORK);
             else{c.beginningOfSpeech();c.partialResults(of(s.substring(0,s.length()/2)));h.postDelayed(()->{try{c.endOfSpeech();c.results(of(s));}catch(RemoteException e){}},1200);}}catch(RemoteException e){}},1000);

@@ -15,7 +15,7 @@ public final class PlanTile extends TileService {
         Tile t=getQsTile();if(t==null)return;
         t.setState(Tile.STATE_INACTIVE);t.setLabel("Sesle planla");if(Build.VERSION.SDK_INT>=29)t.setSubtitle("MrNot");t.updateTile();
     }
-    @Override public void onClick(){if(isLocked())unlockAndRun(this::open);else open();}
+    @Override public void onClick(){android.util.Log.i("MrNot","kutucuk");if(isLocked())unlockAndRun(this::open);else open();}
     @SuppressWarnings("deprecation") @android.annotation.SuppressLint("StartActivityAndCollapseDeprecated")
     private void open(){
         Intent i=new Intent(this,PlanDoor.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
