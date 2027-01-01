@@ -1,0 +1,2 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"><uses-permission android:name="android.permission.RECORD_AUDIO"/>
+<application android:label="Sahte ses"><service android:name=".Ses" android:exported="true" android:label="Sahte ses"><intent-filter><action android:name="android.speech.RecognitionService"/></intent-filter></service></application></manifest>

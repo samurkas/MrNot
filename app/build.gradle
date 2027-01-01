@@ -23,8 +23,8 @@ android {
     }
     buildTypes {
         release { minifyEnabled true; shrinkResources true; proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro' }
-        // Play'deki uygulamanın ve 1.9 denemesinin yanına kurulan asistan denemesi: ayrı paket, ayrı veri. Google ile giriş çalışmaz.
-        deneme { initWith release; applicationIdSuffix '.asistan'; versionNameSuffix '-asistan'; signingConfig signingConfigs.debug; matchingFallbacks = ['release'] }
+        // Play'deki uygulamanın ve 1.9 denemesinin ve asistan denemesinin yanına kurulan 2.0 denemesi: ayrı paket, ayrı veri. Google ile giriş çalışmaz.
+        deneme { initWith release; applicationIdSuffix '.plan'; versionNameSuffix '-deneme'; signingConfig signingConfigs.debug; matchingFallbacks = ['release'] }
     }
 }
 dependencies {

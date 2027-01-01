@@ -5,12 +5,13 @@
 <!-- Saatli görevlerin bildirimi. Kullanıcı açar; kısıtlı USE_EXACT_ALARM bilerek kullanılmıyor. -->
 <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
 <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
-<!-- Yalnızca nota ses kaydı eklerken, kullanıcı düğmeye basınca istenir. -->
+<!-- Yalnızca nota ses kaydı eklerken ve sesle plan yaparken, kullanıcı düğmeye ya da kutucuğa basınca istenir. -->
 <uses-permission android:name="android.permission.RECORD_AUDIO"/>
 <uses-feature android:name="android.hardware.microphone" android:required="false"/>
 <uses-feature android:name="android.hardware.camera" android:required="false"/>
 <queries>
  <intent><action android:name="android.speech.action.RECOGNIZE_SPEECH"/></intent>
+ <intent><action android:name="android.speech.RecognitionService"/></intent>
  <intent><action android:name="android.media.action.IMAGE_CAPTURE"/></intent>
 </queries>
 <!-- WorkManager ön plan hizmeti kullanılmıyor; gereksiz izin ve hizmet kaldırıldı. -->
@@ -26,6 +27,8 @@
   <action android:name="android.intent.action.BOOT_COMPLETED"/><action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
   <action android:name="android.intent.action.TIME_SET"/><action android:name="android.intent.action.TIMEZONE_CHANGED"/>
   <action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED"/></intent-filter></receiver>
+<!-- Hızlı ayarlar kutucuğu; yalnızca sistem bağlanabilir. -->
+<service android:name=".PlanTile" android:exported="true" android:label="Sesle planla" android:icon="@drawable/plan_tile" android:permission="android.permission.BIND_QUICK_SETTINGS_TILE"><intent-filter><action android:name="android.service.quicksettings.action.QS_TILE"/></intent-filter></service>
 <!-- Asistanın modeli ayrı süreçte: bellek yetmezse defter kapanmaz. -->
 <service android:name=".AskService" android:exported="false" android:process=":asistan"/>
 <provider android:name="androidx.core.content.FileProvider" android:authorities="${applicationId}.foto" android:exported="false" android:grantUriPermissions="true"><meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/foto"/></provider>

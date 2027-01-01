@@ -1,0 +1,26 @@
+# İlk ölçüm (hiç görülmeden): 25 konuşmanın 19u eksiksiz, 41 görevin 38i; sonra düzeltmelerde kullanıldı.
+yarın okuldan çıkınca saat 4'te kuaföre uğrayacağım akşama da misafir gelecek => G|01-07|16:00|kuafor ugra ; G|01-07|19:00|misafir
+ayın 12'sinde kargo bekliyorum ayın 14'ünde iade süresi doluyor => G|01-12||kargo ; G|01-14||iade sure
+yarın sabah 10'da projeyi hocaya göstereceğim sonra laboratuvara geçip kartı lehimleyeceğim => G|01-07|10:00|proje hoca goster ; G|01-07||laboratuvar kart lehimle
+cumartesi günü saat 12'de babamı hastaneye götürmem lazım pazar da dinleneceğim => G|01-09|12:00|baba hastane gotur ; G|01-10||dinlen
+yarın saat 11 buçukta bankada işim var kimliğimi de yanıma almam lazım => G|01-07|11:30|banka is ; G|01-07||kimlig al
+not et servis ücreti 1500 lira perşembe akşamı servisi arayacağım => N|servis 1500 ; G|01-07|19:00|servis ara
+haftaya cuma saat 17'de veli toplantısı var => G|01-15|17:00|veli toplanti
+yarın iki işim var birincisi pasaport fotoğrafı çektirmek ikincisi noterden vekalet almak => G|01-07||pasaport fotograf ; G|01-07||noter vekalet
+bugün gece 11'de sunucuyu yeniden başlatmam lazım => G|01-06|23:00|sunucu baslat
+yarın 9 buçuk gibi evden çıkarım 10'da atölyede olurum motor sürücüsünü takacağım => G|01-07|09:30|ev cik ; G|01-07|10:00|atolye ; G|01-07||motor surucu tak
+hafta sonu kitap okuyacağım => G|01-09||kitap oku
+akü 24 voltta stabil çalıştı şarj aleti bozuk yarın yeni şarj aleti sipariş vereceğim => N|aku 24 sarj ; G|01-07||sarj siparis ver
+yarın öğleye kadar raporu teslim et öğleden sonra serbestim => G|01-07|12:00|rapor teslim
+ayın 18'i saat 9'da matematik sınavı ayın 19'u saat 13'te fizik sınavı ayın 21'i saat 10'da programlama sınavı => G|01-18|09:00|matematik sinav ; G|01-19|13:00|fizik sinav ; G|01-21|10:00|programlama sinav
+yarın anneme çiçek al => G|01-07||anne cicek al
+pazartesi sabah erkenden yola çıkacağız salı akşamı döneceğiz => G|01-11|09:00|yola cik ; G|01-12|19:00|don
+yarın saat 20:30'da maç var onu izleyeceğim => G|01-07|20:30|mac ; G|01-07||izle
+yarın spora gitmeyeceğim => N|spor gitme
+her sabah 8'de vitamin içeceğim her cuma da odayı temizleyeceğim => G|01-07|08:00|vitamin ic ; G|01-08||oda temizle
+yarın saat 3'te ahmet abiyle görüşeceğim sponsorluk dosyasını da yanımda götüreyim => G|01-07|15:00|ahmet gorus ; G|01-07||sponsor dosya gotur
+önce ekmek al sonra çocuğu okuldan al saat 15'te => G|||ekmek al ; G|01-07|15:00|cocu okul al
+yarın sabah uyanınca çamaşırları as öğlen bulaşık makinesini boşalt akşam yemeği hazırla => G|01-07|09:00|camasir as ; G|01-07|12:00|bulasik bosalt ; G|01-07||aksam yemegi hazirla
+15 Şubat'a kadar makaleyi bitirmem gerekiyor 1 Şubat'ta da ilk taslağı göndereceğim => G|02-15||makale bitir ; G|02-01||taslag gonder
+telefonun ekranı kırılmış tamirci 2000 lira istiyor => N|ekran tamirci 2000
+yarın saat 14'te online görüşme linki mailde => G|01-07|14:00|online gorusme

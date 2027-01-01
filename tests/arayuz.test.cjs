@@ -12,7 +12,7 @@ function app(features = ["voice", "camera", "record"]) {
   const html = fs.readFileSync(A + "index.html", "utf8").replace(/<script.*<\/script>/, "");
   const dom = new JSDOM(html, { url: "https://katman.invalid/index.html", runScripts: "outside-only", pretendToBeVisual: true }), w = dom.window, sent = [], errors = [];
   w.pack = { state: "hazir", name: "Deneme", site: "Site", size: 1281000000 };
-  w.Katman = { state: () => call("state"), mutate: (op, a) => call(op, a), request: (a) => sent.push(a), reminder: () => "Her akşam 21:00", can: (x) => /^ask/.test(x) ? call("can", x) === "true" : features.includes(x), ask: (j) => { sent.push("ask"); w.asked = j; }, askCancel: () => sent.push("askCancel"), askPack: () => JSON.stringify(w.pack), stash: (t) => call("stash", t), takeStash: () => call("takeStash"), noteTasks: (t) => sent.push("noteTasks:" + t), prepareSuggest: () => {}, suggest: (t, d, i) => sent.push("suggest:" + i + ":" + t) };
+  w.Katman = { state: () => call("state"), mutate: (op, a) => call(op, a), request: (a) => sent.push(a), reminder: () => "Her akşam 21:00", planAuto: () => !!w.planAutoOn, setPlanAuto: (v) => { w.planAutoOn = v; }, planRead: (t) => call("planRead", t), can: (x) => /^ask/.test(x) ? call("can", x) === "true" : features.includes(x), ask: (j) => { sent.push("ask"); w.asked = j; }, askCancel: () => sent.push("askCancel"), askPack: () => JSON.stringify(w.pack), stash: (t) => call("stash", t), takeStash: () => call("takeStash"), noteTasks: (t) => sent.push("noteTasks:" + t), prepareSuggest: () => {}, suggest: (t, d, i) => sent.push("suggest:" + i + ":" + t) };
   w.Element.prototype.scrollIntoView = () => {};
   const g = new Proxy({}, { get: (t, k) => t[k] || (() => {}), set: (t, k, v) => { t[k] = v; return true; } });
   w.HTMLCanvasElement.prototype.getContext = () => g;
@@ -20,7 +20,7 @@ function app(features = ["voice", "camera", "record"]) {
   w.HTMLCanvasElement.prototype.getBoundingClientRect = () => ({ left: 0, top: 0, width: 500, height: 700 });
   w.Path2D = class { constructor(d) { this.d = d; } };
   w.addEventListener("error", (e) => errors.push(e.message));
-  for (const f of ["icons.js", "draw.js", "extras.js", "ask.js", "ui.js"]) new vm.Script(fs.readFileSync(A + f, "utf8"), { filename: f }).runInContext(dom.getInternalVMContext());
+  for (const f of ["icons.js", "draw.js", "extras.js", "ask.js", "plan.js", "ui.js"]) new vm.Script(fs.readFileSync(A + f, "utf8"), { filename: f }).runInContext(dom.getInternalVMContext());
   const q = (s) => w.document.querySelector(s), all = (s) => [...w.document.querySelectorAll(s)];
   const tap = (s, i = 0) => { const e = typeof s === "string" ? all(s)[i] : s; assert.ok(e, "düğme yok: " + s); assert.ok(!e.disabled, "düğme kapalı: " + s); e.dispatchEvent(new w.MouseEvent("click", { bubbles: true })); };
   const type = (s, v) => { q(s).value = v; q(s).dispatchEvent(new w.Event("input", { bubbles: true })); };
@@ -184,4 +184,27 @@ async function assistant() {
   call("askSet", "off"); p = app([]); ok(!p.q('[data-a="ask"]'), "kapatınca kaybolur"); p.act("account"); ok(p.q('[data-a="askSwitch"]'), "ayardan açılır"); p.tap('[data-a="askSwitch"]'); eq(p.sent.pop(), "ask:on"); ok(call("ask", JSON.stringify({ id: 1, kind: "sor", question: "Fizik finali" })).includes("Asistan kapalı"), "kapalıyken çalışmaz"); call("askSet", "on"); p = app([]); p.act("legal"); p.tap('[data-a="askLicense"]'); ok(p.q("#overlay").textContent.includes("Permission is hereby granted"), "lisans metni"); p.w.kBack(); ok(p.q("#overlay").textContent.includes("Gizlilik ve veri silme"), "lisanstan geri"); p.act("account"); p.tap('[data-a="askDelete"]'); ok(p.q("#overlay").textContent.includes("Notların silinmez"), "silmeden sorar"); p.tap('[data-a="accept"]'); eq(p.sent.pop(), "pack:delete", "silme"); eq(p.errors, [], "hata yok");
   call("askModel", "yok");
 }
-(async () => { for (const t of [tasks, trash, media, noteTasks, idle, stash, assistant]) await t(); console.log("GEÇTİ: " + n + " arayüz denetimi (tekrar, çöp kutusu, yedek, ekler, çizim, nottan görev, asistan)"); process.exit(0); })().catch((e) => { console.error(e); process.exit(1); });
+async function plans() {
+  call("reset"); let p = app(["voice", "listen"]);
+  // onaylı: dinle, önizle, düzelt, kaydet
+  p.tap('[data-a="plan"]'); eq(p.sent.pop(), "planListen", "dinleme istenir"); p.ev("plan", { state: "on" }); ok(p.q("#overlay").textContent.includes("Dinliyorum"), "dinliyor");
+  p.ev("plan", { state: "live", text: "yarın 19'da" }); eq(p.q("#planLive").textContent, "yarın 19'da", "duyulan görünür"); p.tap('[data-a="planStop"]'); eq(p.sent.pop(), "planStop");
+  p.ev("plan", { state: "done", text: "yarın 19'da toplantım var faturayı yatırmam lazım kapının şifresi 4821 bunu not et" }); eq(p.all(".plan-item").length, 3, "üç kayıt"); eq(p.state().tasks.length, 0, "onaysız kaydedilmez");
+  ok(p.q('[data-a="planSave"]').textContent.includes("2 görev ve 1 not kaydet"), "düğme sayısı: " + p.q('[data-a="planSave"]').textContent);
+  p.tap('[data-a="planPick"]', 1); p.tap('button.ib[data-a="planEdit"]', 0); p.q("#pt").value = "Takım toplantısı"; p.q("#pm").value = "20:00"; p.tap('[data-a="planEditDone"]'); ok(p.q("#planBody").textContent.includes("20:00"), "düzeltme görünür");
+  p.tap('[data-a="planTalk"]'); p.ev("plan", { state: "on" }); p.w.kBack(); eq(p.sent.pop(), "planCancel", "geri dinlemeyi keser"); eq(p.all(".plan-item").length, 3, "liste durur");
+  p.tap('[data-a="planSave"]'); let s = p.state(); eq(s.tasks.map((t) => [t.title, t.day, t.time]), [["Takım toplantısı", iso(1), "20:00"]], "seçilen görev"); eq(s.notes.map((x) => x.body), ["Kapının şifresi 4821"], "not"); ok(p.q("#overlay").textContent.includes("1 görev ve 1 not kaydedildi"), "sonuç");
+  p.tap('[data-a="planUndo"]'); s = p.state(); eq([s.tasks.length, s.notes.length, s.trash.length], [0, 0, 2], "geri alındı"); eq(p.all(".plan-item").length, 2, "liste geri geldi"); p.w.kBack(); ok(p.q("#overlay").textContent.includes("Plan kaydedilmesin mi"), "çıkarken sorar"); p.tap('[data-a="cancelConfirm"]'); eq(p.all(".plan-item").length, 2); p.w.kBack(); p.tap('[data-a="accept"]'); eq(p.q("#overlay").hidden, true, "kapandı");
+  // onaysız, kutucuktan
+  p.act("account"); p.tap('[data-a="planAuto"]'); ok(p.w.planAutoOn, "ayardan açılır"); p.w.kBack();
+  p.ev("route", { action: "plan", id: "dinle" }); eq(p.sent.pop(), "planListen", "kutucuk dinler"); p.ev("plan", { state: "on" }); p.ev("plan", { state: "done", text: "yarın 9'da dersim var saat 11'de noter" }); eq(p.state().tasks.map((t) => [t.title, t.time]), [["Ders", "09:00"], ["Noter", "11:00"]], "doğrudan kaydedilir"); ok(p.q('[data-a="planUndo"]'), "geri al düğmesi");
+  p.ev("route", { action: "plan", id: "dinle" }); eq(p.sent.pop(), "planListen", "ikinci plan"); p.ev("plan", { state: "on" }); p.ev("plan", { state: "left", text: "yarın spor" }); eq(p.state().tasks.length, 2, "uygulamadan çıkınca kaydetmez, sorar"); p.tap('[data-a="planSave"]'); p.tap('[data-a="close"]');
+  // başka uygulamanın açtığı ekran dinlemez
+  p.sent.length = 0; p.ev("route", { action: "plan", id: "" }); eq(p.sent, [], "kendiliğinden dinlemez"); ok(p.q("#pw"), "yazma alanı"); p.type("#pw", "ayın 23'üne şunları halletmem lazım poster basılacak bilet alınacak"); p.w.planAutoOn = false; p.tap('[data-a="planWrite"]'); eq(p.all(".plan-item").length, 2, "yazıdan liste");
+  p.tap('[data-a="planText"]'); p.type("#pw", "<img src=x onerror=alert(1)> al"); p.tap('[data-a="planWrite"]'); ok(!p.q("#planBody img"), "metin kaçırılır");
+  // hatalar
+  p = app(["listen"]); p.tap('[data-a="plan"]'); p.ev("plan", { state: "error", text: "Mikrofon izni verilmedi." }); ok(p.q("#planBody").textContent.includes("izni verilmedi") && p.q("#pw"), "izin yoksa yazılır"); p.ev("plan", { state: "quiet", text: "" });
+  p = app([]); p.act("plan"); ok(p.q("#pw") && !p.q('[data-a="planTalk"]'), "konuşma yoksa yalnız yazı");
+  p = app(["voice"]); p.act("plan"); eq(p.sent.pop(), "voice", "telefonun konuşma penceresi"); p.ev("voice", { text: "yarın 10'da dişçi" }); eq(p.all(".plan-item").length, 1, "pencereden gelen söz"); eq(p.errors, [], "hata yok");
+}
+(async () => { for (const t of [plans, tasks, trash, media, noteTasks, idle, stash, assistant]) await t(); console.log("GEÇTİ: " + n + " arayüz denetimi (tekrar, çöp kutusu, yedek, ekler, çizim, nottan görev, asistan, sesle plan)"); process.exit(0); })().catch((e) => { console.error(e); process.exit(1); });

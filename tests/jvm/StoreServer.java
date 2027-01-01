@@ -31,6 +31,7 @@ public final class StoreServer {
                     case "askSteps":out=steps.toString();steps.clear();break;
                     case "askSeen":out=((Canned)AskDesk.test).seen.toString();break;
                     case "ask":{java.util.concurrent.SynchronousQueue<String> q=new java.util.concurrent.SynchronousQueue<>();AskDesk.run(android(),db,in,r->{if(r.contains("\"state\":\"ara\"")){steps.add(r);return;}try{q.offer(r,5,java.util.concurrent.TimeUnit.SECONDS);}catch(InterruptedException e){}});out=q.poll(5,java.util.concurrent.TimeUnit.SECONDS);if(out==null)out="{}";break;}
+                    case "planRead":out=PlanTalk.read(in,java.time.LocalDateTime.now()).toString();break;
                     case "pending":out=db.pending(db.scope()).toString();break;
                     default:db.change(p,new JSONObject(in));out="{\"ok\":true}";
                 }

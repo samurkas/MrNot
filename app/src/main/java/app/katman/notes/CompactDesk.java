@@ -62,7 +62,7 @@ final class CompactDesk {
         if(e.equals("unlocked")){Runnable next=afterUnlock;afterUnlock=null;if(next!=null)next.run();else{tab="Kasa";query="";}render();return;}
         if(e.equals("locked")){if(sensitive&&editor!=null)editor.dismiss();sensitive=false;afterUnlock=null;if(tab.equals("Kasa"))query="";render();a.command("publicScreen");return;}
         if(e.equals("session")){if(editor!=null)editor.dismiss();tab="Masa";query="";alert(m);a.command("publicScreen");}
-        if(e.equals("route")){try{JSONObject r=new JSONObject(m);String act=r.getString("action");go(act.toLowerCase(Locale.ROOT).contains("task")?"Görevler":"Notlar");if(act.equals("newTask"))task(null);if(act.equals("newNote"))note(null,false);if(act.equals("note")){JSONArray ns=db.publicView().getJSONArray("notes");int i=DeskStore.find(ns,r.getString("id"));if(i>=0)note(ns.getJSONObject(i),false);}}catch(Exception ex){alert("Kayıt açılamadı.");}return;}
+        if(e.equals("route")){try{JSONObject r=new JSONObject(m);String act=r.getString("action");if(act.equals("plan")){if(editor==null){go("Masa");plan("",true);}return;}go(act.toLowerCase(Locale.ROOT).contains("task")?"Görevler":"Notlar");if(act.equals("newTask"))task(null);if(act.equals("newNote"))note(null,false);if(act.equals("note")){JSONArray ns=db.publicView().getJSONArray("notes");int i=DeskStore.find(ns,r.getString("id"));if(i>=0)note(ns.getJSONObject(i),false);}}catch(Exception ex){alert("Kayıt açılamadı.");}return;}
         render();
     }
     void render(){
@@ -73,7 +73,7 @@ final class CompactDesk {
         content.addView(text(LocalDate.now().format(DateTimeFormatter.ofPattern("d MMMM EEEE",tr)),13,MUTE,false));gap(content,5);
         content.addView(text(tab.equals("Masa")?"Çalışma masam":tab.equals("Kasa")?"Gizli kasa":tab.equals("Görevler")?"Görevlerim":"Notlarım",32,FG,true));gap(content,13);
         if(!query.isEmpty())content.addView(button("Arama: "+query+"  ×",PANEL,MINT,()->{query="";render();}));
-        if(tab.equals("Masa")){LinearLayout quick=row();content.addView(quick);flex(quick,button("＋  Not yaz",MINT,DARK,()->note(null,false)));gap(quick,8);flex(quick,button("＋  Görev ekle",PANEL,FG,()->task(null)));section("Görevlerim");showTasks(true);section("Notlarım");showNotes(false,true);gap(content,12);content.addView(button("Ekip defterleri",PANEL,MINT,()->a.command("teams")));}
+        if(tab.equals("Masa")){LinearLayout quick=row();content.addView(quick);flex(quick,button("＋  Not yaz",MINT,DARK,()->note(null,false)));gap(quick,8);flex(quick,button("＋  Görev ekle",PANEL,FG,()->task(null)));gap(content,8);content.addView(button("Sesle planla",PANEL,MINT,()->plan("",true)));section("Görevlerim");showTasks(true);section("Notlarım");showNotes(false,true);gap(content,12);content.addView(button("Ekip defterleri",PANEL,MINT,()->a.command("teams")));}
         else if(tab.equals("Görevler")){content.addView(button("＋  Görev ekle",MINT,DARK,()->task(null)));gap(content,10);showTasks(false);}
         else if(tab.equals("Notlar")){content.addView(button("＋  Not yaz",MINT,DARK,()->note(null,false)));gap(content,10);showNotes(false,false);}
         else if(!db.opened()){section("Sana özel notlar");content.addView(text("Kasayı parmak izinle veya telefonunun ekran kilidiyle aç. Gizli notlar bu alanda saklanır.",14,MUTE,false));gap(content,16);content.addView(button("Kasayı aç",MINT,DARK,()->a.command("vault")));}
@@ -166,10 +166,28 @@ final class CompactDesk {
         AlertDialog.Builder b=new AlertDialog.Builder(a).setTitle(exists?"Görevi düzenle":"Yeni görev").setView(scroll).setNegativeButton("Vazgeç",null).setPositiveButton("Kaydet",null);if(exists)b.setNeutralButton("Sil",null);AlertDialog d=b.show();editor=d;d.setOnDismissListener(x->{onVoice=null;onSuggest=null;suggestId++;if(editor==d)editor=null;});
         d.getButton(-1).setOnClickListener(v->{try{JSONObject arg=new JSONObject().put("id",t.optString("id")).put("title",title.getText().toString()).put("day",day[0]).put("time",time[0]).put("repeat",repeats[repeat.getSelectedItemPosition()]).put("priority",priority.getSelectedItemPosition());if(apply("task",arg)){d.dismiss();a.taskSaved(arg);}}catch(Exception ex){alert("Görev kaydedilemedi.");}});if(exists)d.getButton(-3).setOnClickListener(v->del("deleteTask",t,false));
     }
+    /** Sesle plan, hafif arayüz: telefonun konuşma penceresi açılır, çıkan liste seçilerek ya da onaysız kaydedilir. */
+    void plan(String before,boolean speak){
+        if(speak&&a.canVoice()){onVoice=said->{onVoice=null;plan((before+" "+said).trim(),false);};a.command("voice");return;}
+        if(before.isEmpty()){LinearLayout form=col();pad(form,14);EditText box=field(form,"Yarın 19'da toplantım var…","",true);new AlertDialog.Builder(a).setTitle("Planını yaz").setView(form).setNegativeButton("Vazgeç",null).setPositiveButton("Listeye çevir",(d,w)->{String s=box.getText().toString().trim();if(!s.isEmpty())plan(s,false);}).show();return;}
+        JSONArray found;try{found=PlanTalk.read(before,java.time.LocalDateTime.now());}catch(Exception ex){found=new JSONArray();}
+        if(found.length()==0){alert("Bundan bir görev ya da not çıkaramadım.");return;}
+        JSONArray list=found;String[] names=new String[list.length()];boolean[] on=new boolean[names.length];Arrays.fill(on,true);
+        for(int i=0;i<names.length;i++){JSONObject o=list.optJSONObject(i);String day=o.optString("day"),rep=repeatName(o.optString("repeat"));names[i]=o.optString("kind").equals("note")?"Not: "+o.optString("body"):o.optString("title")+"\n"+(day.isEmpty()?"Tarih yok":LocalDate.parse(day).format(DateTimeFormatter.ofPattern("d MMMM EEEE",tr)))+(o.optString("time").isEmpty()?"":", "+o.optString("time"))+(rep.isEmpty()?"":", "+rep.toLowerCase(tr));}
+        if(DeskActivity.planAuto(a)){savePlan(list,on);return;}
+        AlertDialog.Builder b=new AlertDialog.Builder(a).setTitle("Bunları kaydedeyim mi?").setMultiChoiceItems(names,on,(d,i,c)->on[i]=c).setNegativeButton("Vazgeç",null).setPositiveButton("Kaydet",(d,w)->savePlan(list,on));
+        if(a.canVoice())b.setNeutralButton("Devam et",(d,w)->plan(before,true));b.show();
+    }
+    private void savePlan(JSONArray list,boolean[] on){
+        int n=0;JSONObject timed=null;
+        for(int i=0;i<on.length;i++)if(on[i])try{JSONObject o=list.getJSONObject(i);boolean note=o.getString("kind").equals("note");JSONObject arg=note?new JSONObject().put("body",o.getString("body")).put("tag","Genel"):new JSONObject().put("title",o.getString("title")).put("day",o.getString("day")).put("time",o.getString("time")).put("repeat",o.getString("repeat")).put("priority",1);
+            if(!apply(note?"note":"task",arg))break;n++;if(!note&&!o.getString("time").isEmpty())timed=arg;}catch(Exception ex){break;}
+        if(n>0)alert(n+" kayıt eklendi.");if(timed!=null)a.taskSaved(timed);
+    }
     void profile(){
         String[][] entries={{"Google ile oturum aç","google"},{"Cihaz kilidiyle oturum aç","device"},{"Çöp kutusu",""},{"Yedek al","backup"},{"Yedekten geri yükle","restoreBackup"},{"Görev panosu widget’ını ekle","widgetTasks"},{"Hızlı not widget’ını ekle","widgetNotes"},
-            {"Ekip defterleri","teams"},{"Günlük plan hatırlatması","dailyReminder"},{"Oturumu kapat","signout"},{"Gizlilik politikası","privacy"},{"Hesap silme","deletion"},{"Bu defteri telefondan sil","eraseLocal"}};
+            {"Ekip defterleri","teams"},{"Günlük plan hatırlatması","dailyReminder"},{DeskActivity.planAuto(a)?"Sesle planı onaylı kaydet":"Sesle planı onaysız kaydet","planAuto"},{"Sesle planla kutucuğunu ekle","planTile"},{"Oturumu kapat","signout"},{"Gizlilik politikası","privacy"},{"Hesap silme","deletion"},{"Bu defteri telefondan sil","eraseLocal"}};
         String[] names=new String[entries.length];for(int i=0;i<names.length;i++)names[i]=entries[i][0];
-        new AlertDialog.Builder(a).setTitle(state.optString("profile","Misafir")+" · "+state.optString("sync","Bu telefon")).setItems(names,(d,w)->{if(entries[w][1].isEmpty())trash();else if(entries[w][1].equals("backup"))new AlertDialog.Builder(a).setTitle("Yedek al").setMessage("Gizli kasa yedeğe girmez. Dosya şifreli değildir, açan herkes notlarını okuyabilir. Sana ait bir yere kaydet.").setNegativeButton("Vazgeç",null).setPositiveButton("Devam",(x,y)->a.command("backup")).show();else a.command(entries[w][1]);}).show();
+        new AlertDialog.Builder(a).setTitle(state.optString("profile","Misafir")+" · "+state.optString("sync","Bu telefon")).setItems(names,(d,w)->{if(entries[w][1].isEmpty())trash();else if(entries[w][1].equals("planAuto")){boolean auto=!DeskActivity.planAuto(a);DeskActivity.setPlanAuto(a,auto);alert(auto?"Bundan sonra söylediklerin doğrudan kaydedilecek.":"Bundan sonra önce listeyi göreceksin.");}else if(entries[w][1].equals("backup"))new AlertDialog.Builder(a).setTitle("Yedek al").setMessage("Gizli kasa yedeğe girmez. Dosya şifreli değildir, açan herkes notlarını okuyabilir. Sana ait bir yere kaydet.").setNegativeButton("Vazgeç",null).setPositiveButton("Devam",(x,y)->a.command("backup")).show();else a.command(entries[w][1]);}).show();
     }
 }

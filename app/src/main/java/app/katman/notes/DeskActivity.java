@@ -117,6 +117,7 @@ public final class DeskActivity extends Activity {
     @Override public void onRequestPermissionsResult(int code,String[] names,int[] results){
         super.onRequestPermissionsResult(code,names,results);
         if(code==DeskExtras.MIC){extras.micAnswer(results.length>0&&results[0]==android.content.pm.PackageManager.PERMISSION_GRANTED);return;}
+        if(code==DeskExtras.PLAN){extras.planAnswer(results.length>0&&results[0]==android.content.pm.PackageManager.PERMISSION_GRANTED);return;}
         TaskReminder.refresh(this);if(code!=43)return;
         if(TaskReminder.canNotify(this)){event("message",reminderInfo);askExactOnce();}else event("message",NOTIFY_OFF);
     }
@@ -169,9 +170,9 @@ public final class DeskActivity extends Activity {
         setIntent(new Intent(this,DeskActivity.class));
         if(!"katman".equals(u.getScheme())||!"desk".equals(u.getAuthority())||u.getPathSegments().isEmpty())return;
         String action=u.getPathSegments().get(0);
-        if(!Arrays.asList("tasks","notes","note","newTask","newNote").contains(action))return;
+        if(!Arrays.asList("tasks","notes","note","newTask","newNote","plan").contains(action))return;
         if(!store.scope().equals(u.getQueryParameter("s"))) { event("error","Bu widget başka bir oturuma ait.");Widgets.refresh(this);return; }
-        try {event("route",new JSONObject().put("action",action).put("id",u.getPathSegments().size()>1?u.getPathSegments().get(1):"").toString());}catch(Exception ignored){}
+        try {event("route",new JSONObject().put("action",action).put("id",action.equals("plan")?(PlanTile.takeAsk()?"dinle":""):u.getPathSegments().size()>1?u.getPathSegments().get(1):"").toString());}catch(Exception ignored){}
     }
     boolean canVoice(){return extras.can("voice");}
     /** Ekranda açık bir pencere ya da form yoksa çalıştırır. */
@@ -186,6 +187,9 @@ public final class DeskActivity extends Activity {
         if(compact!=null&&!isDestroyed()){compact.event(name,message);return;}
         if(ready&&web!=null&&!isDestroyed()) web.evaluateJavascript("window.kEvent && window.kEvent("+JSONObject.quote(name)+","+JSONObject.quote(message)+")",null);
     }
+    /** Sesle plan: onaysız kaydetme seçimi, bu telefonda durur. */
+    static boolean planAuto(Context c){return c.getSharedPreferences("display",MODE_PRIVATE).getBoolean("planAuto",false);}
+    static void setPlanAuto(Context c,boolean on){c.getSharedPreferences("display",MODE_PRIVATE).edit().putBoolean("planAuto",on).apply();}
     private final class Bridge {
         @JavascriptInterface public boolean compactGraphics(){
             ActivityManager am=(ActivityManager)getSystemService(ACTIVITY_SERVICE);
@@ -193,7 +197,7 @@ public final class DeskActivity extends Activity {
         }
         @JavascriptInterface public String state() {try{return store.view().toString();}catch(Exception e){return "{\"error\":\"Defter okunamadı. Depolamayı ve cihaz kilidini kontrol et.\"}";}}
         @JavascriptInterface public String mutate(String op,String args) {
-            try {JSONObject a=new JSONObject(args);store.change(op,a);Widgets.refresh(DeskActivity.this);if(op.equals("task"))runOnUiThread(()->taskSaved(a));if(op.equals("toggle"))finished(a);return "{\"ok\":true}";}
+            try {JSONObject a=new JSONObject(args);store.change(op,a);Widgets.refresh(DeskActivity.this);if(op.equals("task")&&!a.optBoolean("quiet"))runOnUiThread(()->taskSaved(a));if(op.equals("toggle"))finished(a);return "{\"ok\":true}";}
             catch(Exception e) {String msg=e instanceof IllegalArgumentException||e instanceof IllegalStateException?e.getMessage():"Değişiklik kaydedilemedi. Defterini yeniden açıp dene.";return "{\"error\":"+JSONObject.quote(msg)+"}";}
         }
         /** Görev tamamlandıysa puan penceresi için uygun an olabilir. */
@@ -211,6 +215,9 @@ public final class DeskActivity extends Activity {
         @JavascriptInterface public void request(String action){runOnUiThread(()->command(action));}
         @JavascriptInterface public void suggest(String text,String day,int id){Smart.suggest(DeskActivity.this,text,day,id,json->runOnUiThread(()->event("suggest",json)));}
         @JavascriptInterface public void prepareSuggest(){Smart.prepare(DeskActivity.this);}
+        @JavascriptInterface public String planRead(String text){try{return PlanTalk.read(text,java.time.LocalDateTime.now()).toString();}catch(Exception e){android.util.Log.w("MrNot","plan",e);return "[]";}}
+        @JavascriptInterface public boolean planAuto(){return DeskActivity.planAuto(DeskActivity.this);}
+        @JavascriptInterface public void setPlanAuto(boolean on){DeskActivity.setPlanAuto(DeskActivity.this,on);}
         @JavascriptInterface public String reminder(){return DailyReminder.label(DeskActivity.this);}
     }
     void command(String action) {
@@ -247,6 +254,7 @@ public final class DeskActivity extends Activity {
                 case "pack:wifi": case "pack:any": AskPack.get(this,action.equals("pack:any"));event("askState","");break;
                 case "pack:stop": AskPack.stop(this);event("askState","");break;
                 case "pack:delete": AskPack.delete(this);event("askState","");break;
+                case "planTile": PlanTile.add(this);break;
                 default: extras.command(action);
             }
         }catch(Exception e){event("error","İşlem tamamlanamadı. Cihaz ayarlarını kontrol edip yeniden dene.");}

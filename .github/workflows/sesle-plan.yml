@@ -1,0 +1,160 @@
+# Sesle planlı 2.0'ı derler ve sanal telefonda dolaşır. Yalnızca sesle-plan dalında çalışır; Play'e hiçbir şey göndermez, hiçbir şeyi yayın anahtarıyla imzalamaz.
+name: Sesle plan
+on:
+  push: { branches: [sesle-plan], paths: ['app/**', 'build.gradle', 'tests/telefon/**', '.github/workflows/sesle-plan.yml'] }
+permissions: { contents: read }
+concurrency: { group: 'sesle-plan-${{ github.sha }}' }
+defaults: { run: { shell: bash } }
+jobs:
+  derle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy: { fail-fast: false, matrix: { abi: [arm64-v8a, x86_64] } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17', cache: gradle }
+      # Deneme sürümünün anahtarı hep aynı kalsın ki yenisi eskisinin üstüne kurulabilsin.
+      - uses: actions/cache@v4
+        with: { path: ~/.android/debug.keystore, key: 'plan-anahtari-1-${{ matrix.abi }}' }
+      - uses: actions/cache@v4
+        with: { path: app/.cxx, key: 'cxx2-${{ matrix.abi }}-${{ hashFiles(''app/src/main/cpp/**'') }}' }
+      - name: SDK
+        run: set +o pipefail; yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0" > /dev/null
+      - name: Derle
+        run: |
+          rm -rf cikti; mkdir cikti; sh ./gradlew --no-daemon --console=plain assembleDeneme :sahte:assembleDebug -Psahte -Pabi='${{ matrix.abi }}' 2>&1 | tee cikti/derle.log
+          cp tests/telefon/sahte-ses/build/outputs/apk/debug/*.apk cikti/sahte.apk
+          cp app/build/outputs/apk/deneme/*.apk 'cikti/MrNot-2.0-deneme-${{ matrix.abi }}.apk'; unzip -l cikti/MrNot*.apk | grep -E "lib/|gbnf"; ls -l cikti
+      # Güncelleme denemesi aynı imzayı ve aynı paket adını ister: Play'deki 1.9.0 da burada derlenir.
+      - name: 1.9.0
+        if: matrix.abi == 'x86_64'
+        run: |
+          git worktree add ../eski e648b5d; cp app/src/deneme/google-services.json ../eski/app/src/deneme/; cd ../eski
+          sed -i "s/applicationIdSuffix '.deneme'/applicationIdSuffix '.plan'/" app/build.gradle; sh ./gradlew --no-daemon --console=plain assembleDeneme && cp app/build/outputs/apk/deneme/*.apk "$GITHUB_WORKSPACE/cikti/eski.apk"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'apk-${{ matrix.abi }}', path: cikti, retention-days: 14 }
+  # Play'e gidecek imzasız paket ve ondan üretilen, sanal telefona kurulabilen kopya.
+  yayin:
+    if: contains(github.event.head_commit.message, '[tam]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17', cache: gradle }
+      - uses: actions/cache@v4
+        with: { path: app/.cxx, key: 'cxx2-yayin-${{ hashFiles(''app/src/main/cpp/**'') }}' }
+      - name: SDK
+        run: set +o pipefail; yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0" > /dev/null
+      - name: Derle
+        run: |
+          rm -rf cikti; mkdir cikti; sh ./gradlew --no-daemon --console=plain lintRelease bundleRelease 2>&1 | tee cikti/derle.log
+          cp app/build/outputs/bundle/release/*.aab cikti/uygulama.aab; cp app/build/reports/lint-results-release.txt cikti/ || true
+      - name: Denetle
+        run: |
+          gh release download -R google/bundletool -p 'bundletool-all-*.jar' -O bundletool.jar
+          python3 tests/telefon/paket.py cikti/uygulama.aab bundletool.jar | tee cikti/paket.txt
+          keytool -genkeypair -keystore gecici.jks -storepass gecici1 -keypass gecici1 -alias g -keyalg RSA -dname CN=gecici -validity 30 2>/dev/null
+          K="--ks=gecici.jks --ks-pass=pass:gecici1 --ks-key-alias=g --key-pass=pass:gecici1"
+          java -jar bundletool.jar build-apks --bundle=cikti/uygulama.aab --output=t.apks $K; echo '{"supportedAbis":["arm64-v8a"],"supportedLocales":["tr-TR"],"screenDensity":440,"sdkVersion":35}' > telefon.json
+          java -jar bundletool.jar get-size total --apks=t.apks --device-spec=telefon.json | tee -a cikti/paket.txt; echo '{"supportedAbis":["armeabi-v7a"],"supportedLocales":["tr-TR"],"screenDensity":320,"sdkVersion":28}' > telefon.json
+          java -jar bundletool.jar get-size total --apks=t.apks --device-spec=telefon.json | tee -a cikti/paket.txt
+          java -jar bundletool.jar build-apks --mode=universal --bundle=cikti/uygulama.aab --output=u.apks $K; unzip -p u.apks universal.apk > cikti/evrensel.apk; ls -l cikti
+        env: { GH_TOKEN: '${{ github.token }}' }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: yayin, path: cikti, retention-days: 14 }
+  # Asistanın bütün adımları: 6 GB bellekle deneme sürümü, 8 GB bellekle Play paketinin kendisi.
+  plan:
+    needs: derle
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env: { BELLEK: '4096' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: apk-x86_64, path: d }
+      - run: bash tests/telefon/ac.sh
+      - name: Dolaş
+        run: |
+          export PATH="$ANDROID_HOME/platform-tools:$PATH"; python3 tests/telefon/plan.py d/MrNot-2.0-deneme-x86_64.apk ekranlar d/sahte.apk 2>&1 | tee sonuc.txt
+      - if: always()
+        run: mkdir -p ekranlar && cp sonuc.txt ekranlar/ || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: ekranlar-plan, path: ekranlar, retention-days: 7 }
+  telefon:
+    if: contains(github.event.head_commit.message, '[tam]')
+    needs: [derle, yayin]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy: { fail-fast: false, matrix: { bellek: [6144, 8192] } }
+    env: { BELLEK: '${{ matrix.bellek }}', HIZLI: '1' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: d }
+      - run: bash tests/telefon/ac.sh
+      - name: Dolaş
+        run: |
+          export PATH="$ANDROID_HOME/platform-tools:$PATH"
+          if [ $BELLEK = 6144 ]; then python3 tests/telefon/asistan.py d/apk-x86_64/MrNot-2.0-deneme-x86_64.apk ekranlar; else PAKET=app.katman.notes python3 tests/telefon/asistan.py d/yayin/evrensel.apk ekranlar; fi 2>&1 | tee sonuc.txt
+      - if: always()
+        run: mkdir -p ekranlar && cp sonuc.txt emulator.log ekranlar/ || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'ekranlar-${{ matrix.bellek }}', path: ekranlar, retention-days: 7 }
+  # 1.9.0'dan güncelleme ve 1.9'un kendi adımları (ekler, bildirim, yedek, kasa); giriş ve eşitleme yerel Firebase ile.
+  gerileme:
+    if: contains(github.event.head_commit.message, '[tam]')
+    needs: derle
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy: { fail-fast: false, matrix: { is: [dolas, esitle] } }
+    env: { BELLEK: '4096' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: apk-x86_64, path: d }
+      - uses: actions/setup-java@v4
+        if: matrix.is == 'esitle'
+        with: { distribution: temurin, java-version: '25' }
+      - name: Yerel Firebase
+        if: matrix.is == 'esitle'
+        run: |
+          echo '{"firestore":{"rules":"firestore.rules"},"emulators":{"auth":{"host":"127.0.0.1","port":9099},"firestore":{"host":"127.0.0.1","port":8080},"ui":{"enabled":false}}}' > yerel.json
+          nohup npx --yes firebase-tools emulators:start --only auth,firestore --project mrnot-dd4e8 --config yerel.json > firebase.log 2>&1 &
+          for i in $(seq 60); do grep -q 'All emulators ready' firebase.log && break; sleep 3; done; tail -5 firebase.log; grep -q 'All emulators ready' firebase.log
+      - run: bash tests/telefon/ac.sh
+      - name: Dolaş
+        run: |
+          export PATH="$ANDROID_HOME/platform-tools:$PATH"; sed -i 's/app.katman.notes.deneme/app.katman.notes.plan/' tests/telefon/dene.py
+          if [ ${{ matrix.is }} = dolas ]; then python3 tests/telefon/dene.py d/eski.apk d/MrNot-2.0-deneme-x86_64.apk ekranlar; else python3 tests/r8/esitleme.py d/MrNot-2.0-deneme-x86_64.apk ekranlar; fi 2>&1 | tee sonuc.txt
+      - if: always()
+        run: mkdir -p ekranlar && cp sonuc.txt emulator.log firebase.log ekranlar/ || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'gerileme-${{ matrix.is }}', path: ekranlar, retention-days: 7 }
+  # Sonuçlar ve ekranlar bu dalda cikti/ klasörüne yazılır; uygulama dosyaları yalnızca iletisinde [apk] geçen gönderimde ve bütün adımlar geçtiyse eklenir.
+  sakla:
+    needs: [derle, yayin, plan, telefon, gerileme]
+    if: always() && !cancelled()
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    env: { ILETI: '${{ github.event.head_commit.message }}' }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: sesle-plan }
+      - uses: actions/download-artifact@v4
+        with: { path: d }
+      - run: |
+          rm -rf cikti; mkdir -p cikti/hata; mkdir -p cikti/plan cikti/asistan; cp -r d/ekranlar-plan/. cikti/plan/ || true; cp -r d/ekranlar-8192/. cikti/asistan/ || true
+          for x in ekranlar-plan ekranlar-6144 ekranlar-8192 gerileme-dolas gerileme-esitle; do cp d/$x/sonuc.txt cikti/sonuc-$x.txt || true; cp d/$x/*HATA* d/$x/*ekran.txt cikti/hata/ 2>/dev/null || true; done
+          cp d/yayin/paket.txt d/yayin/lint-results-release.txt cikti/ || true
+          case "$ILETI" in *"[apk]"*) if [ -f cikti/paket.txt ] && [ $(ls cikti/sonuc-*.txt | wc -l) = 5 ] && ! grep -q "^HATA" cikti/sonuc-*.txt cikti/paket.txt; then cp d/apk-arm64-v8a/*.apk cikti/; cp d/yayin/uygulama.aab cikti/MrNot-2.0.0-imzasiz.aab; (cd cikti && sha256sum *.apk *.aab > SHA256.txt); fi;; esac
+          echo "${{ github.sha }}" > cikti/KAYNAK.txt; git add -f cikti   # .gitignore apk ve aab dosyalarını atlar
+          git -c user.name="github-actions" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Sesle plan denemesi çıktısı (${{ github.sha }})"
+          for i in 1 2 3; do git pull -q --rebase origin sesle-plan && git push -q origin HEAD:sesle-plan && break; sleep 5; done

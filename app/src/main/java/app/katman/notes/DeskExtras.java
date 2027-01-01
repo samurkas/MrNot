@@ -25,7 +25,7 @@ import org.json.JSONObject;
 /** Telefonun başka ekranlarını ya da donanımını kullanan 1.9 işleri: yedek dosyası, resim seçme, kamera, ses kaydı, konuşma. */
 final class DeskExtras {
     private static final int SAVE=81,OPEN=82,PICK=83,CAMERA=84,VOICE=85;
-    static final int MIC=44;
+    static final int MIC=44,PLAN=45;
     private static final int LIMIT=10*60*1000;
     private static final ExecutorService IO=Executors.newSingleThreadExecutor();
     private static boolean swept;
@@ -34,7 +34,7 @@ final class DeskExtras {
     private boolean away,secret;private File photo;
 
     DeskExtras(DeskActivity a,Bundle saved){
-        this.a=a;store=DeskStore.get(a);
+        this.a=a;store=DeskStore.get(a);ear=new PlanEar(a);
         if(saved!=null){secret=saved.getBoolean("ek.kasa");limit=saved.getInt("ek.sayi",1);String f=saved.getString("ek.foto","");if(!f.isEmpty())photo=new File(photos(),f);}
         if(swept)return;swept=true;
         IO.execute(()->{try{File[] left=photos().listFiles();if(left!=null)for(File f:left)if(System.currentTimeMillis()-f.lastModified()>Trash.DAY)f.delete();store.sweep(7*Trash.DAY);}catch(Exception e){Log.w("MrNot","temizlik",e);}});
@@ -54,6 +54,7 @@ final class DeskExtras {
             case "camera":return p.hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY)&&new Intent(MediaStore.ACTION_IMAGE_CAPTURE).resolveActivity(p)!=null;
             case "record":return p.hasSystemFeature(PackageManager.FEATURE_MICROPHONE);
             case "noteTasks":return true;
+            case "listen":return p.hasSystemFeature(PackageManager.FEATURE_MICROPHONE)&&PlanEar.can(a);
             default:return false;
         }
     }
@@ -67,6 +68,10 @@ final class DeskExtras {
             case "camera":camera(x[1].equals("1"));return true;
             case "record":secret=x[1].equals("1");
                 if(a.checkSelfPermission(Manifest.permission.RECORD_AUDIO)==PackageManager.PERMISSION_GRANTED)record();else a.requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO},MIC);return true;
+            case "planListen":stopSound();
+                if(a.checkSelfPermission(Manifest.permission.RECORD_AUDIO)==PackageManager.PERMISSION_GRANTED)ear.start();else a.requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO},PLAN);return true;
+            case "planStop":ear.finish();return true;
+            case "planCancel":ear.cancel();return true;
             case "recordStop":finishRecording(true);return true;
             case "recordCancel":finishRecording(false);return true;
             case "play":play(x[1]);return true;
@@ -179,6 +184,10 @@ final class DeskExtras {
         catch(Exception e){Log.w("MrNot","resim",e);return null;}
     }
 
+    // ---- Sesle plan ----
+    private final PlanEar ear;
+    void planAnswer(boolean granted){if(granted)ear.start();else try{a.event("plan",json().put("state","error").put("text","Mikrofon izni verilmedi. İzni telefonun ayarlarından açabilirsin.").toString());}catch(Exception ignored){}}
+
     // ---- Ses kaydı ----
     private MediaRecorder recorder;private ParcelFileDescriptor tape;private long started;private AudioFocusRequest focus;
     private void hush(boolean on){
@@ -244,6 +253,6 @@ final class DeskExtras {
     }
 
     /** Uygulama arka plana geçerken: ses durur, süren kayıt nota eklenir. Kasadaki kayıt, kasa kilitleneceği için bırakılır. */
-    void leave(){stopSound();finishRecording(!secret);}
-    void close(){main.removeCallbacksAndMessages(null);if(player!=null){player.release();player=null;}if(recorder!=null)drop();}
+    void leave(){ear.leave();stopSound();finishRecording(!secret);}
+    void close(){ear.cancel();main.removeCallbacksAndMessages(null);if(player!=null){player.release();player=null;}if(recorder!=null)drop();}
 }

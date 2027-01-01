@@ -3,7 +3,7 @@ Kullanım: python3 tests/telefon/asistan.py YENI.apk CIKTI_KLASORU   (adb ile ba
 import os, pathlib, re, subprocess, sys, time, traceback, xml.etree.ElementTree as ET
 
 APK, OUT = sys.argv[1], pathlib.Path(sys.argv[2]); OUT.mkdir(parents=True, exist_ok=True)
-PKG = os.environ.get("PAKET", "app.katman.notes.asistan"); results = []; shot = 0
+PKG = os.environ.get("PAKET", "app.katman.notes.plan"); results = []; shot = 0
 def adb(*a, ok=True, raw=False, timeout=120):
     r = subprocess.run(["adb", *a], capture_output=True, timeout=timeout)
     if ok and r.returncode: raise RuntimeError(" ".join(a)[:120] + ": " + (r.stderr or r.stdout).decode(errors="replace")[:300])

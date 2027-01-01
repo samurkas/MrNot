@@ -97,7 +97,7 @@ function empty(icon, title, sub, action = "", btn = "") {
 function desk() {
   const notes = sortedNotes(data.notes).slice(0, 4);
   const tasks = sortedTasks(data.tasks.filter(t => !t.done)).slice(0, 3);
-  const quick = '<div class="quick"><button class="green" data-a="newNote">' + ico("edit",22) + 'Not yaz</button><button class="secondary" data-a="newTask">' + ico("listPlus",22) + 'Görev ekle</button></div>' + askRow();
+  const quick = '<div class="quick"><button class="green" data-a="newNote">' + ico("edit",22) + 'Not yaz</button><button class="secondary" data-a="newTask">' + ico("listPlus",22) + 'Görev ekle</button></div>' + planRow() + askRow();
   const sheets = notes.length ? notes.map(n => paper(n)).join("") :
     '<button class="empty-notes" data-a="newNote"><span class="bubble">' + ico("edit",21) + '</span><span><strong>İlk notunu yaz</strong><small>Notların burada kartlar halinde görünür.</small></span></button>';
   return head(esc(date.format(new Date())), "Çalışma masam") + quick +
@@ -160,7 +160,7 @@ function setting(icon, title, sub, act2, end = "") {
 }
 function account() {
   const guest = data.kind === "guest";
-  sheet("account", "Profil ve ayarlar", '<div class="splashrow"><span class="ib">' + ico("profile") + "</span><div><h3>" + esc(data.profile) + "</h3><small>" + esc(data.email || (guest ? "Misafir defteri · Bu telefon" : "Ekran kilidiyle açılan yerel defter")) + "</small></div></div>" + ((guest || data.sync === "Bu telefon") ? '<div class="stack-buttons"><button class="google-btn" data-a="google">' + gMark() + 'Google ile oturum aç</button><button class="outline-cta" data-a="device">' + ico("fingerprint", 18) + "Cihaz kilidiyle oturum aç</button></div>" : "") + (data.kind === 'google' ? '<p class="small-info">Eşitleme · ' + esc(data.sync) + '</p>' : '') + '<p class="small-info">Google hesabındaki normal notlar ve görevler eşitlenir. Gizli kasa bu telefonda kalır.</p>' + setting("trash", "Çöp kutusu", trashSummary(), "trash") + setting("download", "Yedekle ve geri yükle", backupSummary(), "backupSheet") + setting("widget", "Ana ekran widget’ları", "Görev panosu ve hızlı not", "widgets") + setting("tasks", "Günlük plan hatırlatması", esc(reminderLabel()), "dailyReminder") + askSetting() + setting("shield", "Gizlilik ve veri silme", "Politika, hesap silme, defteri silme", "legal") + (!guest ? setting("logout", "Oturumu kapat", "Misafir defterine dön", "signout") : ""));
+  sheet("account", "Profil ve ayarlar", '<div class="splashrow"><span class="ib">' + ico("profile") + "</span><div><h3>" + esc(data.profile) + "</h3><small>" + esc(data.email || (guest ? "Misafir defteri · Bu telefon" : "Ekran kilidiyle açılan yerel defter")) + "</small></div></div>" + ((guest || data.sync === "Bu telefon") ? '<div class="stack-buttons"><button class="google-btn" data-a="google">' + gMark() + 'Google ile oturum aç</button><button class="outline-cta" data-a="device">' + ico("fingerprint", 18) + "Cihaz kilidiyle oturum aç</button></div>" : "") + (data.kind === 'google' ? '<p class="small-info">Eşitleme · ' + esc(data.sync) + '</p>' : '') + '<p class="small-info">Google hesabındaki normal notlar ve görevler eşitlenir. Gizli kasa bu telefonda kalır.</p>' + setting("trash", "Çöp kutusu", trashSummary(), "trash") + setting("download", "Yedekle ve geri yükle", backupSummary(), "backupSheet") + setting("widget", "Ana ekran widget’ları", "Görev panosu ve hızlı not", "widgets") + setting("tasks", "Günlük plan hatırlatması", esc(reminderLabel()), "dailyReminder") + planSettings() + askSetting() + setting("shield", "Gizlilik ve veri silme", "Politika, hesap silme, defteri silme", "legal") + (!guest ? setting("logout", "Oturumu kapat", "Misafir defterine dön", "signout") : ""));
   askWatch();
 }
 function legal() {
@@ -299,6 +299,7 @@ function closeRequested() {
     }, () => kind === "editNote" ? drawNote() : drawTask(), "Kaydetmeden çık");
     return;
   }
+  if (planClose()) return;
   if (askClose()) return;
   if (extraClose()) return;
   if (["widgets", "legal"].includes(modal)) {
@@ -497,7 +498,8 @@ function act(a, id) {
       command(a);
       break;
     default:
-      if (a.startsWith("ask")) askAct(a, id);
+      if (a.startsWith("plan")) planAct(a, id);
+      else if (a.startsWith("ask")) askAct(a, id);
       else extraAct(a, id);
       break;
     case "signout":
@@ -556,7 +558,7 @@ document.addEventListener("keydown", (e) => {
   }
 });
 window.kEvent = (e, msg) => {
-  if (askEvent(e, msg) || extraEvent(e, msg)) return;
+  if (planEvent(e, msg) || askEvent(e, msg) || extraEvent(e, msg)) return;
   if (e === "error" || e === "message") {
     pending = "";
     notify(msg);
@@ -626,8 +628,21 @@ window.kEvent = (e, msg) => {
       notify("Önce açık olan kaydı kaydet ya da kapat.");
       return;
     }
+    if (r.action === "plan" && modal === "plan") {
+      if (plan.step === "review" || plan.step === "write") planAct("planTalk");
+      else if (plan.step === "saved") openPlan(!!r.id);
+      return;
+    }
+    if (modal === "plan" && plan.items.some((x) => x.on)) {
+      notify("Önce açık olan planı kaydet ya da kapat.");
+      return;
+    }
+    if (modal === "plan") command("planCancel");
     read();
-    if (r.action === "tasks" || r.action === "notes") go(r.action);
+    if (r.action === "plan") {
+      go("desk");
+      openPlan(r.id === "dinle");
+    } else if (r.action === "tasks" || r.action === "notes") go(r.action);
     else if (r.action === "newTask") {
       go("tasks");
       editorTask();
