@@ -248,7 +248,7 @@ final class DateEn {
     }
 
     // ---------- gün ve saatin birleşmesi ----------
-    private static final Pattern EVENING=Pattern.compile("(?i)\\b(dinner|supper|movie|cinema|film|party|drinks?|concert|theat(?:er|re)|bar|pub|date night|bedtime|sunset|game night|match|nightclub|club)\\b"),
+    private static final Pattern EVENING=Pattern.compile("(?i)\\b(dinner|supper|movie|cinema|film|party|drinks?|concert|theat(?:er|re)|bar|pub|date night|bedtime|sunset|game night|match|nightclub|club|rehearsal|choir|recital)\\b"),
         MORNING=Pattern.compile("(?i)\\b(breakfast|wake|get up|sunrise|alarm|jog|morning)\\b");
     /** Aynı kayda ait sözlerin günü, saati ve tekrarı. text: kaydın geri kalanı; "dinner at 8" akşamdır. current: gün söylenmediyse kullanılacak gün. */
     static SmartDate.When of(List<Mark> marks,String text,LocalDateTime now,String current){

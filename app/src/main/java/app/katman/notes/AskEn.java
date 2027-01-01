@@ -39,6 +39,9 @@ final class AskEn {
     }
     private static String end(String t){return t.length()>3&&t.endsWith("e")?t.substring(0,t.length()-1):t;}
 
+    /** Cümleler ve satırlar; "St. Anne's", "Dr. Park" bölünmez. */
+    static String[] lines(String body){return body.split("(?<=[.!?])(?<!\\b(?:St|Dr|Mr|Ms|No|vs)\\.)(?<!\\b(?:Mrs|Prof|a\\.m|p\\.m)\\.)\\s+|\\n+");}
+
     // ---------- soru zamanı ----------
     static final Pattern MONEY=Pattern.compile(".* (how much|cost|costs|price|pay|paid|owe|owes|owed|fee|debt|spend|spent|bill) .*"),WHEN=Pattern.compile(".* (when|what time|which day|what day|how late|until when) .*"),
         LISTING=Pattern.compile(".* (tasks?|to dos?|todos?|todo list|need to do|have to do|should i do|left to do|do i have|have i got|my plans?|my schedule|agenda|anything planned|forget|forgot|pending|open tasks?) .*"),
@@ -109,9 +112,9 @@ final class AskEn {
     static final String WORDS="The user is searching their own notes. Suggest at most 10 English words likely to appear in the note that answers \"question\": synonyms, everyday phrasings, related names. Do not answer the question. Format: {\"words\":[\"...\"]}";
     static final String SUM=BASE+"Your job is to summarize the note in \"text\". At most five short points; keep dates, amounts, names and things to do, add nothing new. Write in the language of the note. Format: {\"points\":[\"...\"]}";
     static final String TIDY=BASE+"Your job is to fix the spelling, punctuation and line layout of the note in \"text\". Keep the meaning, the numbers, the names and every piece of information; do not add, remove or summarize. Put separate items on separate lines. Keep the language of the note. Format: {\"text\":\"...\"}";
-    static final String PLAN=BASE+"Your job is to extract things to do from the source, following the request in \"question\". Take only what the user has to do; leave out what has already happened or what someone else will do. At most 10 tasks. In \"when\", copy the day words the note uses for that item letter by letter (tomorrow, on Friday, January 22); do not calculate dates, and leave it empty if no day is written. In \"time\" write the 24-hour time, or leave it empty if none is written. "
+    static final String PLAN=BASE+"Your job is to extract things to do from the source, following the request in \"question\". Take only what the user has to do; leave out what has already happened or what someone else will do. At most 10 tasks. In \"when\", copy the day words the note uses for that item letter by letter (tomorrow, on Friday, January 22); do not calculate dates, and leave it empty if no day is written. If one deadline covers several items, write it for each of them. In \"time\" write the 24-hour time, or leave it empty if none is written. "
         +"Format: {\"tasks\":[{\"title\":\"short, starts with a verb\",\"when\":\"day words from the note or empty\",\"time\":\"HH:MM or empty\"}]}";
-    static final String VERIFY="You are checking the answer of a notes assistant. Is \"answer\" about the person, thing and time that was asked, and does it say the same as \"record\"? If the record is about another person, course, event or time, or the question stays unanswered, write no; otherwise write yes. Format: {\"result\":\"yes\"}";
+    static final String VERIFY="You are checking the answer of a notes assistant. Is \"answer\" about the person, thing and time that was asked, and does it say the same as \"record\"? If the record is about another person, course, event or time, if a question about the past is answered with a plan for the future, or the question stays unanswered, write no; otherwise write yes. Format: {\"result\":\"yes\"}";
     static final String AGAIN="Your previous answer failed a check: write the source number, the letter-by-letter quote and the numbers carefully.";
     private static final Map<String,String> KEYS=new HashMap<>(),BACK=new HashMap<>();
     static{for(String p:("bugun:today takvim:calendar kaynaklar:sources soru:question onceki:previous cevap:answer baslik:title metin:text uyari:warning kayit:record no:no tur:type yazildi:written durum:status gun:day saat:time tekrar:repeat "

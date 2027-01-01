@@ -130,7 +130,7 @@ final class AskSearch {
     }
     /** Notta aralığa düşen günün geçtiği ilk satır ya da cümle. */
     static String dayLine(String body,LocalDate written,Range r){
-        if(r.from!=null)for(String x:body.split("(?<=[.!?])\\s+(?=[^\\d\\s])|\\n+"))if(touches(x,written,r.from,r.to))return x.trim().length()>160?x.trim().substring(0,157).trim()+"…":x.trim();
+        if(r.from!=null)for(String x:(Dil.en?AskEn.lines(body):body.split("(?<=[.!?])\\s+(?=[^\\d\\s])|\\n+")))if(touches(x,written,r.from,r.to))return x.trim().length()>160?x.trim().substring(0,157).trim()+"…":x.trim();
         return "";
     }
 
@@ -237,7 +237,7 @@ final class AskSearch {
     /** Notta soruyla en çok ortak sözcüğü olan satır ya da cümle; kayıt listesinde başlığın altında gösterilir. */
     static String line(String body,String question,String previous){
         Map<String,Double> q=terms(question,1);if(q.size()<2&&previous!=null)for(Map.Entry<String,Double> e:terms(previous,0.6).entrySet())q.merge(e.getKey(),e.getValue(),Math::max);
-        String best="";double top=-1;for(String s:body.split("(?<=[.!?])\\s+|\\n+")){s=s.trim();if(s.isEmpty())continue;double n=0;Set<String> seen=new HashSet<>();for(String w:words(s)){seen.add(stem(w));seen.add(head(w));}for(Map.Entry<String,Double> e:q.entrySet())if(seen.contains(e.getKey()))n+=e.getValue();if(n>top){top=n;best=s;}}
+        String best="";double top=-1;for(String s:(Dil.en?AskEn.lines(body):body.split("(?<=[.!?])\\s+|\\n+"))){s=s.trim();if(s.isEmpty())continue;double n=0;Set<String> seen=new HashSet<>();for(String w:words(s)){seen.add(stem(w));seen.add(head(w));}for(Map.Entry<String,Double> e:q.entrySet())if(seen.contains(e.getKey()))n+=e.getValue();if(n>top){top=n;best=s;}}
         return best.length()>160?best.substring(0,157).trim()+"…":best;
     }
     /** Uzun notun yalnızca soruyla ilgili bölümleri alınır; atlanan yer "…" ile belli edilir. */

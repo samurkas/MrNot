@@ -1,0 +1,33 @@
+App name (en-US, default for every other language)
+MrNot: AI Notes & Voice Tasks
+
+Short description
+Say your plans and they become tasks. Ask your notes and get the answer.
+
+Full description
+MrNot keeps the day's tasks and notes on one desk. Sort your notes with colors and tags and pin the ones you use most. Give tasks a date, a time and a priority, get a notification 30 minutes before they are due, and tick them off when they are done. Type "meeting tomorrow at 7 pm" and MrNot suggests the day and the time. One tap applies it.
+
+In the evening, just say your plans. Tap the Plan by voice tile in quick settings and say "I have a meeting tomorrow at 7 pm, and I need to finish the report by the 23rd." MrNot turns these into tasks with their day and time, and everything else you say into notes. You can check the list first, or save straight away and undo with one tap. Your phone's speech recognition service turns your voice into text.
+
+Add pictures, voice recordings and pen drawings to your notes. Pick out the things to do inside a long note and turn them into tasks. Save what you do every week or month as a repeating task. When you finish it, the next one appears by itself.
+
+Ask "When do we fly to Lisbon?" or "What's the home Wi-Fi password?" Ask your notes finds the answer in your own notes and shows which note it came from. It can summarize a long note, tidy up the spelling and suggest the tasks in it. Nothing in your note changes unless you tap.
+
+The assistant runs inside your phone. Your notes and questions are not sent anywhere, and it never looks into your private vault. For written answers you download a 2.6 GB model once. This needs Android 9 and at least 6 GB of memory. If you don't download it, or your phone isn't suitable, MrNot still lists the related notes and the day's tasks. Answers are written by AI and can be wrong, so check anything important in your note.
+
+Deleted notes and tasks wait in the trash for 30 days. You can back up your notebook with its pictures and voice recordings to a single file and restore it on a new phone. Pictures and voice recordings are not sent to your account. They stay on your phone and in your backup file.
+
+Sign in with your Google account to reach your regular notes and tasks on your other Android devices. You can write without internet too. Changes are sent to your account when you open the app with a connection again.
+
+Keep private notes in a vault that opens with your screen lock. The vault stays on this phone. Add the quick note and task board widgets to your home screen for a shorter way in.
+
+You don't need an account to start as a guest. To work with your team, sign in with Google, create a team notebook and invite your friends by their Google email addresses. The team appears in their list when they open the app. Members can read shared notes, mark them as important and comment on them. In polls, each person has one vote. You get a notification when a new note or poll is shared, and a reminder every evening to plan the next day.
+
+MrNot is in English and Turkish. You can change the language in Profile and settings.
+
+Release notes (en-US)
+MrNot now speaks English.
+• Plan by voice: tap the quick settings tile and talk about tomorrow. Tasks are saved with their day and time, notes separately.
+• Ask your notes: finds the answer in your own notes and shows which note it came from. It runs on your phone.
+• Written answers need a one-time 2.6 GB download and at least 6 GB of memory.
+It can misunderstand, so check anything important.

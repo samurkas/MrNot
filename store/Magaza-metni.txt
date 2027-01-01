@@ -1,5 +1,5 @@
 Uygulama adı
-MrNot
+MrNot: Yapay Zekâlı Not
 
 Kısa açıklama
 Planını anlat, görev ve nota dönüşsün. Aradığını notlarından bul.
@@ -26,7 +26,7 @@ Misafir olarak başlamak için hesap açman gerekmez. Ekibinle çalışmak isted
 Sürüm notları (tr-TR)
 Planını anlat, MrNot yazsın. Sorunu sor, notlarından bulsun.
 • Sesle planla: hızlı ayarlar kutucuğuna dokun, yarını anlat. Görevler günü ve saatiyle, notlar ayrı kaydedilir.
-• Önce listeyi gör ya da onaysız kaydet, tek dokunuşla geri al.
 • Defterine sor: cevabı notlarından bulur, hangi nottan aldığını gösterir. Telefonunda çalışır.
 • Yazılı cevap için 2,6 GB'lık model bir kez iner, en az 6 GB bellek ister.
+• İngilizce: dili Profil ve ayarlar bölümünden değiştirebilirsin.
 Yanlış anlayabilir, önemli olanı kontrol et.

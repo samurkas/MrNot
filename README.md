@@ -17,6 +17,7 @@ Notlarını, görevlerini ve ekip defterlerini tek bir çalışma masasında top
 - **Akıllı öneriler:** görev adına "yarın akşam 7'de Ahmet'le toplantı" yazınca gün ve saat, notlarda etiket önerilir. Dokunmadan hiçbir şey değişmez. Model telefonda çalışır, yazılanlar bunun için hiçbir yere gönderilmez.
 - **Sesle planla:** hızlı ayarlar kutucuğuna ya da masadaki düğmeye basıp planını anlatırsın; `PlanEar` telefonun konuşma tanıyıcısıyla dinler, `PlanTalk` sözleri kurallarla görev, not, gün ve saate ayırır. Model indirmez. Kaydetme onaylı (önce liste) ya da onaysızdır (ayarlardan). Ölçüm cümleleri `tests/sesplan/` içinde.
 - **Defterine sor (asistan):** "Fizik finali ne zaman?" diye sorunca cevabı kendi notlarından bulur ve hangi nottan aldığını gösterir. Notu özetler, yazısını düzeltir, içindeki işleri görev olarak önerir. Dil modeli (Gemma 4 E2B, Apache 2.0) isteğe bağlıdır, bir kez 2,6 GB olarak iner ve [llama.cpp](https://github.com/ggml-org/llama.cpp) ile telefonda çalışır; notlar ve sorular hiçbir yere gönderilmez. 64 bit işlemci, Android 9 ve en az 6 GB bellek ister. Uymayan telefonda ve model inmeden ilgili kayıtlar listelenir. Gizli kasa asistana verilmez.
+- **İngilizce ve Türkçe:** ekran telefonun dilini izler, Profil ve ayarlar'dan değiştirilebilir. Kaynak dil Türkçedir; karşılıklar `assets/dil/en.json` içinde, `tests/dil.test.cjs` eksik kalanı bulur. İngilizce konuşma, tarih, öneri ve asistan kuralları `PlanEn`, `DateEn`, `SmartEn` ve `AskEn` sınıflarındadır. Yeni dil için yeni bir sözlük ve bu dört sınıfın karşılığı gerekir.
 - **Çevrimdışı çalışma:** internet yokken yaz, bağlantı gelince Google hesabına eşitlensin.
 - **Gizli kasa:** cihaz kilidiyle açılan, sadece telefonda kalan şifreli notlar.
 - **Ana ekran widget'ları:** hızlı not ve görev panosu.
@@ -94,6 +95,10 @@ export ANDROID_JAR=android-all-16-robolectric-13921718.jar CIKTI=derleme-ciktisi
 tests/jvm/calistir.sh                 # defter, çöp kutusu, tekrar, ekler, yedek, eski sürümden geçiş
 tests/jvm/calistir.sh ReminderTest    # bildirim saatleri, erteleme, puan penceresinin zamanlaması
 tests/jvm/calistir.sh NoteTasksTest   # nottan görev bulma, 50 örnek not
+NOTLAR=en-notlar2.txt tests/jvm/calistir.sh NoteTasksTest   # İngilizce notlar
+SECENEK=-Dset=en-olcme4.txt tests/jvm/calistir.sh PlanTalkTest   # İngilizce sesle plan; DateEnTest gün ve saat sözleri
+SORULAR=en-sorular.txt tests/jvm/calistir.sh AskBench   # İngilizce sorularda doğru kaydı bulma
+node tests/dil.test.cjs                 # her yazının İngilizcesi var mı
 java -cp "$CIKTI:$ANDROID_JAR" app.katman.notes.StoreServer &
 JSDOM=node_modules/jsdom node tests/arayuz.test.cjs   # ekranlar, gerçek defter koduyla
 ```
