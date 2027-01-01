@@ -1,7 +1,7 @@
 # Sesle planlı 2.0'ı derler ve sanal telefonda dolaşır. Yalnızca sesle-plan dalında çalışır; Play'e hiçbir şey göndermez, hiçbir şeyi yayın anahtarıyla imzalamaz.
 name: Sesle plan
 on:
-  push: { branches: [sesle-plan], paths: ['app/**', 'build.gradle', 'tests/telefon/**', '.github/workflows/sesle-plan.yml'] }
+  push: { branches: [sesle-plan], paths: ['app/**', 'build.gradle', 'store/**', 'tests/telefon/**', '.github/workflows/sesle-plan.yml'] }
 permissions: { contents: read }
 concurrency: { group: 'sesle-plan-${{ github.sha }}' }
 defaults: { run: { shell: bash } }
