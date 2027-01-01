@@ -9,7 +9,7 @@ android {
         minSdk 26
         targetSdk 36
         versionCode 15
-        versionName '2.0.1'
+        versionName '2.1.0'
         // 32 bit telefonlar için içi boş bir kitaplık derlenir; yoksa Play uygulamayı o telefonlardan kaldırır.
         externalNativeBuild { cmake { arguments '-DANDROID_STL=c++_shared', '-DCMAKE_BUILD_TYPE=Release' } }
         ndk { abiFilters(*(project.findProperty('abi') ?: 'arm64-v8a,armeabi-v7a,x86_64,x86').split(',')); debugSymbolLevel 'SYMBOL_TABLE' }   // simgeler yalnızca Play'in çökme raporu için, telefona inmez

@@ -6,10 +6,10 @@ TILE = PKG + "/app.katman.notes.PlanTile"
 def say(t): sh('settings put global sahte_ses "' + t + '"')
 def tile():                                             # kutucuğa gerçekten dokunulur; öteki sayfadaysa kaydırılır
     sh("cmd statusbar expand-settings"); time.sleep(2)
-    for _ in range(8):
+    for i in range(16):                                   # yavaş açılan panel kaydırmayı atlayabilir: önce sağa, sonra başa dönerek aranır
         n = find("^Sesle planla", 2)
         if n: snap("kutucuk"); touch(n); return
-        sh("input swipe 900 1000 150 1000 120"); time.sleep(1.5)
+        sh("input swipe 900 1000 150 1000 200" if i < 8 else "input swipe 150 1000 900 1000 200"); time.sleep(1.5)
     raise AssertionError("kutucuk panelde yok: " + texts()[:300])
 def home():                                             # kutucuk bağlı kalsın diye uygulama durdurulmadan masaya dönülür
     sh("cmd statusbar collapse"); start()

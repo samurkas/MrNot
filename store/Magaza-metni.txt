@@ -23,7 +23,13 @@ Google hesabınla giriş yaparak normal notlarına ve görevlerine diğer Androi
 
 Misafir olarak başlamak için hesap açman gerekmez. Ekibinle çalışmak istediğinde Google hesabınla giriş yap, bir ekip defteri oluştur ve arkadaşlarını Google e-posta adresleriyle davet et. Davet edilenler uygulamayı açtığında ekip kendiliğinden listelerinde görünür. Ekipte yeni not veya anket paylaşıldığında üyelere bildirim gelir. Her akşam yarının planını yapman için hatırlatma alırsın. Defterde paylaşılan notları üyeler okuyabilir, önemli olarak işaretleyebilir ve yorumlayabilir. Anketlerde kişi başına bir oy kullanılır.
 
-Sürüm notları (tr-TR)
+Sürüm notları 2.1 (tr-TR)
+MrNot artık yurt dışında da kullanılabiliyor.
+• Uygulama İngilizce ve Türkçe. Dili Profil ve ayarlar bölümünden değiştirebilirsin.
+• Yaş bilgisinin zorunlu olduğu ülkelerde, 13 yaşından küçüklerde Google hesabıyla eşitleme ve ekipler kapalıdır. Notlar ve görevler telefonda çalışır.
+• Sesle planla ve Defterine sor iki dilde de çalışır.
+
+Sürüm notları 2.0 (tr-TR)
 Planını anlat, MrNot yazsın. Sorunu sor, notlarından bulsun.
 • Sesle planla: hızlı ayarlar kutucuğuna dokun, yarını anlat. Görevler günü ve saatiyle, notlar ayrı kaydedilir.
 • Defterine sor: cevabı notlarından bulur, hangi nottan aldığını gösterir. Telefonunda çalışır.
