@@ -1,0 +1,47 @@
+GEÇTİ  Kurulum ve notlar  (77 sn)
+GEÇTİ  Modelsiz: gün listesi  (14 sn)
+GEÇTİ  Modelsiz: bulunan kayıtlar  (20 sn)
+GEÇTİ  İndirme bilgisi  (5 sn)
+    11 sn Asistan iniyor, %4
+    18 sn Asistan iniyor, %7
+    25 sn Asistan iniyor, %13
+    32 sn Asistan iniyor, %17
+    39 sn Asistan iniyor, %23
+    47 sn Asistan iniyor, %28
+    54 sn Asistan iniyor, %32
+    61 sn Asistan iniyor, %37
+    68 sn Asistan iniyor, %42
+    75 sn Asistan iniyor, %47
+    82 sn Asistan iniyor, %51
+    89 sn Asistan iniyor, %57
+    96 sn Asistan iniyor, %61
+    103 sn Asistan iniyor, %66
+    110 sn Asistan iniyor, %70
+    117 sn Asistan iniyor, %75
+    124 sn Asistan iniyor, %79
+    131 sn Asistan iniyor, %85
+    138 sn Asistan iniyor, %89
+    145 sn Asistan iniyor, %94
+    152 sn Asistan iniyor, %98
+    159 sn Asistan hazır
+GEÇTİ  İndirme → 159 sn  (160 sn)
+    2 sn bakıyorum
+    8 sn Cevabı yazıyorum
+GEÇTİ  Soru: fizik finali → 14 sn: Geri | Defterine sor | fizik finali ne zaman | Fizik finali 18 Ocak saat 10:00'da, B Blok 204'te olacak. | Buradan buldum | Final programi. Fizik finali 18 Ocak saat 10:00, B Blok 204. Not | Sorunu konuşarak yaz | Sor  [okunan 514 parca 5041 ms, yazilan 78 parca 4720 ms]  (33 sn)
+GEÇTİ  Bellek → model RssAnon 312 MB, RssFile 2542 MB, VmSwap 0 MB; uygulama RssAnon 85 MB, RssFile 149 MB, VmSwap 0 MB; TOTAL PSS:  2824353 TOTAL RSS:  2923932 KB, kitaplik libggml-cpu-icelake.so  (6 sn)
+    2 sn Cevabı yazıyorum
+GEÇTİ  Soru: wifi → 14 sn: Geri | Defterine sor | evin internet sifresi neydi | Ev wifi ağ adı Cinar ve şifresi limon4821'dir. | Buradan buldum | Ev wifi. Ag adi Cinar, sifre limon4821 Not | Sorunu konuşarak yaz | Sor  [0 ms / okunan 92 parca 1092 ms, yazilan 39 parca 2291 ms / okunan 179 parca 1782 ms, yazilan 58 parca 3833 ms / okunan 154 parca 1648 ms, yazilan 7 parca 442 ms]  (33 sn)
+    2 sn Cevabı yazıyorum
+GEÇTİ  Soru: cevabı yok → 8 sn: Geri | Defterine sor | pasaport ne zaman bitiyor | Notlarında bulamadım. | Başka sözcüklerle sormayı deneyebilirsin. | Sorunu konuşarak yaz | Sor  [33 ms / okunan 154 parca 1648 ms, yazilan 7 parca 442 ms / okunan 16 parca 198 ms, yazilan 56 parca 3465 ms / okunan 186 parca 1836 ms, yazilan 15 parca 1098 ms]  (27 sn)
+    2 sn Cevabı yazıyorum
+GEÇTİ  Vazgeçip yeniden sorma → 8 sn: Geri | Defterine sor | bisiklet kac para tuttu | Bisiklet servisi 850 TL tuttu. | Buradan buldum | Bisiklet servisi. Zincir degisti, 850 TL tuttu, usta Ali. Not | Sorunu konuşarak yaz | Sor  [s / okunan 186 parca 1836 ms, yazilan 15 parca 1098 ms / okunan 186 parca 1756 ms, yazilan 24 parca 1482 ms / okunan 186 parca 1882 ms, yazilan 59 parca 3447 ms]  (43 sn)
+    2 sn Okuyorum, %77
+GEÇTİ  Özet → 8 sn: Geri | yarin nermin hanima aidati sor bide kapi zili bozuk onu soyle cum | • | Yarın Nermin Hanım'a aidat sorulacak. | • | Kapı zili bozuk olduğu belirtilecek. | • | Cumartesi markete gidilecek. | • | Süt alınacak. | Yeni not yap | Sorunu konuşarak yaz | Sor  [s / okunan 186 parca 1756 ms, yazilan 24 parca 1482 ms / okunan 186 parca 1882 ms, yazilan 59 parca 3447 ms / okunan 183 parca 1833 ms, yazilan 46 parca 2826 ms]  (25 sn)
+    2 sn bakıyorum
+GEÇTİ  Düzeltme → 8 sn: Geri | yarin nermin hanima aidati sor bide kapi zili bozuk onu soyle cum | Yarın Nermin Hanım'a aidat sor. Ayrıca kapı zili bozuk, onu söyle. Cumartesi markete uğra, süt al. | Notun yerine koy | Sorunu konuşarak yaz | Sor  [s / okunan 186 parca 1882 ms, yazilan 59 parca 3447 ms / okunan 183 parca 1833 ms, yazilan 46 parca 2826 ms / okunan 207 parca 2119 ms, yazilan 39 parca 2289 ms]  (25 sn)
+GEÇTİ  Notun yerine koyma ve geri alma  (8 sn)
+    2 sn bakıyorum
+    8 sn Cevabı yazıyorum
+GEÇTİ  Görev çıkarma → 14 sn: Geri | yarin nermin hanima aidati sor bide kapi zili bozuk onu soyle cum | Nermin Hanım'a aidat sor Yarın | Kapı zili bozuk olduğunu söyle Yarın | Cumartesi markete uğrayıp süt al Yarın | 3 görevi ekle | Sorunu konuşarak yaz | Sor  [s / okunan 183 parca 1833 ms, yazilan 46 parca 2826 ms / okunan 207 parca 2119 ms, yazilan 39 parca 2289 ms / okunan 433 parca 4077 ms, yazilan 82 parca 4846 ms]  (31 sn)
+GEÇTİ  Modeli silme → total 16 ; drwxrws--- 2 u0_a209 ext_data_rw 4096 2027-01-01 12:35 . ; drwxrws--- 3 u0_a209 ext_data_rw 4096 2027-01-01 12:26 ..  (47 sn)
+15/15 adım geçti

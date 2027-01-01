@@ -1,0 +1,37 @@
+--------- beginning of main
+01-01 12:34:46.550  6546  6556 I Asistan : kitaplik libggml-cpu-haswell.so
+01-01 12:34:46.971  6546  6556 W Asistan : load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+01-01 12:34:47.999  6546  6556 W Asistan : llama_kv_cache_iswa: using full-size SWA cache (ref: https://github.com/ggml-org/llama.cpp/pull/13194#issuecomment-2868343055)
+01-01 12:34:59.046  6546  6556 I Asistan : okunan 500 parca 4854 ms, yazilan 88 parca 6119 ms
+01-01 12:35:28.459  7105  7113 I Asistan : kitaplik libggml-cpu-haswell.so
+01-01 12:35:28.964  7105  7113 W Asistan : load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+01-01 12:35:30.108  7105  7113 W Asistan : llama_kv_cache_iswa: using full-size SWA cache (ref: https://github.com/ggml-org/llama.cpp/pull/13194#issuecomment-2868343055)
+01-01 12:35:33.801  7105  7113 I Asistan : okunan 92 parca 1107 ms, yazilan 41 parca 2516 ms
+01-01 12:35:39.227  7105  7113 I Asistan : okunan 179 parca 1752 ms, yazilan 53 parca 3660 ms
+01-01 12:35:41.065  7105  7113 I Asistan : okunan 149 parca 1405 ms, yazilan 7 parca 423 ms
+01-01 12:36:05.094  7748  7758 I Asistan : kitaplik libggml-cpu-haswell.so
+01-01 12:36:05.715  7748  7758 W Asistan : load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+01-01 12:36:06.785  7748  7758 W Asistan : llama_kv_cache_iswa: using full-size SWA cache (ref: https://github.com/ggml-org/llama.cpp/pull/13194#issuecomment-2868343055)
+01-01 12:36:11.406  7748  7758 I Asistan : okunan 16 parca 197 ms, yazilan 39 parca 4356 ms
+01-01 12:36:16.155  7748  7758 I Asistan : okunan 186 parca 3065 ms, yazilan 15 parca 1665 ms
+01-01 12:36:41.072  8182  8195 I Asistan : kitaplik libggml-cpu-haswell.so
+01-01 12:36:41.491  8182  8195 W Asistan : load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+01-01 12:36:42.466  8182  8195 W Asistan : llama_kv_cache_iswa: using full-size SWA cache (ref: https://github.com/ggml-org/llama.cpp/pull/13194#issuecomment-2868343055)
+01-01 12:36:44.704  8182  8195 W Asistan : graph_compute: ggml_backend_sched_graph_compute_async failed with error 1
+01-01 12:36:44.704  8182  8195 W Asistan : process_ubatch: failed to compute graph, compute status: 1
+01-01 12:36:44.705  8182  8195 W Asistan : decode: removing memory module entries for seq_id = 0, pos = [493, +inf)
+01-01 12:36:44.705  8182  8195 W Asistan : llama_decode: failed to decode, ret = 2
+01-01 12:36:44.705  8182  8195 I Asistan : okunan 186 parca 1696 ms, yazilan 6 parca 466 ms
+01-01 12:37:04.434  8182  8195 I Asistan : okunan 186 parca 2122 ms, yazilan 59 parca 4147 ms
+01-01 12:37:24.395  8683  8693 I Asistan : kitaplik libggml-cpu-haswell.so
+01-01 12:37:24.774  8683  8693 W Asistan : load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+01-01 12:37:25.787  8683  8693 W Asistan : llama_kv_cache_iswa: using full-size SWA cache (ref: https://github.com/ggml-org/llama.cpp/pull/13194#issuecomment-2868343055)
+01-01 12:37:30.557  8683  8693 I Asistan : okunan 183 parca 1816 ms, yazilan 46 parca 2879 ms
+01-01 12:37:50.893  9045  9057 I Asistan : kitaplik libggml-cpu-haswell.so
+01-01 12:37:51.288  9045  9057 W Asistan : load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+01-01 12:37:52.289  9045  9057 W Asistan : llama_kv_cache_iswa: using full-size SWA cache (ref: https://github.com/ggml-org/llama.cpp/pull/13194#issuecomment-2868343055)
+01-01 12:37:56.834  9045  9057 I Asistan : okunan 207 parca 1978 ms, yazilan 39 parca 2490 ms
+01-01 12:38:25.632  9461  9469 I Asistan : kitaplik libggml-cpu-haswell.so
+01-01 12:38:26.095  9461  9469 W Asistan : load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+01-01 12:38:27.117  9461  9469 W Asistan : llama_kv_cache_iswa: using full-size SWA cache (ref: https://github.com/ggml-org/llama.cpp/pull/13194#issuecomment-2868343055)
+01-01 12:38:36.726  9461  9469 I Asistan : okunan 433 parca 3902 ms, yazilan 82 parca 5631 ms
