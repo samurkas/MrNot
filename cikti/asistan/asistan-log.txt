@@ -1,0 +1,33 @@
+--------- beginning of main
+01-01 05:33:29.543  6489  6502 I Asistan : kitaplik libggml-cpu-haswell.so
+01-01 05:33:29.915  6489  6502 W Asistan : load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+01-01 05:33:30.911  6489  6502 W Asistan : llama_kv_cache_iswa: using full-size SWA cache (ref: https://github.com/ggml-org/llama.cpp/pull/13194#issuecomment-2868343055)
+01-01 05:33:39.610  6489  6502 I Asistan : okunan 482 parca 4511 ms, yazilan 57 parca 4116 ms
+01-01 05:34:11.111  7038  7046 I Asistan : kitaplik libggml-cpu-haswell.so
+01-01 05:34:11.546  7038  7046 W Asistan : load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+01-01 05:34:12.524  7038  7046 W Asistan : llama_kv_cache_iswa: using full-size SWA cache (ref: https://github.com/ggml-org/llama.cpp/pull/13194#issuecomment-2868343055)
+01-01 05:34:16.108  7038  7046 I Asistan : okunan 92 parca 1012 ms, yazilan 41 parca 2492 ms
+01-01 05:34:22.289  7038  7046 I Asistan : okunan 179 parca 1740 ms, yazilan 53 parca 4430 ms
+01-01 05:34:24.609  7038  7046 I Asistan : okunan 149 parca 1742 ms, yazilan 7 parca 566 ms
+01-01 05:34:47.625  7624  7633 I Asistan : kitaplik libggml-cpu-haswell.so
+01-01 05:34:48.177  7624  7633 W Asistan : load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+01-01 05:34:49.867  7624  7633 W Asistan : llama_kv_cache_iswa: using full-size SWA cache (ref: https://github.com/ggml-org/llama.cpp/pull/13194#issuecomment-2868343055)
+01-01 05:34:53.991  7624  7633 I Asistan : okunan 16 parca 605 ms, yazilan 39 parca 3400 ms
+01-01 05:34:57.630  7624  7633 I Asistan : okunan 186 parca 2409 ms, yazilan 15 parca 1204 ms
+01-01 05:35:23.537  8068  8076 I Asistan : kitaplik libggml-cpu-haswell.so
+01-01 05:35:24.105  8068  8076 W Asistan : load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+01-01 05:35:25.102  8068  8076 W Asistan : llama_kv_cache_iswa: using full-size SWA cache (ref: https://github.com/ggml-org/llama.cpp/pull/13194#issuecomment-2868343055)
+01-01 05:35:27.160  8068  8076 I Asistan : okunan 186 parca 1728 ms, yazilan 2 parca 244 ms
+01-01 05:35:47.767  8068  8076 I Asistan : okunan 186 parca 1973 ms, yazilan 59 parca 4871 ms
+01-01 05:36:07.600  8547  8557 I Asistan : kitaplik libggml-cpu-haswell.so
+01-01 05:36:08.104  8547  8557 W Asistan : load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+01-01 05:36:09.133  8547  8557 W Asistan : llama_kv_cache_iswa: using full-size SWA cache (ref: https://github.com/ggml-org/llama.cpp/pull/13194#issuecomment-2868343055)
+01-01 05:36:14.028  8547  8557 I Asistan : okunan 183 parca 1816 ms, yazilan 46 parca 2998 ms
+01-01 05:36:33.869  8920  8928 I Asistan : kitaplik libggml-cpu-haswell.so
+01-01 05:36:34.380  8920  8928 W Asistan : load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+01-01 05:36:35.388  8920  8928 W Asistan : llama_kv_cache_iswa: using full-size SWA cache (ref: https://github.com/ggml-org/llama.cpp/pull/13194#issuecomment-2868343055)
+01-01 05:36:40.032  8920  8928 I Asistan : okunan 207 parca 2010 ms, yazilan 39 parca 2555 ms
+01-01 05:37:09.024  9343  9351 I Asistan : kitaplik libggml-cpu-haswell.so
+01-01 05:37:09.490  9343  9351 W Asistan : load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+01-01 05:37:10.509  9343  9351 W Asistan : llama_kv_cache_iswa: using full-size SWA cache (ref: https://github.com/ggml-org/llama.cpp/pull/13194#issuecomment-2868343055)
+01-01 05:37:20.302  9343  9351 I Asistan : okunan 433 parca 3926 ms, yazilan 82 parca 5787 ms
