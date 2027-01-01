@@ -1,0 +1,43 @@
+GEÇTİ  Kurulum ve notlar  (83 sn)
+GEÇTİ  Modelsiz: gün listesi  (14 sn)
+GEÇTİ  Modelsiz: bulunan kayıtlar  (20 sn)
+GEÇTİ  İndirme bilgisi  (5 sn)
+    11 sn Asistan iniyor, %4
+    18 sn Asistan iniyor, %8
+    25 sn Asistan iniyor, %14
+    32 sn Asistan iniyor, %19
+    39 sn Asistan iniyor, %24
+    46 sn Asistan iniyor, %28
+    53 sn Asistan iniyor, %34
+    61 sn Asistan iniyor, %40
+    68 sn Asistan iniyor, %44
+    75 sn Asistan iniyor, %50
+    82 sn Asistan iniyor, %55
+    89 sn Asistan iniyor, %61
+    96 sn Asistan iniyor, %65
+    103 sn Asistan iniyor, %71
+    110 sn Asistan iniyor, %75
+    117 sn Asistan iniyor, %81
+    124 sn Asistan iniyor, %86
+    131 sn Asistan iniyor, %92
+    138 sn Asistan iniyor, %96
+    145 sn Asistan hazır
+GEÇTİ  İndirme → 145 sn  (145 sn)
+    2 sn Okuyorum, %60
+GEÇTİ  Soru: fizik finali → 8 sn: Geri | Defterine sor | fizik finali ne zaman | Fizik finali 18 Ocak saat 10:00'da, B Blok 204'te olacak. | Buradan buldum | Final programi. Fizik finali 18 Ocak saat 10:00, B Blok 204. Not | Sorunu konuşarak yaz | Sor  [okunan 502 parca 1443 ms, yazilan 78 parca 3074 ms]  (27 sn)
+GEÇTİ  Bellek → model RssAnon 1539 MB, RssFile 2540 MB, VmSwap 0 MB; uygulama RssAnon 72 MB, RssFile 148 MB, VmSwap 0 MB; TOTAL PSS:  4080553 TOTAL RSS:  4178676 KB, kitaplik libggml-cpu-icelake.so  (6 sn)
+    2 sn Cevabı yazıyorum
+GEÇTİ  Soru: wifi → 8 sn: Geri | Defterine sor | evin internet sifresi neydi | Ev wifi şifren limon4821'dir. | Buradan buldum | Ev wifi. Ag adi Cinar, sifre limon4821 Not | Sorunu konuşarak yaz | Sor  [3074 ms / okunan 92 parca 359 ms, yazilan 39 parca 1573 ms / okunan 179 parca 546 ms, yazilan 53 parca 2094 ms / okunan 149 parca 463 ms, yazilan 7 parca 259 ms]  (27 sn)
+    2 sn Cevabı yazıyorum
+GEÇTİ  Soru: cevabı yok → 8 sn: Geri | Defterine sor | pasaport ne zaman bitiyor | Notlarında bulamadım. | Başka sözcüklerle sormayı deneyebilirsin. | Sorunu konuşarak yaz | Sor  [a 2094 ms / okunan 149 parca 463 ms, yazilan 7 parca 259 ms / okunan 16 parca 77 ms, yazilan 42 parca 1732 ms / okunan 186 parca 608 ms, yazilan 15 parca 688 ms]  (27 sn)
+    2 sn Cevabı yazıyorum
+GEÇTİ  Vazgeçip yeniden sorma → 8 sn: Geri | Defterine sor | bisiklet kac para tuttu | Bisiklet servisi 850 TL tuttu. | Buradan buldum | Bisiklet servisi. Zincir degisti, 850 TL tuttu, usta Ali. Not | Sorunu konuşarak yaz | Sor  [32 ms / okunan 186 parca 608 ms, yazilan 15 parca 688 ms / okunan 186 parca 496 ms, yazilan 59 parca 2311 ms / okunan 186 parca 598 ms, yazilan 59 parca 2475 ms]  (43 sn)
+    2 sn Cevabı yazıyorum
+GEÇTİ  Özet → 8 sn: Geri | yarin nermin hanima aidati sor bide kapi zili bozuk onu soyle cum | • | Yarın Nermin Hanım'a aidat sorulacak. | • | Kapı zili bozuk olduğu belirtilecek. | • | Cumartesi markete gidilecek. | • | Süt alınacak. | Yeni not yap | Sorunu konuşarak yaz | Sor  [8 ms / okunan 186 parca 496 ms, yazilan 59 parca 2311 ms / okunan 186 parca 598 ms, yazilan 59 parca 2475 ms / okunan 183 parca 579 ms, yazilan 46 parca 1846 ms]  (25 sn)
+    2 sn Cevabı yazıyorum
+GEÇTİ  Düzeltme → 8 sn: Geri | yarin nermin hanima aidati sor bide kapi zili bozuk onu soyle cum | Yarın Nermin Hanım'a aidat sor. Ayrıca kapı zili bozuk, onu söyle. Cumartesi markete uğra, süt al. | Notun yerine koy | Sorunu konuşarak yaz | Sor  [1 ms / okunan 186 parca 598 ms, yazilan 59 parca 2475 ms / okunan 183 parca 579 ms, yazilan 46 parca 1846 ms / okunan 207 parca 643 ms, yazilan 39 parca 1631 ms]  (25 sn)
+GEÇTİ  Notun yerine koyma ve geri alma  (8 sn)
+    2 sn Cevabı yazıyorum
+GEÇTİ  Görev çıkarma → 8 sn: Geri | yarin nermin hanima aidati sor bide kapi zili bozuk onu soyle cum | Nermin Hanım'a aidat sor Yarın | Kapı zili bozuk olduğunu söyle Yarın | Cumartesi markete uğrayıp süt al Yarın | 3 görevi ekle | Sorunu konuşarak yaz | Sor  [ ms / okunan 183 parca 579 ms, yazilan 46 parca 1846 ms / okunan 207 parca 643 ms, yazilan 39 parca 1631 ms / okunan 433 parca 1163 ms, yazilan 82 parca 3241 ms]  (25 sn)
+GEÇTİ  Modeli silme → total 16 ; drwxrws--- 2 u0_a209 ext_data_rw 4096 2027-01-01 06:55 . ; drwxrws--- 3 u0_a209 ext_data_rw 4096 2027-01-01 06:46 ..  (47 sn)
+15/15 adım geçti
