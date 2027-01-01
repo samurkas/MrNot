@@ -84,7 +84,19 @@ def on_note(button, done, need, name=""):
         home(); tap("^Notes$"); tap("Lisbon trip" if button != "Görevleri çıkar" else "Dave is|Kitchen"); hide(); tap(T("Özetle, düzelt, görev çıkar")); tap(T(button)); s = reply(done); clean(button); assert re.search(need, s, re.I), s; shot2(name); return s
     return f
 def extra(): home(); tap("^" + T("Not yaz")); write(KITCHEN); hide(); tap("^" + T("Kaydet")); time.sleep(1)
-steps = [("Kurulum, İngilizce açılış", setup), ("Ekranlarda Türkçe kalmaması", menus), ("Sesle plan", plan), ("Yazarken öneri", suggest), ("Nottan görev", found), ("Bildirim kanalları", notice), ("Gizlilik ekranı", legal), ("Türkçeye geçiş", turkish), ("İngilizceye dönüş", english), ("Mağaza görüntüleri", shop)]
+def gate(age, country, why):                            # hesap yaş ya da ülke nedeniyle kapalı: düğme yok, nedeni yazıyor, defter çalışıyor
+    def f():
+        sh(f"settings put global mrnot_yas {age}; settings put global mrnot_ulke {country}"); sh("am force-stop " + PKG); start(); time.sleep(3); home()
+        tap(T("Profil ve ayarlar")); time.sleep(1); s = clean("hesap")
+        if why: see(T(why)[:40]); assert not find("^" + T("Google ile oturum aç"), 2), "google düğmesi duruyor"
+        else: see("^" + T("Google ile oturum aç"))
+        snap("hesap-" + age + "-" + country); home(); sh("input swipe 540 1800 540 500 600"); time.sleep(1); assert bool(find("^" + T("Ekip defterleri"), 3)) == (not why), "ekip kapısı"; home(); return s[:300]
+    return f
+GATE = [("Yaşı küçük", gate("child", "us", "Yaşın nedeniyle Google hesabıyla eşitleme ve ekip defterleri kapalı. Notların ve görevlerin bu telefonda çalışmaya devam eder.")),
+        ("Yaşı doğrulanmamış", gate("verify", "us", "Google hesabıyla eşitleme ve ekip defterleri için önce Play Store’da yaşını doğrula. Notların ve görevlerin bu telefonda çalışır.")),
+        ("Avrupa'da hesap kapalı", gate("open", "de", "Google hesabıyla eşitleme ve ekip defterleri bulunduğun ülkede henüz açık değil. Notlarını yedek dosyasıyla başka telefona taşıyabilirsin.")),
+        ("ABD'de yetişkine açık", gate("open", "us", ""))]
+steps = [("Kurulum, İngilizce açılış", setup), *GATE, ("Ekranlarda Türkçe kalmaması", menus), ("Sesle plan", plan), ("Yazarken öneri", suggest), ("Nottan görev", found), ("Bildirim kanalları", notice), ("Gizlilik ekranı", legal), ("Türkçeye geçiş", turkish), ("İngilizceye dönüş", english), ("Mağaza görüntüleri", shop)]
 if os.environ.get("MODEL"):
     steps += [("Ek not", extra), ("İndirme", download), ("Soru: uçuş", question("when do we fly to Lisbon", "March 12", "MAGAZA-sor")), ("Soru: wifi", question("what is the home wifi password", "lemon4821")), ("Soru: cevabı yok", question("when does my passport expire", "couldn.t find|not find")),
               ("Özet", on_note("Notu özetle", T("Yeni not yap"), "Sintra|Mirador", "MAGAZA-ozet")), ("Düzeltme", on_note("Yazıyı düzelt", T("Notun yerine koy") + "|" + "nothing to fix|couldn", "Lisbon")), ("Görev çıkarma", on_note("Görevleri çıkar", "Add \\d task|couldn", "deposit|counter"))]

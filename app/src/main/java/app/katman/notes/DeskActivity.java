@@ -45,6 +45,7 @@ public final class DeskActivity extends Activity {
         }
         if(Build.VERSION.SDK_INT>=33) getOnBackInvokedDispatcher().registerOnBackInvokedCallback(android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT,this::back);
         frame.postDelayed(()->{if(!isDestroyed())askNotificationsOnce();},1500);
+        AgeCheck.refresh(this,()->{});
         if(saved!=null)setIntent(new Intent(this,DeskActivity.class)); // eski widget isteği yeniden çalışmasın
         if(compactDevice() || webBroken()) {
             openCompact(frame); return;
@@ -214,7 +215,7 @@ public final class DeskActivity extends Activity {
             try{JSONObject o=new JSONObject().put("choice",DilSecimi.choice(DeskActivity.this));
                 return (Dil.en?o.put("words",new JSONObject(Dil.read(getAssets().open("dil/en.json")))).put("locale",Dil.locale.toLanguageTag()).put("h12",Dil.h12):o).toString();}catch(Exception e){return "{}";}
         }
-        @JavascriptInterface public String state() {try{return store.view().toString();}catch(Exception e){return "{\"error\":"+JSONObject.quote(Dil.t("Defter okunamadı. Depolamayı ve cihaz kilidini kontrol et."))+"}";}}
+        @JavascriptInterface public String state() {try{return store.view().put("gate",AccountGate.text(AgeCheck.reason(DeskActivity.this))).toString();}catch(Exception e){return "{\"error\":"+JSONObject.quote(Dil.t("Defter okunamadı. Depolamayı ve cihaz kilidini kontrol et."))+"}";}}
         @JavascriptInterface public String mutate(String op,String args) {
             try {JSONObject a=new JSONObject(args);store.change(op,a);Widgets.refresh(DeskActivity.this);if(op.equals("task")&&!a.optBoolean("quiet"))runOnUiThread(()->taskSaved(a));if(op.equals("toggle"))finished(a);return "{\"ok\":true}";}
             catch(Exception e) {String msg=e instanceof IllegalArgumentException||e instanceof IllegalStateException?Dil.t(e.getMessage()):Dil.t("Değişiklik kaydedilemedi. Defterini yeniden açıp dene.");return "{\"error\":"+JSONObject.quote(msg)+"}";}
@@ -246,11 +247,12 @@ public final class DeskActivity extends Activity {
                 case "lock": lockNow();break;
                 case "publicScreen": if(!store.opened()&&pendingAuth.isEmpty())secure(false);break;
                 case "teams":
+                    if(closed())break;
                     if (!"google".equals(store.view().optString("kind")) || com.google.firebase.auth.FirebaseAuth.getInstance().getCurrentUser()==null) {
-                        new AlertDialog.Builder(this).setTitle(Dil.t("Ekip defterleri")).setMessage(Dil.t("Bir ekip oluşturmak veya davet almak için Google hesabınla giriş yap.")).setNegativeButton(Dil.t("Vazgeç"),null).setPositiveButton(Dil.t("Google ile giriş"),(d,w)->google.start()).show();
+                        new AlertDialog.Builder(this).setTitle(Dil.t("Ekip defterleri")).setMessage(Dil.t("Bir ekip oluşturmak veya davet almak için Google hesabınla giriş yap.")).setNegativeButton(Dil.t("Vazgeç"),null).setPositiveButton(Dil.t("Google ile giriş"),(d,w)->signIn()).show();
                     } else startActivity(new Intent(this,TeamActivity.class));
                     break;
-                case "google": google.start();break;
+                case "google": signIn();break;
                 case "dailyReminder": dailyReminder();break;
                 case "language": language();break;
                 case "privacy": case "deletion":
@@ -279,6 +281,12 @@ public final class DeskActivity extends Activity {
             }
         }catch(Exception e){event("error",Dil.t("İşlem tamamlanamadı. Cihaz ayarlarını kontrol edip yeniden dene."));}
     }
+    /** Hesap kapalıysa nedenini gösterir. */
+    private boolean closed(){
+        String why=AccountGate.text(AgeCheck.reason(this));if(why.isEmpty())return false;
+        new AlertDialog.Builder(this).setTitle(Dil.t("Google hesabı ve ekipler")).setMessage(why).setPositiveButton(Dil.t("Kapat"),null).show();return true;
+    }
+    private void signIn(){AgeCheck.refresh(this,()->{if(!closed())google.start();});}
     private void authenticate(String which) throws Exception {
         if(!pendingAuth.isEmpty())return;
         KeyguardManager k=(KeyguardManager)getSystemService(KEYGUARD_SERVICE);

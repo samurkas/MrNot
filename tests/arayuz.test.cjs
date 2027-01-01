@@ -227,4 +227,9 @@ async function inEnglish() {
   p.act("newTask"); p.type("#tt", "every Tuesday 7 pm gym"); p.ev("suggest", { id: p.js("typeof smartId === 'undefined' ? 0 : smartId"), day: "2027-01-05", time: "19:00", rest: "Gym", repeat: "weekly", tag: "Kişisel", tagSure: 1, priority: 2, prioritySure: 1 }); clean("öneri");
   eq([...left], [], "Türkçe kalan yazılar"); eq(p.errors, [], "hata yok"); english = false;
 }
-(async () => { for (const t of [plans, tasks, trash, media, noteTasks, idle, stash, assistant, inEnglish]) await t(); console.log("GEÇTİ: " + n + " arayüz denetimi (tekrar, çöp kutusu, yedek, ekler, çizim, nottan görev, asistan, sesle plan, İngilizce ekranlar)"); process.exit(0); })().catch((e) => { console.error(e); process.exit(1); });
+// Google hesabı yaş ya da ülke nedeniyle kapalıysa düğme ve ekip kapısı görünmez, nedeni yazar.
+async function gate() {
+  call("reset"); const p = app(); ok(p.q(".team-door"), "ekip kapısı"); p.act("account"); ok(p.q(".google-btn"), "google düğmesi"); p.act("close");
+  p.js('data.gate = "Hesap <kapalı>"; render()'); ok(!p.q(".team-door"), "kapalıyken ekip kapısı yok"); p.js("account()"); ok(!p.q(".google-btn") && p.q('[data-a="device"]'), "yalnız cihaz kilidi"); ok(p.w.document.body.textContent.includes("Hesap <kapalı>"), "nedeni yazıyor"); eq(p.errors, [], "hata yok");
+}
+(async () => { for (const t of [gate, plans, tasks, trash, media, noteTasks, idle, stash, assistant, inEnglish]) await t(); console.log("GEÇTİ: " + n + " arayüz denetimi (tekrar, çöp kutusu, yedek, ekler, çizim, nottan görev, asistan, sesle plan, İngilizce ekranlar)"); process.exit(0); })().catch((e) => { console.error(e); process.exit(1); });

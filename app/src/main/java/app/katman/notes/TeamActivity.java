@@ -42,7 +42,7 @@ public final class TeamActivity extends ComponentActivity {
             @Override public void handleOnBackPressed(){back();}
         });
         user=FirebaseAuth.getInstance().getCurrentUser();
-        if(user==null){finish();return;}
+        if(user==null||AgeCheck.stops(this)){finish();return;}
         if(saved!=null && user.getUid().equals(saved.getString("user")) && saved.getString("team")!=null) {
             team=db.collection("teams").document(saved.getString("team"));
             if(saved.getString("post")!=null)post=team.collection("posts").document(saved.getString("post"));

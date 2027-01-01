@@ -173,7 +173,7 @@ jobs:
           rm -rf cikti; mkdir -p cikti/hata; mkdir -p cikti/plan cikti/asistan cikti/ingilizce; cp -r d/ekranlar-ingilizce/. cikti/ingilizce/ || true; cp -r d/ekranlar-plan/. cikti/plan/ || true; cp -r d/ekranlar-8192/. cikti/asistan/ || true
           for x in ekranlar-plan ekranlar-ingilizce ekranlar-6144 ekranlar-8192 gerileme-dolas gerileme-esitle; do cp d/$x/sonuc.txt cikti/sonuc-$x.txt || true; cp d/$x/*HATA* d/$x/*ekran.txt cikti/hata/ 2>/dev/null || true; done
           cp d/yayin/paket.txt d/yayin/lint-results-release.txt cikti/ || true
-          case "$ILETI" in *"[apk]"*) if [ -f cikti/paket.txt ] && [ $(ls cikti/sonuc-*.txt | wc -l) = 6 ] && ! grep -q "^HATA" cikti/sonuc-*.txt cikti/paket.txt; then cp d/apk-arm64-v8a/*.apk cikti/; cp d/yayin/uygulama.aab cikti/MrNot-2.0.0-imzasiz.aab; (cd cikti && sha256sum *.apk *.aab > SHA256.txt); fi;; esac
+          case "$ILETI" in *"[apk]"*) if [ -f cikti/paket.txt ] && [ $(ls cikti/sonuc-*.txt | wc -l) = 6 ] && ! grep -q "^HATA" cikti/sonuc-*.txt cikti/paket.txt; then cp d/apk-arm64-v8a/*.apk cikti/; cp d/yayin/uygulama.aab cikti/MrNot-2.0.1-imzasiz.aab; (cd cikti && sha256sum *.apk *.aab > SHA256.txt); fi;; esac
           echo "${{ github.sha }}" > cikti/KAYNAK.txt; git add -f cikti   # .gitignore apk ve aab dosyalarını atlar
           git -c user.name="github-actions" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "İngilizce denemesi çıktısı (${{ github.sha }})"
           for i in 1 2 3; do git pull -q --rebase origin ingilizce && git push -q origin HEAD:ingilizce && break; sleep 5; done

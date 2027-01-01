@@ -2,7 +2,7 @@
 
 Notlarını, görevlerini ve ekip defterlerini tek bir çalışma masasında toplayan Android uygulaması.
 
-**Sürüm:** 2.0.0 (sürüm kodu 14) · **Paket:** `app.katman.notes` · **Android 8.0+** (minSdk 26, targetSdk 36)
+**Sürüm:** 2.0.1 (sürüm kodu 15) · **Paket:** `app.katman.notes` · **Android 8.0+** (minSdk 26, targetSdk 36)
 
 ## Özellikler
 

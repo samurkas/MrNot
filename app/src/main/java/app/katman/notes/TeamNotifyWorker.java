@@ -45,7 +45,7 @@ public final class TeamNotifyWorker extends Worker {
     @NonNull @Override public Result doWork(){
         Context c=getApplicationContext();
         FirebaseUser user=FirebaseAuth.getInstance().getCurrentUser();
-        if(user==null)return Result.success();
+        if(user==null||AgeCheck.stops(c))return Result.success();
         String uid=user.getUid();SharedPreferences p=prefs(c,uid);
         // Ekip kurallarını kabul etmemiş veya bildirimleri kapatmış kullanıcıya hiçbir şey gösterme.
         if(!p.getBoolean("accepted",false)||!enabled(c,uid))return Result.success();

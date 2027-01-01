@@ -23,6 +23,8 @@ Keep private notes in a vault that opens with your screen lock. The vault stays 
 
 You don't need an account to start as a guest. To work with your team, sign in with Google, create a team notebook and invite your friends by their Google email addresses. The team appears in their list when they open the app. Members can read shared notes, mark them as important and comment on them. In polls, each person has one vote. You get a notification when a new note or poll is shared, and a reminder every evening to plan the next day.
 
+Signing in with Google and team notebooks aren't available in the European Economic Area and the United Kingdom yet, or for children under 13 where the store shares an age range. Everything else works on your phone without an account.
+
 MrNot is in English and Turkish. You can change the language in Profile and settings.
 
 Release notes (en-US)

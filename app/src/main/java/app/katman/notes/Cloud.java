@@ -43,7 +43,7 @@ public final class Cloud extends Application {
         if(user!=null)for(UserInfo p:user.getProviderData())try{
             if(p.getProviderId().equals("google.com")&&scope.equals(DeskStore.hash("google:"+p.getUid())))matches=true;
         }catch(Exception ignored){}
-        if(!matches){if(records!=null)detach();return;}
+        if(!matches||AgeCheck.stops(this)){if(records!=null)detach();return;}
         if(records!=null&&activeScope.equals(scope)&&activeUid.equals(uid)){drain();return;}
         detach();activeScope=scope;activeUid=uid;records=fs.collection("users").document(uid).collection("records");
         try{db.enableSync(scope);}catch(Exception e){status=/*durum*/"Yerel defter okunamadı";return;}
