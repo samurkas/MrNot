@@ -27,6 +27,7 @@
   <action android:name="android.intent.action.BOOT_COMPLETED"/><action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
   <action android:name="android.intent.action.TIME_SET"/><action android:name="android.intent.action.TIMEZONE_CHANGED"/>
   <action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED"/></intent-filter></receiver>
+<activity android:name=".PlanDoor" android:exported="false" android:theme="@android:style/Theme.NoDisplay" android:taskAffinity="" android:excludeFromRecents="true" android:noHistory="true"/>
 <!-- Hızlı ayarlar kutucuğu; yalnızca sistem bağlanabilir. -->
 <service android:name=".PlanTile" android:exported="true" android:label="Sesle planla" android:icon="@drawable/plan_tile" android:permission="android.permission.BIND_QUICK_SETTINGS_TILE"><intent-filter><action android:name="android.service.quicksettings.action.QS_TILE"/></intent-filter></service>
 <!-- Asistanın modeli ayrı süreçte: bellek yetmezse defter kapanmaz. -->

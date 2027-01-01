@@ -1,2 +1,4 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"><uses-permission android:name="android.permission.RECORD_AUDIO"/>
-<application android:label="Sahte ses"><service android:name=".Ses" android:exported="true" android:label="Sahte ses"><intent-filter><action android:name="android.speech.RecognitionService"/></intent-filter></service></application></manifest>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"><uses-permission android:name="android.permission.RECORD_AUDIO"/><uses-permission android:name="android.permission.FOREGROUND_SERVICE"/><uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE"/>
+<application android:label="Sahte ses"><service android:name=".Ses" android:exported="true" android:label="Sahte ses"><intent-filter><action android:name="android.speech.RecognitionService"/></intent-filter></service>
+<!-- Arka plandaki uygulama mikrofon iznini kullanamaz; ön plan hizmeti tanıyıcı taklidine bu hakkı verir. -->
+<activity android:name=".Ac" android:exported="true"/><service android:name=".Acik" android:exported="false" android:foregroundServiceType="microphone"/></application></manifest>

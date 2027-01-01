@@ -2,7 +2,6 @@ package app.katman.notes;
 
 import android.app.*;
 import android.content.*;
-import android.net.Uri;
 import android.os.*;
 import android.service.quicksettings.*;
 
@@ -10,6 +9,7 @@ import android.service.quicksettings.*;
 public final class PlanTile extends TileService {
     private static volatile long asked=-60_000;
     /** Dinlemeyi yalnızca kutucuk başlatabilir; başka bir uygulamanın açtığı ekranda mikrofon kendiliğinden açılmaz. */
+    static void ask(){asked=SystemClock.elapsedRealtime();}
     static boolean takeAsk(){boolean yes=SystemClock.elapsedRealtime()-asked<30_000;asked=-60_000;return yes;}
     @Override public void onStartListening(){
         Tile t=getQsTile();if(t==null)return;
@@ -18,9 +18,8 @@ public final class PlanTile extends TileService {
     @Override public void onClick(){if(isLocked())unlockAndRun(this::open);else open();}
     @SuppressWarnings("deprecation") @android.annotation.SuppressLint("StartActivityAndCollapseDeprecated")
     private void open(){
-        asked=SystemClock.elapsedRealtime();String scope=DeskStore.get(this).scope();
-        if(Build.VERSION.SDK_INT>=34)startActivityAndCollapse(Widgets.launch(this,"plan","",scope));
-        else startActivityAndCollapse(new Intent(this,DeskActivity.class).setAction("app.katman.OPEN").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_CLEAR_TOP).setData(new Uri.Builder().scheme("katman").authority("desk").appendPath("plan").appendQueryParameter("s",scope).build()));
+        Intent i=new Intent(this,PlanDoor.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        if(Build.VERSION.SDK_INT>=34)startActivityAndCollapse(PendingIntent.getActivity(this,0,i,PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE));else startActivityAndCollapse(i);
     }
     /** Android 13 ve sonrası kutucuğu tek dokunuşla ekletir; öncekilerde yolu söylenir. */
     static void add(DeskActivity a){

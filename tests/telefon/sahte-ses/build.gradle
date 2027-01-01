@@ -1,3 +1,3 @@
 // Yalnızca sanal telefon denemesi için: konuşma tanıyıcı taklidi. MrNot'un hiçbir sürümüne girmez.
 plugins { id 'com.android.application' }
-android { namespace 'app.sahte'; compileSdk 36; defaultConfig { applicationId 'app.sahte'; minSdk 26; targetSdk 36; versionCode 1; versionName '1' }; compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 } }
+android { namespace 'app.sahte'; compileSdk 36; defaultConfig { applicationId 'app.sahte'; minSdk 30; targetSdk 36; versionCode 1; versionName '1' }; compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 } }
