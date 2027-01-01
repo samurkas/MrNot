@@ -6,10 +6,10 @@ TILE = PKG + "/app.katman.notes.PlanTile"
 def say(t): sh('settings put global sahte_ses "' + t + '"')
 def tile():                                             # kutucuğa gerçekten dokunulur; öteki sayfadaysa kaydırılır
     sh("cmd statusbar expand-settings"); time.sleep(2)
-    for _ in range(4):
+    for _ in range(8):
         n = find("^Sesle planla", 2)
         if n: snap("kutucuk"); touch(n); return
-        sh("input swipe 900 1000 150 1000 200"); time.sleep(1.5)
+        sh("input swipe 900 1000 150 1000 120"); time.sleep(1.5)
     raise AssertionError("kutucuk panelde yok: " + texts()[:300])
 def home():                                             # kutucuk bağlı kalsın diye uygulama durdurulmadan masaya dönülür
     sh("cmd statusbar collapse"); start()
@@ -33,9 +33,10 @@ def add_tile():
 def approve():
     say("yarın 19'da toplantım var yarın akşam atölyede mesaim var|ayın 23'üne raporu bitirmem lazım|-|-"); tile(); tap("^(While using the app|Uygulamayı kullanırken)", 12); see("Dinliyorum", 10); snap("dinliyor")
     see("3 görev kaydet", 30); return titles("Toplantı", "Yarın, 19:00", "Atölyede mesai", "Raporu bitir", "23 Oca")
-def not_saved(): sh(f"run-as {PKG} true", ok=False); tap("Atölyede mesai kaydedilecek"); see("2 görev kaydet"); snap("secildi")
+def not_saved(): tap("Atölyede mesai kaydedilecek"); see("2 görev kaydet"); snap("secildi")
 def save(): tap("2 görev kaydet"); see("2 görev kaydedildi"); tap("^Tamam$"); see("Raporu bitir"); s = titles("Toplantı", "Raporu bitir"); assert "Atölyede" not in s, s; return s
 def auto():
+    sh(f"pm grant {PKG} android.permission.RECORD_AUDIO")   # ilk adım takıldıysa sonrakiler yine denensin
     tap("Profil ve ayarlar"); tap("Sesle planı onaysız"); see("doğrudan kaydedilir"); home()
     say("yarın sabah 9'da diş doktoruna gideceğim kapının şifresi 4821 bunu not et|-|-"); sh("input keyevent 3"); time.sleep(1); tile(); see("1 görev ve 1 not kaydedildi", 30); return titles("Diş doktoruna git", "Kapının şifresi 4821")
 def undo(): tap("Hepsini geri al"); see("1 görev ve 1 not kaydet", 10); snap("geri-alindi"); sh("input keyevent 4"); see("Plan kaydedilmesin mi"); tap("Kaydetmeden çık"); s = texts(); assert "Diş doktoruna" not in s, s
