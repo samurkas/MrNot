@@ -1,131 +1,284 @@
 --------- beginning of system
-01-01 12:47:03.617   575   601 W ActivityTaskManager: Skip updateConfiguration because mWindowManager isn't set
-01-01 12:47:04.101   575   575 I ActivityTaskManager: Config changes=20005df8 {1.0 ?mcc0mnc [en_US] ldltr sw411dp w411dp h914dp 420dpi nrml long port ?uimode ?night finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.2 ?fontWeightAdjustment}
-01-01 12:47:11.868   575   575 I ActivityTaskManager: Config changes=200 {1.0 ?mcc0mnc [en_US] ldltr sw411dp w411dp h914dp 420dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.4 ?fontWeightAdjustment}
-01-01 12:47:12.435   575   575 I ActivityTaskManager: Config changes=10008000 {1.0 ?mcc0mnc [en_US] ldltr sw411dp w411dp h914dp 420dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.6 fontWeightAdjustment=0}
-01-01 12:47:12.649   575   661 E AppOps  : Bad call made by uid 1000. Package "android" does not belong to uid 1037.
-01-01 12:47:12.650   575   661 E AppOps  : Cannot checkOperation: non-application UID 1037
-01-01 12:47:13.628   575   575 W ActivityTaskManager: callingPackage for (uid=-1, pid=0) has no WPC
-01-01 12:47:13.686   575   575 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.android.settings/.FallbackHome (has extras)} with LAUNCH_MULTIPLE from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
+01-01 13:39:08.216   581   603 W ActivityTaskManager: Skip updateConfiguration because mWindowManager isn't set
+01-01 13:39:08.740   581   581 I ActivityTaskManager: Config changes=20005df8 {1.0 ?mcc0mnc [en_US] ldltr sw411dp w411dp h914dp 420dpi nrml long port ?uimode ?night finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.2 ?fontWeightAdjustment}
+01-01 13:39:14.945   581   581 I ActivityTaskManager: Config changes=200 {1.0 ?mcc0mnc [en_US] ldltr sw411dp w411dp h914dp 420dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.4 ?fontWeightAdjustment}
+01-01 13:39:15.190   581   581 I ActivityTaskManager: Config changes=10008000 {1.0 ?mcc0mnc [en_US] ldltr sw411dp w411dp h914dp 420dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.6 fontWeightAdjustment=0}
+01-01 13:39:15.334   581   666 E AppOps  : Bad call made by uid 1000. Package "android" does not belong to uid 1037.
+01-01 13:39:15.334   581   666 E AppOps  : Cannot checkOperation: non-application UID 1037
+01-01 13:39:15.846   581   581 W ActivityTaskManager: callingPackage for (uid=-1, pid=0) has no WPC
+01-01 13:39:15.856   581   581 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.android.settings/.FallbackHome (has extras)} with LAUNCH_MULTIPLE from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
+01-01 13:39:17.080   581   581 E AppOps  : package com.android.server.telecom.voip not found, can't check for attributionTag null
+01-01 13:39:17.081   581   581 E AppOps  : Bad call made by uid 1000. Package "com.android.server.telecom.voip" does not belong to uid 1000.
+01-01 13:39:17.081   581   581 E AppOps  : Cannot noteOperation: non-application UID 1000
+01-01 13:39:18.071   581   603 I ActivityTaskManager: Config changes=80000000 {1.0 ?mcc0mnc [en_US] ldltr sw411dp w411dp h914dp 420dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.8 fontWeightAdjustment=0}
+01-01 13:39:19.551   581   603 I ActivityTaskManager: Restoring recents for user 0
+01-01 13:39:19.659   581  1063 W ActivityTaskManager: callingPackage for (uid=-1, pid=0) has no WPC
+01-01 13:39:19.739   581  1063 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.googlesdksetup/.DefaultActivity (has extras)} with LAUNCH_MULTIPLE from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
+01-01 13:39:21.766   581   599 W ActivityTaskManager: callingPackage for (uid=-1, pid=0) has no WPC
+01-01 13:39:21.788   581   599 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.apps.nexuslauncher/.NexusLauncherActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
+01-01 13:39:22.058   581   911 E AppOps  : attributionTag VCN not declared in manifest of android
+01-01 13:39:22.076   581   911 E AppOps  : attributionTag VCN not declared in manifest of android
+01-01 13:39:22.099   581   911 E AppOps  : attributionTag VCN not declared in manifest of android
+01-01 13:39:22.216   581  1895 I ActivityTaskManager: Config changes=3 {1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h914dp 420dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.20 fontWeightAdjustment=0}
+01-01 13:39:22.936   581   603 I ActivityTaskManager: Config changes=80000000 {1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h914dp 420dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.3 s.48 fontWeightAdjustment=0}
+01-01 13:39:23.208   581   603 W ActivityTaskManager: Current config: {1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h914dp 420dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.3 s.48 fontWeightAdjustment=0} unchanged for IME proc com.google.android.inputmethod.latin
+01-01 13:39:24.553   581   911 E AppOps  : attributionTag VCN not declared in manifest of android
+01-01 13:39:26.760   581   911 E AppOps  : attributionTag VCN not declared in manifest of android
+01-01 13:39:27.605   581   911 E AppOps  : attributionTag VCN not declared in manifest of android
+01-01 13:39:27.648   581   911 E AppOps  : attributionTag VCN not declared in manifest of android
+01-01 13:39:27.755   581   911 E AppOps  : attributionTag VCN not declared in manifest of android
 --------- beginning of main
-01-01 12:47:14.424   575   601 I ActivityTaskManager: Displayed com.android.settings/.FallbackHome for user 0: +787ms
-01-01 12:47:14.814   575   575 E AppOps  : package com.android.server.telecom.voip not found, can't check for attributionTag null
-01-01 12:47:14.814   575   575 E AppOps  : Bad call made by uid 1000. Package "com.android.server.telecom.voip" does not belong to uid 1000.
-01-01 12:47:14.814   575   575 E AppOps  : Cannot noteOperation: non-application UID 1000
-01-01 12:47:16.258   575   601 I ActivityTaskManager: Config changes=80000000 {1.0 ?mcc0mnc [en_US] ldltr sw411dp w411dp h914dp 420dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.8 fontWeightAdjustment=0}
-01-01 12:47:16.927   575   905 E AppOps  : attributionTag VCN not declared in manifest of android
-01-01 12:47:16.929   575   905 E AppOps  : attributionTag VCN not declared in manifest of android
-01-01 12:47:16.930   575   905 E AppOps  : attributionTag VCN not declared in manifest of android
-01-01 12:47:16.933   575   905 E AppOps  : attributionTag VCN not declared in manifest of android
-01-01 12:47:17.167   575   594 I ActivityTaskManager: Config changes=3 {1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h914dp 420dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.20 fontWeightAdjustment=0}
-01-01 12:47:17.605   575   601 I ActivityTaskManager: Restoring recents for user 0
-01-01 12:47:17.679   575  1079 W ActivityTaskManager: callingPackage for (uid=-1, pid=0) has no WPC
-01-01 12:47:17.696   575  1079 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.googlesdksetup/.DefaultActivity (has extras)} with LAUNCH_MULTIPLE from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
-01-01 12:47:19.602   575   905 E AppOps  : attributionTag VCN not declared in manifest of android
-01-01 12:47:19.640   575  1075 W ActivityTaskManager: callingPackage for (uid=-1, pid=0) has no WPC
-01-01 12:47:19.740   575  1075 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.apps.nexuslauncher/.NexusLauncherActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
-01-01 12:47:21.117   575   601 I ActivityTaskManager: Config changes=80000000 {1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h914dp 420dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.3 s.37 fontWeightAdjustment=0}
-01-01 12:47:21.171   575   601 W ActivityTaskManager: Current config: {1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h914dp 420dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.3 s.37 fontWeightAdjustment=0} unchanged for IME proc com.google.android.inputmethod.latin
-01-01 12:47:21.572   575   905 E AppOps  : attributionTag VCN not declared in manifest of android
-01-01 12:47:21.595   575   905 E AppOps  : attributionTag VCN not declared in manifest of android
-01-01 12:47:21.622   575   905 E AppOps  : attributionTag VCN not declared in manifest of android
-01-01 12:47:21.634   575   905 E AppOps  : attributionTag VCN not declared in manifest of android
-01-01 12:47:21.649   575   905 E AppOps  : attributionTag VCN not declared in manifest of android
-01-01 12:47:23.936   575   905 E AppOps  : attributionTag VCN not declared in manifest of android
-01-01 12:47:25.157   575   639 W ActivityTaskManager: Duplicate finish request for r=ActivityRecord{48abc3c u0 com.google.android.googlesdksetup/.DefaultActivity t6 f}}
-01-01 12:47:25.706   575   601 I ActivityTaskManager: Displayed com.google.android.apps.nexuslauncher/.NexusLauncherActivity for user 0: +5s809ms
-01-01 12:47:27.088   575   601 E AppOps  : Trying to set mode for unknown uid 10209.
-01-01 12:47:28.569   575   905 E AppOps  : attributionTag VCN not declared in manifest of android
-01-01 12:47:28.588   575   905 E AppOps  : attributionTag VCN not declared in manifest of android
-01-01 12:47:28.604   575   905 E AppOps  : attributionTag VCN not declared in manifest of android
-01-01 12:47:28.609   575   905 E AppOps  : attributionTag VCN not declared in manifest of android
-01-01 12:47:28.719   575   905 E AppOps  : attributionTag VCN not declared in manifest of android
-01-01 12:47:29.735   575   601 E AppOps  : Trying to set mode for unknown uid 10210.
-01-01 12:47:30.423   575   905 E AppOps  : attributionTag VCN not declared in manifest of android
-01-01 12:47:30.457   575   905 E AppOps  : attributionTag VCN not declared in manifest of android
-01-01 12:47:31.082   575   905 E AppOps  : attributionTag VCN not declared in manifest of android
-01-01 12:47:31.266   575  1283 W ActivityTaskManager: callingPackage for (uid=2000, pid=3166) has no WPC
-01-01 12:47:31.333   575  1283 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.sahte/.Ac} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
-01-01 12:47:31.802   575   604 W ActivityTaskManager: Activity top resumed state loss timeout for ActivityRecord{e385925 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
-01-01 12:47:31.802   575   604 W ActivityTaskManager: Activity pause timeout for ActivityRecord{e385925 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
-01-01 12:47:33.135   575   905 E AppOps  : attributionTag VCN not declared in manifest of android
-01-01 12:47:33.596   575   601 I ActivityTaskManager: Displayed app.sahte/.Ac for user 0: +2s325ms
-01-01 12:47:33.844   575   905 E AppOps  : attributionTag VCN not declared in manifest of android
-01-01 12:47:37.699   575  1983 W ActivityTaskManager: callingPackage for (uid=2000, pid=3512) has no WPC
-01-01 12:47:37.736   575  1983 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.katman.notes.plan/app.katman.notes.DeskActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
-01-01 12:47:39.215   575   905 E AppOps  : attributionTag VCN not declared in manifest of android
-01-01 12:47:39.218   575   905 E AppOps  : attributionTag VCN not declared in manifest of android
-01-01 12:47:40.419   575   601 I ActivityTaskManager: Displayed app.katman.notes.plan/app.katman.notes.DeskActivity for user 0: +2s715ms
-01-01 12:48:13.467   575  1980 I ActivityTaskManager: Activity reported stop, but no longer stopping: ActivityRecord{e385925 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7} STOPPED
-01-01 12:48:47.044  3527  3527 I MrNot   : kutucuk
-01-01 12:48:47.192   575  1767 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.katman.notes.plan/app.katman.notes.PlanDoor} with LAUNCH_MULTIPLE from uid 10210 (realCallingUid=10180) (BAL_ALLOW_VISIBLE_WINDOW) result code=0
-01-01 12:48:47.260   575  2126 I ActivityTaskManager: START u0 {act=app.katman.OPEN dat=katman://desk/... flg=0x14000000 cmp=app.katman.notes.plan/app.katman.notes.DeskActivity} with LAUNCH_SINGLE_TOP from uid 10210 (BAL_ALLOW_VISIBLE_WINDOW) result code=2
-01-01 12:48:47.427   575  1767 I ActivityTaskManager: START u0 {act=android.content.pm.action.REQUEST_PERMISSIONS pkg=com.google.android.permissioncontroller cmp=com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity (has extras)} with LAUNCH_MULTIPLE from uid 10210 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
-01-01 12:48:48.811   575   601 I ActivityTaskManager: Displayed com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity for user 0: +1s429ms
-01-01 12:48:51.177   575  2126 W AppOps  : app.katman.notes.plan not found from 10209
-01-01 12:48:52.545   575  2850 W AppOps  : Noting op not finished: uid 10143 pkg com.google.android.gms code 79 startTime of in progress event=1798796911932
-01-01 12:48:52.558   575  2850 W AppOps  : Noting op not finished: uid 10143 pkg com.google.android.gms code 113 startTime of in progress event=1798796900236
-01-01 12:48:52.561   575  1084 W AppOps  : Noting op not finished: uid 10143 pkg com.google.android.gms code 113 startTime of in progress event=1798796900236
-01-01 12:48:53.539   575  2126 W AppOps  : app.katman.notes.plan not found from 10209
-01-01 12:48:55.811   575  2125 W AppOps  : app.katman.notes.plan not found from 10209
-01-01 12:48:56.916   575  1982 W AppOps  : app.katman.notes.plan not found from 10209
-01-01 12:49:28.535   575  1982 W ActivityTaskManager: callingPackage for (uid=2000, pid=5261) has no WPC
-01-01 12:49:28.539   575  1982 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.katman.notes.plan/app.katman.notes.DeskActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
-01-01 12:49:41.577   575   602 W ActivityTaskManager: callingPackage for (uid=-1, pid=0) has no WPC
-01-01 12:49:41.584   575   602 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.apps.nexuslauncher/.NexusLauncherActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=2
-01-01 12:50:02.857  3527  3527 I MrNot   : kutucuk
-01-01 12:50:03.008   575  2850 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.katman.notes.plan/app.katman.notes.PlanDoor} with LAUNCH_MULTIPLE from uid 10210 (realCallingUid=10180) (BAL_ALLOW_VISIBLE_WINDOW) result code=0
-01-01 12:50:03.069   575  1767 I ActivityTaskManager: START u0 {act=app.katman.OPEN dat=katman://desk/... flg=0x14000000 cmp=app.katman.notes.plan/app.katman.notes.DeskActivity} with LAUNCH_SINGLE_TOP from uid 10210 (BAL_ALLOW_VISIBLE_WINDOW) result code=2
-01-01 12:50:03.301   575   601 I ActivityTaskManager: Displayed app.katman.notes.plan/app.katman.notes.DeskActivity for user 0: +307ms
-01-01 12:50:03.448   575  1982 W AppOps  : app.katman.notes.plan not found from 10209
-01-01 12:50:05.741   575  2094 W AppOps  : app.katman.notes.plan not found from 10209
-01-01 12:50:06.844   575  2094 W AppOps  : app.katman.notes.plan not found from 10209
-01-01 12:50:27.206   575  1132 W AppOps  : app.katman.notes.plan not found from 10209
-01-01 12:50:29.475   575  2850 W AppOps  : app.katman.notes.plan not found from 10209
-01-01 12:50:31.742   575  1767 W AppOps  : app.katman.notes.plan not found from 10209
-01-01 12:50:34.011   575  2126 W AppOps  : app.katman.notes.plan not found from 10209
-01-01 12:50:43.155   575  1983 W ActivityTaskManager: callingPackage for (uid=2000, pid=5797) has no WPC
-01-01 12:50:43.158   575  1983 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.katman.notes.plan/app.katman.notes.DeskActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
-01-01 12:51:03.524   575  1132 W AppOps  : app.katman.notes.plan not found from 10209
-01-01 12:51:05.790   575  1983 W AppOps  : app.katman.notes.plan not found from 10209
-01-01 12:51:08.058   575  1084 W AppOps  : app.katman.notes.plan not found from 10209
-01-01 12:51:09.286   575   602 W ActivityTaskManager: callingPackage for (uid=-1, pid=0) has no WPC
-01-01 12:51:09.292   575   602 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.apps.nexuslauncher/.NexusLauncherActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=2
-01-01 12:51:12.307   575  1983 W ActivityTaskManager: callingPackage for (uid=2000, pid=5999) has no WPC
-01-01 12:51:12.310   575  1983 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.katman.notes.plan/app.katman.notes.DeskActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=2
-01-01 12:51:20.514   575  1983 W ActivityTaskManager: callingPackage for (uid=2000, pid=6045) has no WPC
-01-01 12:51:20.517   575  1983 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.katman.notes.plan/app.katman.notes.DeskActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
-01-01 12:51:40.871   575  1982 W AppOps  : app.katman.notes.plan not found from 10209
-01-01 12:51:45.948   575  1593 W ActivityTaskManager: callingPackage for (uid=2000, pid=6243) has no WPC
-01-01 12:51:45.951   575  1593 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.katman.notes.plan/app.katman.notes.DeskActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
-01-01 12:52:22.283  3527  3527 I MrNot   : kutucuk
-01-01 12:52:22.416   575  2126 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.katman.notes.plan/app.katman.notes.PlanDoor} with LAUNCH_MULTIPLE from uid 10210 (realCallingUid=10180) (BAL_ALLOW_VISIBLE_WINDOW) result code=0
-01-01 12:52:22.463   575  2094 I ActivityTaskManager: START u0 {act=app.katman.OPEN dat=katman://desk/... flg=0x14000000 cmp=app.katman.notes.plan/app.katman.notes.DeskActivity} with LAUNCH_SINGLE_TOP from uid 10210 (BAL_ALLOW_VISIBLE_WINDOW) result code=2
-01-01 12:52:22.566   575  2126 W AppOps  : app.katman.notes.plan not found from 10209
-01-01 12:52:24.862   575  1982 W AppOps  : app.katman.notes.plan not found from 10209
-01-01 12:52:25.966   575  1593 W AppOps  : app.katman.notes.plan not found from 10209
-01-01 12:52:31.867   575  2850 W ActivityTaskManager: callingPackage for (uid=2000, pid=6523) has no WPC
-01-01 12:52:31.870   575  2850 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.katman.notes.plan/app.katman.notes.DeskActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
-01-01 12:52:52.220   575  1593 W AppOps  : app.katman.notes.plan not found from 10209
-01-01 12:52:53.324   575  1593 W AppOps  : app.katman.notes.plan not found from 10209
-01-01 12:52:56.213   575  1132 W ActivityTaskManager: callingPackage for (uid=2000, pid=6706) has no WPC
-01-01 12:52:56.216   575  1132 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.katman.notes.plan/app.katman.notes.DeskActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
-01-01 12:53:04.210   575  1593 I ActivityTaskManager: Activity reported stop, but no longer stopping: ActivityRecord{e385925 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7} STOPPED
-01-01 12:53:11.723   575  1984 W AppOps  : app.katman.notes.plan not found from 10209
-01-01 12:53:12.827   575  1593 W AppOps  : app.katman.notes.plan not found from 10209
-01-01 12:53:21.582   575  1132 W AppOps  : Noting op not finished: uid 10143 pkg com.google.android.gms code 79 startTime of in progress event=1798796911932
-01-01 12:53:21.605   575  1983 W AppOps  : Noting op not finished: uid 10143 pkg com.google.android.gms code 113 startTime of in progress event=1798796900236
-01-01 12:53:21.658   575  1983 W AppOps  : Noting op not finished: uid 10143 pkg com.google.android.gms code 113 startTime of in progress event=1798796900236
-01-01 12:53:34.405   575   640 W ActivityTaskManager: Force removing ActivityRecord{9711622 u0 app.katman.notes.plan/app.katman.notes.DeskActivity t9}: app died, no saved state
-01-01 12:53:34.447   575   605 W ActivityTaskManager: Unable to send transaction to client proc app.katman.notes.plan: no app thread
-01-01 12:53:35.423   575  1983 W ActivityTaskManager: callingPackage for (uid=2000, pid=7071) has no WPC
-01-01 12:53:35.430   575  1983 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.katman.notes.plan/app.katman.notes.DeskActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
-01-01 12:53:36.098   575   601 I ActivityTaskManager: Displayed app.katman.notes.plan/app.katman.notes.DeskActivity for user 0: +670ms
-01-01 12:53:44.867   575  1985 I ActivityTaskManager: START u0 {act=android.content.pm.action.REQUEST_PERMISSIONS pkg=com.google.android.permissioncontroller cmp=com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity (has extras)} with LAUNCH_MULTIPLE from uid 10210 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
-01-01 12:53:45.504   575   601 I ActivityTaskManager: Displayed com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity for user 0: +642ms
-01-01 12:53:53.364   575  1593 W ActivityTaskManager: callingPackage for (uid=2000, pid=7304) has no WPC
-01-01 12:53:53.367   575  1593 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.katman.notes.plan/app.katman.notes.DeskActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
-01-01 12:54:06.413   575   595 W ActivityTaskManager: callingPackage for (uid=2000, pid=7392) has no WPC
-01-01 12:54:06.416   575   595 I ActivityTaskManager: START u0 {dat=katman://desk/... flg=0x10000000 xflg=0x1 cmp=app.katman.notes.plan/app.katman.notes.DeskActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
-01-01 12:54:14.454   575  2850 W ActivityTaskManager: callingPackage for (uid=2000, pid=7435) has no WPC
-01-01 12:54:14.457   575  2850 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.katman.notes.plan/app.katman.notes.DeskActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+01-01 13:39:27.920   581   603 I ActivityTaskManager: Displayed com.google.android.apps.nexuslauncher/.NexusLauncherActivity for user 0: +5s908ms
+01-01 13:39:28.007   581   911 E AppOps  : attributionTag VCN not declared in manifest of android
+01-01 13:39:28.014   581   911 E AppOps  : attributionTag VCN not declared in manifest of android
+01-01 13:39:28.733   581   603 E AppOps  : Trying to set mode for unknown uid 10209.
+01-01 13:39:29.844   581   911 E AppOps  : attributionTag VCN not declared in manifest of android
+01-01 13:39:30.097   581   911 E AppOps  : attributionTag VCN not declared in manifest of android
+01-01 13:39:32.128   581   603 E AppOps  : Trying to set mode for unknown uid 10210.
+01-01 13:39:34.305   581   911 E AppOps  : attributionTag VCN not declared in manifest of android
+01-01 13:39:34.409   581  2794 W ActivityTaskManager: callingPackage for (uid=2000, pid=2925) has no WPC
+01-01 13:39:34.460   581  2794 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.sahte/.Ac} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+01-01 13:39:36.480   581   911 E AppOps  : attributionTag VCN not declared in manifest of android
+01-01 13:39:36.492   581   911 E AppOps  : attributionTag VCN not declared in manifest of android
+01-01 13:39:36.497   581   911 E AppOps  : attributionTag VCN not declared in manifest of android
+01-01 13:39:36.505   581   911 E AppOps  : attributionTag VCN not declared in manifest of android
+01-01 13:39:36.837   581   603 I ActivityTaskManager: Displayed app.sahte/.Ac for user 0: +2s399ms
+01-01 13:39:37.998   581   911 E AppOps  : attributionTag VCN not declared in manifest of android
+01-01 13:39:38.012   581   911 E AppOps  : attributionTag VCN not declared in manifest of android
+01-01 13:39:38.087   581   911 E AppOps  : attributionTag VCN not declared in manifest of android
+01-01 13:39:39.699   581   911 E AppOps  : attributionTag VCN not declared in manifest of android
+01-01 13:39:41.000   581   599 W ActivityTaskManager: callingPackage for (uid=2000, pid=3332) has no WPC
+01-01 13:39:41.108   581   599 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.katman.notes.plan/app.katman.notes.DeskActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+01-01 13:39:42.601   581   911 E AppOps  : attributionTag VCN not declared in manifest of android
+01-01 13:39:42.619   581   911 E AppOps  : attributionTag VCN not declared in manifest of android
+01-01 13:39:43.609   581   603 I ActivityTaskManager: Displayed app.katman.notes.plan/app.katman.notes.DeskActivity for user 0: +2s593ms
+01-01 13:40:10.149   581  2113 E AppOps  : Bad call made by uid 1000. Package "android" does not belong to uid 10196.
+01-01 13:40:10.150   581  2113 E AppOps  : Cannot noteOperation
+01-01 13:40:10.150   581  2113 E AppOps  : java.lang.SecurityException: Specified package "android" under uid 10196 but it is not
+01-01 13:40:10.150   581  2113 E AppOps  : 	at com.android.server.appop.AppOpsService.verifyAndGetBypass(AppOpsService.java:4668)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at com.android.server.appop.AppOpsService.verifyAndGetBypass(AppOpsService.java:4528)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at com.android.server.appop.AppOpsService.noteOperationUnchecked(AppOpsService.java:3129)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at com.android.server.appop.AppOpsService.noteOperationImpl(AppOpsService.java:3116)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at com.android.server.appop.AppOpsService.-$$Nest$mnoteOperationImpl(AppOpsService.java:0)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at com.android.server.appop.AppOpsService$CheckOpsDelegateDispatcher.$r8$lambda$9t8iLhni7XlJaYUbHyUsLY8CxCM(AppOpsService.java:0)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at com.android.server.appop.AppOpsService$CheckOpsDelegateDispatcher$$ExternalSyntheticLambda1.apply(R8$$SyntheticClass:0)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at com.android.server.policy.AppOpsPolicy.noteOperation(AppOpsPolicy.java:251)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at com.android.server.appop.AppOpsService$CheckOpsDelegateDispatcher.noteOperation(AppOpsService.java:7401)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at com.android.server.appop.AppOpsService.noteOperation(AppOpsService.java:3074)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at android.app.AppOpsManager.noteOpNoThrow(AppOpsManager.java:9062)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at android.app.AppOpsManager.noteOpNoThrow(AppOpsManager.java:9042)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at com.android.server.wm.ActivityTaskManagerService.hasSystemAlertWindowPermission(ActivityTaskManagerService.java:1103)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at com.android.server.wm.ActivityTaskManagerService$LocalService.hasSystemAlertWindowPermission(ActivityTaskManagerService.java:7265)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at com.android.server.am.ActiveServices.shouldAllowFgsStartForegroundNoBindingCheckLocked(ActiveServices.java:8760)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at com.android.server.am.ActiveServices.shouldAllowFgsStartForegroundWithBindingCheckLocked(ActiveServices.java:8645)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at com.android.server.am.ActiveServices.setFgsRestrictionLocked(ActiveServices.java:8288)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at com.android.server.am.ActiveServices.setFgsRestrictionLocked(ActiveServices.java:8243)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at com.android.server.am.ActiveServices.bindServiceLocked(ActiveServices.java:4326)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at com.android.server.am.ActivityManagerService.bindServiceInstance(ActivityManagerService.java:14231)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at com.android.server.am.ActivityManagerService.bindServiceInstance(ActivityManagerService.java:14191)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at android.app.ContextImpl.bindServiceCommon(ContextImpl.java:2156)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at android.app.ContextImpl.bindServiceAsUser(ContextImpl.java:2069)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at com.android.server.ExplicitHealthCheckController.bindService(ExplicitHealthCheckController.java:345)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at com.android.server.ExplicitHealthCheckController.prepareServiceLocked(ExplicitHealthCheckController.java:450)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at com.android.server.ExplicitHealthCheckController.getRequestedPackages(ExplicitHealthCheckController.java:268)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at com.android.server.ExplicitHealthCheckController.lambda$syncRequests$3(ExplicitHealthCheckController.java:153)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at com.android.server.ExplicitHealthCheckController.$r8$lambda$IIsfdI4E19kYetXH_5L-g69gD5U(ExplicitHealthCheckController.java:0)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at com.android.server.ExplicitHealthCheckController$$ExternalSyntheticLambda0.accept(R8$$SyntheticClass:0)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at com.android.server.ExplicitHealthCheckController.lambda$getSupportedPackages$4(ExplicitHealthCheckController.java:251)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at com.android.server.ExplicitHealthCheckController.$r8$lambda$mGwCwsEZmtVNkWk1gYFRO7gIRQk(ExplicitHealthCheckController.java:0)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at com.android.server.ExplicitHealthCheckController$$ExternalSyntheticLambda2.onResult(R8$$SyntheticClass:0)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at android.os.RemoteCallback.sendResult(RemoteCallback.java:76)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at android.os.RemoteCallback$1.sendResult(RemoteCallback.java:53)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at android.os.IRemoteCallback$Stub.onTransact(IRemoteCallback.java:85)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at android.os.Binder.execTransactInternal(Binder.java:1505)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at android.os.Binder.execTransact(Binder.java:1444)
+01-01 13:40:10.150   581  2113 E AppOps  : Bad call made by uid 1000. Package "android" does not belong to uid 10196.
+01-01 13:40:10.150   581  2113 E AppOps  : Cannot checkOperation
+01-01 13:40:10.150   581  2113 E AppOps  : java.lang.SecurityException: Specified package "android" under uid 10196 but it is not
+01-01 13:40:10.150   581  2113 E AppOps  : 	at com.android.server.appop.AppOpsService.verifyAndGetBypass(AppOpsService.java:4668)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at com.android.server.appop.AppOpsService.verifyAndGetBypass(AppOpsService.java:4528)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at com.android.server.appop.AppOpsService.verifyAndGetBypass(AppOpsService.java:4520)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at com.android.server.appop.AppOpsService.checkOperationUnchecked(AppOpsService.java:2859)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at com.android.server.appop.AppOpsService.checkOperationImpl(AppOpsService.java:2841)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at com.android.server.appop.AppOpsService.-$$Nest$mcheckOperationImpl(AppOpsService.java:0)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at com.android.server.appop.AppOpsService$CheckOpsDelegateDispatcher.$r8$lambda$p7Z0eGBUU1-Gt7vHG9S-93UhGlY(AppOpsService.java:0)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at com.android.server.appop.AppOpsService$CheckOpsDelegateDispatcher$$ExternalSyntheticLambda9.apply(R8$$SyntheticClass:0)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at com.android.server.policy.AppOpsPolicy.checkOperation(AppOpsPolicy.java:235)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at com.android.server.appop.AppOpsService$CheckOpsDelegateDispatcher.checkOperation(AppOpsService.java:7353)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at com.android.server.appop.AppOpsService.checkOperation(AppOpsService.java:2814)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at android.app.AppOpsManager.checkOpNoThrow(AppOpsManager.java:9347)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at android.app.AppOpsManager.checkOpNoThrow(AppOpsManager.java:9340)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at com.android.server.am.ActiveServices.shouldAllowFgsStartForegroundNoBindingCheckLocked(ActiveServices.java:8831)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at com.android.server.am.ActiveServices.shouldAllowFgsStartForegroundWithBindingCheckLocked(ActiveServices.java:8645)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at com.android.server.am.ActiveServices.setFgsRestrictionLocked(ActiveServices.java:8288)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at com.android.server.am.ActiveServices.setFgsRestrictionLocked(ActiveServices.java:8243)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at com.android.server.am.ActiveServices.bindServiceLocked(ActiveServices.java:4326)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at com.android.server.am.ActivityManagerService.bindServiceInstance(ActivityManagerService.java:14231)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at com.android.server.am.ActivityManagerService.bindServiceInstance(ActivityManagerService.java:14191)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at android.app.ContextImpl.bindServiceCommon(ContextImpl.java:2156)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at android.app.ContextImpl.bindServiceAsUser(ContextImpl.java:2069)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at com.android.server.ExplicitHealthCheckController.bindService(ExplicitHealthCheckController.java:345)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at com.android.server.ExplicitHealthCheckController.prepareServiceLocked(ExplicitHealthCheckController.java:450)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at com.android.server.ExplicitHealthCheckController.getRequestedPackages(ExplicitHealthCheckController.java:268)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at com.android.server.ExplicitHealthCheckController.lambda$syncRequests$3(ExplicitHealthCheckController.java:153)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at com.android.server.ExplicitHealthCheckController.$r8$lambda$IIsfdI4E19kYetXH_5L-g69gD5U(ExplicitHealthCheckController.java:0)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at com.android.server.ExplicitHealthCheckController$$ExternalSyntheticLambda0.accept(R8$$SyntheticClass:0)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at com.android.server.ExplicitHealthCheckController.lambda$getSupportedPackages$4(ExplicitHealthCheckController.java:251)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at com.android.server.ExplicitHealthCheckController.$r8$lambda$mGwCwsEZmtVNkWk1gYFRO7gIRQk(ExplicitHealthCheckController.java:0)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at com.android.server.ExplicitHealthCheckController$$ExternalSyntheticLambda2.onResult(R8$$SyntheticClass:0)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at android.os.RemoteCallback.sendResult(RemoteCallback.java:76)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at android.os.RemoteCallback$1.sendResult(RemoteCallback.java:53)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at android.os.IRemoteCallback$Stub.onTransact(IRemoteCallback.java:85)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at android.os.Binder.execTransactInternal(Binder.java:1505)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at android.os.Binder.execTransact(Binder.java:1444)
+01-01 13:40:10.150   581  2113 E AppOps  : Bad call made by uid 1000. Package "android" does not belong to uid 10196.
+01-01 13:40:10.150   581  2113 E AppOps  : Cannot checkOperation
+01-01 13:40:10.150   581  2113 E AppOps  : java.lang.SecurityException: Specified package "android" under uid 10196 but it is not
+01-01 13:40:10.150   581  2113 E AppOps  : 	at com.android.server.appop.AppOpsService.verifyAndGetBypass(AppOpsService.java:4668)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at com.android.server.appop.AppOpsService.verifyAndGetBypass(AppOpsService.java:4528)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at com.android.server.appop.AppOpsService.verifyAndGetBypass(AppOpsService.java:4520)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at com.android.server.appop.AppOpsService.checkOperationUnchecked(AppOpsService.java:2859)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at com.android.server.appop.AppOpsService.checkOperationImpl(AppOpsService.java:2841)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at com.android.server.appop.AppOpsService.-$$Nest$mcheckOperationImpl(AppOpsService.java:0)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at com.android.server.appop.AppOpsService$CheckOpsDelegateDispatcher.$r8$lambda$p7Z0eGBUU1-Gt7vHG9S-93UhGlY(AppOpsService.java:0)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at com.android.server.appop.AppOpsService$CheckOpsDelegateDispatcher$$ExternalSyntheticLambda9.apply(R8$$SyntheticClass:0)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at com.android.server.policy.AppOpsPolicy.checkOperation(AppOpsPolicy.java:235)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at com.android.server.appop.AppOpsService$CheckOpsDelegateDispatcher.checkOperation(AppOpsService.java:7353)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at com.android.server.appop.AppOpsService.checkOperation(AppOpsService.java:2814)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at android.app.AppOpsManager.checkOpNoThrow(AppOpsManager.java:9347)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at android.app.AppOpsManager.checkOpNoThrow(AppOpsManager.java:9340)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at com.android.server.am.ActiveServices.shouldAllowFgsStartForegroundNoBindingCheckLocked(ActiveServices.java:8840)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at com.android.server.am.ActiveServices.shouldAllowFgsStartForegroundWithBindingCheckLocked(ActiveServices.java:8645)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at com.android.server.am.ActiveServices.setFgsRestrictionLocked(ActiveServices.java:8288)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at com.android.server.am.ActiveServices.setFgsRestrictionLocked(ActiveServices.java:8243)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at com.android.server.am.ActiveServices.bindServiceLocked(ActiveServices.java:4326)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at com.android.server.am.ActivityManagerService.bindServiceInstance(ActivityManagerService.java:14231)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at com.android.server.am.ActivityManagerService.bindServiceInstance(ActivityManagerService.java:14191)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at android.app.ContextImpl.bindServiceCommon(ContextImpl.java:2156)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at android.app.ContextImpl.bindServiceAsUser(ContextImpl.java:2069)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at com.android.server.ExplicitHealthCheckController.bindService(ExplicitHealthCheckController.java:345)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at com.android.server.ExplicitHealthCheckController.prepareServiceLocked(ExplicitHealthCheckController.java:450)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at com.android.server.ExplicitHealthCheckController.getRequestedPackages(ExplicitHealthCheckController.java:268)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at com.android.server.ExplicitHealthCheckController.lambda$syncRequests$3(ExplicitHealthCheckController.java:153)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at com.android.server.ExplicitHealthCheckController.$r8$lambda$IIsfdI4E19kYetXH_5L-g69gD5U(ExplicitHealthCheckController.java:0)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at com.android.server.ExplicitHealthCheckController$$ExternalSyntheticLambda0.accept(R8$$SyntheticClass:0)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at com.android.server.ExplicitHealthCheckController.lambda$getSupportedPackages$4(ExplicitHealthCheckController.java:251)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at com.android.server.ExplicitHealthCheckController.$r8$lambda$mGwCwsEZmtVNkWk1gYFRO7gIRQk(ExplicitHealthCheckController.java:0)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at com.android.server.ExplicitHealthCheckController$$ExternalSyntheticLambda2.onResult(R8$$SyntheticClass:0)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at android.os.RemoteCallback.sendResult(RemoteCallback.java:76)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at android.os.RemoteCallback$1.sendResult(RemoteCallback.java:53)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at android.os.IRemoteCallback$Stub.onTransact(IRemoteCallback.java:85)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at android.os.Binder.execTransactInternal(Binder.java:1505)
+01-01 13:40:10.150   581  2113 E AppOps  : 	at android.os.Binder.execTransact(Binder.java:1444)
+01-01 13:40:10.151   581  2113 E AppOps  : Bad call made by uid 1000. Package "android" does not belong to uid 10196.
+01-01 13:40:10.151   581  2113 E AppOps  : Cannot checkOperation
+01-01 13:40:10.151   581  2113 E AppOps  : java.lang.SecurityException: Specified package "android" under uid 10196 but it is not
+01-01 13:40:10.151   581  2113 E AppOps  : 	at com.android.server.appop.AppOpsService.verifyAndGetBypass(AppOpsService.java:4668)
+01-01 13:40:10.151   581  2113 E AppOps  : 	at com.android.server.appop.AppOpsService.verifyAndGetBypass(AppOpsService.java:4528)
+01-01 13:40:10.151   581  2113 E AppOps  : 	at com.android.server.appop.AppOpsService.verifyAndGetBypass(AppOpsService.java:4520)
+01-01 13:40:10.151   581  2113 E AppOps  : 	at com.android.server.appop.AppOpsService.checkOperationUnchecked(AppOpsService.java:2859)
+01-01 13:40:10.151   581  2113 E AppOps  : 	at com.android.server.appop.AppOpsService.checkOperationImpl(AppOpsService.java:2841)
+01-01 13:40:10.151   581  2113 E AppOps  : 	at com.android.server.appop.AppOpsService.-$$Nest$mcheckOperationImpl(AppOpsService.java:0)
+01-01 13:40:10.151   581  2113 E AppOps  : 	at com.android.server.appop.AppOpsService$CheckOpsDelegateDispatcher.$r8$lambda$p7Z0eGBUU1-Gt7vHG9S-93UhGlY(AppOpsService.java:0)
+01-01 13:40:10.151   581  2113 E AppOps  : 	at com.android.server.appop.AppOpsService$CheckOpsDelegateDispatcher$$ExternalSyntheticLambda9.apply(R8$$SyntheticClass:0)
+01-01 13:40:10.151   581  2113 E AppOps  : 	at com.android.server.policy.AppOpsPolicy.checkOperation(AppOpsPolicy.java:235)
+01-01 13:40:10.151   581  2113 E AppOps  : 	at com.android.server.appop.AppOpsService$CheckOpsDelegateDispatcher.checkOperation(AppOpsService.java:7353)
+01-01 13:40:10.151   581  2113 E AppOps  : 	at com.android.server.appop.AppOpsService.checkOperation(AppOpsService.java:2814)
+01-01 13:40:10.151   581  2113 E AppOps  : 	at android.app.AppOpsManager.checkOpNoThrow(AppOpsManager.java:9347)
+01-01 13:40:10.151   581  2113 E AppOps  : 	at android.app.AppOpsManager.checkOpNoThrow(AppOpsManager.java:9340)
+01-01 13:40:10.151   581  2113 E AppOps  : 	at com.android.server.am.ActiveServices.shouldAllowFgsStartForegroundNoBindingCheckLocked(ActiveServices.java:8843)
+01-01 13:40:10.151   581  2113 E AppOps  : 	at com.android.server.am.ActiveServices.shouldAllowFgsStartForegroundWithBindingCheckLocked(ActiveServices.java:8645)
+01-01 13:40:10.151   581  2113 E AppOps  : 	at com.android.server.am.ActiveServices.setFgsRestrictionLocked(ActiveServices.java:8288)
+01-01 13:40:10.151   581  2113 E AppOps  : 	at com.android.server.am.ActiveServices.setFgsRestrictionLocked(ActiveServices.java:8243)
+01-01 13:40:10.151   581  2113 E AppOps  : 	at com.android.server.am.ActiveServices.bindServiceLocked(ActiveServices.java:4326)
+01-01 13:40:10.151   581  2113 E AppOps  : 	at com.android.server.am.ActivityManagerService.bindServiceInstance(ActivityManagerService.java:14231)
+01-01 13:40:10.151   581  2113 E AppOps  : 	at com.android.server.am.ActivityManagerService.bindServiceInstance(ActivityManagerService.java:14191)
+01-01 13:40:10.151   581  2113 E AppOps  : 	at android.app.ContextImpl.bindServiceCommon(ContextImpl.java:2156)
+01-01 13:40:10.151   581  2113 E AppOps  : 	at android.app.ContextImpl.bindServiceAsUser(ContextImpl.java:2069)
+01-01 13:40:10.151   581  2113 E AppOps  : 	at com.android.server.ExplicitHealthCheckController.bindService(ExplicitHealthCheckController.java:345)
+01-01 13:40:10.151   581  2113 E AppOps  : 	at com.android.server.ExplicitHealthCheckController.prepareServiceLocked(ExplicitHealthCheckController.java:450)
+01-01 13:40:10.151   581  2113 E AppOps  : 	at com.android.server.ExplicitHealthCheckController.getRequestedPackages(ExplicitHealthCheckController.java:268)
+01-01 13:40:10.151   581  2113 E AppOps  : 	at com.android.server.ExplicitHealthCheckController.lambda$syncRequests$3(ExplicitHealthCheckController.java:153)
+01-01 13:40:10.151   581  2113 E AppOps  : 	at com.android.server.ExplicitHealthCheckController.$r8$lambda$IIsfdI4E19kYetXH_5L-g69gD5U(ExplicitHealthCheckController.java:0)
+01-01 13:40:10.151   581  2113 E AppOps  : 	at com.android.server.ExplicitHealthCheckController$$ExternalSyntheticLambda0.accept(R8$$SyntheticClass:0)
+01-01 13:40:10.151   581  2113 E AppOps  : 	at com.android.server.ExplicitHealthCheckController.lambda$getSupportedPackages$4(ExplicitHealthCheckController.java:251)
+01-01 13:40:10.151   581  2113 E AppOps  : 	at com.android.server.ExplicitHealthCheckController.$r8$lambda$mGwCwsEZmtVNkWk1gYFRO7gIRQk(ExplicitHealthCheckController.java:0)
+01-01 13:40:10.151   581  2113 E AppOps  : 	at com.android.server.ExplicitHealthCheckController$$ExternalSyntheticLambda2.onResult(R8$$SyntheticClass:0)
+01-01 13:40:10.151   581  2113 E AppOps  : 	at android.os.RemoteCallback.sendResult(RemoteCallback.java:76)
+01-01 13:40:10.151   581  2113 E AppOps  : 	at android.os.RemoteCallback$1.sendResult(RemoteCallback.java:53)
+01-01 13:40:10.151   581  2113 E AppOps  : 	at android.os.IRemoteCallback$Stub.onTransact(IRemoteCallback.java:85)
+01-01 13:40:10.151   581  2113 E AppOps  : 	at android.os.Binder.execTransactInternal(Binder.java:1505)
+01-01 13:40:10.151   581  2113 E AppOps  : 	at android.os.Binder.execTransact(Binder.java:1444)
+01-01 13:40:17.189   581  1255 W AppOps  : Noting op not finished: uid 10143 pkg com.google.android.gms code 79 startTime of in progress event=1798800010320
+01-01 13:40:17.399   581  1065 W AppOps  : Noting op not finished: uid 10143 pkg com.google.android.gms code 113 startTime of in progress event=1798800010320
+01-01 13:40:17.444   581  1082 W AppOps  : Noting op not finished: uid 10143 pkg com.google.android.gms code 113 startTime of in progress event=1798800010320
+01-01 13:40:24.540   581  2113 I ActivityTaskManager: Activity reported stop, but no longer stopping: ActivityRecord{8392ed7 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7} STOPPED
+01-01 13:40:43.340   581  1063 I ActivityTaskManager: Activity reported stop, but no longer stopping: ActivityRecord{8392ed7 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7} STOPPED
+01-01 13:40:45.145   581  1255 I ActivityTaskManager: Activity reported stop, but no longer stopping: ActivityRecord{8392ed7 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7} STOPPED
+01-01 13:41:02.170   581  2093 W ActivityTaskManager: callingPackage for (uid=2000, pid=5187) has no WPC
+01-01 13:41:02.204   581  2093 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.katman.notes.plan/app.katman.notes.DeskActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+01-01 13:41:28.929   581   598 W ActivityTaskManager: callingPackage for (uid=2000, pid=5406) has no WPC
+01-01 13:41:28.935   581   598 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.katman.notes.plan/app.katman.notes.DeskActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+01-01 13:41:55.687   581  2093 W ActivityTaskManager: callingPackage for (uid=2000, pid=5588) has no WPC
+01-01 13:41:55.693   581  2093 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.katman.notes.plan/app.katman.notes.DeskActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+01-01 13:42:06.391   581  2793 W ActivityTaskManager: callingPackage for (uid=2000, pid=5660) has no WPC
+01-01 13:42:06.395   581  2793 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.katman.notes.plan/app.katman.notes.DeskActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+01-01 13:42:22.978   581  2110 W ActivityTaskManager: callingPackage for (uid=2000, pid=5785) has no WPC
+01-01 13:42:22.983   581  2110 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.katman.notes.plan/app.katman.notes.DeskActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+01-01 13:42:36.433   581   604 W ActivityTaskManager: callingPackage for (uid=-1, pid=0) has no WPC
+01-01 13:42:36.443   581   604 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.apps.nexuslauncher/.NexusLauncherActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=2
+01-01 13:43:06.302  3341  3341 I MrNot   : kutucuk
+01-01 13:43:06.427   581  2718 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.katman.notes.plan/app.katman.notes.PlanDoor} with LAUNCH_MULTIPLE from uid 10210 (realCallingUid=10181) (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+01-01 13:43:06.533   581  2793 I ActivityTaskManager: START u0 {act=app.katman.OPEN dat=katman://desk/... flg=0x14000000 cmp=app.katman.notes.plan/app.katman.notes.DeskActivity} with LAUNCH_SINGLE_TOP from uid 10210 (BAL_ALLOW_VISIBLE_WINDOW) result code=2
+01-01 13:43:06.737   581   603 I ActivityTaskManager: Displayed app.katman.notes.plan/app.katman.notes.DeskActivity for user 0: +278ms
+01-01 13:43:06.784   581  2793 W AppOps  : app.katman.notes.plan not found from 10209
+01-01 13:43:09.064   581  2110 W AppOps  : app.katman.notes.plan not found from 10209
+01-01 13:43:10.176   581  2435 W AppOps  : app.katman.notes.plan not found from 10209
+01-01 13:43:31.562   581  2093 W AppOps  : app.katman.notes.plan not found from 10209
+01-01 13:43:33.837   581  2093 W AppOps  : app.katman.notes.plan not found from 10209
+01-01 13:43:36.106   581  2095 W AppOps  : app.katman.notes.plan not found from 10209
+01-01 13:43:38.375   581  2095 W AppOps  : app.katman.notes.plan not found from 10209
+01-01 13:43:47.802   581  2097 W ActivityTaskManager: callingPackage for (uid=2000, pid=6351) has no WPC
+01-01 13:43:47.807   581  2097 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.katman.notes.plan/app.katman.notes.DeskActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+01-01 13:44:08.880   581  2793 W AppOps  : app.katman.notes.plan not found from 10209
+01-01 13:44:11.159   581  2435 W AppOps  : app.katman.notes.plan not found from 10209
+01-01 13:44:12.065   581   604 W ActivityTaskManager: callingPackage for (uid=-1, pid=0) has no WPC
+01-01 13:44:12.073   581   604 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.apps.nexuslauncher/.NexusLauncherActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=2
+01-01 13:44:15.092   581  2718 W ActivityTaskManager: callingPackage for (uid=2000, pid=6547) has no WPC
+01-01 13:44:15.096   581  2718 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.katman.notes.plan/app.katman.notes.DeskActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=2
+01-01 13:44:23.691   581  1063 W ActivityTaskManager: callingPackage for (uid=2000, pid=6593) has no WPC
+01-01 13:44:23.696   581  1063 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.katman.notes.plan/app.katman.notes.DeskActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+01-01 13:44:33.336   581  1082 I ActivityTaskManager: Activity reported stop, but no longer stopping: ActivityRecord{8392ed7 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7} STOPPED
+01-01 13:44:44.929   581  1082 W AppOps  : app.katman.notes.plan not found from 10209
+01-01 13:44:46.290   581  2095 W AppOps  : Noting op not finished: uid 10143 pkg com.google.android.gms code 79 startTime of in progress event=1798800020071
+01-01 13:44:46.316   581  1063 W AppOps  : Noting op not finished: uid 10143 pkg com.google.android.gms code 113 startTime of in progress event=1798800020071
+01-01 13:44:46.336   581  1063 W AppOps  : Noting op not finished: uid 10143 pkg com.google.android.gms code 113 startTime of in progress event=1798800020071
+01-01 13:44:50.249   581  1063 W ActivityTaskManager: callingPackage for (uid=2000, pid=6842) has no WPC
+01-01 13:44:50.253   581  1063 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.katman.notes.plan/app.katman.notes.DeskActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+01-01 13:45:25.394  3341  3341 I MrNot   : kutucuk
+01-01 13:45:25.529   581  2097 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.katman.notes.plan/app.katman.notes.PlanDoor} with LAUNCH_MULTIPLE from uid 10210 (realCallingUid=10181) (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+01-01 13:45:25.556   581  2793 I ActivityTaskManager: START u0 {act=app.katman.OPEN dat=katman://desk/... flg=0x14000000 cmp=app.katman.notes.plan/app.katman.notes.DeskActivity} with LAUNCH_SINGLE_TOP from uid 10210 (BAL_ALLOW_VISIBLE_WINDOW) result code=2
+01-01 13:45:25.734   581  1080 W AppOps  : app.katman.notes.plan not found from 10209
+01-01 13:45:28.008   581  2113 W AppOps  : app.katman.notes.plan not found from 10209
+01-01 13:45:29.117   581  2113 W AppOps  : app.katman.notes.plan not found from 10209
+01-01 13:45:35.170   581  2435 W ActivityTaskManager: callingPackage for (uid=2000, pid=7088) has no WPC
+01-01 13:45:35.173   581  2435 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.katman.notes.plan/app.katman.notes.DeskActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+01-01 13:45:56.197   581  2110 W AppOps  : app.katman.notes.plan not found from 10209
+01-01 13:45:57.303   581  2435 W AppOps  : app.katman.notes.plan not found from 10209
+01-01 13:46:00.243   581  2110 W ActivityTaskManager: callingPackage for (uid=2000, pid=7262) has no WPC
+01-01 13:46:00.248   581  2110 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.katman.notes.plan/app.katman.notes.DeskActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+01-01 13:46:16.080   581  2095 W AppOps  : app.katman.notes.plan not found from 10209
+01-01 13:46:17.184   581  2095 W AppOps  : app.katman.notes.plan not found from 10209
+01-01 13:46:40.123   581   641 W ActivityTaskManager: Force removing ActivityRecord{34acb14 u0 app.katman.notes.plan/app.katman.notes.DeskActivity t9}: app died, no saved state
+01-01 13:46:40.181   581   607 W ActivityTaskManager: Unable to send transaction to client proc app.katman.notes.plan: no app thread
+01-01 13:46:41.184   581  2091 W ActivityTaskManager: callingPackage for (uid=2000, pid=7568) has no WPC
+01-01 13:46:41.200   581  2091 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.katman.notes.plan/app.katman.notes.DeskActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+01-01 13:46:42.340   581   603 I ActivityTaskManager: Displayed app.katman.notes.plan/app.katman.notes.DeskActivity for user 0: +1s146ms
+01-01 13:46:51.320   581  2094 I ActivityTaskManager: START u0 {act=android.content.pm.action.REQUEST_PERMISSIONS pkg=com.google.android.permissioncontroller cmp=com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity (has extras)} with LAUNCH_MULTIPLE from uid 10210 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+01-01 13:46:52.266   581   603 I ActivityTaskManager: Displayed com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity for user 0: +929ms
+01-01 13:47:00.459   581  2097 W ActivityTaskManager: callingPackage for (uid=2000, pid=7797) has no WPC
+01-01 13:47:00.463   581  2097 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.katman.notes.plan/app.katman.notes.DeskActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+01-01 13:47:13.835   581  2110 W ActivityTaskManager: callingPackage for (uid=2000, pid=7884) has no WPC
+01-01 13:47:13.839   581  2110 I ActivityTaskManager: START u0 {dat=katman://desk/... flg=0x10000000 xflg=0x1 cmp=app.katman.notes.plan/app.katman.notes.DeskActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+01-01 13:47:22.055   581  2110 W ActivityTaskManager: callingPackage for (uid=2000, pid=7928) has no WPC
+01-01 13:47:22.059   581  2110 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.katman.notes.plan/app.katman.notes.DeskActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=3

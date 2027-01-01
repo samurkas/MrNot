@@ -1,11 +1,11 @@
-GEÇTİ  yerel sunucuya bağlan  (24 sn)
-GEÇTİ  WorkManager işleri  (0 sn)
-GEÇTİ  Google belirteciyle giriş  (7 sn)
-GEÇTİ  görev buluta gider  (26 sn)
+GEÇTİ  yerel sunucuya bağlan  (23 sn)
+GEÇTİ  WorkManager işleri  (1 sn)
+GEÇTİ  Google belirteciyle giriş  (10 sn)
+GEÇTİ  görev buluta gider  (24 sn)
 GEÇTİ  buluttaki değişiklik gelir  (3 sn)
-GEÇTİ  yeniden açınca oturum ve kayıt  (10 sn)
+GEÇTİ  yeniden açınca oturum ve kayıt  (11 sn)
 GEÇTİ  bulutta silinen gider  (5 sn)
 google ekranı: []
-GEÇTİ  Google hesap penceresi  (28 sn)
+GEÇTİ  Google hesap penceresi  (29 sn)
 
 8/8 adım geçti
