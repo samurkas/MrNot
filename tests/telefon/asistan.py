@@ -106,8 +106,15 @@ def on_note(button, done):
 def replace(): tap("Notun yerine koy"); see("Notun düzeltildi"); snap("duzeltildi"); tap("Eski hâline döndür")
 def cancel():
     home(); ask("bisiklet kac para tuttu"); time.sleep(3); sh("input keyevent 4"); time.sleep(2); ask("bisiklet kac para tuttu"); s = reply(END); assert "850" in s, s; return s
+def bring(pattern):                                     # satır ekranın altındaysa yavaşça kaydırır; yoğun sunucuda hızlı kaydırma dokunma sayılabiliyor
+    for _ in range(8):
+        if find(pattern, 2): return
+        if find("Sign in|Couldn", 0): sh("input keyevent 4"); time.sleep(2)
+        if not find("Google ile oturum|Gizlilik ve veri silme|Çöp kutusu", 1): home(); tap("Profil ve ayarlar")
+        sh("input swipe 1060 1700 1060 1100 1200"); time.sleep(1.5)
+    raise AssertionError("kaydırınca da yok: " + pattern + " | " + texts()[-300:])
 def delete():
-    home(); tap("Profil ve ayarlar"); time.sleep(1); sh("input swipe 540 1900 540 700 300"); time.sleep(1); tap("Asistanı telefondan sil"); tap("^Sil$"); time.sleep(2); sh("input swipe 540 1900 540 700 300"); time.sleep(1); see("Cevabı da yazsın"); return sh(f"ls -la /sdcard/Android/data/{PKG}/files/asistan", ok=False).strip().replace("\n", " ; ")
+    home(); tap("Profil ve ayarlar"); time.sleep(2); bring("Asistanı telefondan sil"); tap("Asistanı telefondan sil"); tap("^Sil$"); time.sleep(2); bring("Cevabı da yazsın"); return sh(f"ls -la /sdcard/Android/data/{PKG}/files/asistan", ok=False).strip().replace("\n", " ; ")
 
 step("Kurulum ve notlar", setup); step("Modelsiz: gün listesi", today); step("Modelsiz: bulunan kayıtlar", without); step("İndirme bilgisi", info); step("İndirme", download)
 step("Soru: fizik finali", question("fizik finali ne zaman", "18 Ocak")); step("Bellek", memory); step("Soru: wifi", question("evin internet sifresi neydi", "limon4821")); step("Soru: cevabı yok", question("pasaport ne zaman bitiyor", "bulamadım"))
