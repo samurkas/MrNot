@@ -1,79 +1,51 @@
-GEÇTİ  Kurulum ve notlar  (95 sn)
-GEÇTİ  Modelsiz: gün listesi  (15 sn)
-GEÇTİ  Modelsiz: bulunan kayıtlar  (22 sn)
-GEÇTİ  İndirme bilgisi  (6 sn)
-    12 sn Asistan iniyor, %1
-    19 sn Asistan iniyor, %3
-    26 sn Asistan iniyor, %5
-    34 sn Asistan iniyor, %8
-    41 sn Asistan iniyor, %10
-    48 sn Asistan iniyor, %12
-    55 sn Asistan iniyor, %14
-    63 sn Asistan iniyor, %16
-    70 sn Asistan iniyor, %18
-    77 sn Asistan iniyor, %21
-    84 sn Asistan iniyor, %22
-    92 sn Asistan iniyor, %25
-    99 sn Asistan iniyor, %27
-    106 sn Asistan iniyor, %29
-    113 sn Asistan iniyor, %31
-    121 sn Asistan iniyor, %33
-    128 sn Asistan iniyor, %35
-    135 sn Asistan iniyor, %37
-    142 sn Asistan iniyor, %39
-    150 sn Asistan iniyor, %42
-    157 sn Asistan iniyor, %44
-    164 sn Asistan iniyor, %46
-    171 sn Asistan iniyor, %48
-    178 sn Asistan iniyor, %50
-    186 sn Asistan iniyor, %52
-    193 sn Asistan iniyor, %55
-    200 sn Asistan iniyor, %57
-    207 sn Asistan iniyor, %59
-    215 sn Asistan iniyor, %61
-    222 sn Asistan iniyor, %63
-    229 sn Asistan iniyor, %65
-    236 sn Asistan iniyor, %67
-    244 sn Asistan iniyor, %69
-    251 sn Asistan iniyor, %71
-    258 sn Asistan iniyor, %73
-    265 sn Asistan iniyor, %75
-    272 sn Asistan iniyor, %78
-    280 sn Asistan iniyor, %80
-    287 sn Asistan iniyor, %82
-    294 sn Asistan iniyor, %84
-    301 sn Asistan iniyor, %86
-    309 sn Asistan iniyor, %88
-    316 sn Asistan iniyor, %90
-    323 sn Asistan iniyor, %93
-    330 sn Asistan iniyor, %95
-    338 sn Asistan iniyor, %97
-    345 sn Asistan iniyor, %99
-    352 sn Asistan hazır
-GEÇTİ  İndirme → 352 sn  (352 sn)
+GEÇTİ  Kurulum ve notlar  (82 sn)
+GEÇTİ  Modelsiz: gün listesi  (14 sn)
+GEÇTİ  Modelsiz: bulunan kayıtlar  (21 sn)
+GEÇTİ  İndirme bilgisi  (5 sn)
+    11 sn Asistan iniyor, %4
+    19 sn Asistan iniyor, %8
+    26 sn Asistan iniyor, %14
+    33 sn Asistan iniyor, %19
+    40 sn Asistan iniyor, %25
+    47 sn Asistan iniyor, %30
+    54 sn Asistan iniyor, %35
+    61 sn Asistan iniyor, %41
+    68 sn Asistan iniyor, %45
+    76 sn Asistan iniyor, %51
+    83 sn Asistan iniyor, %55
+    90 sn Asistan iniyor, %61
+    97 sn Asistan iniyor, %66
+    104 sn Asistan iniyor, %71
+    111 sn Asistan iniyor, %76
+    118 sn Asistan iniyor, %82
+    125 sn Asistan iniyor, %88
+    133 sn Asistan iniyor, %92
+    140 sn Asistan iniyor, %98
+    147 sn Asistan hazır
+GEÇTİ  İndirme → 147 sn  (147 sn)
     2 sn bakıyorum
+    8 sn Okuyorum, %59
     15 sn Cevabı yazıyorum
-GEÇTİ  Soru: fizik finali → 21 sn: Geri | Defterine sor | fizik finali ne zaman | Fizik finali 18 Ocak saat 10'da. | Buradan buldum | Final programi. Fizik finali 18 Ocak saat 10: Not | Sorunu konuşarak yaz | Sor  [okunan 483 parca 8832 ms, yazilan 58 parca 5280 ms]  (41 sn)
-GEÇTİ  Bellek → model RssAnon 312 MB, RssFile 2542 MB, VmSwap 0 MB; uygulama RssAnon 85 MB, RssFile 150 MB, VmSwap 0 MB; TOTAL PSS:  2824518 TOTAL RSS:  2924256 KB, kitaplik libggml-cpu-haswell.so  (6 sn)
-    2 sn bakıyorum
+GEÇTİ  Soru: fizik finali → 21 sn: Geri | Defterine sor | fizik finali ne zaman | Fizik finali 18 Ocak saat 10:00'da. | Buradan buldum | Final programi. Fizik finali 18 Ocak saat 10:00, B Blok 204. Not | Sorunu konuşarak yaz | Sor  [okunan 507 parca 6719 ms, yazilan 60 parca 7496 ms]  (40 sn)
+GEÇTİ  Bellek → model RssAnon 305 MB, RssFile 2542 MB, VmSwap 5 MB; uygulama RssAnon 80 MB, RssFile 150 MB, VmSwap 5 MB; TOTAL PSS:  2823099 TOTAL RSS:  2917692 KB, kitaplik libggml-cpu-icelake.so  (6 sn)
+    2 sn Okuyorum, %82
+    9 sn bakıyorum
     15 sn Cevabı yazıyorum
-    21 sn bakıyorum
-GEÇTİ  Soru: wifi → 27 sn: Geri | Defterine sor | evin internet sifresi neydi | Ev wifi ağ adı Cinar ve şifresi limon4821'dir. | Buradan buldum | Ev wifi. Ag adi Cinar, sifre limon4821 Not | Sorunu konuşarak yaz | Sor  [0 ms / okunan 92 parca 2124 ms, yazilan 41 parca 4255 ms / okunan 179 parca 4183 ms, yazilan 58 parca 8602 ms / okunan 154 parca 3025 ms, yazilan 7 parca 683 ms]  (48 sn)
+GEÇTİ  Soru: wifi → 21 sn: Geri | Defterine sor | evin internet sifresi neydi | Ev wifi şifren limon4821'dir. | Buradan buldum | Ev wifi. Ag adi Cinar, sifre limon4821 Not | Sorunu konuşarak yaz | Sor  [6 ms / okunan 92 parca 1496 ms, yazilan 39 parca 5241 ms / okunan 179 parca 2517 ms, yazilan 53 parca 6565 ms / okunan 149 parca 1997 ms, yazilan 7 parca 782 ms]  (41 sn)
     2 sn Cevabı yazıyorum
-    8 sn bakıyorum
-GEÇTİ  Soru: cevabı yok → 14 sn: Geri | Defterine sor | pasaport ne zaman bitiyor | Notlarında bulamadım. | Başka sözcüklerle sormayı deneyebilirsin. | Sorunu konuşarak yaz | Sor  [02 ms / okunan 154 parca 3025 ms, yazilan 7 parca 683 ms / okunan 16 parca 442 ms, yazilan 61 parca 5114 ms / okunan 186 parca 3565 ms, yazilan 15 parca 1434 ms]  (35 sn)
+    9 sn bakıyorum
+GEÇTİ  Soru: cevabı yok → 15 sn: Geri | Defterine sor | pasaport ne zaman bitiyor | Notlarında bulamadım. | Başka sözcüklerle sormayı deneyebilirsin. | Sorunu konuşarak yaz | Sor  [65 ms / okunan 149 parca 1997 ms, yazilan 7 parca 782 ms / okunan 16 parca 322 ms, yazilan 56 parca 6726 ms / okunan 186 parca 2459 ms, yazilan 15 parca 1874 ms]  (35 sn)
     2 sn bakıyorum
     8 sn Cevabı yazıyorum
-GEÇTİ  Vazgeçip yeniden sorma → 14 sn: Geri | Defterine sor | bisiklet kac para tuttu | Bisiklet servisi 850 TL tuttu. | Buradan buldum | Bisiklet servisi. Zincir degisti, 850 TL tuttu, usta Ali. Not | Sorunu konuşarak yaz | Sor  [ ms / okunan 16 parca 442 ms, yazilan 61 parca 5114 ms / okunan 186 parca 3565 ms, yazilan 15 parca 1434 ms / okunan 186 parca 3667 ms, yazilan 59 parca 5372 ms]  (58 sn)
+GEÇTİ  Vazgeçip yeniden sorma → 14 sn: Geri | Defterine sor | bisiklet kac para tuttu | Bisiklet servisi 850 TL tuttu. | Buradan buldum | Bisiklet servisi. Zincir degisti, 850 TL tuttu, usta Ali. Not | Sorunu konuşarak yaz | Sor  [ ms / okunan 186 parca 2459 ms, yazilan 15 parca 1874 ms / okunan 186 parca 2311 ms, yazilan 8 parca 922 ms / okunan 186 parca 2651 ms, yazilan 59 parca 7220 ms]  (51 sn)
     2 sn bakıyorum
     8 sn Cevabı yazıyorum
-GEÇTİ  Özet → 14 sn: Geri | yarin nermin hanima aidati sor bide kapi zili bozuk onu soyle cum | • | Yarın Nermin Hanım'a aidat sorulacak. | • | Kapı zili bozuk olduğu belirtilecek. | • | Cumartesi markete gidilecek. | • | Süt alınacak. | Yeni not yap | Sorunu konuşarak yaz | Sor  [s / okunan 186 parca 3565 ms, yazilan 15 parca 1434 ms / okunan 186 parca 3667 ms, yazilan 59 parca 5372 ms / okunan 183 parca 3511 ms, yazilan 46 parca 4032 ms]  (32 sn)
+GEÇTİ  Özet → 14 sn: Geri | yarin nermin hanima aidati sor bide kapi zili bozuk onu soyle cum | • | Yarın Nermin Hanım'a aidat sorulacak. | • | Kapı zili bozuk olduğu belirtilecek. | • | Cumartesi markete gidilecek. | • | Süt alınacak. | Yeni not yap | Sorunu konuşarak yaz | Sor  [ ms / okunan 186 parca 2311 ms, yazilan 8 parca 922 ms / okunan 186 parca 2651 ms, yazilan 59 parca 7220 ms / okunan 183 parca 2524 ms, yazilan 46 parca 5581 ms]  (31 sn)
     2 sn bakıyorum
-GEÇTİ  Düzeltme → 9 sn: Geri | yarin nermin hanima aidati sor bide kapi zili bozuk onu soyle cum | Yarın Nermin Hanım'a aidat sor. Ayrıca kapı zili bozuk, onu söyle. Cumartesi markete uğra, süt al. | Notun yerine koy | Sorunu konuşarak yaz | Sor  [s / okunan 186 parca 3667 ms, yazilan 59 parca 5372 ms / okunan 183 parca 3511 ms, yazilan 46 parca 4032 ms / okunan 207 parca 3847 ms, yazilan 39 parca 3435 ms]  (27 sn)
-GEÇTİ  Notun yerine koyma ve geri alma  (9 sn)
+GEÇTİ  Düzeltme → 9 sn: Geri | yarin nermin hanima aidati sor bide kapi zili bozuk onu soyle cum | Yarın Nermin Hanım'a aidat sor. Ayrıca kapı zili bozuk, onu söyle. Cumartesi markete uğra, süt al. | Notun yerine koy | Sorunu konuşarak yaz | Sor  [s / okunan 186 parca 2651 ms, yazilan 59 parca 7220 ms / okunan 183 parca 2524 ms, yazilan 46 parca 5581 ms / okunan 207 parca 2805 ms, yazilan 39 parca 4617 ms]  (26 sn)
+GEÇTİ  Notun yerine koyma ve geri alma  (8 sn)
     2 sn bakıyorum
-    8 sn Okuyorum, %55
-    15 sn Cevabı yazıyorum
-GEÇTİ  Görev çıkarma → 21 sn: Geri | yarin nermin hanima aidati sor bide kapi zili bozuk onu soyle cum | Nermin Hanım'a aidat sor Yarın | Kapı zili bozuk olduğunu söyle Yarın | Cumartesi markete uğrayıp süt al Yarın | 3 görevi ekle | Sorunu konuşarak yaz | Sor  [s / okunan 183 parca 3511 ms, yazilan 46 parca 4032 ms / okunan 207 parca 3847 ms, yazilan 39 parca 3435 ms / okunan 433 parca 7986 ms, yazilan 82 parca 7867 ms]  (39 sn)
-GEÇTİ  Modeli silme → total 16 ; drwxrws--- 2 u0_a209 ext_data_rw 4096 2027-01-01 13:52 . ; drwxrws--- 3 u0_a209 ext_data_rw 4096 2027-01-01 13:39 ..  (44 sn)
+    8 sn Cevabı yazıyorum
+GEÇTİ  Görev çıkarma → 20 sn: Geri | yarin nermin hanima aidati sor bide kapi zili bozuk onu soyle cum | Nermin Hanım'a aidat sor Yarın | Kapı zili bozuk olduğunu söyle Yarın | Cumartesi markete uğrayıp süt al Yarın | 3 görevi ekle | Sorunu konuşarak yaz | Sor  [ / okunan 183 parca 2524 ms, yazilan 46 parca 5581 ms / okunan 207 parca 2805 ms, yazilan 39 parca 4617 ms / okunan 433 parca 5653 ms, yazilan 82 parca 10089 ms]  (37 sn)
+GEÇTİ  Modeli silme → total 16 ; drwxrws--- 2 u0_a209 ext_data_rw 4096 2027-01-01 14:15 . ; drwxrws--- 3 u0_a209 ext_data_rw 4096 2027-01-01 14:05 ..  (48 sn)
 15/15 adım geçti
