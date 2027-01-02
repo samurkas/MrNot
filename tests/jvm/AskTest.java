@@ -60,6 +60,11 @@ public final class AskTest {
         ok(sent.size()>150,"istek sayısı "+sent.size());int longest=0;for(String x:sent){longest=Math.max(longest,x.length());ok(!x.contains("Zümrüt"),"kasa modele gitti");}
         // görünmeyen not istenemez
         try{run(new Fake((x,in)->"{}"),"ozet","","K01");ok(false,"kasa notu");}catch(IllegalArgumentException e){n++;}
+        // soru kartları
+        String src="Ses havada 340 m/s hızla yayılır. Suda daha hızlıdır. Isı iletimi katılarda olur.";
+        ok(Ask.good("Ses havada hangi hızla yayılır?","340 m/s","Ses havada 340 m/s hızla yayılır",src),"doğru kart");ok(!Ask.good("Ses suda hangi hızla yayılır?","1500 m/s","Ses suda 1500 m/s",src),"notta olmayan alıntı");
+        ok(!Ask.good("Ses havada hangi hızla yayılır?","350 m/s","Ses havada 340 m/s hızla yayılır",src),"yanlış sayı");ok(!Ask.good("Ses 340 m/s ile nerede yayılır, havada mı?","havada","Ses havada 340 m/s",src),"cevap soruda");ok(!Ask.good("Isı iletimi nerede olur?","sıvılarda ve gazlarda","Isı iletimi katılarda olur",src),"alıntıya dayanmayan cevap");
+        f=new Fake((x,in)->"{\"kartlar\":[]}");eq(run(f,"kart","","N50").getString("state"),"yok","kart yoksa yok");ok(f.seen.get(0).contains("metin")&&!f.seen.get(0).contains("takvim"),"karta yalnız not gider");eq(run(new Fake((x,in)->"{}"),"kart","","N50").getString("state"),"olmadi","bozuk kart");
         // özet, düzeltme, plan
         r=run(new Fake((x,in)->"{\"maddeler\":[\"Yeni taslak 22 Ocak'a kadar\",\"Toplantı 25 Ocak'ta\"]}"),"ozet","","N50");eq(r.getJSONArray("lines").length(),1,"notta olmayan tarihli madde atılır");
         String tidy="Yarın Nermin Hanım'a aidatı sor.\nBir de kapı zili bozuk, onu söyle.\nCumartesi işten sonra markete uğra, süt ve yumurta al.\nPazar günü de çamaşır var.";

@@ -136,6 +136,22 @@ public final class StoreTest {
         fails("ayrıntılı",()->Drawing.clean("x".repeat(200001)));
     }
 
+    static void cards() throws Exception {
+        JSONObject c=new JSONObject().put("q","Başkent?").put("a","Ankara");JSONArray two=new JSONArray().put(c).put(new JSONObject().put("q","2+2").put("a","4").put("n",99).put("d","bozuk"));
+        cloud.clear();fresh(temp());db.connect("google","u1","Test","t@example.com");db.enableSync(db.scope());db.change("note",arg("title","Kartlı","body","x"));push();pull();String id=byTitle("notes","Kartlı").getString("id");
+        db.change("cards",arg("id",id,"cards",two));JSONArray got=Cards.of(byTitle("notes","Kartlı"));eq(got.length(),2,"kartlar saklandı");eq(got.getJSONObject(1).getInt("n")+got.getJSONObject(1).getString("d"),"6","sınırlar");ok(!got.getJSONObject(0).getString("id").isEmpty(),"kimlik verilir");
+        eq(db.pending(db.scope()).length(),0,"kart kuyruğa girmez");db.change("note",arg("id",id,"title","Kartlı","body","y"));push();ok(!cloud.get(id).containsKey("cards"),"kart buluta gitmez");pull();eq(Cards.of(byTitle("notes","Kartlı")).length(),2,"sunucudan dönünce kart kalır");
+        Map<String,Object> saved=cloud.remove(id);pull();eq(list("trash").length(),1,"kartlı not uzaktan silinince çöpte");cloud.put(id,saved);pull();eq(Cards.of(byTitle("notes","Kartlı")).length(),2,"geri gelince kartlarıyla");eq(list("trash").length(),0,"çöpte kopya kalmaz");
+        fails("Soruyu ve cevabı",()->db.change("cards",arg("id",id,"cards",new JSONArray().put(new JSONObject().put("q","x")))));fails("bulunmuyor",()->db.change("cards",arg("id","yok","cards",two)));
+        JSONArray many=new JSONArray();for(int i=0;i<101;i++)many.put(new JSONObject().put("q","s"+i).put("a","c"));fails("en çok 100",()->db.change("cards",arg("id",id,"cards",many)));
+        // yedek: başka telefonda kartlar döner; kullanıcının sildiği kartlar geri gelmez
+        int[] none={0};byte[] z=zip(none);fresh(temp());db.connect("google","u1","Test","t@example.com");db.enableSync(db.scope());pull();eq(Cards.of(byTitle("notes","Kartlı")).length(),0,"hesaptan kartsız iner");restore(z);eq(Cards.of(byTitle("notes","Kartlı")).length(),2,"yedekten döner");
+        db.change("cards",arg("id",id,"cards",new JSONArray()));restore(z);eq(Cards.of(byTitle("notes","Kartlı")).length(),0,"silinen kart geri gelmez");
+        eq(Cards.clean(new JSONArray("[{\"q\":\"\",\"a\":\"x\"},5,{\"q\":\"a\",\"a\":\"b\"}]"),false).length(),1,"yedekte bozuk kart atlanır");
+        // kasaya taşınan notun kartları da kasaya girer
+        db.change("cards",arg("id",id,"cards",two));db.unlock();db.change("note",arg("id",id,"title","Kartlı","body","y","toVault",true));eq(list("notes").length(),0,"açık defterde yok");eq(Cards.of(db.view().getJSONArray("hidden").getJSONObject(0)).length(),2,"kartlar kasada");db.lock();cloud.clear();
+    }
+
     static void media() throws Exception {
         File dir=temp();fresh(dir);JSONObject f=image(false);String id=f.getString("id");
         db.change("note",arg("title","","body","","files",new JSONArray().put(f)));eq(list("notes").length(),1,"yalnız resimli not olur");
@@ -232,7 +248,7 @@ public final class StoreTest {
     }
 
     public static void main(String[] a) throws Exception {
-        repeat();drawing();trash();repeatStore();sync();media();backup();upgrade();
+        repeat();drawing();cards();trash();repeatStore();sync();media();backup();upgrade();
         System.out.println("GEÇTİ: "+passed+" denetim (tekrar, çizim, çöp kutusu, eşitleme, ekler, yedek, 1.7.0'dan geçiş)");
     }
 }

@@ -100,7 +100,7 @@ function empty(icon, title, sub, action = "", btn = "") {
 function desk() {
   const notes = sortedNotes(data.notes).slice(0, 4);
   const tasks = sortedTasks(data.tasks.filter(t => !t.done)).slice(0, 3);
-  const quick = '<div class="quick"><button class="green" data-a="newNote">' + ico("edit",22) + L("Not yaz") + '</button><button class="secondary" data-a="newTask">' + ico("listPlus",22) + L("Görev ekle") + '</button></div>' + planRow() + askRow();
+  const quick = '<div class="quick"><button class="green" data-a="newNote">' + ico("edit",22) + L("Not yaz") + '</button><button class="secondary" data-a="newTask">' + ico("listPlus",22) + L("Görev ekle") + '</button></div>' + planRow() + askRow() + cardsRow();
   const sheets = notes.length ? notes.map(n => paper(n)).join("") :
     '<button class="empty-notes" data-a="newNote"><span class="bubble">' + ico("edit",21) + '</span><span><strong>' + L("İlk notunu yaz") + '</strong><small>' + L("Notların burada kartlar halinde görünür.") + '</small></span></button>';
   return head(esc(date.format(new Date())), L("Çalışma masam")) + quick +
@@ -152,6 +152,7 @@ function hide() {
   draft = null;
   dirty = false;
   pending = "";
+  deck = null;
 }
 function sheet(name, title, body, extra = "") {
   overlay.hidden = false;
@@ -261,7 +262,7 @@ function drawNote() {
   modal = "editNote";
   overlay.hidden = false;
   const n = draft;
-  overlay.innerHTML = '<section class="sheet editor" role="dialog" aria-modal="true" aria-label="' + L("Not düzenleyici") + '"><div class="edbar"><button class="ib" data-a="close" aria-label="' + L("Geri") + '">' + ico("back") + '</button><span class="ed-name">' + (n.toVault ? L("Gizli not") : n.id ? L("Notu düzenle") : L("Yeni not")) + '</span><button class="save green" data-a="saveNote">' + ico("check", 20) + L("Kaydet") + '</button></div><div class="edcontent"><input id="nt" class="large-field" aria-label="' + L("Not başlığı") + '" placeholder="' + L("Başlık") + '" maxlength="140" autocomplete="off" value="' + esc(n.title) + '"><textarea id="nb" class="body-field" placeholder="' + L("Aklındakini yaz…") + '" aria-label="' + L("Not metni") + '" maxlength="160000" autocomplete="off" spellcheck="' + !n.toVault + '">' + esc(n.body) + '</textarea><div id="smart" class="smart" aria-live="polite"></div>' + mediaStrip(n) + '<div id="found">' + foundRow() + "</div>" + askNoteRow(n) + addRow() + '<button class="setting options" id="options" data-a="more" aria-expanded="' + more + '"><span class="txt"><strong>' + L("Seçenekler") + '</strong><small>' + esc([L(n.tag), n.pin ? L("Sabit") : "", n.toVault ? L("Kasada") : ""].filter(Boolean).join(", ")) + "</small></span>" + ico("right", 20) + "</button>" + (more ? noteOptions(n) : "") + (n.toVault ? '<p class="small-info">' + L("Uygulamadan ayrılınca kasa kilitlenir. Çıkmadan önce değişikliklerini kaydet.") + '</p>' : "") + "</div></section>";
+  overlay.innerHTML = '<section class="sheet editor" role="dialog" aria-modal="true" aria-label="' + L("Not düzenleyici") + '"><div class="edbar"><button class="ib" data-a="close" aria-label="' + L("Geri") + '">' + ico("back") + '</button><span class="ed-name">' + (n.toVault ? L("Gizli not") : n.id ? L("Notu düzenle") : L("Yeni not")) + '</span><button class="save green" data-a="saveNote">' + ico("check", 20) + L("Kaydet") + '</button></div><div class="edcontent"><input id="nt" class="large-field" aria-label="' + L("Not başlığı") + '" placeholder="' + L("Başlık") + '" maxlength="140" autocomplete="off" value="' + esc(n.title) + '"><textarea id="nb" class="body-field" placeholder="' + L("Aklındakini yaz…") + '" aria-label="' + L("Not metni") + '" maxlength="160000" autocomplete="off" spellcheck="' + !n.toVault + '">' + esc(n.body) + '</textarea><div id="smart" class="smart" aria-live="polite"></div>' + mediaStrip(n) + '<div id="found">' + foundRow() + "</div>" + askNoteRow(n) + cardsNoteRow(n) + addRow() + '<button class="setting options" id="options" data-a="more" aria-expanded="' + more + '"><span class="txt"><strong>' + L("Seçenekler") + '</strong><small>' + esc([L(n.tag), n.pin ? L("Sabit") : "", n.toVault ? L("Kasada") : ""].filter(Boolean).join(", ")) + "</small></span>" + ico("right", 20) + "</button>" + (more ? noteOptions(n) : "") + (n.toVault ? '<p class="small-info">' + L("Uygulamadan ayrılınca kasa kilitlenir. Çıkmadan önce değişikliklerini kaydet.") + '</p>' : "") + "</div></section>";
   paintSmart();
 }
 function editorTask(id = "") {
@@ -306,7 +307,7 @@ function closeRequested() {
     }, () => kind === "editNote" ? drawNote() : drawTask(), L("Kaydetmeden çık"));
     return;
   }
-  if (planClose()) return;
+  if (planClose() || cardsClose()) return;
   if (askClose()) return;
   if (extraClose()) return;
   if (["widgets", "legal"].includes(modal)) {
@@ -506,6 +507,7 @@ function act(a, id) {
       break;
     default:
       if (a.startsWith("plan")) planAct(a, id);
+      else if (a.startsWith("cards")) cardsAct(a, id);
       else if (a.startsWith("ask")) askAct(a, id);
       else extraAct(a, id);
       break;

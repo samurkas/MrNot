@@ -77,8 +77,9 @@ final class Backup {
                     if(stamp(now)>=stamp(item)){
                         // Not hesaptan indi ama resimleri yalnızca yedekte: yazıya dokunmadan ekleri geri koy.
                         // "files" alanı bir kez oluştuysa ekleri kullanıcı kaldırmış olabilir, o zaman karışma.
-                        if(now.has("files")||!item.has("files")){p.kept++;continue;}
-                        item=new JSONObject(now.toString()).put("files",item.getJSONArray("files"));
+                        boolean files=!now.has("files")&&item.has("files"),cards=!now.has("cards")&&item.has("cards");   // kartlar da ekler gibidir
+                        if(!files&&!cards){p.kept++;continue;}
+                        JSONObject both=new JSONObject(now.toString());if(files)both.put("files",item.getJSONArray("files"));if(cards)both.put("cards",item.getJSONArray("cards"));item=both;
                     }
                     p.updated++;
                 }else if(kind.equals("notes"))p.notes++;else p.tasks++;
@@ -109,6 +110,7 @@ final class Backup {
                 if(title.isEmpty()&&body.isEmpty()&&draw.isEmpty()&&files.length()==0)return null;
                 if(!draw.isEmpty())o.put("draw",draw);
                 if(files.length()>0)o.put("files",files);
+                JSONArray cards=Cards.clean(Cards.of(raw),false);if(cards.length()>0)o.put("cards",cards);
                 return o.put("body",body).put("tag",string(raw,"tag","Genel",30)).put("color",Math.max(0,Math.min(4,raw.optInt("color",0)))).put("pin",raw.optBoolean("pin"));
             }
             if(title.trim().isEmpty())return null;

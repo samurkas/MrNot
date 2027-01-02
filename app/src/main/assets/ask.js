@@ -95,18 +95,22 @@ function sendAsk(kind, question) {
   drawAsk();
   window.Katman.ask(JSON.stringify({ id: ++askId, kind, question, noteId: ask.noteId, previous: kind === "sor" ? ask.prev : "", previousAnswer: ask.prevAnswer }));
 }
+/** Notun kaydedilmiş hâliyle çalışan ekranlar: açık yazı kaydedilmemişse önce sorar, sonra go(not kimliği) çağrılır. */
+function savedNote(why, go) {
+  readDraft();
+  const saved = () => { if (!mutate("note", noteArgs(draft))) return; const s = sortedNotes(data.notes).reduce((x, y) => x && x.updated > y.updated ? x : y, null); dirty = false; draft.id = draft.id || s.id; go(draft.id); };
+  if (!draft.id || dirty) {
+    if (!draft.title.trim() && !draft.body.trim()) { notify(L("Önce bir şey yaz.")); return; }
+    confirmBox(L("Not kaydedilsin mi?"), why, saved, drawNote, L("Kaydet ve devam et"));
+  } else go(draft.id);
+}
 function askAct(a, id) {
   const note = ask && ask.noteId ? data.notes.find((n) => n.id === ask.noteId) : null, box = $("#askText");
   if (box && ask) ask.text = box.value;
   switch (a) {
     case "ask": openAsk(); break;
     case "askNote": {
-      readDraft();
-      const go = () => openAsk(draft.id), saved = () => { if (!mutate("note", noteArgs(draft))) return; const s = sortedNotes(data.notes).reduce((x, y) => x && x.updated > y.updated ? x : y, null); dirty = false; draft.id = draft.id || s.id; go(); };
-      if (!draft.id || dirty) {
-        if (!draft.title.trim() && !draft.body.trim()) { notify(L("Önce bir şey yaz.")); return; }
-        confirmBox(L("Not kaydedilsin mi?"), L("Defterine sor, notun kaydedilmiş hâliyle çalışır."), saved, drawNote, L("Kaydet ve devam et"));
-      } else go();
+      savedNote(L("Defterine sor, notun kaydedilmiş hâliyle çalışır."), openAsk);
       break;
     }
     case "askReady": sendAsk("sor", askReady[Number(id)]); break;
@@ -130,7 +134,7 @@ function askAct(a, id) {
     case "askGet": askGetSheet(); break;
     case "askGetWifi": case "askGetAny": case "askStop":
       command(a === "askStop" ? "pack:stop" : a === "askGetAny" ? "pack:any" : "pack:wifi");
-      if (modal === "askGet") { if (ask) drawAsk(); else account(); }
+      if (modal === "askGet") { if (ask) drawAsk(); else if (deck) { drawCards(); notify(L("Asistan iniyor. Bitince kart hazırlayabilir.")); } else account(); }
       break;
     case "askDelete": confirmBox(L("Asistan silinsin mi?"), L("Notların silinmez. Yeniden kullanmak istersen dosya baştan iner."), () => { command("pack:delete"); account(); }, account); break;
     case "askSwitch": command(askOn() ? "ask:off" : "ask:on"); break;
@@ -182,6 +186,7 @@ function askEvent(e, msg) {
   }
   if (e !== "ask") return false;
   let r; try { r = JSON.parse(msg); } catch (x) { return true; }
+  if (cardsEvent(r)) return true;
   if (!ask || r.id !== askId || !ask.wait) return true;
   if (r.state === "ara") {
     const first = !ask.near.length && r.near.length; ask.near = r.near; ask.percent = r.percent;

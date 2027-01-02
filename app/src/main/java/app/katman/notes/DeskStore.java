@@ -99,7 +99,7 @@ final class DeskStore {
     }
     private void enqueue(JSONObject b,String kind,JSONObject item,boolean deleted)throws Exception{
         JSONObject row=new JSONObject().put("kind",kind).put("revision",UUID.randomUUID().toString()).put("deleted",deleted);
-        if(!deleted){JSONObject value=new JSONObject(item.toString());value.remove("files");row.put("value",value);}
+        if(!deleted){JSONObject value=new JSONObject(item.toString());value.remove("files");value.remove("cards");row.put("value",value);}
         queue(b).put(item.getString("id"),row);
     }
     synchronized void enableSync(String scope)throws Exception{
@@ -144,14 +144,14 @@ final class DeskStore {
             for(com.google.firebase.firestore.DocumentSnapshot doc:docs){
                 if(!kind.equals(doc.getString("kind"))||q.has(doc.getId()))continue;
                 JSONObject item=new JSONObject(doc.getData());item.remove("kind");item.put("id",doc.getId());
-                int at=find(local,doc.getId());if(at>=0&&local.getJSONObject(at).has("files"))item.put("files",local.getJSONObject(at).get("files"));
+                int at=find(local,doc.getId());item.remove("cards");if(at>=0)for(String own:new String[]{"files","cards"})if(local.getJSONObject(at).has(own))item.put(own,local.getJSONObject(at).get(own));
                 // Not başka telefonda geri alındıysa bu telefondaki resimleri de çöp kutusundan nota döner.
                 int bin=at<0?Trash.find(Trash.of(b),doc.getId()):-1;
-                if(bin>=0){JSONArray kept=filesOf(Trash.of(b).getJSONObject(bin).getJSONObject("item"));if(kept.length()>0){item.put("files",kept);Trash.take(Trash.of(b),doc.getId());}}
+                if(bin>=0){JSONObject old=Trash.of(b).getJSONObject(bin).getJSONObject("item");if(filesOf(old).length()>0)item.put("files",filesOf(old));if(Cards.of(old).length()>0)item.put("cards",Cards.of(old));if(item.has("files")||item.has("cards"))Trash.take(Trash.of(b),doc.getId());}
                 merged.put(item);
             }
-            // Ekleri yalnızca bu telefonda duran not başka bir telefonda silindiyse resimleri kaybolmasın.
-            for(int i=0;i<local.length();i++){JSONObject old=local.getJSONObject(i);if(filesOf(old).length()>0&&find(merged,old.getString("id"))<0)Trash.add(Trash.of(b),kind,old,System.currentTimeMillis());}
+            // Ekleri ya da kartları yalnızca bu telefonda duran not başka bir telefonda silindiyse bunlar kaybolmasın.
+            for(int i=0;i<local.length();i++){JSONObject old=local.getJSONObject(i);if(filesOf(old).length()+Cards.of(old).length()>0&&find(merged,old.getString("id"))<0)Trash.add(Trash.of(b),kind,old,System.currentTimeMillis());}
             b.put(kind,merged);
         }
         writeBook(b);
@@ -200,6 +200,12 @@ final class DeskStore {
         if(op.equals("motion")) { save(prefs.edit().putBoolean("motion",a.getBoolean("enabled"))); return; }
         JSONObject b=book();long now=System.currentTimeMillis();expire(b,now);
         if(op.equals("restore")||op.equals("purge")||op.equals("emptyTrash")){trash(op,a,b);return;}
+        if(op.equals("cards")){
+            // Kart çalışmak notu değiştirmiş sayılmaz: gün damgası ve hesap kuyruğu aynı kalır.
+            JSONArray all=b.getJSONArray("notes");int at=find(all,a.optString("id"));if(at<0)throw new IllegalArgumentException(Dil.t("Bu kayıt artık defterde bulunmuyor."));
+            JSONObject note=all.getJSONObject(at);JSONArray cards=Cards.clean(a.getJSONArray("cards"),true);
+            if(cards.length()>0||note.has("cards"))note.put("cards",cards);writeBook(b);return;
+        }
         boolean task=op.equals("task")||op.equals("toggle")||op.equals("deleteTask");
         boolean fromVault=!task&&a.optBoolean("fromVault"),toVault=!task&&a.optBoolean("toVault");
         JSONArray vault=(fromVault||toVault)?hidden(b):null;

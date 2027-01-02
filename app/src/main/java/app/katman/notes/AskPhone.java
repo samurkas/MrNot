@@ -34,7 +34,7 @@ final class AskPhone implements AskModel {
         Parcel d=Parcel.obtain(),r=Parcel.obtain();
         try{
             if(cancelled)throw new CancellationException();
-            d.writeString(AskPack.file(app).getPath());d.writeString(job);d.writeString(AskPack.HEAD+rules+AskPack.MID);d.writeString(input);d.writeString(AskPack.TAIL);d.writeInt(job.startsWith("duzelt")?2200:job.startsWith("sozcuk")?120:job.startsWith("denetim")?12:700);
+            d.writeString(AskPack.file(app).getPath());d.writeString(job);d.writeString(AskPack.HEAD+rules+AskPack.MID);d.writeString(input);d.writeString(AskPack.TAIL);d.writeInt(job.startsWith("duzelt")?2200:job.startsWith("sozcuk")?120:job.startsWith("denetim")?12:job.startsWith("kart")?1000:700);
             d.writeStrongBinder(new Binder(){@Override protected boolean onTransact(int code,Parcel in,Parcel out,int flags) throws RemoteException{if(code!=AskService.STEP)return super.onTransact(code,in,out,flags);if(!job.startsWith("denetim"))percent.accept(in.readInt());return true;}});
             if(job.startsWith("denetim"))percent.accept(101);
             service.transact(AskService.RUN,d,r,0);int s=r.readInt();byte[] b=r.createByteArray();

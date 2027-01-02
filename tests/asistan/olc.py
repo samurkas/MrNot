@@ -29,7 +29,7 @@ if ham:
     j=open(os.path.join(kok,'app/src/main/java/app/katman/notes/AskPack.java'),encoding='utf-8').read();BAS,ORTA,SON=[json.loads('"'+re.search(k+r'="((?:[^"\\]|\\.)*)"',j).group(1)+'"') for k in ('HEAD','MID','TAIL')];print('işaretler',[BAS,ORTA,SON],flush=True)
 cevap=open(kutu+'/cevaplar.jsonl','w',encoding='utf-8');sure=[];giris=cikis=0;setler=[seti];sonuc={}
 def puan(s):
-    e=dict(os.environ,CEVAPLAR=kutu,SORULAR=s,SECENEK=f'-Ddilim={dilim} -Ddilimler={dilimler}');r=subprocess.run(['sh',kok+'/tests/jvm/calistir.sh','AskScore'],env=e,capture_output=True,text=True)
+    e=dict(os.environ,CEVAPLAR=kutu,SORULAR=s,SECENEK=f'-Ddilim={dilim} -Ddilimler={dilimler}');r=subprocess.run(['sh',kok+'/tests/jvm/calistir.sh','CardScore' if 'kart' in s else 'AskScore'],env=e,capture_output=True,text=True)
     if r.returncode:print(r.stderr[-1500:],flush=True);sys.exit(1)
     return r.stdout
 for s in setler:
@@ -38,9 +38,9 @@ for s in setler:
         if not ist:break
         for x in ist:
             if time.time()>bitis:break
-            t=time.time();g={'messages':[{'role':'system','content':x['kurallar']},{'role':'user','content':x['girdi']}],'temperature':0,'max_tokens':700,'cache_prompt':True,'chat_template_kwargs':{'enable_thinking':False},'grammar':BICIM+'\nroot ::= '+x['is']+'\n'}
+            t=time.time();g={'messages':[{'role':'system','content':x['kurallar']},{'role':'user','content':x['girdi']}],'temperature':0,'max_tokens':1000 if x['is'].startswith('kart') else 700,'cache_prompt':True,'chat_template_kwargs':{'enable_thinking':False},'grammar':BICIM+'\nroot ::= '+x['is']+'\n'}
             yer='/v1/chat/completions'
-            if ham:yer='/completion';g={'prompt':BAS+x['kurallar']+ORTA+x['girdi']+SON,'temperature':0,'n_predict':700,'cache_prompt':True,'grammar':g['grammar']}
+            if ham:yer='/completion';g={'prompt':BAS+x['kurallar']+ORTA+x['girdi']+SON,'temperature':0,'n_predict':1000 if x['is'].startswith('kart') else 700,'cache_prompt':True,'grammar':g['grammar']}
             try:
                 r=json.load(urllib.request.urlopen(urllib.request.Request('http://127.0.0.1:8080'+yer,json.dumps(g).encode(),{'Content-Type':'application/json'}),timeout=600))
                 m=r['content'] if ham else r['choices'][0]['message']['content'] or '';giris+=r['tokens_evaluated'] if ham else r['usage']['prompt_tokens'];cikis+=r['tokens_predicted'] if ham else r['usage']['completion_tokens']

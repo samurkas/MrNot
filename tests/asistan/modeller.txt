@@ -10,3 +10,4 @@ gemma4-e2b-qat|unsloth/gemma-4-E2B-it-qat-GGUF|UD-Q4_K_XL.gguf|telefon
 # ölçüm 4: kayıtta geçmeyen ad denetimi, beşinci set
 # ölçüm 5: İngilizce defter, birinci küme
 # ölçüm 6: görev çıkarma ve denetim sözleri düzeltildi, görülmemiş ikinci İngilizce küme
+# ölçüm 7: soru kartları, ilk Türkçe küme

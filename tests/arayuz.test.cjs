@@ -21,7 +21,7 @@ function app(features = ["voice", "camera", "record"]) {
   w.HTMLCanvasElement.prototype.getBoundingClientRect = () => ({ left: 0, top: 0, width: 500, height: 700 });
   w.Path2D = class { constructor(d) { this.d = d; } };
   w.addEventListener("error", (e) => errors.push(e.message));
-  for (const f of ["dil.js", "icons.js", "draw.js", "extras.js", "ask.js", "plan.js", "ui.js"]) new vm.Script(fs.readFileSync(A + f, "utf8"), { filename: f }).runInContext(dom.getInternalVMContext());
+  for (const f of ["dil.js", "icons.js", "draw.js", "extras.js", "ask.js", "cards.js", "plan.js", "ui.js"]) new vm.Script(fs.readFileSync(A + f, "utf8"), { filename: f }).runInContext(dom.getInternalVMContext());
   const q = (s) => w.document.querySelector(s), all = (s) => [...w.document.querySelectorAll(s)];
   const tap = (s, i = 0) => { const e = typeof s === "string" ? all(s)[i] : s; assert.ok(e, "düğme yok: " + s); assert.ok(!e.disabled, "düğme kapalı: " + s); e.dispatchEvent(new w.MouseEvent("click", { bubbles: true })); };
   const type = (s, v) => { q(s).value = v; q(s).dispatchEvent(new w.Event("input", { bubbles: true })); };
@@ -150,6 +150,30 @@ async function noteTasks() {
   const s = p.state(); eq(s.tasks.map((t) => [t.title, t.day, t.time, t.repeat]), [["Spor", "2027-01-05", "19:00", "weekly"]], "yalnız seçilen eklendi"); eq(p.q("#nb").value, text, "not değişmedi"); ok(p.q("#found").textContent.includes("1 görev bulundu"), "kalan durur");
   p.act("saveNote"); p.act("editNote", p.state().notes[0].id); p.ev("noteTasks", { text, items }); ok(p.q("#found").textContent.includes("1 görev bulundu"), "eklenen yeniden önerilmez"); eq(p.errors, [], "hata yok");
 }
+/* Kendini sına: kart yazma, tur, asistanın önerdiği kartlar. */
+async function cards() {
+  call("reset"); call("askSet", "on"); call("askModel", "yok"); let p = app(); p.w.pack = { state: "olmaz", why: "" }; const C = () => p.state().notes[0].cards || [];
+  p.act("newNote"); p.type("#nt", "Biyoloji"); p.type("#nb", "Mitokondri oksijenli solunumla ATP üretir. İnsanda 46 kromozom vardır."); p.tap('[data-a="cards"]'); ok(p.q("#overlay").textContent.includes("Not kaydedilsin mi"), "önce kaydeder"); p.tap('[data-a="accept"]');
+  ok(p.q("#overlay").textContent.includes("Henüz kart yok") && !p.q('[data-a="cardsAsk"]'), "asistansız telefonda yalnız elle"); const stamp = p.state().notes[0].updated;
+  const add = (q, a) => { p.tap('[data-a="cardsNew"]'); p.q("#cq").value = q; p.q("#ca").value = a; p.tap('[data-a="cardsSave"]'); };
+  p.tap('[data-a="cardsNew"]'); p.tap('[data-a="cardsSave"]'); ok(p.toast().includes("Soruyu ve cevabı yaz"), "boş kart kaydolmaz"); p.w.kBack(); add("İnsanda kaç kromozom var?", "46"); add("<b>ATP</b> nerede üretilir?", "Mitokondri"); eq(C().map((c) => [c.a, c.n, c.d]), [["46", 0, ""], ["Mitokondri", 0, ""]], "iki kart"); eq(p.state().notes[0].updated, stamp, "not değişmiş sayılmaz"); ok(!p.q("#overlay b"), "soru düz yazıdır");
+  p.w.kBack(); ok(p.q("#nt"), "nota döner"); ok(p.q('[data-a="cards"]').textContent.includes("2 kart"), "satırda sayı"); p.type("#nb", "Yeni yazı"); p.tap('[data-a="saveNote"]'); eq(C().length, 2, "not kaydedilince kartlar durur"); ok(!p.q('[data-a="cardsToday"]'), "hiç çalışılmamış kart masada çıkmaz");
+  p.act("editNote", p.state().notes[0].id); p.tap('[data-a="cards"]'); ok(p.q('[data-a="cardsStart"]').textContent.includes("2 kart"), "başla"); p.tap('[data-a="cardsStart"]'); ok(!p.q(".quiz-a"), "cevap gizli"); p.tap('[data-a="cardsShow"]'); const first = p.q(".quiz-q").textContent; p.tap('[data-a="cardsMiss"]');
+  ok(p.q(".quiz-q").textContent !== first, "öteki kart"); p.tap('[data-a="cardsShow"]'); p.tap('[data-a="cardsKnow"]'); eq(p.q(".quiz-q").textContent, first, "bilinmeyen yeniden sorulur"); p.tap('[data-a="cardsShow"]'); p.tap('[data-a="cardsKnow"]'); ok(p.q("#overlay").textContent.includes("2 karttan 1 tanesini"), "sonuç");
+  eq(C().map((c) => [c.q === first ? "bilinmeyen" : "bilinen", c.n, c.d]).sort(), [["bilinen", 1, iso(1)], ["bilinmeyen", 0, iso(1)]], "sıradaki günler"); p.tap('[data-a="cardsEnd"]'); p.tap('[data-a="cards"]'); ok(p.q("#overlay").textContent.includes("Bugünlük kart kalmadı"), "bugün bitti");
+  // günü gelen kart masada
+  const n0 = p.state().notes[0]; call("cards", JSON.stringify({ scope: p.state().scope, id: n0.id, cards: n0.cards.map((c) => ({ ...c, d: iso(-1), n: 6 })) })); p.w.kBack(); p.w.kBack(); p.ev("refresh", ""); ok(p.q('[data-a="cardsToday"]').textContent.includes("Bugün 2 kart"), "masada satır"); p.tap('[data-a="cardsToday"]'); p.tap('[data-a="cardsShow"]'); p.tap('[data-a="cardsKnow"]'); ok(C().some((c) => c.d === iso(60)), "en çok 60 gün"); p.w.kBack(); ok(p.q("#overlay").hidden && p.q('[data-a="cardsToday"]').textContent.includes("Bugün 1 kart"), "yarıda bırakılan tur kaydedildi");
+  p.act("editNote", n0.id); p.tap('[data-a="cards"]'); p.tap('[data-a="cardsEdit"]'); p.q("#ca").value = "46 tane"; p.tap('[data-a="cardsSave"]'); eq(C()[0].a, "46 tane", "düzeltildi"); p.tap('[data-a="cardsEdit"]', 1); p.tap('[data-a="cardsDrop"]'); eq(C().length, 1, "silindi"); p.w.kBack(); p.w.kBack();
+  // asistan
+  call("note", JSON.stringify({ scope: p.state().scope, title: "Fizik", body: "Ses havada 340 m/s hızla yayılır. Işık hızı 300000 km/s'dir." })); const card = (alinti, soru, cevap) => ({ alinti, soru, cevap });
+  call("askModel", JSON.stringify({ kart: JSON.stringify({ kartlar: [card("Ses havada 340 m/s hızla yayılır", "Ses havada hangi hızla yayılır?", "340 m/s"), card("Işık hızı 300000 km/s", "Işığın hızı nedir?", "300000 km/s"), card("Ses suda 1500 m/s", "Ses suda hangi hızla yayılır?", "1500 m/s"), card("Ses havada 340 m/s", "Ses 340 m/s hızla nerede yayılır?", "havada 340 m/s")] }) }));
+  p = app(); const fid = p.state().notes.find((x) => x.title === "Fizik").id, F = () => p.state().notes.find((x) => x.id === fid).cards || [], go = () => { p.tap('[data-a="cardsAsk"]'); ok(p.q(".ask-wait"), "bekler"); p.ev("ask", call("ask", p.w.asked)); };
+  p.act("editNote", fid); p.tap('[data-a="cards"]'); go(); eq(p.all('[data-a="cardsPick"]').length, 3, "notta geçmeyen kart gösterilmez"); eq(F().length, 0, "eklenmeden saklanmaz"); p.tap('[data-a="cardsPick"]', 2); p.tap('[data-a="cardsFix"]', 1); p.q("#ca").value = "Saniyede 300000 km"; p.tap('[data-a="cardsSave"]'); p.tap('[data-a="cardsAdd"]'); eq(F().map((c) => c.a), ["340 m/s", "Saniyede 300000 km"], "seçilen ve düzeltilen eklendi");
+  go(); ok(!p.all('[data-a="cardsPick"]').some((b) => b.textContent.includes("Işığın hızı")), "var olan kart yinelenmez"); ok(call("askSeen").includes("sorulmus"), "eski sorular modele gider"); p.w.kBack(); call("askModel", JSON.stringify({ kart: '{"kartlar":[]}' })); go(); ok(p.q(".errorbox").textContent.includes("yeni bir bilgi"), "kart yoksa söyler");
+  call("askModel", JSON.stringify({ kart: "bozuk" })); go(); ok(p.q(".errorbox").textContent.includes("Güvenilir kart"), "bozuk cevap"); p.tap('[data-a="cardsAsk"]'); p.w.kBack(); p.ev("ask", { id: JSON.parse(p.w.asked).id, state: "cevap", cards: [] }); ok(!p.q(".ask-wait"), "vazgeçilen istek yok sayılır");
+  p.w.pack = { state: "yok", name: "D", site: "S", size: 1e9 }; p.tap('[data-a="cardsAsk"]'); ok(p.q("#overlay").textContent.includes("Asistanı indir"), "inmemişse indirme"); p.w.kBack(); ok(p.q('[data-a="cardsNew"]'), "kartlara döner"); p.w.kBack(); p.w.kBack();
+  call("google"); eq(p.state().notes.length >= 0, true); call("unlock"); p.ev("unlocked", ""); p.act("newHidden"); ok(!p.q('[data-a="cards"]'), "kasada yok"); p.w.kBack(); call("lock"); call("askModel", "yok"); eq(p.errors, [], "hata yok");
+}
 /* Asistan: sahte modelle, gerçek arama ve denetim koduyla; indirme durumları da burada denenir. */
 async function assistant() {
   call("reset"); call("askSet", "on"); call("askModel", "yok"); let p = app(["voice"]); const answer = () => p.ev("ask", call("ask", p.w.asked)), steps = () => JSON.parse(call("askSteps"));
@@ -242,4 +266,4 @@ async function gate() {
   call("reset"); const p = app(); ok(p.q(".team-door"), "ekip kapısı"); p.act("account"); ok(p.q(".google-btn"), "google düğmesi"); p.act("close");
   p.js('data.gate = "Hesap <kapalı>"; render()'); ok(!p.q(".team-door"), "kapalıyken ekip kapısı yok"); p.js("account()"); ok(!p.q(".google-btn") && p.q('[data-a="device"]'), "yalnız cihaz kilidi"); ok(p.w.document.body.textContent.includes("Hesap <kapalı>"), "nedeni yazıyor"); eq(p.errors, [], "hata yok");
 }
-(async () => { for (const t of [gate, plans, tasks, trash, media, noteTasks, idle, stash, assistant, inEnglish]) await t(); console.log("GEÇTİ: " + n + " arayüz denetimi (tekrar, çöp kutusu, yedek, ekler, çizim, nottan görev, asistan, sesle plan, İngilizce ekranlar)"); process.exit(0); })().catch((e) => { console.error(e); process.exit(1); });
+(async () => { for (const t of [gate, cards, plans, tasks, trash, media, noteTasks, idle, stash, assistant, inEnglish]) await t(); console.log("GEÇTİ: " + n + " arayüz denetimi (tekrar, çöp kutusu, yedek, ekler, çizim, nottan görev, asistan, sesle plan, İngilizce ekranlar)"); process.exit(0); })().catch((e) => { console.error(e); process.exit(1); });

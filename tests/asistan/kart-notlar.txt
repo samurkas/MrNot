@@ -1,0 +1,71 @@
+# Soru kartı ölçümü için uydurma öğrenci notları. Claude yazdı; istem bunlara bakılmadan yazıldı. "== başlık" yeni not başlatır.
+== Osmanlı duraklama
+Duraklama dönemi 1579'da Sokollu Mehmet Paşa'nın ölümüyle başladı, 1699 Karlofça Antlaşması ile bitti.
+Ekber ve erşed: 1. Ahmet getirdi, tahta hanedanın en yaşlı ve en olgun üyesi geçer.
+Zitvatorok (1606) Avusturya ile yapıldı, Osmanlının üstünlüğü sona erdi.
+Kasr-ı Şirin 1639, bugünkü İran sınırı büyük ölçüde çizildi, 4. Murat dönemi
+Karlofça'da Macaristan Avusturya'ya, Mora ve Dalmaçya Venedik'e bırakıldı.
+== hücre bio vize
+- ribozom = protein sentezi, zarsız organel
+- mitokondri çift zarlı, kendi DNAsı var, ATP üretir
+- golgi: paketleme ve salgı
+- lizozom sindirim enzimleri taşır, bitki hücresinde genelde bulunmaz
+- kloroplast sadece bitkide, fotosentez
+hoca dedi ki: ribozom her hücrede var kesin çıkar!!
+== Veri yapıları 5. hafta
+Yığın (stack) LIFO mantığıyla çalışır: son giren ilk çıkar. push ekler, pop çıkarır, ikisi de O(1).
+Kuyruk FIFO'dur. Dairesel dizi ile yapılırsa boşa yer harcanmaz.
+İkili arama ağacında arama dengeli ise O(log n), en kötü durumda O(n).
+AVL ağacında her düğümün sol ve sağ alt ağaç yükseklikleri farkı en çok 1 olabilir.
+Hash tablosunda çakışma çözmek için zincirleme ya da açık adresleme kullanılır.
+== Devre teorisi
+Ohm yasası V = I.R
+Kirchhoff akım yasası: bir düğüme giren akımların toplamı çıkanların toplamına eşittir
+Kirchhoff gerilim yasası: kapalı çevrede gerilimlerin toplamı sıfırdır
+Seri dirençler toplanır. 4 ohm ve 6 ohm seri = 10 ohm
+Kondansatör DC'de kararlı durumda açık devre, bobin kısa devre gibi davranır
+Türkiye'de şebeke 230 V 50 Hz
+== Anayasa hukuku kısa
+TBMM 600 milletvekilinden oluşur, seçimler 5 yılda bir yapılır.
+Anayasa değişikliği teklifi için üye tamsayısının en az üçte biri (200) gerekir.
+Kabul 360-399 oy arasındaysa halkoyuna gitmesi zorunlu, 400 ve üstünde cumhurbaşkanı isterse götürür.
+Anayasa Mahkemesi 15 üyeden oluşur, üyeler 12 yıl için seçilir.
+== İngilizce kelime
+reluctant - isteksiz
+thorough - ayrıntılı, eksiksiz
+to postpone - ertelemek
+scarce - kıt, az bulunan
+to reveal - açığa çıkarmak
+cautious - dikkatli, tedbirli
+== coğrafya iklim
+Akdeniz iklimi: yazlar sıcak kurak, kışlar ılık yağışlı. Bitki örtüsü maki.
+Karadeniz iklimi her mevsim yağışlı, en çok yağış sonbaharda. Doğal bitki örtüsü orman.
+Karasal iklimde yıllık sıcaklık farkı fazladır, bitki örtüsü bozkır. En çok yağış ilkbaharda (kırkikindi yağmurları).
+Türkiye'nin en çok yağış alan ili Rize, en az yağış alan yer Tuz Gölü çevresi.
+== Ekonomi ders 3
+Talep kanunu: fiyat artarsa talep edilen miktar düşer, diğer her şey sabitken.
+Giffen malı bunun istisnası, fiyatı artınca daha çok alınır.
+Esneklik 1'den büyükse talep esnek. Tuz ve ilaç gibi zorunlu malların talebi esnek değildir.
+Fırsat maliyeti = vazgeçilen en iyi seçeneğin değeri
+Enflasyon TÜFE ile ölçülür, açıklayan kurum TÜİK.
+== psikoloji öğrenme
+Klasik koşullanma - Pavlov, köpek deneyi. Zil başta nötr uyarıcı, et şartsız uyarıcı, zile salya şartlı tepki.
+Edimsel koşullanma Skinner. olumlu pekiştirme davranışı artırır, ceza azaltır.
+Sosyal öğrenme: Bandura, Bobo bebek deneyi 1961, çocuklar saldırganlığı modelden öğreniyor
+Öğrenilmiş çaresizlik Seligman
+== kimya
+Asitlerin pH değeri 7'den küçük, bazların 7'den büyük. Saf su 25 derecede pH 7.
+Turnusol kağıdı asitte kırmızı, bazda mavi olur.
+Mol sayısı n = m / MA. Avogadro sayısı 6,02 x 10^23
+Soy gazlar 8A grubunda, helyum hariç son katmanlarında 8 elektron var.
+Elektron alan indirgenir, veren yükseltgenir.
+== Alışveriş
+süt, yumurta 30lu, deterjan
+kedi maması bitti
+eczaneden anneye tansiyon ilacı
+== Ağ temelleri (lab)
+OSI 7 katman: fiziksel, veri bağı, ağ, taşıma, oturum, sunum, uygulama
+Router 3. katmanda, switch 2. katmanda çalışır.
+TCP bağlantı kurar (3'lü el sıkışma SYN, SYN-ACK, ACK), UDP kurmaz, daha hızlı.
+/24 ağda kullanılabilir 254 adres var. HTTPS portu 443, SSH 22.
+DNS alan adını IP adresine çevirir, DHCP otomatik IP dağıtır.
