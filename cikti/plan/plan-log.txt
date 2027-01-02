@@ -1,0 +1,131 @@
+--------- beginning of system
+01-02 05:13:29.181   580   580 I ActivityTaskManager: Config changes=200 {1.0 ?mcc0mnc [en_US] ldltr sw411dp w411dp h914dp 420dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.4 ?fontWeightAdjustment}
+01-02 05:13:29.460   580   580 I ActivityTaskManager: Config changes=10008000 {1.0 ?mcc0mnc [en_US] ldltr sw411dp w411dp h914dp 420dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.6 fontWeightAdjustment=0}
+01-02 05:13:29.601   580   678 E AppOps  : Bad call made by uid 1000. Package "android" does not belong to uid 1037.
+01-02 05:13:29.601   580   678 E AppOps  : Cannot checkOperation: non-application UID 1037
+01-02 05:13:30.389   580   580 W ActivityTaskManager: callingPackage for (uid=-1, pid=0) has no WPC
+01-02 05:13:30.420   580   580 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.android.settings/.FallbackHome (has extras)} with LAUNCH_MULTIPLE from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
+--------- beginning of main
+01-02 05:13:31.251   580   600 I ActivityTaskManager: Displayed com.android.settings/.FallbackHome for user 0: +778ms
+01-02 05:13:31.481   580   580 E AppOps  : package com.android.server.telecom.voip not found, can't check for attributionTag null
+01-02 05:13:31.482   580   580 E AppOps  : Bad call made by uid 1000. Package "com.android.server.telecom.voip" does not belong to uid 1000.
+01-02 05:13:31.482   580   580 E AppOps  : Cannot noteOperation: non-application UID 1000
+01-02 05:13:33.010   580   901 E AppOps  : attributionTag VCN not declared in manifest of android
+01-02 05:13:33.011   580   901 E AppOps  : attributionTag VCN not declared in manifest of android
+01-02 05:13:33.018   580   901 E AppOps  : attributionTag VCN not declared in manifest of android
+01-02 05:13:33.041   580   901 E AppOps  : attributionTag VCN not declared in manifest of android
+01-02 05:13:33.172   580   881 I ActivityTaskManager: Config changes=3 {1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h914dp 420dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.8 fontWeightAdjustment=0}
+01-02 05:13:33.976   580   901 E AppOps  : attributionTag VCN not declared in manifest of android
+01-02 05:13:34.103   580   901 E AppOps  : attributionTag VCN not declared in manifest of android
+01-02 05:13:34.103   580   901 E AppOps  : attributionTag VCN not declared in manifest of android
+01-02 05:13:34.104   580   901 E AppOps  : attributionTag VCN not declared in manifest of android
+01-02 05:13:34.105   580   901 E AppOps  : attributionTag VCN not declared in manifest of android
+01-02 05:13:34.105   580   901 E AppOps  : attributionTag VCN not declared in manifest of android
+01-02 05:13:34.128   580   901 E AppOps  : attributionTag VCN not declared in manifest of android
+01-02 05:13:34.367   580   600 I ActivityTaskManager: Config changes=80000000 {1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h914dp 420dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.22 fontWeightAdjustment=0}
+01-02 05:13:34.582   580   901 E AppOps  : attributionTag VCN not declared in manifest of android
+01-02 05:13:35.217   580   600 I ActivityTaskManager: Restoring recents for user 0
+01-02 05:13:35.365   580  1711 W ActivityTaskManager: callingPackage for (uid=-1, pid=0) has no WPC
+01-02 05:13:35.414   580  1711 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.googlesdksetup/.DefaultActivity (has extras)} with LAUNCH_MULTIPLE from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
+01-02 05:13:36.505   580   901 E AppOps  : attributionTag VCN not declared in manifest of android
+01-02 05:13:36.748   580  1069 W ActivityTaskManager: callingPackage for (uid=-1, pid=0) has no WPC
+01-02 05:13:36.792   580  1069 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.apps.nexuslauncher/.NexusLauncherActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
+01-02 05:13:37.092   580   901 E AppOps  : attributionTag VCN not declared in manifest of android
+01-02 05:13:37.098   580   901 E AppOps  : attributionTag VCN not declared in manifest of android
+01-02 05:13:37.106   580   901 E AppOps  : attributionTag VCN not declared in manifest of android
+01-02 05:13:37.115   580   901 E AppOps  : attributionTag VCN not declared in manifest of android
+01-02 05:13:39.479   580   600 I ActivityTaskManager: Config changes=80000000 {1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h914dp 420dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.3 s.39 fontWeightAdjustment=0}
+01-02 05:13:39.720   580   600 W ActivityTaskManager: Current config: {1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h866dp 420dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2274) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.3 s.39 fontWeightAdjustment=0} unchanged for IME proc com.google.android.inputmethod.latin
+01-02 05:13:40.258   580   901 E AppOps  : attributionTag VCN not declared in manifest of android
+01-02 05:13:40.267   580   901 E AppOps  : attributionTag VCN not declared in manifest of android
+01-02 05:13:41.124   580   901 E AppOps  : attributionTag VCN not declared in manifest of android
+01-02 05:13:42.919   580   600 I ActivityTaskManager: Displayed com.google.android.apps.nexuslauncher/.NexusLauncherActivity for user 0: +6s82ms
+01-02 05:13:43.117   580   600 E AppOps  : Trying to set mode for unknown uid 10209.
+01-02 05:13:44.340   580   901 E AppOps  : attributionTag VCN not declared in manifest of android
+01-02 05:13:45.168   580   901 E AppOps  : attributionTag VCN not declared in manifest of android
+01-02 05:13:45.209   580   901 E AppOps  : attributionTag VCN not declared in manifest of android
+01-02 05:13:46.009   580   600 E AppOps  : Trying to set mode for unknown uid 10210.
+01-02 05:13:47.531   580  1721 W ActivityTaskManager: callingPackage for (uid=2000, pid=3074) has no WPC
+01-02 05:13:47.595   580  1721 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.sahte/.Ac} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+01-02 05:13:47.765   580   901 E AppOps  : attributionTag VCN not declared in manifest of android
+01-02 05:13:48.099   580   603 W ActivityTaskManager: Activity top resumed state loss timeout for ActivityRecord{362ddcd u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
+01-02 05:13:48.099   580   603 W ActivityTaskManager: Activity pause timeout for ActivityRecord{362ddcd u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
+01-02 05:13:49.782   580   600 I ActivityTaskManager: Displayed app.sahte/.Ac for user 0: +2s288ms
+01-02 05:13:50.642   580   901 E AppOps  : attributionTag VCN not declared in manifest of android
+01-02 05:13:53.898   580  1136 W ActivityTaskManager: callingPackage for (uid=2000, pid=3448) has no WPC
+01-02 05:13:53.904   580  1136 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.katman.notes.plan/app.katman.notes.DeskActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+01-02 05:13:56.133   580   600 I ActivityTaskManager: Displayed app.katman.notes.plan/app.katman.notes.DeskActivity for user 0: +2s162ms
+01-02 05:14:19.712   580  2341 I ActivityTaskManager: Activity reported stop, but no longer stopping: ActivityRecord{362ddcd u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7} STOPPED
+01-02 05:14:23.383   580  1883 I ActivityTaskManager: Activity reported stop, but no longer stopping: ActivityRecord{362ddcd u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7} STOPPED
+01-02 05:14:41.479  3454  3454 I MrNot   : kutucuk
+01-02 05:14:41.650   580  2087 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.katman.notes.plan/app.katman.notes.PlanDoor} with LAUNCH_MULTIPLE from uid 10210 (realCallingUid=10181) (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+01-02 05:14:41.696   580  1064 I ActivityTaskManager: START u0 {act=app.katman.OPEN dat=katman://desk/... flg=0x14000000 cmp=app.katman.notes.plan/app.katman.notes.DeskActivity} with LAUNCH_SINGLE_TOP from uid 10210 (BAL_ALLOW_VISIBLE_WINDOW) result code=2
+01-02 05:14:41.852   580   596 I ActivityTaskManager: START u0 {act=android.content.pm.action.REQUEST_PERMISSIONS pkg=com.google.android.permissioncontroller cmp=com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity (has extras)} with LAUNCH_MULTIPLE from uid 10210 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+01-02 05:14:42.682   580   600 I ActivityTaskManager: Displayed com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity for user 0: +829ms
+01-02 05:14:44.811   580  1711 W AppOps  : app.katman.notes.plan not found from 10209
+01-02 05:14:47.081   580  1711 W AppOps  : app.katman.notes.plan not found from 10209
+01-02 05:14:49.346   580  1711 W AppOps  : app.katman.notes.plan not found from 10209
+01-02 05:14:50.456   580  1958 W AppOps  : app.katman.notes.plan not found from 10209
+01-02 05:15:10.907   580  1956 W AppOps  : Noting op not finished: uid 10143 pkg com.google.android.gms code 79 startTime of in progress event=1798856090623
+01-02 05:15:10.908   580  1956 W AppOps  : Noting op not finished: uid 10143 pkg com.google.android.gms code 113 startTime of in progress event=1798856061054
+01-02 05:15:10.912   580  1956 W AppOps  : Noting op not finished: uid 10143 pkg com.google.android.gms code 113 startTime of in progress event=1798856061054
+01-02 05:15:21.943   580   595 W ActivityTaskManager: callingPackage for (uid=2000, pid=5167) has no WPC
+01-02 05:15:21.945   580   595 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.katman.notes.plan/app.katman.notes.DeskActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+01-02 05:15:34.913   580   601 W ActivityTaskManager: callingPackage for (uid=-1, pid=0) has no WPC
+01-02 05:15:34.919   580   601 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.apps.nexuslauncher/.NexusLauncherActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=2
+01-02 05:15:58.179  3454  3454 I MrNot   : kutucuk
+01-02 05:15:58.326   580  1711 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.katman.notes.plan/app.katman.notes.PlanDoor} with LAUNCH_MULTIPLE from uid 10210 (realCallingUid=10181) (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+01-02 05:15:58.355   580  1956 I ActivityTaskManager: START u0 {act=app.katman.OPEN dat=katman://desk/... flg=0x14000000 cmp=app.katman.notes.plan/app.katman.notes.DeskActivity} with LAUNCH_SINGLE_TOP from uid 10210 (BAL_ALLOW_VISIBLE_WINDOW) result code=2
+01-02 05:15:58.625   580   600 I ActivityTaskManager: Displayed app.katman.notes.plan/app.katman.notes.DeskActivity for user 0: +270ms
+01-02 05:15:58.716   580  1711 W AppOps  : app.katman.notes.plan not found from 10209
+01-02 05:16:01.011   580  1956 W AppOps  : app.katman.notes.plan not found from 10209
+01-02 05:16:02.118   580  1956 W AppOps  : app.katman.notes.plan not found from 10209
+01-02 05:16:21.858   580  2089 W AppOps  : app.katman.notes.plan not found from 10209
+01-02 05:16:24.126   580  2089 W AppOps  : app.katman.notes.plan not found from 10209
+01-02 05:16:26.389   580  1883 W AppOps  : app.katman.notes.plan not found from 10209
+01-02 05:16:28.655   580  1883 W AppOps  : app.katman.notes.plan not found from 10209
+01-02 05:16:37.783   580  1076 W ActivityTaskManager: callingPackage for (uid=2000, pid=5729) has no WPC
+01-02 05:16:37.785   580  1076 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.katman.notes.plan/app.katman.notes.DeskActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+01-02 05:16:58.037   580  1711 W AppOps  : app.katman.notes.plan not found from 10209
+01-02 05:17:00.310   580  1711 W AppOps  : app.katman.notes.plan not found from 10209
+01-02 05:17:02.577   580  1711 W AppOps  : app.katman.notes.plan not found from 10209
+01-02 05:17:03.772   580   601 W ActivityTaskManager: callingPackage for (uid=-1, pid=0) has no WPC
+01-02 05:17:03.777   580   601 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.apps.nexuslauncher/.NexusLauncherActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=2
+01-02 05:17:06.787   580   595 W ActivityTaskManager: callingPackage for (uid=2000, pid=5930) has no WPC
+01-02 05:17:06.790   580   595 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.katman.notes.plan/app.katman.notes.DeskActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=2
+01-02 05:17:14.964   580  1956 W ActivityTaskManager: callingPackage for (uid=2000, pid=5975) has no WPC
+01-02 05:17:14.967   580  1956 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.katman.notes.plan/app.katman.notes.DeskActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+01-02 05:17:35.192   580  1875 W AppOps  : app.katman.notes.plan not found from 10209
+01-02 05:17:40.210   580   666 W ActivityTaskManager: callingPackage for (uid=2000, pid=6172) has no WPC
+01-02 05:17:40.213   580   666 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.katman.notes.plan/app.katman.notes.DeskActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+01-02 05:18:25.643  3454  3454 I MrNot   : kutucuk
+01-02 05:18:25.777   580  1875 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.katman.notes.plan/app.katman.notes.PlanDoor} with LAUNCH_MULTIPLE from uid 10210 (realCallingUid=10181) (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+01-02 05:18:25.793   580  1875 I ActivityTaskManager: START u0 {act=app.katman.OPEN dat=katman://desk/... flg=0x14000000 cmp=app.katman.notes.plan/app.katman.notes.DeskActivity} with LAUNCH_SINGLE_TOP from uid 10210 (BAL_ALLOW_VISIBLE_WINDOW) result code=2
+01-02 05:18:25.898   580  1875 W AppOps  : app.katman.notes.plan not found from 10209
+01-02 05:18:28.162   580  1711 W AppOps  : app.katman.notes.plan not found from 10209
+01-02 05:18:29.267   580  1722 W AppOps  : app.katman.notes.plan not found from 10209
+01-02 05:18:35.145   580  1066 W ActivityTaskManager: callingPackage for (uid=2000, pid=6518) has no WPC
+01-02 05:18:35.147   580  1066 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.katman.notes.plan/app.katman.notes.DeskActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+01-02 05:18:55.356   580  1958 W AppOps  : app.katman.notes.plan not found from 10209
+01-02 05:18:56.459   580   666 W AppOps  : app.katman.notes.plan not found from 10209
+01-02 05:18:59.340   580  1066 W ActivityTaskManager: callingPackage for (uid=2000, pid=6700) has no WPC
+01-02 05:18:59.343   580  1066 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.katman.notes.plan/app.katman.notes.DeskActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+01-02 05:19:14.556   580   595 W AppOps  : app.katman.notes.plan not found from 10209
+01-02 05:19:15.659   580   595 W AppOps  : app.katman.notes.plan not found from 10209
+01-02 05:19:36.099   580   638 W ActivityTaskManager: Force removing ActivityRecord{47059bf u0 app.katman.notes.plan/app.katman.notes.DeskActivity t9}: app died, no saved state
+01-02 05:19:36.139   580   604 W ActivityTaskManager: Unable to send transaction to client proc app.katman.notes.plan: no app thread
+01-02 05:19:37.122   580  1883 W ActivityTaskManager: callingPackage for (uid=2000, pid=7042) has no WPC
+01-02 05:19:37.127   580  1883 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.katman.notes.plan/app.katman.notes.DeskActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+01-02 05:19:37.882   580   600 I ActivityTaskManager: Displayed app.katman.notes.plan/app.katman.notes.DeskActivity for user 0: +757ms
+01-02 05:19:38.340   580  2089 I ActivityTaskManager: Activity reported stop, but no longer stopping: ActivityRecord{362ddcd u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7} STOPPED
+01-02 05:19:39.749   580  2089 W AppOps  : Noting op not finished: uid 10143 pkg com.google.android.gms code 79 startTime of in progress event=1798856090623
+01-02 05:19:39.757   580  2089 W AppOps  : Noting op not finished: uid 10143 pkg com.google.android.gms code 113 startTime of in progress event=1798856061054
+01-02 05:19:39.760   580  2089 W AppOps  : Noting op not finished: uid 10143 pkg com.google.android.gms code 113 startTime of in progress event=1798856061054
+01-02 05:19:46.585   580  1711 I ActivityTaskManager: START u0 {act=android.content.pm.action.REQUEST_PERMISSIONS pkg=com.google.android.permissioncontroller cmp=com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity (has extras)} with LAUNCH_MULTIPLE from uid 10210 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+01-02 05:19:46.931   580   600 I ActivityTaskManager: Displayed com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity for user 0: +347ms
+01-02 05:19:54.914   580  1722 W ActivityTaskManager: callingPackage for (uid=2000, pid=7278) has no WPC
+01-02 05:19:54.917   580  1722 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.katman.notes.plan/app.katman.notes.DeskActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+01-02 05:20:07.846   580   595 W ActivityTaskManager: callingPackage for (uid=2000, pid=7364) has no WPC
+01-02 05:20:07.849   580   595 I ActivityTaskManager: START u0 {dat=katman://desk/... flg=0x10000000 xflg=0x1 cmp=app.katman.notes.plan/app.katman.notes.DeskActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+01-02 05:20:15.832   580  1076 W ActivityTaskManager: callingPackage for (uid=2000, pid=7408) has no WPC
+01-02 05:20:15.835   580  1076 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.katman.notes.plan/app.katman.notes.DeskActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=3

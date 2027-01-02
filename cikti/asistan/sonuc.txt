@@ -1,0 +1,47 @@
+GEÇTİ  Kurulum ve notlar  (83 sn)
+GEÇTİ  Modelsiz: gün listesi  (13 sn)
+GEÇTİ  Modelsiz: bulunan kayıtlar  (21 sn)
+GEÇTİ  İndirme bilgisi  (5 sn)
+    11 sn Asistan iniyor, %4
+    19 sn Asistan iniyor, %9
+    26 sn Asistan iniyor, %16
+    33 sn Asistan iniyor, %22
+    40 sn Asistan iniyor, %27
+    47 sn Asistan iniyor, %33
+    54 sn Asistan iniyor, %38
+    61 sn Asistan iniyor, %44
+    68 sn Asistan iniyor, %49
+    75 sn Asistan iniyor, %55
+    82 sn Asistan iniyor, %60
+    89 sn Asistan iniyor, %66
+    96 sn Asistan iniyor, %71
+    103 sn Asistan iniyor, %77
+    110 sn Asistan iniyor, %82
+    118 sn Asistan iniyor, %88
+    125 sn Asistan iniyor, %93
+    132 sn İnen dosya denetleniyor 
+    139 sn Asistan hazır
+GEÇTİ  İndirme → 139 sn  (139 sn)
+    2 sn bakıyorum
+    8 sn Cevabı yazıyorum
+GEÇTİ  Soru: fizik finali → 14 sn: Geri | Defterine sor | fizik finali ne zaman | Fizik finali 18 Ocak saat 10:00'da, B Blok 204'te olacak. | Buradan buldum | Final programi. Fizik finali 18 Ocak saat 10:00, B Blok 204. Not | Sorunu konuşarak yaz | Sor  [okunan 512 parca 2888 ms, yazilan 78 parca 6407 ms]  (34 sn)
+GEÇTİ  Bellek → model RssAnon 1534 MB, RssFile 2542 MB, VmSwap 0 MB; uygulama RssAnon 84 MB, RssFile 150 MB, VmSwap 0 MB; TOTAL PSS:  4075463 TOTAL RSS:  4175356 KB, kitaplik libggml-cpu-icelake.so  (6 sn)
+    2 sn Cevabı yazıyorum
+GEÇTİ  Soru: wifi → 14 sn: Geri | Defterine sor | evin internet sifresi neydi | Ev wifi şifren limon4821'dir. | Buradan buldum | Ev wifi. Ag adi Cinar, sifre limon4821 Not | Sorunu konuşarak yaz | Sor  [07 ms / okunan 92 parca 632 ms, yazilan 39 parca 3063 ms / okunan 182 parca 1062 ms, yazilan 53 parca 4584 ms / okunan 149 parca 1054 ms, yazilan 7 parca 992 ms]  (34 sn)
+    2 sn Cevabı yazıyorum
+GEÇTİ  Soru: cevabı yok → 8 sn: Geri | Defterine sor | pasaport ne zaman bitiyor | Notlarında bulamadım. | Başka sözcüklerle sormayı deneyebilirsin. | Sorunu konuşarak yaz | Sor  [84 ms / okunan 149 parca 1054 ms, yazilan 7 parca 992 ms / okunan 16 parca 138 ms, yazilan 42 parca 3329 ms / okunan 189 parca 1076 ms, yazilan 15 parca 1328 ms]  (28 sn)
+    2 sn Cevabı yazıyorum
+GEÇTİ  Vazgeçip yeniden sorma → 8 sn: Geri | Defterine sor | bisiklet kac para tuttu | Bisiklet servisi 850 TL tuttu. | Buradan buldum | Bisiklet servisi. Zincir degisti, 850 TL tuttu, usta Ali. Not | Sorunu konuşarak yaz | Sor  [s / okunan 189 parca 1076 ms, yazilan 15 parca 1328 ms / okunan 189 parca 1033 ms, yazilan 19 parca 1625 ms / okunan 189 parca 1288 ms, yazilan 59 parca 4968 ms]  (45 sn)
+    2 sn Okuyorum, %77
+GEÇTİ  Özet → 8 sn: Geri | yarin nermin hanima aidati sor bide kapi zili bozuk onu soyle cum | • | Yarın Nermin Hanım'a aidat sorulacak. | • | Kapı zili bozuk olduğu belirtilecek. | • | Cumartesi markete gidilecek. | • | Süt alınacak. | Yeni not yap | Sorunu konuşarak yaz | Sor  [s / okunan 189 parca 1033 ms, yazilan 19 parca 1625 ms / okunan 189 parca 1288 ms, yazilan 59 parca 4968 ms / okunan 183 parca 1123 ms, yazilan 46 parca 3632 ms]  (25 sn)
+    2 sn Okuyorum, %79
+GEÇTİ  Düzeltme → 8 sn: Geri | yarin nermin hanima aidati sor bide kapi zili bozuk onu soyle cum | Yarın Nermin Hanım'a aidat sor. Ayrıca kapı zili bozuk, onu söyle. Cumartesi markete uğra, süt al. | Notun yerine koy | Sorunu konuşarak yaz | Sor  [s / okunan 189 parca 1288 ms, yazilan 59 parca 4968 ms / okunan 183 parca 1123 ms, yazilan 46 parca 3632 ms / okunan 207 parca 1262 ms, yazilan 39 parca 3177 ms]  (25 sn)
+GEÇTİ  Notun yerine koyma ve geri alma  (8 sn)
+    2 sn bakıyorum
+    8 sn Cevabı yazıyorum
+GEÇTİ  Görev çıkarma → 14 sn: Geri | yarin nermin hanima aidati sor bide kapi zili bozuk onu soyle cum | Nermin Hanım'a aidat sor Yarın | Kapı zili bozuk olduğunu söyle Yarın | Cumartesi markete uğrayıp süt al Bugün | 3 görevi ekle | Sorunu konuşarak yaz | Sor  [s / okunan 183 parca 1123 ms, yazilan 46 parca 3632 ms / okunan 207 parca 1262 ms, yazilan 39 parca 3177 ms / okunan 436 parca 2371 ms, yazilan 81 parca 6505 ms]  (31 sn)
+    2 sn bakıyorum
+    8 sn ?
+GEÇTİ  Soru kartları → 20 sn: Geri | Kendini sına | Asistanın önerdiği kartlar. Eklemeden önce nota göre kontrol et. | Mitokondri ne üretir? ATP | Kartı düzelt | Ribozom ne yapar? Protein sentezler | Kartı düzelt | İnsanda kaç kromozom bulunur? 46 kromozom | Kartı düzelt | Golgi ne yapar? Paketleme ve salgi yapar | Kartı düzelt | Lizozom ne yapar? Sindirim enzimleri tasir | Kartı düzelt | 5 kartı ekle  [/ okunan 207 parca 1262 ms, yazilan 39 parca 3177 ms / okunan 436 parca 2371 ms, yazilan 81 parca 6505 ms / okunan 382 parca 2238 ms, yazilan 172 parca 13760 ms]  (69 sn)
+GEÇTİ  Modeli silme → total 16 ; drwxrws--- 2 u0_a209 ext_data_rw 4096 2027-01-02 05:30 . ; drwxrws--- 3 u0_a209 ext_data_rw 4096 2027-01-02 05:20 ..  (47 sn)
+16/16 adım geçti

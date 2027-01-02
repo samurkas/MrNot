@@ -1,0 +1,27 @@
+--------- beginning of main
+01-02 05:31:19.950 14162 14170 I Asistan : kitaplik libggml-cpu-icelake.so
+01-02 05:31:20.411 14162 14170 W Asistan : load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+01-02 05:31:21.258 14162 14170 W Asistan : llama_kv_cache_iswa: using full-size SWA cache (ref: https://github.com/ggml-org/llama.cpp/pull/13194#issuecomment-2868343055)
+01-02 05:31:24.313 14162 14170 I Asistan : okunan 74 parca 768 ms, yazilan 24 parca 2199 ms
+01-02 05:31:32.567 14162 14170 I Asistan : okunan 475 parca 3255 ms, yazilan 51 parca 4968 ms
+01-02 05:32:01.267 14686 14700 I Asistan : kitaplik libggml-cpu-icelake.so
+01-02 05:32:01.774 14686 14700 W Asistan : load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+01-02 05:32:02.591 14686 14700 W Asistan : llama_kv_cache_iswa: using full-size SWA cache (ref: https://github.com/ggml-org/llama.cpp/pull/13194#issuecomment-2868343055)
+01-02 05:32:07.843 14686 14700 I Asistan : okunan 180 parca 1213 ms, yazilan 42 parca 3956 ms
+01-02 05:32:33.213 15060 15069 I Asistan : kitaplik libggml-cpu-icelake.so
+01-02 05:32:33.668 15060 15069 W Asistan : load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+01-02 05:32:34.482 15060 15069 W Asistan : llama_kv_cache_iswa: using full-size SWA cache (ref: https://github.com/ggml-org/llama.cpp/pull/13194#issuecomment-2868343055)
+01-02 05:32:36.917 15060 15069 I Asistan : okunan 14 parca 166 ms, yazilan 23 parca 2188 ms
+01-02 05:32:39.538 15060 15069 I Asistan : okunan 202 parca 1402 ms, yazilan 12 parca 1198 ms
+01-02 05:33:03.723 15434 15442 I Asistan : kitaplik libggml-cpu-icelake.so
+01-02 05:33:04.136 15434 15442 W Asistan : load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+01-02 05:33:04.929 15434 15442 W Asistan : llama_kv_cache_iswa: using full-size SWA cache (ref: https://github.com/ggml-org/llama.cpp/pull/13194#issuecomment-2868343055)
+01-02 05:33:09.541 15434 15442 I Asistan : okunan 183 parca 1287 ms, yazilan 36 parca 3240 ms
+01-02 05:33:44.886 15843 15853 I Asistan : kitaplik libggml-cpu-icelake.so
+01-02 05:33:45.320 15843 15853 W Asistan : load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+01-02 05:33:46.142 15843 15853 W Asistan : llama_kv_cache_iswa: using full-size SWA cache (ref: https://github.com/ggml-org/llama.cpp/pull/13194#issuecomment-2868343055)
+01-02 05:33:51.352 15843 15853 I Asistan : okunan 199 parca 1505 ms, yazilan 39 parca 3614 ms
+01-02 05:34:15.979 16222 16230 I Asistan : kitaplik libggml-cpu-icelake.so
+01-02 05:34:16.375 16222 16230 W Asistan : load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+01-02 05:34:17.204 16222 16230 W Asistan : llama_kv_cache_iswa: using full-size SWA cache (ref: https://github.com/ggml-org/llama.cpp/pull/13194#issuecomment-2868343055)
+01-02 05:34:23.421 16222 16230 I Asistan : okunan 441 parca 2753 ms, yazilan 34 parca 3375 ms

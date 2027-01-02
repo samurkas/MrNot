@@ -1,0 +1,83 @@
+GEÇTİ  Kurulum ve notlar  (96 sn)
+GEÇTİ  Modelsiz: gün listesi  (15 sn)
+GEÇTİ  Modelsiz: bulunan kayıtlar  (22 sn)
+GEÇTİ  İndirme bilgisi  (6 sn)
+    12 sn Asistan iniyor, %1
+    19 sn Asistan iniyor, %3
+    26 sn Asistan iniyor, %6
+    34 sn Asistan iniyor, %8
+    41 sn Asistan iniyor, %10
+    48 sn Asistan iniyor, %12
+    55 sn Asistan iniyor, %15
+    62 sn Asistan iniyor, %17
+    70 sn Asistan iniyor, %19
+    77 sn Asistan iniyor, %22
+    84 sn Asistan iniyor, %23
+    91 sn Asistan iniyor, %26
+    99 sn Asistan iniyor, %28
+    106 sn Asistan iniyor, %30
+    113 sn Asistan iniyor, %32
+    120 sn Asistan iniyor, %34
+    128 sn Asistan iniyor, %36
+    135 sn Asistan iniyor, %38
+    142 sn Asistan iniyor, %40
+    149 sn Asistan iniyor, %42
+    157 sn Asistan iniyor, %44
+    164 sn Asistan iniyor, %47
+    171 sn Asistan iniyor, %49
+    178 sn Asistan iniyor, %51
+    186 sn Asistan iniyor, %53
+    193 sn Asistan iniyor, %56
+    200 sn Asistan iniyor, %57
+    207 sn Asistan iniyor, %60
+    215 sn Asistan iniyor, %62
+    222 sn Asistan iniyor, %64
+    229 sn Asistan iniyor, %66
+    236 sn Asistan iniyor, %68
+    244 sn Asistan iniyor, %70
+    251 sn Asistan iniyor, %72
+    258 sn Asistan iniyor, %75
+    265 sn Asistan iniyor, %77
+    273 sn Asistan iniyor, %79
+    280 sn Asistan iniyor, %81
+    287 sn Asistan iniyor, %84
+    295 sn Asistan iniyor, %85
+    302 sn Asistan iniyor, %88
+    309 sn Asistan iniyor, %90
+    316 sn Asistan iniyor, %92
+    324 sn Asistan iniyor, %94
+    331 sn Asistan iniyor, %96
+    338 sn Asistan iniyor, %99
+    345 sn İnen dosya denetleniyor 
+    352 sn Asistan hazır
+GEÇTİ  İndirme → 352 sn  (352 sn)
+    2 sn bakıyorum
+    8 sn Cevabı yazıyorum
+    15 sn Okuyorum, %51
+    21 sn Cevabı yazıyorum
+GEÇTİ  Soru: fizik finali → 27 sn: Geri | Defterine sor | fizik finali ne zaman | Fizik finali 18 Ocak saat 10:00'da, B Blok 204'te olacak. | Buradan buldum | Final programi. Fizik finali 18 Ocak saat 10:00, B Blok 204. Not | Sorunu konuşarak yaz | Sor  [okunan 92 parca 1789 ms, yazilan 38 parca 3354 ms / okunan 498 parca 9304 ms, yazilan 83 parca 7588 ms]  (48 sn)
+GEÇTİ  Bellek → model RssAnon 308 MB, RssFile 2542 MB, VmSwap 3 MB; uygulama RssAnon 82 MB, RssFile 150 MB, VmSwap 3 MB; TOTAL PSS:  2824012 TOTAL RSS:  2920224 KB, kitaplik libggml-cpu-haswell.so  (6 sn)
+    2 sn Cevabı yazıyorum
+    8 sn bakıyorum
+GEÇTİ  Soru: wifi → 21 sn: Geri | Defterine sor | evin internet sifresi neydi | Ev wifi ağ adı Cinar ve şifresi limon4821'dir. | Buradan buldum | Ev wifi. Ag adi Cinar, sifre limon4821 Not | Sorunu konuşarak yaz | Sor  [88 ms / okunan 16 parca 514 ms, yazilan 41 parca 3623 ms / okunan 182 parca 3450 ms, yazilan 58 parca 5242 ms / okunan 154 parca 2857 ms, yazilan 7 parca 563 ms]  (41 sn)
+    2 sn Cevabı yazıyorum
+    8 sn bakıyorum
+GEÇTİ  Soru: cevabı yok → 14 sn: Geri | Defterine sor | pasaport ne zaman bitiyor | Notlarında bulamadım. | Başka sözcüklerle sormayı deneyebilirsin. | Sorunu konuşarak yaz | Sor  [42 ms / okunan 154 parca 2857 ms, yazilan 7 parca 563 ms / okunan 16 parca 430 ms, yazilan 61 parca 5197 ms / okunan 189 parca 3605 ms, yazilan 15 parca 1440 ms]  (35 sn)
+    2 sn bakıyorum
+    8 sn Cevabı yazıyorum
+GEÇTİ  Vazgeçip yeniden sorma → 14 sn: Geri | Defterine sor | bisiklet kac para tuttu | Bisiklet servisi 850 TL tuttu. | Buradan buldum | Bisiklet servisi. Zincir degisti, 850 TL tuttu, usta Ali. Not | Sorunu konuşarak yaz | Sor  [ ms / okunan 16 parca 430 ms, yazilan 61 parca 5197 ms / okunan 189 parca 3605 ms, yazilan 15 parca 1440 ms / okunan 189 parca 3707 ms, yazilan 59 parca 5363 ms]  (53 sn)
+    2 sn bakıyorum
+    8 sn Cevabı yazıyorum
+GEÇTİ  Özet → 14 sn: Geri | yarin nermin hanima aidati sor bide kapi zili bozuk onu soyle cum | • | Yarın Nermin Hanım'a aidat sorulacak. | • | Kapı zili bozuk olduğu belirtilecek. | • | Cumartesi markete gidilecek. | • | Süt alınacak. | Yeni not yap | Sorunu konuşarak yaz | Sor  [s / okunan 189 parca 3605 ms, yazilan 15 parca 1440 ms / okunan 189 parca 3707 ms, yazilan 59 parca 5363 ms / okunan 183 parca 3438 ms, yazilan 46 parca 4031 ms]  (32 sn)
+    2 sn bakıyorum
+GEÇTİ  Düzeltme → 9 sn: Geri | yarin nermin hanima aidati sor bide kapi zili bozuk onu soyle cum | Yarın Nermin Hanım'a aidat sor. Ayrıca kapı zili bozuk, onu söyle. Cumartesi markete uğra, süt al. | Notun yerine koy | Sorunu konuşarak yaz | Sor  [s / okunan 189 parca 3707 ms, yazilan 59 parca 5363 ms / okunan 183 parca 3438 ms, yazilan 46 parca 4031 ms / okunan 207 parca 3885 ms, yazilan 39 parca 3493 ms]  (27 sn)
+GEÇTİ  Notun yerine koyma ve geri alma  (9 sn)
+    2 sn bakıyorum
+    8 sn Okuyorum, %55
+    15 sn Cevabı yazıyorum
+GEÇTİ  Görev çıkarma → 21 sn: Geri | yarin nermin hanima aidati sor bide kapi zili bozuk onu soyle cum | Nermin Hanım'a aidat sorma Yarın | Kapı zili bozuk olduğunu söyleme Yarın | Cumartesi markete uğra Bugün | Süt al Bugün | 4 görevi ekle | Sorunu konuşarak yaz | Sor  [s / okunan 183 parca 3438 ms, yazilan 46 parca 4031 ms / okunan 207 parca 3885 ms, yazilan 39 parca 3493 ms / okunan 436 parca 7995 ms, yazilan 96 parca 8881 ms]  (39 sn)
+    2 sn bakıyorum
+    8 sn ?
+GEÇTİ  Soru kartları → 27 sn: Geri | Kendini sına | Asistanın önerdiği kartlar. Eklemeden önce nota göre kontrol et. | Mitokondri ne üretir? ATP | Kartı düzelt | Ribozom ne yapar? Protein sentezler | Kartı düzelt | İnsanda kaç kromozom bulunur? 46 kromozom | Kartı düzelt | Golgi ne yapar? Paketleme ve salgi yapar | Kartı düzelt | Lizozom ne yapar? Sindirim enzimleri tasir | Kartı düzelt | 5 kartı ekle  [/ okunan 207 parca 3885 ms, yazilan 39 parca 3493 ms / okunan 436 parca 7995 ms, yazilan 96 parca 8881 ms / okunan 382 parca 7205 ms, yazilan 172 parca 15693 ms]  (83 sn)
+GEÇTİ  Modeli silme → total 16 ; drwxrws--- 2 u0_a209 ext_data_rw 4096 2027-01-02 05:34 . ; drwxrws--- 3 u0_a209 ext_data_rw 4096 2027-01-02 05:20 ..  (44 sn)
+16/16 adım geçti
