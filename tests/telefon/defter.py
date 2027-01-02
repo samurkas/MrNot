@@ -39,7 +39,7 @@ def write_on():
     tap("Kaydır ve sayfa çevir"); stroke(.8, .5, .2, .5, 250); see("3 / 3"); time.sleep(2); stroke(.2, .5, .8, .5, 250); see("2 / 3"); time.sleep(3); snap("geri-dondu")
 def share():
     tap("PDF'yi paylaş"); time.sleep(8); snap("paylas"); adb("root", ok=False); time.sleep(3); f = sh(f"find /data/data/{PKG}/cache/foto -name '*.pdf'", ok=False).split("\n")[0].strip(); assert f.endswith("Ders-4.pdf"), "dosya: " + f
-    (OUT / "paylasilan.pdf").write_bytes(adb("exec-out", "cat", f"'{f}'", raw=True)); left = sh(f"ls /data/data/{PKG}/no_backup", ok=False); assert ".tmp" not in left, left; sh("input keyevent 4"); time.sleep(1); return f"{(OUT / 'paylasilan.pdf').stat().st_size} bayt"
+    d = adb("exec-out", "cat", f, raw=True); assert d.startswith(b"%PDF-") and d.rstrip().endswith(b"%%EOF"), repr(d[:150]); (OUT / "paylasilan.pdf").write_bytes(d); left = sh(f"ls /data/data/{PKG}/no_backup", ok=False); assert ".tmp" not in left, left; sh("input keyevent 4"); time.sleep(1); return f"{(OUT / 'paylasilan.pdf').stat().st_size} bayt"
 def keep():
     tap("^Tamam$"); see("2 sayfada çizim"); tap("^Kaydet"); time.sleep(1); home(); tap("Veri yapilari"); see("2 sayfada çizim"); tap("PDF'yi aç"); time.sleep(4); snap("yeniden-pdf")
 def turn():                                              # ekran dönünce sayfa ve çizgiler yerinde
