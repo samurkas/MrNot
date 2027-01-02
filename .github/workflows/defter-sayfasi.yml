@@ -69,6 +69,7 @@ jobs:
         with: { name: yayin, path: cikti, retention-days: 14 }
   # Asistanın bütün adımları: 6 GB bellekle deneme sürümü, 8 GB bellekle Play paketinin kendisi.
   plan:
+    if: "!contains(github.event.head_commit.message, '[yalniz-defter]')"
     needs: derle
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -107,6 +108,7 @@ jobs:
         with: { name: ekranlar-defter, path: ekranlar, retention-days: 7 }
   # Dili İngilizce olan telefon: her gönderimde ekranlar, [tam] ile asistan da gerçek modelle.
   ingilizce:
+    if: "!contains(github.event.head_commit.message, '[yalniz-defter]')"
     needs: derle
     runs-on: ubuntu-latest
     timeout-minutes: 60
