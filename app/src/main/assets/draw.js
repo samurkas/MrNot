@@ -9,7 +9,7 @@ const inkNames = [L("Siyah"), L("Mavi"), L("Kırmızı"), L("Yeşil"), L("Turunc
 const penSizes = [5, 11, 24], penNames = [L("İnce kalem"), L("Orta kalem"), L("Kalın kalem")];
 const marks = ["#f2cf1d", "#63cf72", "#ff86b6", "#62b5f4"], markNames = [L("Sarı"), L("Yeşil"), L("Pembe"), L("Mavi")], MARK_SIZE = 42, MARK_ALPHA = 0.45;
 const papers = [["", L("Boş")], ["cizgili", L("Çizgili")], ["kareli", L("Kareli")], ["noktali", L("Noktalı")]], PAPER_INK = "#b7cdc1", PAPER_STEP = 50;
-const DRAW_LIMIT = 200000, MAX_DRAWS = 10;
+const DRAW_LIMIT = 200000, MAX_DRAWS = 10, INK_LIMIT = 300000;
 
 function packPoints(xy) {
   let out = "", px = 0, py = 0;
@@ -121,19 +121,71 @@ function drawingSvg(page) {
 let pad = null, lastPaper = "";
 function openPad(index = -1) {
   const page = index >= 0 ? draft.draws[index] : { p: lastPaper, s: [] };
-  pad = { index, paper: page.p, strokes: page.s, history: [], color: 0, mark: 0, size: 1, tool: "pen", live: null, pen: false, changed: false, view: { k: 1, x: 0, y: 0 }, touches: new Map(), pinch: null };
+  pad = { index, paper: page.p, strokes: page.s, history: [], color: 0, mark: 0, size: 1, tool: "pen", w: DW, h: DH, pdf: null, live: null, pen: false, changed: false, view: { k: 1, x: 0, y: 0 }, touches: new Map(), pinch: null };
   drawPad();
+}
+/** PDF, aynı çizim ekranında açılır: altta sayfanın resmi durur, çizgiler sayfa sayfa saklanır. El aracıyla sayfa kaydırılır ve çevrilir. */
+function openPdf(id) {
+  const f = draft.files.find((x) => x.id === id), ink = {};
+  if (!f) return;
+  for (const [n, page] of Object.entries(f.ink || {})) ink[n] = (readDrawings(JSON.stringify([page]))[0] || { s: [] }).s;
+  pad = { index: -2, paper: "", strokes: [], history: [], color: 2, mark: 0, size: 0, tool: "hand", w: DW, h: DH, pdf: { id, name: f.name, pages: f.pages, page: 0, ink, image: null }, live: null, pen: false, changed: false, view: { k: 1, x: 0, y: 0 }, touches: new Map(), pinch: null };
+  drawPad();
+  pdfPage(0);
+}
+function pdfPage(n) {
+  const d = pad.pdf;
+  if (d.image || d.wait) keepPage();
+  d.page = Math.max(0, Math.min(d.pages - 1, n));
+  d.image = null;
+  const image = d.wait = new Image();
+  pad.strokes = [];
+  pad.history = [];
+  pad.view = { k: 1, x: 0, y: 0 };
+  image.onload = () => {
+    if (!pad || pad.pdf !== d || d.wait !== image) return;
+    // Çizim kutusu sayfayla aynı oranda, en çok 1000 x 1400 birimdir; PdfWrite.box ile aynı.
+    const k = Math.min(DW / image.naturalWidth, DH / image.naturalHeight);
+    pad.w = image.naturalWidth * k;
+    pad.h = image.naturalHeight * k;
+    d.image = image;
+    d.wait = null;
+    pad.strokes = d.ink[d.page] || [];
+    if (modal === "draw") drawPad();
+  };
+  image.onerror = () => { if (pad && pad.pdf === d && d.wait === image) { d.wait = null; notify(L("Sayfa açılamadı.")); } };
+  image.src = "ek/" + d.id + ".p" + d.page;
+  drawPad();
+}
+/** Açık sayfanın çizgilerini PDF'nin çizimlerine yazar. Sayfa daha yüklenmediyse dokunmaz. */
+function keepPage() {
+  const d = pad.pdf;
+  if (!d.image) return;
+  if (pad.strokes.length) d.ink[d.page] = pad.strokes;
+  else delete d.ink[d.page];
+}
+function pdfInk() {
+  keepPage();
+  const out = {};
+  for (const [n, strokes] of Object.entries(pad.pdf.ink)) if (strokes.length) out[n] = JSON.parse(writeDrawings([{ p: "", s: strokes }]))[0];
+  return Object.keys(out).length ? out : null;
+}
+function pdfBar() {
+  const d = pad.pdf, step = (id, icon, label, off) => '<button class="ib" data-a="padPage" data-id="' + id + '" aria-label="' + label + '" ' + (off ? "disabled" : "") + ">" + ico(icon, 24) + "</button>";
+  return '<div class="pad-papers pdf-bar">' + step(d.page - 1, "back", L("Önceki sayfa"), d.page === 0) + (d.pages > 1 ? '<input id="pdfPage" type="range" min="1" max="' + d.pages + '" value="' + (d.page + 1) + '" aria-label="' + L("Sayfa") + '">' : "<span></span>") + '<span class="pdf-no">' + (d.page + 1) + " / " + d.pages + "</span>" + step(d.page + 1, "right", L("Sonraki sayfa"), d.page === d.pages - 1) + "</div>";
 }
 function drawPad() {
   modal = "draw";
   overlay.hidden = false;
   const marking = pad.tool === "mark", tool = (a, id, label, on, body) => '<button class="tool ' + (on ? "on" : "") + '" data-a="' + a + '" data-id="' + id + '" aria-label="' + label + '" aria-pressed="' + !!on + '">' + body + "</button>";
-  const colors = (marking ? marks : inks).map((c, i) => tool("padInk", i, (marking ? markNames : inkNames)[i], pad.tool !== "erase" && (marking ? pad.mark : pad.color) === i, '<i class="ink" style="background:' + c + '"></i>')).join("");
-  overlay.innerHTML = '<section class="sheet editor pad" role="dialog" aria-modal="true" aria-label="' + L("Çizim") + '"><div class="edbar"><button class="ib" data-a="close" aria-label="' + L("Geri") + '">' + ico("back") + '</button><span class="ed-name">' + L("Çizim") + '</span><button class="save green" data-a="padSave">' + ico("check", 20) + (pad.index < 0 ? L("Ekle") : L("Tamam")) + '</button></div><div class="pad-papers" role="group" aria-label="' + L("Kâğıt") + '">' + papers.map(([id, name]) => '<button class="pill ' + (pad.paper === id ? "on" : "") + '" data-a="padPaper" data-id="' + id + '" aria-pressed="' + (pad.paper === id) + '">' + name + "</button>").join("") + '</div><div class="pad-stage"><canvas id="pad" aria-label="' + L("Çizim alanı") + '"></canvas><button class="pill pad-fit" data-a="padFit" hidden></button></div><div class="pad-tools"><div class="pad-row">' + colors + '</div><div class="pad-row">' + penSizes.map((s, i) => tool("padSize", i, penNames[i], pad.tool === "pen" && pad.size === i, '<i class="nib" style="width:' + (6 + i * 7) + "px;height:" + (6 + i * 7) + 'px"></i>')).join("") + tool("padMark", "", L("Fosforlu kalem"), marking, '<i class="marker" style="background:' + marks[pad.mark] + '"></i>') + tool("padErase", "", L("Silgi"), pad.tool === "erase", ico("eraser", 25)) + '<button class="tool" data-a="padUndo" aria-label="' + L("Geri al") + '" ' + (pad.history.length ? "" : "disabled") + ">" + ico("undo", 25) + "</button></div></div></section>";
+  const colors = (marking ? marks : inks).map((c, i) => tool("padInk", i, (marking ? markNames : inkNames)[i], ["pen", "mark"].includes(pad.tool) && (marking ? pad.mark : pad.color) === i, '<i class="ink" style="background:' + c + '"></i>')).join("");
+  overlay.innerHTML = '<section class="sheet editor pad" role="dialog" aria-modal="true" aria-label="' + L("Çizim") + '"><div class="edbar"><button class="ib" data-a="close" aria-label="' + L("Geri") + '">' + ico("back") + '</button><span class="ed-name">' + (pad.pdf ? esc(pad.pdf.name || "PDF") : L("Çizim")) + '</span>' + (pad.pdf && !draft.toVault && !draft.fromVault ? '<button class="ib" data-a="padShare" aria-label="' + L("PDF'yi paylaş") + '">' + ico("share", 23) + "</button>" : "") + '<button class="save green" data-a="padSave">' + ico("check", 20) + (pad.index === -1 ? L("Ekle") : L("Tamam")) + '</button></div>' + (pad.pdf ? pdfBar() : '<div class="pad-papers" role="group" aria-label="' + L("Kâğıt") + '">' + papers.map(([id, name]) => '<button class="pill ' + (pad.paper === id ? "on" : "") + '" data-a="padPaper" data-id="' + id + '" aria-pressed="' + (pad.paper === id) + '">' + name + "</button>").join("") + '</div>') + '<div class="pad-stage"><canvas id="pad" aria-label="' + L("Çizim alanı") + '"></canvas><button class="pill pad-fit" data-a="padFit" hidden></button></div><div class="pad-tools"><div class="pad-row">' + colors + '</div><div class="pad-row">' + (pad.pdf ? tool("padHand", "", L("Kaydır ve sayfa çevir"), pad.tool === "hand", ico("hand", 25)) : "") + (pad.pdf ? penSizes.slice(0, 2) : penSizes).map((s, i) => tool("padSize", i, penNames[i], pad.tool === "pen" && pad.size === i, '<i class="nib" style="width:' + (6 + i * 7) + "px;height:" + (6 + i * 7) + 'px"></i>')).join("") + tool("padMark", "", L("Fosforlu kalem"), marking, '<i class="marker" style="background:' + marks[pad.mark] + '"></i>') + tool("padErase", "", L("Silgi"), pad.tool === "erase", ico("eraser", 25)) + '<button class="tool" data-a="padUndo" aria-label="' + L("Geri al") + '" ' + (pad.history.length ? "" : "disabled") + ">" + ico("undo", 25) + "</button></div></div></section>";
   const canvas = $("#pad");
   pad.touches.clear();
   pad.pinch = null;
   fitPad();
+  const range = $("#pdfPage");
+  if (range) range.addEventListener("change", () => pdfPage(Number(range.value) - 1));
   canvas.addEventListener("pointerdown", padDown);
   canvas.addEventListener("pointermove", padMove);
   canvas.addEventListener("pointerup", padUp);
@@ -142,19 +194,24 @@ function drawPad() {
 function fitPad() {
   const canvas = $("#pad"), box = canvas && canvas.parentElement;
   if (!box) return;
-  const w = Math.min(box.clientWidth, box.clientHeight * DW / DH), ratio = Math.min(window.devicePixelRatio || 1, 2.5);
+  const w = Math.min(box.clientWidth, box.clientHeight * pad.w / pad.h), ratio = Math.min(window.devicePixelRatio || 1, 2.5);
   canvas.style.width = w + "px";
-  canvas.style.height = w * DH / DW + "px";
+  canvas.style.height = w * pad.h / pad.w + "px";
   canvas.width = Math.round(w * ratio);
-  canvas.height = Math.round(w * ratio * DH / DW);
+  canvas.height = Math.round(w * ratio * pad.h / pad.w);
   paintPad();
 }
 function paintPad() {
-  const canvas = $("#pad"), g = canvas.getContext("2d"), v = pad.view, k = canvas.width / DW * v.k, fit = $(".pad-fit");
+  const canvas = $("#pad"), g = canvas.getContext("2d"), v = pad.view, k = canvas.width / pad.w * v.k, fit = $(".pad-fit");
   g.setTransform(1, 0, 0, 1, 0, 0);
   g.clearRect(0, 0, canvas.width, canvas.height);
   g.setTransform(k, 0, 0, k, -v.x * k, -v.y * k);
   g.lineCap = g.lineJoin = "round";
+  if (pad.pdf) {
+    g.fillStyle = "#ffffff";
+    g.fillRect(0, 0, pad.w, pad.h);
+    if (pad.pdf.image) g.drawImage(pad.pdf.image, 0, 0, pad.w, pad.h);
+  }
   if (pad.paper) {
     g.strokeStyle = PAPER_INK;
     g.lineWidth = paperWidth(pad.paper);
@@ -174,25 +231,25 @@ function paintPad() {
 function setView(k, x, y) {
   k = Math.max(1, Math.min(5, k));
   if (k < 1.04) k = 1;
-  pad.view = { k, x: Math.max(0, Math.min(DW - DW / k, x)), y: Math.max(0, Math.min(DH - DH / k, y)) };
+  pad.view = { k, x: Math.max(0, Math.min(pad.w - pad.w / k, x)), y: Math.max(0, Math.min(pad.h - pad.h / k, y)) };
   paintPad();
 }
 /** İki parmağın ortası ve açıklığı, ekran pikseli olarak. */
 function pinchNow() {
   const r = $("#pad").getBoundingClientRect(), [a, b] = [...pad.touches.values()];
-  return { x: (a[0] + b[0]) / 2 - r.left, y: (a[1] + b[1]) / 2 - r.top, d: Math.max(20, Math.hypot(a[0] - b[0], a[1] - b[1])), unit: DW / r.width };
+  return { x: (a[0] + b[0]) / 2 - r.left, y: (a[1] + b[1]) / 2 - r.top, d: Math.max(20, Math.hypot(a[0] - b[0], a[1] - b[1])), unit: pad.w / r.width };
 }
 function startPinch() {
   // İlk parmağın bıraktığı yarım çizgi ya da silme geri alınır.
   if (pad.wiping) pad.strokes = pad.wiping;
-  pad.live = pad.wiping = pad.id = null;
+  pad.live = pad.wiping = pad.drag = pad.id = null;
   const at = pinchNow(), v = pad.view;
   pad.pinch = { d: at.d, k: v.k, x: v.x + at.x * at.unit / v.k, y: v.y + at.y * at.unit / v.k };
   paintPad();
 }
 function padPoint(e) {
   const r = $("#pad").getBoundingClientRect(), fix = (v, max) => Math.max(0, Math.min(max, Math.round(v))), v = pad.view;
-  return [fix(v.x + (e.clientX - r.left) * DW / r.width / v.k, DW), fix(v.y + (e.clientY - r.top) * DH / r.height / v.k, DH)];
+  return [fix(v.x + (e.clientX - r.left) * pad.w / r.width / v.k, Math.floor(pad.w)), fix(v.y + (e.clientY - r.top) * pad.h / r.height / v.k, Math.floor(pad.h))];
 }
 function padDown(e) {
   if (e.pointerType === "pen") pad.pen = true;
@@ -205,10 +262,15 @@ function padDown(e) {
     if (pad.touches.size > 1) return;
   }
   // Kalem kullanan birinin ekrana değen eli çizgi bırakmasın.
-  if (pad.live || pad.wiping || pad.pinch || pad.pen && e.pointerType === "touch") return;
+  if (pad.live || pad.wiping || pad.pinch || pad.pen && e.pointerType === "touch" && pad.tool !== "hand") return;
   e.preventDefault();
   $("#pad").setPointerCapture(e.pointerId);
   pad.id = e.pointerId;
+  if (pad.pdf && !pad.pdf.image) return;
+  if (pad.tool === "hand" && e.pointerType !== "pen") {
+    pad.drag = { x: e.clientX, y: e.clientY, view: pad.view };
+    return;
+  }
   if (pad.tool === "erase" || e.buttons & 32) {
     pad.wiping = pad.strokes;
     wipe(padPoint(e));
@@ -224,6 +286,11 @@ function padMove(e) {
       const at = pinchNow(), k = Math.max(1, Math.min(5, pad.pinch.k * at.d / pad.pinch.d));
       setView(k, pad.pinch.x - at.x * at.unit / k, pad.pinch.y - at.y * at.unit / k);
     }
+    return;
+  }
+  if (pad.drag && e.pointerId === pad.id) {
+    const unit = pad.w / $("#pad").getBoundingClientRect().width / pad.drag.view.k;
+    if (pad.drag.view.k > 1) setView(pad.drag.view.k, pad.drag.view.x - (e.clientX - pad.drag.x) * unit, pad.drag.view.y - (e.clientY - pad.drag.y) * unit);
     return;
   }
   if (e.pointerId !== pad.id || !pad.live && !pad.wiping) return;
@@ -246,6 +313,15 @@ function padUp(e) {
     return;
   }
   if (e.pointerId !== pad.id) return;
+  if (pad.drag) {
+    const dx = e.clientX - pad.drag.x, dy = e.clientY - pad.drag.y, whole = pad.drag.view.k === 1;
+    pad.drag = pad.id = null;
+    if (whole && e.type === "pointerup" && Math.abs(dx) > 50 && Math.abs(dx) > 1.5 * Math.abs(dy)) {
+      const next = pad.pdf.page + (dx < 0 ? 1 : -1);
+      if (next >= 0 && next < pad.pdf.pages) pdfPage(next);
+    }
+    return;
+  }
   if (e.type === "pointerup") padMove(e); // hızlı çizgide parmağın kalktığı yer son hareketten ileride olabilir
   pad.id = null;
   if (pad.wiping) {
@@ -305,6 +381,9 @@ function padAct(a, id) {
       pad.tool = "pen";
       drawPad();
       break;
+    case "padHand": pad.tool = "hand"; drawPad(); break;
+    case "padPage": pdfPage(Number(id)); break;
+    case "padShare": command("pdfShare:" + JSON.stringify({ id: pad.pdf.id, name: pad.pdf.name, ink: pdfInk() })); break;
     case "padMark": case "padErase": {
       const next = a === "padMark" ? "mark" : "erase";
       pad.tool = pad.tool === next ? "pen" : next;
@@ -317,6 +396,24 @@ function padAct(a, id) {
       drawPad();
       break;
     case "padSave": {
+      if (pad.pdf) {
+        const ink = pdfInk();
+        if (ink && JSON.stringify(ink).length > INK_LIMIT) {
+          notify(L("Bu PDF'deki çizimler çok ayrıntılı. PDF'yi yeni bir nota ekleyip oradan devam et."));
+          return;
+        }
+        if (pad.changed) {
+          draft.files = draft.files.map((f) => {
+            if (f.id !== pad.pdf.id) return f;
+            const { ink: old, ...rest } = f;
+            return ink ? { ...rest, ink } : rest;
+          });
+          dirty = true;
+        }
+        pad = null;
+        drawNote();
+        break;
+      }
       const next = draft.draws.slice(), page = { p: pad.paper, s: pad.strokes };
       if (pad.index < 0) next.push(page);
       else next[pad.index] = page;
@@ -337,7 +434,7 @@ function padAct(a, id) {
   }
 }
 function leavePad() {
-  if (!pad.changed || !pad.strokes.length && pad.index < 0) {
+  if (!pad.changed || !pad.strokes.length && pad.index === -1) {
     pad = null;
     drawNote();
     return;

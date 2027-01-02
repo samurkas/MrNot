@@ -22,9 +22,11 @@ final class Ask {
     static final String TIDY=BASE+"Görevin \"metin\"deki notun yazım, noktalama ve satır düzenini düzeltmek. Anlamı, sayıları, adları ve bütün bilgileri koru; bilgi ekleme, çıkarma, özetleme. Ayrı işleri ayrı satıra yaz. Biçim: {\"metin\":\"...\"}";
     static final String PLAN=BASE+"Görevin \"soru\"daki isteğe göre kaynaktan yapılacakları çıkarmak. Yalnızca kullanıcının yapacağı işleri al, olmuş ya da başkasının yapacağı işleri alma. En çok 10 görev. \"zaman\"a o iş için notta yazan gün sözünü harfi harfine yaz (yarın, cuma günü, 22 Ocak); tarih hesaplama, gün yazmıyorsa boş bırak. Saat yazmıyorsa boş bırak. "
         +"Biçim: {\"gorevler\":[{\"baslik\":\"kısa, fiille biten iş\",\"zaman\":\"nottaki gün sözü ya da boş\",\"saat\":\"SS:DD ya da boş\"}]}";
-    static final String CARDS=BASE+"Görevin \"metin\"deki ders notundan sınava çalışmak için soru kartları hazırlamak. Her kart notta açıkça yazan tek bir bilgiyi sorar. Önce o bilginin geçtiği sözleri nottan harfi harfine \"alinti\"ya yaz, sonra \"soru\"yu ve \"cevap\"ı yaz. "
-        +"Soru nota bakmadan da anlaşılsın ve tek doğru cevabı olsun; neyin sorulduğunu adıyla yaz. Cevap kısa olsun, alıntıdaki sözlerden oluşsun ve soruda geçmesin. \"sorulmus\"taki soruları yineleme. En çok 6 kart; sorulacak bilgi yoksa kartlar boş olsun. "
-        +"Biçim: {\"kartlar\":[{\"alinti\":\"Su deniz seviyesinde 100 derecede kaynar\",\"soru\":\"Su deniz seviyesinde kaç derecede kaynar?\",\"cevap\":\"100 derece\"}]}";
+    static final String CARDS=BASE+"Görevin ders notundan sınava çalışmak için soru kartları hazırlamak. \"satirlar\"daki her satır için sırayla bir kart yaz; yalnızca sorulacak bilgi taşımayan satırı atla. Önce o satırdan bilginin geçtiği sözleri harfi harfine \"alinti\"ya yaz, sonra \"soru\"yu ve \"cevap\"ı yaz. "
+        +"Soru nota bakmadan da anlaşılsın ve tek doğru cevabı olsun; neyin sorulduğunu adıyla yaz. Cevap kısa olsun, alıntıdaki sözlerden oluşsun ve soruda geçmesin. Ders bilgisi yoksa, örneğin alışveriş listesiyse, kartlar boş olsun. "
+        +"Biçim: {\"kartlar\":[{\"alinti\":\"Su deniz seviyesinde 100 derecede kaynar\",\"soru\":\"Su deniz seviyesinde kaç derecede kaynar?\",\"cevap\":\"100 derece\"},{\"alinti\":\"Telefonu Bell buldu\",\"soru\":\"Telefonu kim buldu?\",\"cevap\":\"Bell\"}]}";
+    /** Bir istekte en çok bu kadar satırdan kart istenir; kalan satırlar sonraki isteğe kalır. */
+    private static final int CARD_LINES=6;
     private static final Pattern EMPTY=Pattern.compile("kaynakla|kaynakta|belirtilme|bilgi (yok|bulunm|verilm|verem)|bilgiye (ulas|yer)|yer almamakta|notlar(in|im)?da (yok|gecmiyor|yazmiyor|bulunm)");
     static final String VERIFY="Bir not asistanının cevabını denetliyorsun. \"cevap\", sorulan kişi, şey ve zamanla ilgili mi ve \"kayit\"ta yazanla aynı mı? Kayıt başka bir kişiyi, dersi, olayı ya da zamanı anlatıyorsa ya da soru cevapsız kalıyorsa hayir, yoksa evet yaz. Biçim: {\"sonuc\":\"evet\"}";
     /** Sorudaki bir ad kayıtta geçmiyorsa cevap kabul edilmez ya da modele bir kez daha denetletilir. Ölçümde etkisini görmek için kapatılabilir. */
@@ -59,14 +61,17 @@ final class Ask {
         }
         hits=fit(hits,model.limit());JSONArray sources=new JSONArray();Map<String,AskSearch.Hit> byKey=new LinkedHashMap<>();
         for(AskSearch.Hit h:hits){String key="K"+(byKey.size()+1);byKey.put(key,h);sources.put(source(key,h,now.toLocalDate(),zone));}
-        JSONObject in=new JSONObject().put(AskEn.key("bugun"),day(now.toLocalDate(),null)+(Dil.en?", ":", saat ")+String.format(Locale.ROOT,"%02d:%02d",now.getHour(),now.getMinute())).put(AskEn.key("takvim"),calendar(now.toLocalDate(),8)).put(AskEn.key("kaynaklar"),sources);
+        int asked=0;JSONObject in=new JSONObject().put(AskEn.key("bugun"),day(now.toLocalDate(),null)+(Dil.en?", ":", saat ")+String.format(Locale.ROOT,"%02d:%02d",now.getHour(),now.getMinute())).put(AskEn.key("takvim"),calendar(now.toLocalDate(),8)).put(AskEn.key("kaynaklar"),sources);
         if(!question.isEmpty())in.put(AskEn.key("soru"),question);
         if(kind.equals("sor")&&!previous.isEmpty())in.put(AskEn.key("onceki"),new JSONObject().put(AskEn.key("soru"),cut(previous,500)).put(AskEn.key("cevap"),cut(req.optString("previousAnswer"),800)));
         if(kind.equals("ozet")||kind.equals("duzelt")||kind.equals("kart")){AskSearch.Hit h=hits.get(0);in=new JSONObject().put(AskEn.key("baslik"),h.item.optString("title")).put(AskEn.key("metin"),h.text);
-            if(kind.equals("kart")){JSONArray had=new JSONArray(),c=Cards.of(h.item);for(int i=Math.max(0,c.length()-20);i<c.length();i++)had.put(c.getJSONObject(i).getString("q"));if(had.length()>0)in.put(AskEn.key("sorulmus"),had);}}
+            if(kind.equals("kart")){
+                List<String> left=lines(h.item);if(left.isEmpty())return new JSONObject().put("kind",kind).put("state","yok").put("near",items).put("partial",false).put("noteId",noteId);
+                asked=Math.min(CARD_LINES,left.size());partial=left.size()>asked;in.remove(AskEn.key("metin"));in.put(AskEn.key("satirlar"),new JSONArray(left.subList(0,asked)));
+            }}
         String rules=Dil.en?(kind.equals("ozet")?AskEn.SUM:kind.equals("duzelt")?AskEn.TIDY:kind.equals("plan")?AskEn.PLAN:kind.equals("kart")?AskEn.CARDS:AskEn.ASK):kind.equals("ozet")?SUM:kind.equals("duzelt")?TIDY:kind.equals("plan")?PLAN:kind.equals("kart")?CARDS:ASK,input=in.toString();JSONObject result=null;
         // Denetimden geçmeyen cevap bir kez daha istenir; yine geçmezse kullanıcıya gösterilmez, bulunan kayıtlar gösterilir.
-        for(int turn=0;turn<2&&result==null;turn++)result=check(kind,model.complete(job(kind),rules,turn==0?input:new JSONObject(input).put(AskEn.key("uyari"),Dil.en?AskEn.AGAIN:"Önceki cevabın denetimden geçmedi: kaynak numarasını, harfi harfine alıntıyı ve sayıları dikkatle yaz.").toString()),byKey,question,tasks,now,zone);
+        for(int turn=0;turn<2&&result==null;turn++)result=check(kind,model.complete(job(asked>0?kind+asked:kind),rules,turn==0?input:new JSONObject(input).put(AskEn.key("uyari"),Dil.en?AskEn.AGAIN:"Önceki cevabın denetimden geçmedi: kaynak numarasını, harfi harfine alıntıyı ve sayıları dikkatle yaz.").toString()),byKey,question,tasks,now,zone);
         if(result!=null&&verify&&kind.equals("sor")&&result.getString("state").equals("cevap")&&!agrees(model,question,previous,result,byKey))result=null;
         if(result==null)result=new JSONObject().put("state",kind.equals("sor")?"bulundu":"olmadi");
         // Cevap yoksa yalnızca kullanıcının kendi sözcükleriyle bulunan kayıtlar gösterilir; yardımcı sözcüklerin getirdikleri ilgisiz olabilir.
@@ -154,7 +159,7 @@ final class Ask {
                 JSONArray a=r.optJSONArray("kartlar"),list=new JSONArray();if(a==null)return null;Set<String> seen=new HashSet<>();String text=all(only);
                 JSONArray had=Cards.of(only.item);for(int i=0;i<had.length();i++)seen.add(flat(had.getJSONObject(i).getString("q")));
                 for(int i=0;i<a.length()&&list.length()<8;i++){JSONObject c=a.optJSONObject(i);if(c==null)continue;
-                    String quote=c.optString("alinti"),q=cut(clean(c.optString("soru"),text),300),answer=cut(clean(c.optString("cevap"),text),600);
+                    String quote=c.optString("alinti"),q=ask(cut(clean(c.optString("soru"),text),300)),answer=cut(clean(c.optString("cevap"),text),600);
                     if(good(q,answer,quote,text)&&seen.add(flat(q)))list.put(new JSONObject().put("q",q).put("a",answer));}
                 return list.length()==0&&a.length()>0?null:new JSONObject().put("state",list.length()==0?"yok":"cevap").put("cards",list);
             }
@@ -192,6 +197,18 @@ final class Ask {
             }
         }
     }
+    /** Notun, daha kart çıkarılmamış satırları. Uzun satır cümlelere bölünür; çok kısa satır sayılmaz. */
+    static List<String> lines(JSONObject note) throws JSONException {
+        List<String> out=new ArrayList<>();JSONArray had=Cards.of(note);
+        for(String l:note.optString("body").split("\\n"))for(String x:l.length()>140?l.split("(?<=[.!?;])\\s+(?=\\p{Lu})"):new String[]{l}){
+            x=x.trim().replaceFirst("^[-*•]+\\s*","");if(flat(x).length()<8||!flat(x).contains(" "))continue;if(x.length()>600)x=x.substring(0,600);boolean done=false;
+            for(int i=0;i<had.length()&&!done;i++){JSONObject c=had.getJSONObject(i);String a=c.getString("a");done=kept(a,x)>=0.6&&numbers(x).containsAll(numbers(a))&&kept(c.getString("q"),x)>=0.4;}
+            if(!done)out.add(x);
+        }
+        return out;
+    }
+    /** "kaç'den" → "kaçtan": model soru sözüne sayı eki getirebiliyor. */
+    private static String ask(String q){return q.replaceAll("([Kk]aç)['’][dt][ae]n\\b","$1tan").replaceAll("([Kk]aç)['’][dt][ae]\\b","$1ta");}
     /** Kart, alıntısı notta aynen geçiyorsa, cevabı alıntıya dayanıyorsa ve cevap soruda açık edilmiyorsa gösterilir. */
     static boolean good(String q,String a,String quote,String text){
         String fq=" "+flat(q)+" ",fa=flat(a),line=flat(quote);if(fq.length()<8||fa.isEmpty()||line.length()<3||!flat(text).contains(line))return false;

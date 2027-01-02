@@ -350,12 +350,26 @@ final class DeskStore {
     }
     static JSONObject cleanFile(JSONObject f) throws Exception {
         String type=f.optString("type");
-        if(!Media.validId(f.optString("id"))||!(type.equals("image")||type.equals("audio")))throw new IllegalArgumentException(Dil.t("Ek tanınmadı."));
+        if(!Media.validId(f.optString("id"))||!(type.equals("image")||type.equals("audio")||type.equals("pdf")))throw new IllegalArgumentException(Dil.t("Ek tanınmadı."));
         JSONObject out=new JSONObject().put("id",f.getString("id")).put("type",type).put("size",Math.max(0,f.optInt("size")));
+        if(type.equals("pdf"))return pdf(out,f);
         return type.equals("image")?out.put("w",Math.max(0,f.optInt("w"))).put("h",Math.max(0,f.optInt("h"))):out.put("ms",Math.max(0,f.optInt("ms")));
     }
+    static final int MAX_INK=300000,MAX_PAGES=2000;
+    /** PDF'nin adı, sayfa sayısı ve üstündeki çizimler: "ink":{"sayfa (0'dan)":çizim sayfası}. */
+    private static JSONObject pdf(JSONObject out,JSONObject f) throws Exception {
+        String name=f.optString("name").trim();int pages=Math.max(1,Math.min(MAX_PAGES,f.optInt("pages",1)));out.put("name",name.length()>120?name.substring(0,120):name).put("pages",pages);
+        JSONObject ink=f.optJSONObject("ink"),kept=new JSONObject();if(ink==null)return out;int size=0;
+        for(java.util.Iterator<String> it=ink.keys();it.hasNext();){
+            String k=it.next();if(!k.matches("\\d{1,4}")||Integer.parseInt(k)>=pages)continue;
+            String page=Drawing.clean(new JSONArray().put(ink.getJSONObject(k)).toString());if(page.isEmpty())continue;
+            size+=page.length();if(size>MAX_INK)throw new IllegalArgumentException(Dil.t("Bu PDF'deki çizimler çok ayrıntılı. PDF'yi yeni bir nota ekleyip oradan devam et."));
+            kept.put(String.valueOf(Integer.parseInt(k)),new JSONArray(page).getJSONObject(0));
+        }
+        return kept.length()==0?out:out.put("ink",kept);
+    }
     private JSONArray attach(JSONArray files,boolean fromVault,boolean toVault) throws Exception {
-        if(files.length()>20)throw new IllegalArgumentException(Dil.t("Bir nota en çok 20 resim ve ses eklenebilir."));
+        if(files.length()>20)throw new IllegalArgumentException(Dil.t("Bir nota en çok 20 resim, ses ve PDF eklenebilir."));
         JSONArray out=new JSONArray();String to=toVault?scope():null,from=toVault?null:scope();
         for(int i=0;i<files.length();i++){
             JSONObject f=cleanFile(files.getJSONObject(i));String id=f.getString("id");

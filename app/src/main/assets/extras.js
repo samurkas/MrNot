@@ -75,35 +75,40 @@ function drawCount(n) {
 }
 function mediaCounts(n) {
   const f = noteFiles(n);
-  return { image: f.filter((x) => x.type === "image").length, audio: f.filter((x) => x.type === "audio").length, draw: drawCount(n) };
+  return { image: f.filter((x) => x.type === "image").length, audio: f.filter((x) => x.type === "audio").length, pdf: f.filter((x) => x.type === "pdf").length, draw: drawCount(n) };
 }
 function mediaTitle(n) {
   const c = mediaCounts(n);
-  return c.image ? L("Resimli not") : c.draw ? L("Çizim") : c.audio ? L("Ses kaydı") : "";
+  const doc = noteFiles(n).find((f) => f.type === "pdf");
+  return doc ? doc.name || "PDF" : c.image ? L("Resimli not") : c.draw ? L("Çizim") : c.audio ? L("Ses kaydı") : "";
 }
 function mediaBadges(n) {
-  const c = mediaCounts(n), names = { image: "resim", draw: "çizim", audio: "ses kaydı" }; /*kimlik*/
-  const out = ["image", "draw", "audio"].filter((k) => c[k]).map((k) => '<span aria-label="' + plural(c[k], names[k]) + '">' + ico({ image: "image", draw: "pen", audio: "mic" }[k], 19) + (c[k] > 1 ? c[k] : "") + "</span>").join("");
+  const c = mediaCounts(n), names = { image: "resim", draw: "çizim", audio: "ses kaydı", pdf: "PDF" }; /*kimlik*/
+  const out = ["image", "draw", "audio", "pdf"].filter((k) => c[k]).map((k) => '<span aria-label="' + plural(c[k], names[k]) + '">' + ico({ image: "image", draw: "pen", audio: "mic", pdf: "pdf" }[k], 19) + (c[k] > 1 ? c[k] : "") + "</span>").join("");
   return out ? '<span class="badges">' + out + "</span>" : "";
 }
 function mediaStrip(n) {
-  const images = noteFiles(n).filter((f) => f.type === "image"), sounds = noteFiles(n).filter((f) => f.type === "audio");
+  const images = noteFiles(n).filter((f) => f.type === "image"), sounds = noteFiles(n).filter((f) => f.type === "audio"), docs = noteFiles(n).filter((f) => f.type === "pdf");
   const tiles = images.map((f) => '<button class="tile" data-a="viewImage" data-id="' + esc(f.id) + '" aria-label="' + L("Resmi aç") + '"><img alt="" src="ek/' + esc(f.id) + '.k"></button>').join("") + n.draws.map((d, i) => '<button class="tile sheet-tile" data-a="viewDraw" data-id="' + i + '" aria-label="' + L("Çizimi aç") + '">' + drawingSvg(d) + "</button>").join("");
-  return (tiles ? '<div class="tiles">' + tiles + "</div>" : "") + sounds.map(soundRow).join("") + (images.length + sounds.length && data.kind === "google" && !n.toVault ? '<p class="small-info">' + L("Resimler ve ses kayıtları hesabına eşitlenmez. Yalnızca bu telefonda ve aldığın yedekte durur.") + '</p>' : "");
+  return (tiles ? '<div class="tiles">' + tiles + "</div>" : "") + docs.map(pdfRow).join("") + sounds.map(soundRow).join("") + (images.length + sounds.length + docs.length && data.kind === "google" && !n.toVault ? '<p class="small-info">' + L("Resimler, PDF'ler ve ses kayıtları hesabına eşitlenmez. Yalnızca bu telefonda ve aldığın yedekte durur.") + '</p>' : "");
+}
+function pdfRow(f) {
+  const n = Object.keys(f.ink || {}).length;
+  return '<div class="sound"><button class="pdf-thumb" data-a="openPdf" data-id="' + esc(f.id) + '" aria-label="' + L("PDF'yi aç") + '"><img alt="" src="ek/' + esc(f.id) + '.k"></button><button class="txt" data-a="openPdf" data-id="' + esc(f.id) + '"><strong>' + esc(f.name || "PDF") + "</strong><small>" + Ln(f.pages, "{0} sayfa") + (n ? ", " + Ln(n, "{0} sayfada çizim") : "") + '</small></button><button class="ib" data-a="dropPdf" data-id="' + esc(f.id) + '" aria-label="' + L("Nottan kaldır") + '">' + ico("trash", 21) + "</button></div>";
 }
 function soundRow(f) {
   const on = playing.id === f.id && playing.on;
   return '<div class="sound"><button class="play" data-a="play" data-id="' + esc(f.id) + '" aria-label="' + (on ? L("Duraklat") : L("Ses kaydını çal")) + '">' + ico(on ? "pause" : "play", 24) + '</button><span class="txt"><strong>' + L("Ses kaydı") + '</strong><small id="t-' + esc(f.id) + '">' + (playing.id === f.id ? clock(playing.pos) + " / " : "") + clock(f.ms || 0) + '</small></span><button class="ib" data-a="dropFile" data-id="' + esc(f.id) + '" aria-label="' + L("Ses kaydını kaldır") + '">' + ico("cross", 22) + "</button></div>";
 }
 function addRow() {
-  return setting("plus", L("Ekle"), L("Resim, ses kaydı, çizim"), "add");
+  return setting("plus", L("Ekle"), L("Resim, PDF, ses kaydı, çizim"), "add");
 }
 function addSheet() {
-  sheet("add", L("Nota ekle"), setting("image", L("Galeriden resim seç"), "", "pick") + (can("camera") ? setting("camera", L("Fotoğraf çek"), "", "camera") : "") + (can("record") ? setting("mic", L("Ses kaydet"), "", "record") : "") + setting("pen", L("Kalemle çiz"), "", "draw") + (can("voice") && !draft.toVault ? setting("speak", L("Konuşarak yaz"), L("Söylediklerin yazıya çevrilir"), "voice") : "") + (draft.toVault ? '<p class="small-info">' + L("Seçtiğin ya da çektiğin resmin aslı galeride kalabilir. Kasadaki kopyası şifrelidir.") + '</p>' : ""));
+  sheet("add", L("Nota ekle"), setting("image", L("Galeriden resim seç"), "", "pick") + (can("camera") ? setting("camera", L("Fotoğraf çek"), "", "camera") : "") + (can("record") ? setting("mic", L("Ses kaydet"), "", "record") : "") + (can("pdf") ? setting("pdf", L("PDF ekle"), "", "addPdf") : "") + setting("pen", L("Kalemle çiz"), "", "draw") + (can("voice") && !draft.toVault ? setting("speak", L("Konuşarak yaz"), L("Söylediklerin yazıya çevrilir"), "voice") : "") + (draft.toVault ? '<p class="small-info">' + L("Seçtiğin ya da çektiğin resmin aslı galeride kalabilir. Kasadaki kopyası şifrelidir.") + '</p>' : ""));
 }
 function roomForFile() {
   if (draft.files.length < MAX_FILES) return true;
-  notify(L("Bir nota en çok {0} resim ve ses eklenebilir.", MAX_FILES));
+  notify(L("Bir nota en çok {0} resim, ses ve PDF eklenebilir.", MAX_FILES));
   return false;
 }
 const secretFlag = () => draft.toVault ? ":1" : ":0";
@@ -233,6 +238,22 @@ function extraAct(a, id) {
     case "pick":
       if (roomForFile()) keepDraft(), command("pick" + secretFlag() + ":" + (MAX_FILES - draft.files.length));
       break;
+    case "addPdf":
+      if (draft.files.filter((f) => f.type === "pdf").length >= 5) notify(L("Bir nota en çok {0} PDF eklenebilir.", 5));
+      else if (roomForFile()) keepDraft(), command("pdf" + secretFlag());
+      break;
+    case "openPdf":
+      readDraft();
+      stopSound();
+      openPdf(id);
+      break;
+    case "dropPdf": {
+      readDraft();
+      const f = draft.files.find((x) => x.id === id), drop = () => { draft.files = draft.files.filter((x) => x.id !== id); dirty = true; drawNote(); };
+      if (f && f.ink) confirmBox(L("PDF nottan kaldırılsın mı?"), L("Üstüne yazdıkların da kaldırılır."), drop, drawNote, L("Kaldır"));
+      else drop();
+      break;
+    }
     case "camera":
       if (roomForFile()) keepDraft(), command("camera" + secretFlag());
       break;

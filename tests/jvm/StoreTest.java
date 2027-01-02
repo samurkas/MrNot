@@ -152,6 +152,28 @@ public final class StoreTest {
         db.change("cards",arg("id",id,"cards",two));db.unlock();db.change("note",arg("id",id,"title","Kartlı","body","y","toVault",true));eq(list("notes").length(),0,"açık defterde yok");eq(Cards.of(db.view().getJSONArray("hidden").getJSONObject(0)).length(),2,"kartlar kasada");db.lock();cloud.clear();
     }
 
+    static final byte[] PDF="%PDF-1.4 deneme".getBytes();
+    static void pdf() throws Exception {
+        fresh(temp());JSONObject ink=new JSONObject().put("0",new JSONArray(DRAW).getJSONObject(0)).put("9",new JSONArray(DRAW).getJSONObject(0)).put("x",1);
+        JSONObject f=db.addMedia(new JSONObject().put("type","pdf").put("name","Ders 4").put("pages",3),PDF,THUMB,false);f.put("ink",ink);
+        db.change("note",arg("title","PDF","body","","files",new JSONArray().put(f)));JSONObject got=DeskStore.filesOf(byTitle("notes","PDF")).getJSONObject(0);
+        eq(got.getString("name")+got.getInt("pages")+got.getJSONObject("ink").length(),"Ders 431","ad, sayfa, yalnız var olan sayfanın çizimi");
+        fails("Çizim okunamadı",()->db.change("note",arg("title","b","body","","files",new JSONArray().put(new JSONObject(f.toString()).put("ink",new JSONObject("{\"1\":{\"v\":1,\"s\":[[9,5,\"AA\"]]}}"))))));
+        StringBuilder big=new StringBuilder("oGoG");while(big.length()<190000)big.append("CCBB");JSONObject full=new JSONObject();for(int i=0;i<3;i++)full.put(""+i,new JSONObject().put("v",1).put("s",new JSONArray().put(new JSONArray().put(0).put(5).put(big.toString()))));
+        fails("çok ayrıntılı",()->db.change("note",arg("title","b","body","","files",new JSONArray().put(new JSONObject(f.toString()).put("ink",full)))));
+        int[] none={0};byte[] z=zip(none);eq(none[0],0,"eksik yok");String json=BackupZip.readBook(new ByteArrayInputStream(z));eq(new JSONObject(json).getInt("format"),2,"PDF'li yedek eski sürümde güncelleme ister");
+        fresh(temp());restore(z);got=DeskStore.filesOf(byTitle("notes","PDF")).getJSONObject(0);ok(Arrays.equals(db.openMedia(got.getString("id"),false),PDF)&&Arrays.equals(db.openMedia(got.getString("id"),true),THUMB),"PDF ve küçük resmi yedekten döner");eq(got.getJSONObject("ink").length(),1,"çizim yedekten döner");
+        fresh(temp());db.change("note",arg("title","Düz","body","x"));eq(new JSONObject(Backup.write(db.bookForBackup(),"2.2.0",1)).getInt("format"),1,"PDF yoksa eski biçim");
+    }
+    /** Yazılan PDF -Dpdf ile verilen yola da konur; başka bir okuyucuyla bakılabilsin. */
+    static void pdfWrite() throws Exception {
+        ByteArrayOutputStream o=new ByteArrayOutputStream();PdfWrite w=new PdfWrite(o);String jpg=System.getProperty("jpg");byte[] j=jpg==null?JPG:Files.readAllBytes(java.nio.file.Path.of(jpg));
+        List<Drawing.Stroke> ink=Drawing.strokes(new JSONObject("{\"v\":1,\"h\":[[0,42,\"gGgGgTA\"]],\"s\":[[2,11,\"gGgGgTA\"],[1,24,\"oP4P\"]]}"));
+        w.page(j,jpg==null?100:827,jpg==null?141:1170,595,842,ink);w.page(j,100,141,595,842,Collections.emptyList());w.end();String s=new String(o.toByteArray(),"ISO-8859-1");
+        for(int i=1;i<=9;i++){int at=Integer.parseInt(s.substring(s.lastIndexOf("xref\n0 ")+9+20*i+1).substring(0,10).trim());ok(s.startsWith(i+" 0 obj",at),"xref "+i);}
+        ok(s.contains("/Count 2/Kids[4 0 R 7 0 R]")&&s.contains("/M gs"),"sayfalar ve saydam çizgi");double[] b=PdfWrite.box(595,842);ok(b[0]<1000&&Math.abs(b[1]-1400)<1e-6,"kutu");if(System.getProperty("pdf")!=null)Files.write(java.nio.file.Path.of(System.getProperty("pdf")),o.toByteArray());
+    }
+
     static void media() throws Exception {
         File dir=temp();fresh(dir);JSONObject f=image(false);String id=f.getString("id");
         db.change("note",arg("title","","body","","files",new JSONArray().put(f)));eq(list("notes").length(),1,"yalnız resimli not olur");
@@ -215,7 +237,7 @@ public final class StoreTest {
         // bozuk ve yabancı dosyalar
         fails("MrNot yedeği değil",()->BackupZip.readBook(new ByteArrayInputStream("merhaba".getBytes())));
         fails("MrNot yedeği değil",()->Backup.read("{\"notes\":[]}"));fails("okunamadı",()->Backup.read("[1]"));fails("okunamadı",()->Backup.read("{\"app\":"));
-        fails("daha yeni",()->Backup.read("{\"app\":\"MrNot\",\"format\":2}"));
+        fails("daha yeni",()->Backup.read("{\"app\":\"MrNot\",\"format\":3}"));
         byte[] half=Arrays.copyOf(z,z.length/3);try{BackupZip.readBook(new ByteArrayInputStream(half));ok(false,"yarım dosya");}catch(IllegalArgumentException|IOException e){passed++;}
         JSONObject odd=Backup.read("{\"app\":\"MrNot\",\"format\":1,\"notes\":[{\"id\":\"a/b\",\"created\":1,\"title\":\"x\"},{\"id\":\"ok-1\",\"created\":1,\"updated\":2,\"title\":\"iyi\",\"body\":\"\",\"evil\":\"x\",\"color\":99},5,{\"id\":\"n2\",\"title\":3}],\"tasks\":[{\"id\":\"t1\",\"created\":1,\"updated\":1,\"title\":\"g\",\"day\":\"32-13\"},{\"id\":\"t2\",\"created\":1,\"updated\":1,\"title\":\"g\",\"day\":\"\",\"repeat\":\"daily\"}]}");
         eq(odd.getInt("skipped"),4,"bozuk kayıtlar sayılır");eq(odd.getJSONArray("notes").getJSONObject(0).toString(),new JSONObject("{\"id\":\"ok-1\",\"created\":1,\"updated\":2,\"title\":\"iyi\",\"body\":\"\",\"tag\":\"Genel\",\"color\":4,\"pin\":false}").toString().length()>0?odd.getJSONArray("notes").getJSONObject(0).toString():"","");
@@ -248,7 +270,7 @@ public final class StoreTest {
     }
 
     public static void main(String[] a) throws Exception {
-        repeat();drawing();cards();trash();repeatStore();sync();media();backup();upgrade();
+        repeat();drawing();cards();pdf();pdfWrite();trash();repeatStore();sync();media();backup();upgrade();
         System.out.println("GEÇTİ: "+passed+" denetim (tekrar, çizim, çöp kutusu, eşitleme, ekler, yedek, 1.7.0'dan geçiş)");
     }
 }

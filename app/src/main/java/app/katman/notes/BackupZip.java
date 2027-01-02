@@ -17,13 +17,13 @@ import java.util.zip.ZipInputStream;
 import java.util.zip.ZipOutputStream;
 
 /**
- * Yedek dosyası sıradan bir zip'tir: mrnot.json, resimler/KIMLIK.jpg, resimler/kucuk/KIMLIK.jpg, sesler/KIMLIK.m4a.
+ * Yedek dosyası sıradan bir zip'tir: mrnot.json, resimler/KIMLIK.jpg, resimler/kucuk/KIMLIK.jpg, sesler/KIMLIK.m4a, pdf/KIMLIK.pdf (ilk sayfasının küçük resmi resimler/kucuk içinde).
  * Resim ve sesler uygulama olmadan da açılabilir. Okurken dosya adları asla diske yol olarak yazılmaz.
  */
 final class BackupZip {
     private static final String BOOK="mrnot.json";
     private static final int MAX_JSON=64*1024*1024;
-    private static final Pattern NAME=Pattern.compile("(resimler/kucuk|resimler|sesler)/([A-Za-z0-9-]{8,64})\\.(jpg|m4a)");
+    private static final Pattern NAME=Pattern.compile("(resimler/kucuk|resimler|sesler|pdf)/([A-Za-z0-9-]{8,64})\\.(jpg|m4a|pdf)");
     private BackupZip(){}
     interface Source {byte[] open(String id,boolean small) throws Exception;}
     interface Sink {void put(String id,boolean small,byte[] data) throws Exception;}
@@ -38,12 +38,12 @@ final class BackupZip {
             for(int i=0;i<notes.length();i++){
                 JSONArray files=DeskStore.filesOf(notes.getJSONObject(i));
                 for(int k=0;k<files.length();k++){
-                    JSONObject f=files.getJSONObject(k);String id=f.getString("id");boolean image=f.getString("type").equals("image");
+                    JSONObject f=files.getJSONObject(k);String id=f.getString("id");String type=f.getString("type");boolean audio=type.equals("audio");
                     if(!done.add(id))continue;
                     byte[] data=null;try{data=source.open(id,false);}catch(Exception ignored){}
                     if(data==null){missing++;continue;}
-                    entry(zip,(image?"resimler/":"sesler/")+id+(image?".jpg":".m4a"),data);
-                    if(!image)continue;
+                    entry(zip,audio?"sesler/"+id+".m4a":type.equals("pdf")?"pdf/"+id+".pdf":"resimler/"+id+".jpg",data);
+                    if(audio)continue;
                     byte[] small=null;try{small=source.open(id,true);}catch(Exception ignored){}
                     if(small!=null)entry(zip,"resimler/kucuk/"+id+".jpg",small);
                 }
@@ -71,8 +71,8 @@ final class BackupZip {
             for(ZipEntry e;(e=zip.getNextEntry())!=null;){
                 Matcher m=NAME.matcher(e.getName());
                 if(!m.matches()||!wanted.contains(m.group(2)))continue;
-                byte[] data=all(zip,Media.MAX_BYTES);boolean audio=m.group(1).equals("sesler");
-                if(audio?sound(data):picture(data))sink.put(m.group(2),m.group(1).endsWith("kucuk"),data);
+                byte[] data=all(zip,Media.MAX_BYTES);String kind=m.group(1);
+                if(kind.equals("sesler")?sound(data):kind.equals("pdf")?PdfPages.looks(data):picture(data))sink.put(m.group(2),m.group(1).endsWith("kucuk"),data);
             }
         }catch(ZipException|java.io.EOFException e){throw broken();}
     }

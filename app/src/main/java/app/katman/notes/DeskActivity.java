@@ -172,7 +172,7 @@ public final class DeskActivity extends Activity {
     @Override public void onUserInteraction(){super.onUserInteraction();if(store!=null&&store.opened()) scheduleLock();}
     private void scheduleLock(){handler.removeCallbacks(idleLock);handler.postDelayed(idleLock,5*60*1000L);}
     private void secure(boolean yes){ if(yes)getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_SECURE); }
-    private void lockNow(){store.lock();handler.removeCallbacks(idleLock);event("locked","");}
+    private void lockNow(){store.lock();extras.closePdf();handler.removeCallbacks(idleLock);event("locked","");}
     // Kasadaki nota resim seçilirken açılan ekranda kasa iki dakika açık kalır, yoksa yazılan not kaybolurdu.
     @Override protected void onStop(){ extras.leave();if(store.opened()){if(extras.away()){handler.removeCallbacks(idleLock);handler.postDelayed(idleLock,2*60*1000L);}else lockNow();}super.onStop();}
     @Override protected void onSaveInstanceState(Bundle out){super.onSaveInstanceState(out);extras.save(out);}

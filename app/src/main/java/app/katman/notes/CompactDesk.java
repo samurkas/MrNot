@@ -103,14 +103,15 @@ final class CompactDesk {
     private static String repeatName(String r){int i=repeatIndex(r);return i==0?"":Dil.t(repeatKeys[i]);}
     /** Nottaki resim, ses ve çizimler bu arayüzde yalnızca açılır; eklemek için tam arayüz gerekir. */
     private static String mediaText(JSONObject n){
-        int pictures=0,sounds=0,drawings=Drawing.count(n.optString("draw"));JSONArray f=DeskStore.filesOf(n);
-        for(int i=0;i<f.length();i++)if("image".equals(f.optJSONObject(i).optString("type")))pictures++;else sounds++;
-        List<String> out=new ArrayList<>();if(pictures>0)out.add(Dil.n(pictures,"{0} resim"));if(drawings>0)out.add(Dil.n(drawings,"{0} çizim"));if(sounds>0)out.add(Dil.n(sounds,"{0} ses kaydı"));return String.join(", ",out);
+        int pictures=0,sounds=0,pdfs=0,drawings=Drawing.count(n.optString("draw"));JSONArray f=DeskStore.filesOf(n);
+        for(int i=0;i<f.length();i++)if("image".equals(f.optJSONObject(i).optString("type")))pictures++;else if("pdf".equals(f.optJSONObject(i).optString("type")))pdfs++;else sounds++;
+        List<String> out=new ArrayList<>();if(pictures>0)out.add(Dil.n(pictures,"{0} resim"));if(drawings>0)out.add(Dil.n(drawings,"{0} çizim"));if(sounds>0)out.add(Dil.n(sounds,"{0} ses kaydı"));if(pdfs>0)out.add(Dil.n(pdfs,"{0} PDF"));return String.join(", ",out);
     }
     private void media(JSONObject n){
         ScrollView scroll=new ScrollView(a);LinearLayout l=col();pad(l,14);scroll.addView(l);JSONArray f=DeskStore.filesOf(n);
         for(int i=0;i<f.length();i++){JSONObject x=f.optJSONObject(i);String id=x.optString("id");
             if("audio".equals(x.optString("type"))){int s=x.optInt("ms")/1000;l.addView(button(Dil.t("Ses kaydını çal ({0})",s/60+":"+String.format(Locale.ROOT,"%02d",s%60)),PANEL,MINT,()->a.command("play:"+id)));gap(l,8);continue;}
+            if("pdf".equals(x.optString("type"))){l.addView(text(x.optString("name"),16,MINT,false));try{byte[] b=db.openMedia(id,true);if(b!=null)picture(l,BitmapFactory.decodeByteArray(b,0,b.length));}catch(Exception ignored){}continue;}
             try{byte[] b=db.openMedia(id,false);BitmapFactory.Options o=new BitmapFactory.Options();o.inSampleSize=2;if(b!=null)picture(l,BitmapFactory.decodeByteArray(b,0,b.length,o));}catch(Exception|OutOfMemoryError ex){l.addView(text(Dil.t("Resim açılamadı."),14,MUTE,false));}}
         try{JSONArray d=n.optString("draw").isEmpty()?new JSONArray():new JSONArray(n.optString("draw"));for(int i=0;i<d.length();i++)picture(l,Pictures.drawing(Drawing.strokes(d.getJSONObject(i)),Drawing.paper(d.getJSONObject(i)),Math.min(900,a.getResources().getDisplayMetrics().widthPixels)));}catch(Exception|OutOfMemoryError ex){l.addView(text(Dil.t("Çizim açılamadı."),14,MUTE,false));}
         new AlertDialog.Builder(a).setTitle(mediaText(n)).setView(scroll).setPositiveButton(Dil.t("Kapat"),null).setOnDismissListener(x->a.command("stopSound")).show();

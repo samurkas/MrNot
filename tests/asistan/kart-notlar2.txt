@@ -1,0 +1,51 @@
+# Soru kartı ölçümü, ikinci küme: ilk kümenin sonucundan sonra, istem değiştikten sonra ama denenmeden yazıldı. Sonuca bakıp değiştirilmez.
+== Kurtuluş Savaşı
+Mustafa Kemal 19 Mayıs 1919'da Samsun'a çıktı
+Amasya Genelgesi: "Milletin istiklalini yine milletin azim ve kararı kurtaracaktır"
+Erzurum Kongresi 23 Temmuz - 7 Ağustos 1919, toplanışı bölgesel, kararları ulusal
+Sakarya Savaşı 22 gün 22 gece sürdü, sonunda Mustafa Kemal'e mareşal rütbesi ve gazi unvanı verildi
+Mudanya Ateşkesi 11 Ekim 1922, savaşmadan Doğu Trakya alındı
+Lozan 24 Temmuz 1923 - görüşmelere İsmet Paşa gitti
+== işletim sistemleri
+Proses: çalışan program. Thread aynı prosesin belleğini paylaşır.
+Deadlock için 4 şart: karşılıklı dışlama, tut ve bekle, geri alınamama, döngüsel bekleme
+Round robin zamanlamada her prosese eşit zaman dilimi verilir
+Sayfalama dış parçalanmayı önler ama iç parçalanma olabilir
+Banker algoritması deadlock'tan kaçınmak için, Dijkstra buldu
+== anatomi not
+İnsan vücudunda 206 kemik var, en uzunu uyluk kemiği (femur), en küçüğü üzengi
+Kalp 4 odacıklı. Sağ karıncık kanı akciğere, sol karıncık vücuda pompalar
+Alyuvarların ömrü yaklaşık 120 gün, kemik iliğinde üretilir
+İnsülini pankreasın beta hücreleri salgılar, kan şekerini düşürür
+== Edebiyat - servetifünun
+Servetifünun 1896-1901 arası, derginin başında Tevfik Fikret vardı
+Halit Ziya: Mai ve Siyah, Aşk-ı Memnu. Batılı anlamda ilk başarılı roman yazarı sayılır
+Mehmet Rauf - Eylül, ilk psikolojik roman
+Dergi Hüseyin Cahit'in Edebiyat ve Hukuk makalesi yüzünden kapatıldı
+== istatistik
+Ortalama bütün değerlerin toplamı / sayısı, aykırı değerden çok etkilenir
+Medyan sıralı veride ortadaki değer
+Normal dağılımda verinin %68'i ortalamanın 1 standart sapma yakınında, %95'i 2 standart sapma
+p < 0,05 ise H0 reddedilir
+Tip 1 hata: doğru H0'ı reddetmek
+== mukavemet dersi notu, hoca hızlı anlattı
+gerilme = kuvvet / alan, birimi pascal
+Hooke: elastik bölgede gerilme şekil değiştirme ile orantılı, katsayı E (elastisite modülü)
+çeliğin E değeri yaklaşık 210 GPa, alüminyum 70 GPa
+akma noktasından sonra kalıcı şekil değişimi başlar
+poisson oranı enine / boyuna şekil değişimi, çelikte 0,3
+== Ehliyet sınavı
+Yerleşim yeri içinde otomobil azami hız 50, otoyolda 130
+Takip mesafesi en az hızın yarısı kadar metre, 90 ile giderken 45 m
+Kırmızı ışıkta yaya geçidine girmeden durulur
+Alkol sınırı hususi otomobilde 0,50 promil
+İlk yardımda yetişkine kalp masajı 30 bası 2 solunum
+== Toplantı
+Cuma 15:00 Selin'le görüş
+Sunumu Mert hazırlayacak
+Bütçe tablosu eksik, pazartesiye kadar
+== astronomi kulübü semineri
+Güneş Sistemi'nin en büyük gezegeni Jüpiter, en sıcağı Venüs (sera etkisi)
+Işık Güneş'ten Dünya'ya yaklaşık 8 dakikada gelir
+Ay'ın kendi etrafında dönüşü ile Dünya etrafında dolanması aynı sürer, o yüzden hep aynı yüzünü görürüz
+Samanyolu sarmal bir gökada

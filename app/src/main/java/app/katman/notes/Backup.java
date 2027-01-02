@@ -13,18 +13,19 @@ import java.util.List;
  * eşitleme kuyruğu yedeğe girmez. Geri yükleme hiçbir kaydı silmez. Android'e bağlı değildir.
  */
 final class Backup {
-    static final int FORMAT=1;
+    static final int FORMAT=2;   // 2: içinde PDF olan yedek; eski sürümler PDF'li notu atlayacağı için güncelleme ister
     static final String[] KINDS={"notes","tasks"};
     private Backup(){}
 
     static String write(JSONObject book,String version,long now) throws Exception {
         JSONObject out=new JSONObject().put("app","MrNot").put("format",FORMAT).put("version",version).put("createdAt",now);
+        boolean pdf=false;
         for(String kind:KINDS){
             JSONArray source=book.getJSONArray(kind),items=new JSONArray();
-            for(int i=0;i<source.length();i++){JSONObject item=clean(kind,source.getJSONObject(i));if(item!=null)items.put(item);}
+            for(int i=0;i<source.length();i++){JSONObject item=clean(kind,source.getJSONObject(i));if(item==null)continue;items.put(item);JSONArray f=DeskStore.filesOf(item);for(int k=0;k<f.length();k++)pdf|=f.getJSONObject(k).getString("type").equals("pdf");}
             out.put(kind,items);
         }
-        return out.toString(1);
+        return out.put("format",pdf?FORMAT:1).toString(1);
     }
 
     /** Dosyayı okur ve denetler. Okunamayan kayıtlar "skipped" altında sayılır, sessizce kaybolmaz. */

@@ -24,7 +24,7 @@ import org.json.JSONObject;
 
 /** Telefonun başka ekranlarını ya da donanımını kullanan 1.9 işleri: yedek dosyası, resim seçme, kamera, ses kaydı, konuşma. */
 final class DeskExtras {
-    private static final int SAVE=81,OPEN=82,PICK=83,CAMERA=84,VOICE=85;
+    private static final int SAVE=81,OPEN=82,PICK=83,CAMERA=84,VOICE=85,PDF=86;
     static final int MIC=44,PLAN=45;
     private static final int LIMIT=10*60*1000;
     private static final ExecutorService IO=Executors.newSingleThreadExecutor();
@@ -37,7 +37,7 @@ final class DeskExtras {
         this.a=a;store=DeskStore.get(a);ear=new PlanEar(a);
         if(saved!=null){secret=saved.getBoolean("ek.kasa");limit=saved.getInt("ek.sayi",1);String f=saved.getString("ek.foto","");if(!f.isEmpty())photo=new File(photos(),f);}
         if(swept)return;swept=true;
-        IO.execute(()->{try{File[] left=photos().listFiles();if(left!=null)for(File f:left)if(System.currentTimeMillis()-f.lastModified()>Trash.DAY)f.delete();store.sweep(7*Trash.DAY);}catch(Exception e){Log.w("MrNot","temizlik",e);}});
+        IO.execute(()->{try{File[] left=photos().listFiles();if(left!=null)for(File f:left)if(System.currentTimeMillis()-f.lastModified()>Trash.DAY){File[] in=f.listFiles();if(in!=null)for(File x:in)x.delete();f.delete();}store.sweep(7*Trash.DAY);}catch(Exception e){Log.w("MrNot","temizlik",e);}});
     }
     void save(Bundle out){out.putBoolean("ek.kasa",secret);out.putInt("ek.sayi",limit);if(photo!=null)out.putString("ek.foto",photo.getName());}
     private File photos(){return new File(a.getCacheDir(),"foto");}
@@ -53,7 +53,7 @@ final class DeskExtras {
             case "voice":return speech().resolveActivity(p)!=null;
             case "camera":return p.hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY)&&new Intent(MediaStore.ACTION_IMAGE_CAPTURE).resolveActivity(p)!=null;
             case "record":return p.hasSystemFeature(PackageManager.FEATURE_MICROPHONE);
-            case "noteTasks":return true;
+            case "noteTasks":case "pdf":return true;
             case "listen":return p.hasSystemFeature(PackageManager.FEATURE_MICROPHONE)&&PlanEar.can(a);
             default:return false;
         }
@@ -65,6 +65,8 @@ final class DeskExtras {
             case "backup":open(new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("application/zip").putExtra(Intent.EXTRA_TITLE,Dil.t("MrNot-yedek-{0}",LocalDate.now())+".zip"),SAVE,false);return true;
             case "restoreBackup":open(new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*"),OPEN,false);return true;
             case "pick":pick(x[1].equals("1"),Integer.parseInt(x[2]));return true;
+            case "pdf":secret=x[1].equals("1");open(new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("application/pdf"),PDF,secret);return true;
+            case "pdfShare":sharePdf(new JSONObject(action.substring(9)));return true;
             case "camera":camera(x[1].equals("1"));return true;
             case "record":secret=x[1].equals("1");
                 if(a.checkSelfPermission(Manifest.permission.RECORD_AUDIO)==PackageManager.PERMISSION_GRANTED)record();else a.requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO},MIC);return true;
@@ -92,7 +94,7 @@ final class DeskExtras {
 
     /** Sonuç buraya aitse true. */
     boolean result(int code,int result,Intent data){
-        if(code<SAVE||code>VOICE)return false;
+        if(code<SAVE||code>PDF)return false;
         away=false;boolean ok=result==android.app.Activity.RESULT_OK;Uri uri=data==null?null:data.getData();
         if(code==CAMERA){File f=photo;photo=null;if(f==null)return true;if(ok&&f.length()>0)add(Collections.singletonList(Uri.fromFile(f)),secret,f);else f.delete();return true;}
         if(!ok)return true;
@@ -103,6 +105,7 @@ final class DeskExtras {
                 ArrayList<String> said=data==null?null:data.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS);
                 if(said!=null&&!said.isEmpty())try{a.event("voice",json().put("text",said.get(0)).toString());}catch(Exception ignored){}
                 break;
+            case PDF:if(uri!=null)addPdf(uri,secret);break;
             case PICK:
                 List<Uri> all=new ArrayList<>();ClipData many=data==null?null:data.getClipData();
                 if(many!=null)for(int i=0;i<many.getItemCount();i++)all.add(many.getItemAt(i).getUri());else if(uri!=null)all.add(uri);
@@ -179,9 +182,62 @@ final class DeskExtras {
     }
     /** Arayüzün istediği resim: "KIMLIK" ya da küçük hâli için "KIMLIK.k". */
     InputStream picture(String name){
+        int dot=name.indexOf(".p");if(dot>0)return pdfPage(name.substring(0,dot),name.substring(dot+2));
         boolean small=name.endsWith(".k");
         try{byte[] b=store.openMedia(small?name.substring(0,name.length()-2):name,small);return b==null?null:new ByteArrayInputStream(b);}
         catch(Exception e){Log.w("MrNot","resim",e);return null;}
+    }
+
+    // ---- PDF ----
+    private PdfPages pdf;private String pdfId="";
+    private void addPdf(Uri from,boolean vault){
+        IO.execute(()->{
+            JSONArray files=new JSONArray();
+            try{
+                byte[] b;try(InputStream in=read(from)){ByteArrayOutputStream o=new ByteArrayOutputStream();byte[] part=new byte[65536];for(int n;(n=in.read(part))>0;){if(o.size()+n>Media.MAX_BYTES)throw new IllegalArgumentException(Dil.t("Bu PDF çok büyük. En çok 24 MB eklenebilir."));o.write(part,0,n);}b=o.toByteArray();}
+                if(!PdfPages.looks(b))throw new IllegalArgumentException(Dil.t("Bu dosya bir PDF değil."));
+                String name="";try(android.database.Cursor c=a.getContentResolver().query(from,new String[]{android.provider.OpenableColumns.DISPLAY_NAME},null,null,null)){if(c!=null&&c.moveToFirst()&&!c.isNull(0))name=c.getString(0);}catch(Exception ignored){}
+                name=name.replaceAll("(?i)\\.pdf$","");
+                try(PdfPages p=new PdfPages(b,a.getNoBackupFilesDir())){
+                    if(p.count()<1||p.count()>DeskStore.MAX_PAGES)throw new IllegalArgumentException(Dil.t("Bu PDF'nin sayfaları açılamadı."));
+                    files.put(store.addMedia(json().put("type","pdf").put("name",name).put("pages",p.count()),b,p.jpeg(0,PdfPages.THUMB,80),vault));
+                }catch(SecurityException e){throw new IllegalArgumentException(Dil.t("Parolalı PDF eklenemez. Parolasını kaldırıp yeniden dene."));}
+                send("media",json().put("files",files).put("failed",0));
+            }catch(OutOfMemoryError e){main.post(()->error(Dil.t("Bu PDF'yi açmak için telefonda yeterli boş bellek yok.")));}
+            catch(Exception e){fail(e,Dil.t("PDF açılamadı. Dosyayı telefona indirip yeniden dene."));}
+        });
+    }
+    private InputStream pdfPage(String id,String page){
+        if(!page.matches("\\d{1,4}"))return null;
+        synchronized(this){
+            try{
+                if(pdf==null||!pdfId.equals(id)){closePdf();byte[] b=store.openMedia(id,false);if(b==null)return null;pdf=new PdfPages(b,a.getNoBackupFilesDir());pdfId=id;}
+                int n=Integer.parseInt(page);return n<pdf.count()?new ByteArrayInputStream(pdf.jpeg(n,PdfPages.LONG_SIDE,88)):null;
+            }catch(Exception|OutOfMemoryError e){Log.w("MrNot","pdf",e);closePdf();return null;}
+        }
+    }
+    /** Açık PDF bellekten ve diskten bırakılır; kasa kilitlenince sayfaları artık açılamaz. */
+    synchronized void closePdf(){if(pdf!=null)pdf.close();pdf=null;pdfId="";}
+    private void sharePdf(JSONObject r) throws Exception {
+        String id=r.getString("id"),name=r.optString("name").replaceAll("[^\\p{L}\\p{N} ._-]+"," ").trim();JSONObject ink=r.optJSONObject("ink");
+        a.event("message",Dil.t("PDF hazırlanıyor…"));
+        IO.execute(()->{
+            File to=null;
+            try{
+                byte[] b=store.openMedia(id,false);if(b==null)throw new IllegalArgumentException(Dil.t("PDF bulunamadı."));
+                File dir=new File(photos(),UUID.randomUUID().toString());if(!dir.mkdirs())throw new IOException("klasör");to=new File(dir,(name.isEmpty()?"MrNot":name.length()>80?name.substring(0,80):name)+".pdf");
+                try(PdfPages p=new PdfPages(b,a.getNoBackupFilesDir());OutputStream o=new BufferedOutputStream(new FileOutputStream(to),1<<16)){
+                    PdfWrite w=new PdfWrite(o);
+                    for(int i=0;i<p.count();i++){
+                        byte[] j=p.jpeg(i,1800,82);float[] s=p.size(i);android.graphics.BitmapFactory.Options q=new android.graphics.BitmapFactory.Options();q.inJustDecodeBounds=true;android.graphics.BitmapFactory.decodeByteArray(j,0,j.length,q);
+                        JSONObject page=ink==null?null:ink.optJSONObject(String.valueOf(i));w.page(j,q.outWidth,q.outHeight,s[0],s[1],page==null?Collections.emptyList():Drawing.strokes(page));
+                    }
+                    w.end();
+                }
+                Uri u=androidx.core.content.FileProvider.getUriForFile(a,a.getPackageName()+".foto",to);Intent i=new Intent(Intent.ACTION_SEND).setType("application/pdf").putExtra(Intent.EXTRA_STREAM,u).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);i.setClipData(ClipData.newRawUri("",u));
+                main.post(()->{if(!a.isDestroyed()&&!a.isFinishing())a.startActivity(Intent.createChooser(i,null));});
+            }catch(Exception|OutOfMemoryError e){if(to!=null)to.delete();fail(e instanceof Exception?(Exception)e:new IOException("bellek"),Dil.t("PDF hazırlanamadı. Telefonda yer açıp yeniden dene."));}
+        });
     }
 
     // ---- Sesle plan ----
@@ -253,6 +309,6 @@ final class DeskExtras {
     }
 
     /** Uygulama arka plana geçerken: ses durur, süren kayıt nota eklenir. Kasadaki kayıt, kasa kilitleneceği için bırakılır. */
-    void leave(){ear.leave();stopSound();finishRecording(!secret);}
-    void close(){ear.cancel();main.removeCallbacksAndMessages(null);if(player!=null){player.release();player=null;}if(recorder!=null)drop();}
+    void leave(){ear.leave();closePdf();stopSound();finishRecording(!secret);}
+    void close(){ear.cancel();closePdf();main.removeCallbacksAndMessages(null);if(player!=null){player.release();player=null;}if(recorder!=null)drop();}
 }
