@@ -1,0 +1,10 @@
+GEÇTİ  Kurulum  (14 sn)
+HATA   Defter sayfası: görünmedi: ^Başlık|Not başlığı  (23 sn)
+HATA   Kart yazma: ekranda yok: Matematik  (23 sn)
+HATA   Kendini sına: ekranda yok: Başla, 2 kart  (18 sn)
+HATA   PDF ekleme: görünmedi: ^Başlık|Not başlığı  (24 sn)
+HATA   PDF üstüne yazma: ekranda yok: PDF'yi aç  (18 sn)
+HATA   PDF paylaşma: ekranda yok: PDF'yi paylaş  (18 sn)
+HATA   PDF kaydetme: ekranda yok: ^Tamam$  (18 sn)
+HATA   Ekranı döndürme: görünmedi: 1 / 3  (22 sn)
+1/9 adım geçti

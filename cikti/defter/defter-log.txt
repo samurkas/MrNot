@@ -1,0 +1,373 @@
+--------- beginning of main
+01-02 04:43:06.711  1024  1024 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+01-02 04:43:11.310  1436  1915 W chromium: [0102/044311.310149:WARNING:dns_config_service_android.cc(81)] Failed to read DnsConfig.
+01-02 04:43:17.834  1587  2708 W chromium: [0102/044317.834595:WARNING:url_request_context_config.cc(716)] Unrecognized Cronet experimental option "enable_telemetry" with params "false
+01-02 04:43:17.834  1587  2708 W chromium: 
+01-02 04:43:17.850  1587  2707 W chromium: [0102/044317.850252:WARNING:url_request_context_config.cc(716)] Unrecognized Cronet experimental option "enable_telemetry" with params "false
+01-02 04:43:17.850  1587  2707 W chromium: 
+01-02 04:43:19.273  1587  2822 I chromium: [0102/044319.258035:INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+01-02 04:43:19.274  1587  2822 I chromium: [0102/044319.274539:INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+01-02 04:43:22.008  2945  3022 I chromium: [0102/044322.008606:INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+01-02 04:43:22.008  2945  3022 I chromium: [0102/044322.008870:INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+01-02 04:43:22.357  2945  3046 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/app.katman.notes.plan/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+01-02 04:43:22.357  2945  3046 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+01-02 04:43:22.361  2945  3046 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/app.katman.notes.plan/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+01-02 04:43:22.361  2945  3046 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+01-02 04:43:22.726  3047  3085 W chromium: [WARNING:runtime_features.cc(694)] SharedStorage for M118+ cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI,SharedStorageAPIM118 in addition.
+01-02 04:43:22.726  3047  3085 W chromium: [WARNING:runtime_features.cc(730)] AttributionReportingCrossAppWeb cannot be enabled in this configuration. Use --enable-features=ConversionMeasurement,AttributionReportingCrossAppWeb in addition.
+01-02 04:43:22.867  3047  3085 I chromium: [INFO:viewport_data.cc(133)] E2E_Used ViewportFitCover
+01-02 04:43:27.447  3344  3344 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 04:43:27.459  3344  3344 I AndroidRuntime: Using default boot image
+01-02 04:43:27.459  3344  3344 I AndroidRuntime: Leaving lock profiling enabled
+01-02 04:43:27.655  3344  3344 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 04:43:28.777  3344  3344 D AndroidRuntime: Shutting down VM
+01-02 04:43:30.132  3594  3594 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 04:43:30.136  3594  3594 I AndroidRuntime: Using default boot image
+01-02 04:43:30.136  3594  3594 I AndroidRuntime: Leaving lock profiling enabled
+01-02 04:43:30.247  3594  3594 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 04:43:31.447  3594  3594 D AndroidRuntime: Shutting down VM
+01-02 04:43:33.435  3853  3853 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 04:43:33.439  3853  3853 I AndroidRuntime: Using default boot image
+01-02 04:43:33.439  3853  3853 I AndroidRuntime: Leaving lock profiling enabled
+01-02 04:43:33.548  3853  3853 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 04:43:34.690  3853  3853 D AndroidRuntime: Shutting down VM
+01-02 04:43:36.341  4031  4031 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 04:43:36.347  4031  4031 I AndroidRuntime: Using default boot image
+01-02 04:43:36.347  4031  4031 I AndroidRuntime: Leaving lock profiling enabled
+01-02 04:43:36.466  4031  4031 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 04:43:37.515  4031  4031 D AndroidRuntime: Shutting down VM
+01-02 04:43:39.163  4137  4137 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 04:43:39.169  4137  4137 I AndroidRuntime: Using default boot image
+01-02 04:43:39.169  4137  4137 I AndroidRuntime: Leaving lock profiling enabled
+01-02 04:43:39.298  4137  4137 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 04:43:40.334  4137  4137 D AndroidRuntime: Shutting down VM
+01-02 04:43:42.197  4212  4212 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 04:43:42.221  4212  4212 I AndroidRuntime: Using default boot image
+01-02 04:43:42.222  4212  4212 I AndroidRuntime: Leaving lock profiling enabled
+01-02 04:43:42.390  4212  4212 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 04:43:43.623  4212  4212 D AndroidRuntime: Shutting down VM
+01-02 04:43:45.448  4301  4301 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 04:43:45.461  4301  4301 I AndroidRuntime: Using default boot image
+01-02 04:43:45.461  4301  4301 I AndroidRuntime: Leaving lock profiling enabled
+01-02 04:43:45.677  4301  4301 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 04:43:46.767  4301  4301 D AndroidRuntime: Shutting down VM
+01-02 04:43:48.517  4393  4393 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 04:43:48.524  4393  4393 I AndroidRuntime: Using default boot image
+01-02 04:43:48.524  4393  4393 I AndroidRuntime: Leaving lock profiling enabled
+01-02 04:43:48.737  4393  4393 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 04:43:49.834  4393  4393 D AndroidRuntime: Shutting down VM
+01-02 04:43:51.229  4425  4425 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 04:43:51.233  4425  4425 I AndroidRuntime: Using default boot image
+01-02 04:43:51.233  4425  4425 I AndroidRuntime: Leaving lock profiling enabled
+01-02 04:43:51.373  4425  4425 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 04:43:52.425  4425  4425 D AndroidRuntime: Shutting down VM
+01-02 04:43:53.304  3047  3047 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+01-02 04:43:53.775  1587  2924 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.google.android.googlequicksearchbox/cache/WebView/Profile 1/HTTP Cache/Code Cache/js: No such file or directory (2)
+01-02 04:43:53.775  1587  2924 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+01-02 04:43:53.989  4488  4530 E chromium: [0102/044353.981736:ERROR:variations_seed_loader.cc(37)] Seed missing signature.
+01-02 04:43:53.989  4488  4530 I chromium: [INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+01-02 04:43:54.243  4535  4566 W chromium: [WARNING:runtime_features.cc(694)] SharedStorage for M118+ cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI,SharedStorageAPIM118 in addition.
+01-02 04:43:54.243  4535  4566 W chromium: [WARNING:runtime_features.cc(730)] AttributionReportingCrossAppWeb cannot be enabled in this configuration. Use --enable-features=ConversionMeasurement,AttributionReportingCrossAppWeb in addition.
+01-02 04:43:54.430  4535  4566 I chromium: [INFO:viewport_data.cc(133)] E2E_Used ViewportFitCover
+01-02 04:43:58.960  4615  4651 E chromium: [0102/044358.960228:ERROR:variations_seed_loader.cc(37)] Seed missing signature.
+01-02 04:43:58.960  4615  4651 I chromium: [0102/044358.960688:INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+01-02 04:43:59.129  4662  4684 W chromium: [WARNING:runtime_features.cc(694)] SharedStorage for M118+ cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI,SharedStorageAPIM118 in addition.
+01-02 04:43:59.129  4662  4684 W chromium: [WARNING:runtime_features.cc(730)] AttributionReportingCrossAppWeb cannot be enabled in this configuration. Use --enable-features=ConversionMeasurement,AttributionReportingCrossAppWeb in addition.
+01-02 04:43:59.185  4662  4684 I chromium: [INFO:viewport_data.cc(133)] E2E_Used ViewportFitCover
+01-02 04:44:03.426  4726  4726 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 04:44:03.429  4726  4726 I AndroidRuntime: Using default boot image
+01-02 04:44:03.429  4726  4726 I AndroidRuntime: Leaving lock profiling enabled
+01-02 04:44:03.516  4726  4726 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 04:44:04.540  4726  4726 D AndroidRuntime: Shutting down VM
+01-02 04:44:06.149  4745  4745 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 04:44:06.152  4745  4745 I AndroidRuntime: Using default boot image
+01-02 04:44:06.152  4745  4745 I AndroidRuntime: Leaving lock profiling enabled
+01-02 04:44:06.242  4745  4745 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 04:44:07.258  4745  4745 D AndroidRuntime: Shutting down VM
+01-02 04:44:08.875  4767  4767 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 04:44:08.880  4767  4767 I AndroidRuntime: Using default boot image
+01-02 04:44:08.880  4767  4767 I AndroidRuntime: Leaving lock profiling enabled
+01-02 04:44:08.965  4767  4767 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 04:44:09.979  4767  4767 D AndroidRuntime: Shutting down VM
+01-02 04:44:11.597  4792  4792 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 04:44:11.601  4792  4792 I AndroidRuntime: Using default boot image
+01-02 04:44:11.601  4792  4792 I AndroidRuntime: Leaving lock profiling enabled
+01-02 04:44:11.712  4792  4792 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 04:44:12.729  4792  4792 D AndroidRuntime: Shutting down VM
+01-02 04:44:14.325  4808  4808 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 04:44:14.328  4808  4808 I AndroidRuntime: Using default boot image
+01-02 04:44:14.328  4808  4808 I AndroidRuntime: Leaving lock profiling enabled
+01-02 04:44:14.429  4808  4808 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 04:44:15.442  4808  4808 D AndroidRuntime: Shutting down VM
+01-02 04:44:17.062  4824  4824 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 04:44:17.065  4824  4824 I AndroidRuntime: Using default boot image
+01-02 04:44:17.065  4824  4824 I AndroidRuntime: Leaving lock profiling enabled
+01-02 04:44:17.158  4824  4824 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 04:44:18.175  4824  4824 D AndroidRuntime: Shutting down VM
+01-02 04:44:19.351  4847  4847 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 04:44:19.354  4847  4847 I AndroidRuntime: Using default boot image
+01-02 04:44:19.354  4847  4847 I AndroidRuntime: Leaving lock profiling enabled
+01-02 04:44:19.446  4847  4847 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 04:44:20.460  4847  4847 D AndroidRuntime: Shutting down VM
+01-02 04:44:21.314  4662  4662 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+01-02 04:44:22.118  4882  4916 E chromium: [0102/044422.118662:ERROR:variations_seed_loader.cc(37)] Seed missing signature.
+01-02 04:44:22.120  4882  4916 I chromium: [INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+01-02 04:44:22.362  4938  4953 W chromium: [WARNING:runtime_features.cc(694)] SharedStorage for M118+ cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI,SharedStorageAPIM118 in addition.
+01-02 04:44:22.362  4938  4953 W chromium: [WARNING:runtime_features.cc(730)] AttributionReportingCrossAppWeb cannot be enabled in this configuration. Use --enable-features=ConversionMeasurement,AttributionReportingCrossAppWeb in addition.
+01-02 04:44:22.536  4938  4953 I chromium: [INFO:viewport_data.cc(133)] E2E_Used ViewportFitCover
+01-02 04:44:26.603  4979  4979 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 04:44:26.606  4979  4979 I AndroidRuntime: Using default boot image
+01-02 04:44:26.606  4979  4979 I AndroidRuntime: Leaving lock profiling enabled
+01-02 04:44:26.690  4979  4979 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 04:44:27.709  4979  4979 D AndroidRuntime: Shutting down VM
+01-02 04:44:29.305  4997  4997 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 04:44:29.308  4997  4997 I AndroidRuntime: Using default boot image
+01-02 04:44:29.308  4997  4997 I AndroidRuntime: Leaving lock profiling enabled
+01-02 04:44:29.392  4997  4997 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 04:44:30.419  4997  4997 D AndroidRuntime: Shutting down VM
+01-02 04:44:32.023  5027  5027 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 04:44:32.026  5027  5027 I AndroidRuntime: Using default boot image
+01-02 04:44:32.026  5027  5027 I AndroidRuntime: Leaving lock profiling enabled
+01-02 04:44:32.112  5027  5027 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 04:44:33.128  5027  5027 D AndroidRuntime: Shutting down VM
+01-02 04:44:34.724  5044  5044 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 04:44:34.727  5044  5044 I AndroidRuntime: Using default boot image
+01-02 04:44:34.727  5044  5044 I AndroidRuntime: Leaving lock profiling enabled
+01-02 04:44:34.812  5044  5044 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 04:44:35.826  5044  5044 D AndroidRuntime: Shutting down VM
+01-02 04:44:37.419  5060  5060 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 04:44:37.423  5060  5060 I AndroidRuntime: Using default boot image
+01-02 04:44:37.423  5060  5060 I AndroidRuntime: Leaving lock profiling enabled
+01-02 04:44:37.505  5060  5060 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 04:44:38.519  5060  5060 D AndroidRuntime: Shutting down VM
+01-02 04:44:40.116  5077  5077 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 04:44:40.119  5077  5077 I AndroidRuntime: Using default boot image
+01-02 04:44:40.119  5077  5077 I AndroidRuntime: Leaving lock profiling enabled
+01-02 04:44:40.204  5077  5077 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 04:44:41.218  5077  5077 D AndroidRuntime: Shutting down VM
+01-02 04:44:42.367  5100  5100 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 04:44:42.371  5100  5100 I AndroidRuntime: Using default boot image
+01-02 04:44:42.371  5100  5100 I AndroidRuntime: Leaving lock profiling enabled
+01-02 04:44:42.456  5100  5100 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 04:44:43.471  5100  5100 D AndroidRuntime: Shutting down VM
+01-02 04:44:44.323  4938  4938 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+01-02 04:44:45.124  5134  5175 E chromium: [0102/044445.124586:ERROR:variations_seed_loader.cc(37)] Seed missing signature.
+01-02 04:44:45.124  5134  5175 I chromium: [0102/044445.124873:INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+01-02 04:44:45.268  5186  5211 W chromium: [WARNING:runtime_features.cc(694)] SharedStorage for M118+ cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI,SharedStorageAPIM118 in addition.
+01-02 04:44:45.268  5186  5211 W chromium: [WARNING:runtime_features.cc(730)] AttributionReportingCrossAppWeb cannot be enabled in this configuration. Use --enable-features=ConversionMeasurement,AttributionReportingCrossAppWeb in addition.
+01-02 04:44:45.302  5186  5211 I chromium: [INFO:viewport_data.cc(133)] E2E_Used ViewportFitCover
+01-02 04:44:49.613  5263  5263 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 04:44:49.616  5263  5263 I AndroidRuntime: Using default boot image
+01-02 04:44:49.616  5263  5263 I AndroidRuntime: Leaving lock profiling enabled
+01-02 04:44:49.701  5263  5263 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 04:44:50.723  5263  5263 D AndroidRuntime: Shutting down VM
+01-02 04:44:52.320  5281  5281 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 04:44:52.323  5281  5281 I AndroidRuntime: Using default boot image
+01-02 04:44:52.323  5281  5281 I AndroidRuntime: Leaving lock profiling enabled
+01-02 04:44:52.405  5281  5281 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 04:44:53.436  5281  5281 D AndroidRuntime: Shutting down VM
+01-02 04:44:55.352  5304  5304 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 04:44:55.355  5304  5304 I AndroidRuntime: Using default boot image
+01-02 04:44:55.355  5304  5304 I AndroidRuntime: Leaving lock profiling enabled
+01-02 04:44:55.441  5304  5304 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 04:44:56.455  5304  5304 D AndroidRuntime: Shutting down VM
+01-02 04:44:58.048  5322  5322 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 04:44:58.051  5322  5322 I AndroidRuntime: Using default boot image
+01-02 04:44:58.051  5322  5322 I AndroidRuntime: Leaving lock profiling enabled
+01-02 04:44:58.136  5322  5322 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 04:44:59.165  5322  5322 D AndroidRuntime: Shutting down VM
+01-02 04:45:00.760  5338  5338 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 04:45:00.764  5338  5338 I AndroidRuntime: Using default boot image
+01-02 04:45:00.764  5338  5338 I AndroidRuntime: Leaving lock profiling enabled
+01-02 04:45:00.848  5338  5338 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 04:45:01.863  5338  5338 D AndroidRuntime: Shutting down VM
+01-02 04:45:03.457  5356  5356 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 04:45:03.461  5356  5356 I AndroidRuntime: Using default boot image
+01-02 04:45:03.461  5356  5356 I AndroidRuntime: Leaving lock profiling enabled
+01-02 04:45:03.545  5356  5356 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 04:45:04.563  5356  5356 D AndroidRuntime: Shutting down VM
+01-02 04:45:06.159  5373  5373 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 04:45:06.162  5373  5373 I AndroidRuntime: Using default boot image
+01-02 04:45:06.162  5373  5373 I AndroidRuntime: Leaving lock profiling enabled
+01-02 04:45:06.244  5373  5373 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 04:45:07.261  5373  5373 D AndroidRuntime: Shutting down VM
+01-02 04:45:08.855  5390  5390 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 04:45:08.859  5390  5390 I AndroidRuntime: Using default boot image
+01-02 04:45:08.859  5390  5390 I AndroidRuntime: Leaving lock profiling enabled
+01-02 04:45:08.941  5390  5390 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 04:45:09.957  5390  5390 D AndroidRuntime: Shutting down VM
+01-02 04:45:11.092  5413  5413 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 04:45:11.096  5413  5413 I AndroidRuntime: Using default boot image
+01-02 04:45:11.096  5413  5413 I AndroidRuntime: Leaving lock profiling enabled
+01-02 04:45:11.187  5413  5413 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 04:45:12.208  5413  5413 D AndroidRuntime: Shutting down VM
+01-02 04:45:13.062  5186  5186 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+01-02 04:45:13.891  5446  5478 E chromium: [0102/044513.891443:ERROR:variations_seed_loader.cc(37)] Seed missing signature.
+01-02 04:45:13.891  5446  5478 I chromium: [0102/044513.891695:INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+01-02 04:45:14.101  5483  5511 W chromium: [WARNING:runtime_features.cc(694)] SharedStorage for M118+ cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI,SharedStorageAPIM118 in addition.
+01-02 04:45:14.102  5483  5511 W chromium: [WARNING:runtime_features.cc(730)] AttributionReportingCrossAppWeb cannot be enabled in this configuration. Use --enable-features=ConversionMeasurement,AttributionReportingCrossAppWeb in addition.
+01-02 04:45:14.313  5483  5511 I chromium: [INFO:viewport_data.cc(133)] E2E_Used ViewportFitCover
+01-02 04:45:18.412  5539  5539 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 04:45:18.415  5539  5539 I AndroidRuntime: Using default boot image
+01-02 04:45:18.415  5539  5539 I AndroidRuntime: Leaving lock profiling enabled
+01-02 04:45:18.501  5539  5539 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 04:45:19.520  5539  5539 D AndroidRuntime: Shutting down VM
+01-02 04:45:21.113  5557  5557 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 04:45:21.116  5557  5557 I AndroidRuntime: Using default boot image
+01-02 04:45:21.116  5557  5557 I AndroidRuntime: Leaving lock profiling enabled
+01-02 04:45:21.200  5557  5557 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 04:45:22.216  5557  5557 D AndroidRuntime: Shutting down VM
+01-02 04:45:23.810  5575  5575 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 04:45:23.813  5575  5575 I AndroidRuntime: Using default boot image
+01-02 04:45:23.813  5575  5575 I AndroidRuntime: Leaving lock profiling enabled
+01-02 04:45:23.899  5575  5575 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 04:45:24.916  5575  5575 D AndroidRuntime: Shutting down VM
+01-02 04:45:26.514  5604  5604 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 04:45:26.518  5604  5604 I AndroidRuntime: Using default boot image
+01-02 04:45:26.518  5604  5604 I AndroidRuntime: Leaving lock profiling enabled
+01-02 04:45:26.602  5604  5604 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 04:45:27.622  5604  5604 D AndroidRuntime: Shutting down VM
+01-02 04:45:29.220  5620  5620 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 04:45:29.223  5620  5620 I AndroidRuntime: Using default boot image
+01-02 04:45:29.223  5620  5620 I AndroidRuntime: Leaving lock profiling enabled
+01-02 04:45:29.308  5620  5620 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 04:45:30.323  5620  5620 D AndroidRuntime: Shutting down VM
+01-02 04:45:31.918  5637  5637 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 04:45:31.921  5637  5637 I AndroidRuntime: Using default boot image
+01-02 04:45:31.921  5637  5637 I AndroidRuntime: Leaving lock profiling enabled
+01-02 04:45:32.004  5637  5637 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 04:45:33.038  5637  5637 D AndroidRuntime: Shutting down VM
+01-02 04:45:34.180  5660  5660 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 04:45:34.184  5660  5660 I AndroidRuntime: Using default boot image
+01-02 04:45:34.184  5660  5660 I AndroidRuntime: Leaving lock profiling enabled
+01-02 04:45:34.269  5660  5660 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 04:45:35.286  5660  5660 D AndroidRuntime: Shutting down VM
+01-02 04:45:36.139  5483  5483 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+01-02 04:45:36.553  5693  5726 E chromium: [ERROR:variations_seed_loader.cc(37)] Seed missing signature.
+01-02 04:45:36.554  5693  5726 I chromium: [INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+01-02 04:45:36.751  5732  5755 W chromium: [WARNING:runtime_features.cc(694)] SharedStorage for M118+ cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI,SharedStorageAPIM118 in addition.
+01-02 04:45:36.751  5732  5755 W chromium: [WARNING:runtime_features.cc(730)] AttributionReportingCrossAppWeb cannot be enabled in this configuration. Use --enable-features=ConversionMeasurement,AttributionReportingCrossAppWeb in addition.
+01-02 04:45:36.829  5732  5755 I chromium: [INFO:viewport_data.cc(133)] E2E_Used ViewportFitCover
+01-02 04:45:41.059  5789  5789 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 04:45:41.061  5789  5789 I AndroidRuntime: Using default boot image
+01-02 04:45:41.062  5789  5789 I AndroidRuntime: Leaving lock profiling enabled
+01-02 04:45:41.145  5789  5789 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 04:45:42.165  5789  5789 D AndroidRuntime: Shutting down VM
+01-02 04:45:43.758  5807  5807 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 04:45:43.762  5807  5807 I AndroidRuntime: Using default boot image
+01-02 04:45:43.762  5807  5807 I AndroidRuntime: Leaving lock profiling enabled
+01-02 04:45:43.847  5807  5807 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 04:45:44.862  5807  5807 D AndroidRuntime: Shutting down VM
+01-02 04:45:46.455  5827  5827 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 04:45:46.460  5827  5827 I AndroidRuntime: Using default boot image
+01-02 04:45:46.460  5827  5827 I AndroidRuntime: Leaving lock profiling enabled
+01-02 04:45:46.543  5827  5827 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 04:45:47.561  5827  5827 D AndroidRuntime: Shutting down VM
+01-02 04:45:49.178  5863  5863 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 04:45:49.181  5863  5863 I AndroidRuntime: Using default boot image
+01-02 04:45:49.181  5863  5863 I AndroidRuntime: Leaving lock profiling enabled
+01-02 04:45:49.267  5863  5863 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 04:45:50.281  5863  5863 D AndroidRuntime: Shutting down VM
+01-02 04:45:51.879  5879  5879 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 04:45:51.882  5879  5879 I AndroidRuntime: Using default boot image
+01-02 04:45:51.882  5879  5879 I AndroidRuntime: Leaving lock profiling enabled
+01-02 04:45:51.965  5879  5879 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 04:45:52.983  5879  5879 D AndroidRuntime: Shutting down VM
+01-02 04:45:54.579  5895  5895 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 04:45:54.581  5895  5895 I AndroidRuntime: Using default boot image
+01-02 04:45:54.581  5895  5895 I AndroidRuntime: Leaving lock profiling enabled
+01-02 04:45:54.668  5895  5895 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 04:45:55.682  5895  5895 D AndroidRuntime: Shutting down VM
+01-02 04:45:56.830  5918  5918 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 04:45:56.833  5918  5918 I AndroidRuntime: Using default boot image
+01-02 04:45:56.833  5918  5918 I AndroidRuntime: Leaving lock profiling enabled
+01-02 04:45:56.919  5918  5918 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 04:45:57.935  5918  5918 D AndroidRuntime: Shutting down VM
+01-02 04:45:58.790  5732  5732 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+01-02 04:45:59.388  5948  5983 E chromium: [ERROR:variations_seed_loader.cc(37)] Seed missing signature.
+01-02 04:45:59.388  5948  5983 I chromium: [INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+01-02 04:45:59.572  5996  6015 W chromium: [WARNING:runtime_features.cc(694)] SharedStorage for M118+ cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI,SharedStorageAPIM118 in addition.
+01-02 04:45:59.572  5996  6015 W chromium: [WARNING:runtime_features.cc(730)] AttributionReportingCrossAppWeb cannot be enabled in this configuration. Use --enable-features=ConversionMeasurement,AttributionReportingCrossAppWeb in addition.
+01-02 04:45:59.800  5996  6015 I chromium: [INFO:viewport_data.cc(133)] E2E_Used ViewportFitCover
+01-02 04:46:03.913  6043  6043 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 04:46:03.916  6043  6043 I AndroidRuntime: Using default boot image
+01-02 04:46:03.916  6043  6043 I AndroidRuntime: Leaving lock profiling enabled
+01-02 04:46:04.000  6043  6043 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 04:46:05.018  6043  6043 D AndroidRuntime: Shutting down VM
+01-02 04:46:06.614  6061  6061 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 04:46:06.617  6061  6061 I AndroidRuntime: Using default boot image
+01-02 04:46:06.617  6061  6061 I AndroidRuntime: Leaving lock profiling enabled
+01-02 04:46:06.700  6061  6061 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 04:46:07.717  6061  6061 D AndroidRuntime: Shutting down VM
+01-02 04:46:09.311  6077  6077 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 04:46:09.314  6077  6077 I AndroidRuntime: Using default boot image
+01-02 04:46:09.314  6077  6077 I AndroidRuntime: Leaving lock profiling enabled
+01-02 04:46:09.396  6077  6077 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 04:46:10.419  6077  6077 D AndroidRuntime: Shutting down VM
+01-02 04:46:12.012  6094  6094 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 04:46:12.015  6094  6094 I AndroidRuntime: Using default boot image
+01-02 04:46:12.015  6094  6094 I AndroidRuntime: Leaving lock profiling enabled
+01-02 04:46:12.100  6094  6094 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 04:46:13.114  6094  6094 D AndroidRuntime: Shutting down VM
+01-02 04:46:14.709  6110  6110 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 04:46:14.712  6110  6110 I AndroidRuntime: Using default boot image
+01-02 04:46:14.712  6110  6110 I AndroidRuntime: Leaving lock profiling enabled
+01-02 04:46:14.795  6110  6110 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 04:46:15.809  6110  6110 D AndroidRuntime: Shutting down VM
+01-02 04:46:17.407  6126  6126 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 04:46:17.410  6126  6126 I AndroidRuntime: Using default boot image
+01-02 04:46:17.410  6126  6126 I AndroidRuntime: Leaving lock profiling enabled
+01-02 04:46:17.494  6126  6126 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 04:46:18.506  6126  6126 D AndroidRuntime: Shutting down VM
+01-02 04:46:19.658  6150  6150 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 04:46:19.661  6150  6150 I AndroidRuntime: Using default boot image
+01-02 04:46:19.661  6150  6150 I AndroidRuntime: Leaving lock profiling enabled
+01-02 04:46:19.746  6150  6150 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 04:46:20.763  6150  6150 D AndroidRuntime: Shutting down VM
+01-02 04:46:21.614  5996  5996 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+01-02 04:46:22.322  6182  6215 E chromium: [ERROR:variations_seed_loader.cc(37)] Seed missing signature.
+01-02 04:46:22.322  6182  6215 I chromium: [INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+01-02 04:46:22.457  6226  6249 W chromium: [WARNING:runtime_features.cc(694)] SharedStorage for M118+ cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI,SharedStorageAPIM118 in addition.
+01-02 04:46:22.457  6226  6249 W chromium: [WARNING:runtime_features.cc(730)] AttributionReportingCrossAppWeb cannot be enabled in this configuration. Use --enable-features=ConversionMeasurement,AttributionReportingCrossAppWeb in addition.
+01-02 04:46:22.517  6226  6249 I chromium: [INFO:viewport_data.cc(133)] E2E_Used ViewportFitCover
+01-02 04:46:31.017  6295  6295 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 04:46:31.021  6295  6295 I AndroidRuntime: Using default boot image
+01-02 04:46:31.021  6295  6295 I AndroidRuntime: Leaving lock profiling enabled
+01-02 04:46:31.108  6295  6295 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 04:46:32.132  6295  6295 D AndroidRuntime: Shutting down VM
+01-02 04:46:33.728  6314  6314 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 04:46:33.731  6314  6314 I AndroidRuntime: Using default boot image
+01-02 04:46:33.731  6314  6314 I AndroidRuntime: Leaving lock profiling enabled
+01-02 04:46:33.818  6314  6314 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 04:46:34.832  6314  6314 D AndroidRuntime: Shutting down VM
+01-02 04:46:36.426  6330  6330 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 04:46:36.429  6330  6330 I AndroidRuntime: Using default boot image
+01-02 04:46:36.429  6330  6330 I AndroidRuntime: Leaving lock profiling enabled
+01-02 04:46:36.513  6330  6330 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 04:46:37.528  6330  6330 D AndroidRuntime: Shutting down VM
+01-02 04:46:39.124  6346  6346 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 04:46:39.127  6346  6346 I AndroidRuntime: Using default boot image
+01-02 04:46:39.127  6346  6346 I AndroidRuntime: Leaving lock profiling enabled
+01-02 04:46:39.210  6346  6346 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 04:46:40.226  6346  6346 D AndroidRuntime: Shutting down VM
+01-02 04:46:41.820  6362  6362 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 04:46:41.823  6362  6362 I AndroidRuntime: Using default boot image
+01-02 04:46:41.823  6362  6362 I AndroidRuntime: Leaving lock profiling enabled
+01-02 04:46:41.907  6362  6362 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 04:46:42.923  6362  6362 D AndroidRuntime: Shutting down VM
+01-02 04:46:44.518  6379  6379 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 04:46:44.521  6379  6379 I AndroidRuntime: Using default boot image
+01-02 04:46:44.521  6379  6379 I AndroidRuntime: Leaving lock profiling enabled
+01-02 04:46:44.604  6379  6379 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 04:46:45.625  6379  6379 D AndroidRuntime: Shutting down VM
+01-02 04:46:46.757  6402  6402 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 04:46:46.760  6402  6402 I AndroidRuntime: Using default boot image
+01-02 04:46:46.760  6402  6402 I AndroidRuntime: Leaving lock profiling enabled
+01-02 04:46:46.844  6402  6402 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 04:46:47.856  6402  6402 D AndroidRuntime: Shutting down VM
+01-02 04:46:48.709  6226  6226 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+01-02 04:46:49.365  6431  6465 E chromium: [ERROR:variations_seed_loader.cc(37)] Seed missing signature.
+01-02 04:46:49.372  6431  6465 I chromium: [INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+01-02 04:46:49.651  6472  6499 W chromium: [WARNING:runtime_features.cc(694)] SharedStorage for M118+ cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI,SharedStorageAPIM118 in addition.
+01-02 04:46:49.651  6472  6499 W chromium: [WARNING:runtime_features.cc(730)] AttributionReportingCrossAppWeb cannot be enabled in this configuration. Use --enable-features=ConversionMeasurement,AttributionReportingCrossAppWeb in addition.
+01-02 04:46:50.018  6472  6499 I chromium: [INFO:viewport_data.cc(133)] E2E_Used ViewportFitCover
