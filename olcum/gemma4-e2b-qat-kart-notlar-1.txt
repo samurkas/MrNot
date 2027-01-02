@@ -1,0 +1,36 @@
+gemma4-e2b-qat: unsloth/gemma-4-E2B-it-qat-GGUF gemma-4-E2B-it-qat-UD-Q4_K_XL.gguf 2620370976 bayt e531007218dfab990486a5de7676a6932d6ea8dea233d1f698d7c21cf8a16889 sürüm 66a399f68ddd113b06dff02fca9523e55465d11d ['license:apache-2.0']
+istek 18, ortalama giriş 432 çıkış 46 birim, ortanca 5.6 sn, en uzun 7 sn (GitHub sunucusu, 4 işlemci), bellek 4094 MB
+
+== kart-notlar.txt
+## hücre bio vize tur 1: cevap, modelin yazdığı 1, gösterilen 1
+  + Ribozom ne yapar? → protein sentezi
+## hücre bio vize tur 2: olmadi, modelin yazdığı 2, gösterilen 0
+  - Ribozom ne yapar? → protein sentezi   [ribozom = protein sentezi, zarsız organel]
+  - Ribozom ne yapar? → protein sentezi   [ribozom = protein sentezi, zarsız organel]
+## Devre teorisi tur 1: cevap, modelin yazdığı 1, gösterilen 1
+  + Ohm yasası nedir? → V = I.R
+## Devre teorisi tur 2: olmadi, modelin yazdığı 2, gösterilen 0
+  - Ohm yasası nedir? → V = I.R   [Ohm yasası V = I.R]
+  - Ohm yasası nedir? → V = I.R   [Ohm yasası V = I.R]
+## İngilizce kelime tur 1: cevap, modelin yazdığı 1, gösterilen 1
+  + reluctant kelimesinin anlamı nedir? → isteksiz
+## İngilizce kelime tur 2: olmadi, modelin yazdığı 2, gösterilen 0
+  - reluctant kelimesinin anlamı nedir? → isteksiz   [reluctant - isteksiz]
+  - reluctant kelimesinin anlamı nedir? → isteksiz   [reluctant - isteksiz]
+## Ekonomi ders 3 tur 1: cevap, modelin yazdığı 1, gösterilen 1
+  + Fiyat artarsa talep edilen miktar ne olur? → düşer
+## Ekonomi ders 3 tur 2: olmadi, modelin yazdığı 2, gösterilen 0
+  - Fiyat artarsa talep edilen miktar ne olur? → talep edilen miktar düşer   [Talep kanunu: fiyat artarsa talep edilen miktar düşer, diğer her şey sabitken.]
+  - Fiyat artarsa talep edilen miktar ne olur? → talep edilen miktar düşer   [fiyat artarsa talep edilen miktar düşer, diğer her şey sabitken.]
+## kimya tur 1: cevap, modelin yazdığı 1, gösterilen 1
+  + Asitlerin pH değeri kaç'den küçüktür? → 7'den küçük
+## kimya tur 2: olmadi, modelin yazdığı 2, gösterilen 0
+  - Asitlerin pH değeri kaç'den küçüktür? → 7'den küçük   [Asitlerin pH değeri 7'den küçük, bazların 7'den büyük.]
+  - Asitlerin pH değeri kaç'den küçüktür? → 7'den küçük   [Asitlerin pH değeri 7'den küçük, bazların 7'den büyük.]
+## Ağ temelleri (lab) tur 1: cevap, modelin yazdığı 1, gösterilen 1
+  + OSI modelinde kaç katman vardır? → 7 katman
+## Ağ temelleri (lab) tur 2: olmadi, modelin yazdığı 2, gösterilen 0
+  - OSI modelinde kaç katman vardır? → 7 katman   [OSI 7 katman: fiziksel, veri bağı, ağ, taşıma, oturum, sunum, uygulama]
+  - OSI modelinde kaç katman vardır? → 7 katman   [OSI 7 katman: fiziksel, veri bağı, ağ, taşıma, oturum, sunum, uygulama]
+Toplam: modelin yazdığı 18, gösterilen 6, kartsız tur 6. Eksik istek 0
+

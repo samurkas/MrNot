@@ -1,0 +1,32 @@
+gemma4-e2b-qat: unsloth/gemma-4-E2B-it-qat-GGUF gemma-4-E2B-it-qat-UD-Q4_K_XL.gguf 2620370976 bayt e531007218dfab990486a5de7676a6932d6ea8dea233d1f698d7c21cf8a16889 sürüm 66a399f68ddd113b06dff02fca9523e55465d11d ['license:apache-2.0']
+istek 16, ortalama giriş 452 çıkış 55 birim, ortanca 4.7 sn, en uzun 5 sn (GitHub sunucusu, 4 işlemci), bellek 4115 MB
+
+== kart-notlar.txt
+## Osmanlı duraklama tur 1: cevap, modelin yazdığı 1, gösterilen 1
+  + Duraklama dönemi ne zaman başladı? → 1579'da Sokollu Mehmet Paşa'nın ölümüyle başladı
+## Osmanlı duraklama tur 2: olmadi, modelin yazdığı 2, gösterilen 0
+  - Duraklama dönemi ne zaman başladı? → 1579'da Sokollu Mehmet Paşa'nın ölümüyle   [Duraklama dönemi 1579'da Sokollu Mehmet Paşa'nın ölümüyle başladı]
+  - Duraklama dönemi ne zaman başladı? → 1579'da Sokollu Mehmet Paşa'nın ölümüyle başladı   [Duraklama dönemi 1579'da Sokollu Mehmet Paşa'nın ölümüyle başladı]
+## Veri yapıları 5. hafta tur 1: cevap, modelin yazdığı 1, gösterilen 1
+  + Yığın hangi mantıkla çalışır? → LIFO
+## Veri yapıları 5. hafta tur 2: olmadi, modelin yazdığı 2, gösterilen 0
+  - Yığın hangi mantıkla çalışır? → LIFO   [Yığın (stack) LIFO mantığıyla çalışır: son giren ilk çıkar. push ekler, pop çıkarır, ikisi de O(1).]
+  - Yığın hangi mantıkla çalışır? → LIFO   [Yığın (stack) LIFO mantığıyla çalışır: son giren ilk çıkar]
+## Anayasa hukuku kısa tur 1: cevap, modelin yazdığı 1, gösterilen 1
+  + TBMM kaç milletvekilinden oluşur? → 600
+## Anayasa hukuku kısa tur 2: olmadi, modelin yazdığı 2, gösterilen 0
+  - TBMM kaç milletvekilinden oluşur? → 600 milletvekilinden oluşur   [TBMM 600 milletvekilinden oluşur]
+  - TBMM kaç milletvekilinden oluşur? → 600 milletvekilinden oluşur   [TBMM 600 milletvekilinden oluşur]
+## coğrafya iklim tur 1: cevap, modelin yazdığı 1, gösterilen 1
+  + Akdeniz ikliminin yazları nasıldır? → sıcak kurak
+## coğrafya iklim tur 2: olmadi, modelin yazdığı 2, gösterilen 0
+  - Akdeniz ikliminin yazları nasıldır? → sıcak kurak   [Akdeniz iklimi: yazlar sıcak kurak, kışlar ılık yağışlı.]
+  - Akdeniz ikliminin yazları nasıldır? → sıcak kurak   [Akdeniz iklimi: yazlar sıcak kurak, kışlar ılık yağışlı.]
+## psikoloji öğrenme tur 1: cevap, modelin yazdığı 1, gösterilen 1
+  + Klasik koşullanma deneyi kim tarafından yapılmıştır? → Pavlov
+## psikoloji öğrenme tur 2: olmadi, modelin yazdığı 2, gösterilen 0
+  - Klasik koşullanma deneyi kim tarafından yapılmıştır? → Pavlov   [Klasik koşullanma - Pavlov, köpek deneyi. Zil başta nötr uyarıcı, et şartsız uyarıcı, zile salya şartlı tepki.]
+  - Klasik koşullanma deneyi kim tarafından yapılmıştır? → Pavlov   [Klasik koşullanma - Pavlov, köpek deneyi. Zil başta nötr uyarıcı, et şartsız uyarıcı, zile salya şartlı tepki.]
+## Alışveriş tur 1: yok, modelin yazdığı 0, gösterilen 0
+Toplam: modelin yazdığı 15, gösterilen 5, kartsız tur 6. Eksik istek 0
+
