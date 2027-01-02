@@ -6,28 +6,29 @@ W = H = 0
 def box(pattern): return [int(v) for v in re.findall(r"\d+", see(pattern)["bounds"])]
 def stroke(a, b, c, d, ms=500):                          # çizim alanının oranlarıyla
     x, y, X, Y = box("^Çizim alanı$"); w, h = X - x, Y - y; sh(f"input swipe {int(x+a*w)} {int(y+b*h)} {int(x+c*w)} {int(y+d*h)} {ms}"); time.sleep(.6)
-def text_into(hint, text):
-    touch(see(hint)); sh("input text '" + text.replace(" ", "%s") + "'"); time.sleep(.6)
+def fields():                                          # WebView alan adlarını vermez: yukarıdan aşağı sıralanır
+    see("^Kaydet"); return sorted((n for n in nodes() if n["class"] == "android.widget.EditText"), key=lambda n: int(re.findall(r"\d+", n["bounds"])[1]))
+def title(text): touch(fields()[0]); sh("input text '" + text.replace(" ", "%s") + "'"); time.sleep(.6)
 def setup():
     global W, H
     sh("settings put global animator_duration_scale 0; settings put global window_animation_scale 0; settings put global transition_animation_scale 0")
     adb("install", "-r", "-g", APK, timeout=180); sh(f"cmd locale set-app-locales {PKG} --user 0 --locales tr", ok=False)
     adb("push", str(pathlib.Path(__file__).with_name("ornek.pdf")), "/sdcard/Download/Ders-4.pdf"); sh("am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Download/Ders-4.pdf", ok=False); start(); see("Çalışma masam", 40)
 def page():
-    tap("^Not yaz"); text_into("^Başlık|Not başlığı", "Matematik"); hide(); tap("^Ekle"); tap("Kalemle çiz"); tap("^Kareli$"); time.sleep(.5)
+    tap("^Not yaz"); title("Matematik"); hide(); tap("^Ekle"); tap("Kalemle çiz"); tap("^Kareli$"); time.sleep(.5)
     stroke(.15, .2, .8, .25); stroke(.2, .5, .5, .8); stroke(.5, .8, .85, .45); tap("Fosforlu kalem"); tap("^Yeşil$"); stroke(.12, .22, .82, .26); snap("kareli")
     for n in ("Noktalı", "Çizgili"): tap("^" + n + "$"); time.sleep(.5); snap(n)
     tap("^Kareli$"); tap("^Ekle$"); see("Çizimi aç"); snap("notta"); tap("^Kaydet"); time.sleep(1); home(); see("Matematik"); tap("Matematik"); tap("Çizimi aç"); see("Nottan kaldır"); snap("yeniden")
 def cards():
     home(); tap("Matematik"); tap("Kendini sına"); see("Henüz kart yok")
     for q, a in (("Turevin tanimi nedir", "Limit"), ("Integral neyi bulur", "Alani")):
-        tap("Kartı kendim yazayım|^Kart ekle"); f = [n for n in nodes() if n["class"] == "android.widget.EditText"]; assert len(f) == 2, f"alan sayısı {len(f)}"
-        sh("input text '" + q.replace(" ", "%s") + "'"); hide(); f = [n for n in nodes() if n["class"] == "android.widget.EditText"]; touch(f[1]); sh(f"input text '{a}'"); time.sleep(.5); hide(); tap("^Kaydet")
+        tap("Kartı kendim yazayım|^Kart ekle"); f = fields(); assert len(f) == 2, f"alan sayısı {len(f)}"
+        touch(f[0]); sh("input text '" + q.replace(" ", "%s") + "'"); hide(); touch(fields()[1]); sh(f"input text '{a}'"); time.sleep(.5); hide(); tap("^Kaydet")
     see("Başla, 2 kart"); snap("kartlar")
 def quiz():
     tap("Başla, 2 kart"); tap("Cevabı göster"); snap("cevap"); tap("Tekrar sor"); tap("Cevabı göster"); tap("^Bildim"); tap("Cevabı göster"); tap("^Bildim"); see("2 karttan 1 tanesini"); snap("bitti"); tap("^Tamam"); see("2 kart"); home()
 def pdf():
-    tap("^Not yaz"); text_into("^Başlık|Not başlığı", "Veri yapilari"); hide(); tap("^Ekle"); tap("PDF ekle"); time.sleep(4); snap("secici")
+    tap("^Not yaz"); title("Veri yapilari"); hide(); tap("^Ekle"); tap("PDF ekle"); time.sleep(4); snap("secici")
     n = find("Ders-4", 8)
     if not n:                                           # seçici son dosyaları boş gösterebilir: İndirilenler'e gidilir
         tap("Show roots|Kök|navigation|menü", 8); tap("^Downloads|^İndirilenler"); time.sleep(2); n = see("Ders-4", 12)

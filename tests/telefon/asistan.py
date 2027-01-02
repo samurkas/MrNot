@@ -104,6 +104,9 @@ def on_note(button, done):
         home(); tap("nermin"); hide(); tap("Özetle, düzelt"); tap(button); return reply(done)
     return f
 def replace(): tap("Notun yerine koy"); see("Notun düzeltildi"); snap("duzeltildi"); tap("Eski hâline döndür")
+def kart():                                             # asistanın hazırladığı soru kartları
+    home(); tap("^Not yaz"); write("Hucre. Mitokondri hucrede ATP uretir. Ribozom protein sentezler. Insanda 46 kromozom bulunur. Golgi paketleme ve salgi yapar. Lizozom sindirim enzimleri tasir."); hide(); tap("^Kaydet"); time.sleep(1); home(); tap("Mitokondri"); tap("Kendini sına"); tap("Asistan hazırlasın")
+    s = reply(r"\d+ kartı ekle|Kart seç|çıkaramadı|çıkmadı"); tap(r"\d+ kartı ekle"); see(r"Başla, \d+ kart"); return s
 def cancel():
     home(); ask("bisiklet kac para tuttu"); time.sleep(3); sh("input keyevent 4"); time.sleep(2); ask("bisiklet kac para tuttu"); s = reply(END); assert "850" in s, s; return s
 def bring(pattern):                                     # satır ekranın altındaysa yavaşça kaydırır; yoğun sunucuda hızlı kaydırma dokunma sayılabiliyor
@@ -118,5 +121,5 @@ def delete():
 
 step("Kurulum ve notlar", setup); step("Modelsiz: gün listesi", today); step("Modelsiz: bulunan kayıtlar", without); step("İndirme bilgisi", info); step("İndirme", download)
 step("Soru: fizik finali", question("fizik finali ne zaman", "18 Ocak")); step("Bellek", memory); step("Soru: wifi", question("evin internet sifresi neydi", "limon4821")); step("Soru: cevabı yok", question("pasaport ne zaman bitiyor", "bulamadım"))
-step("Vazgeçip yeniden sorma", cancel); step("Özet", on_note("Notu özetle", "Yeni not yap|çıkaramadım")); step("Düzeltme", on_note("Yazıyı düzelt", "Notun yerine koy|çıkaramadım|düzeltilecek")); step("Notun yerine koyma ve geri alma", replace); step("Görev çıkarma", on_note("Görevleri çıkar", "görevi ekle|çıkaramadım|bulamadım")); step("Modeli silme", delete)
+step("Vazgeçip yeniden sorma", cancel); step("Özet", on_note("Notu özetle", "Yeni not yap|çıkaramadım")); step("Düzeltme", on_note("Yazıyı düzelt", "Notun yerine koy|çıkaramadım|düzeltilecek")); step("Notun yerine koyma ve geri alma", replace); step("Görev çıkarma", on_note("Görevleri çıkar", "görevi ekle|çıkaramadım|bulamadım")); step("Soru kartları", kart); step("Modeli silme", delete)
 bad = [n for n, e in results if e]; (OUT / "asistan-log.txt").write_text(adb("logcat", "-d", "-s", "Asistan", ok=False)); print(f"{len(results)-len(bad)}/{len(results)} adım geçti"); sys.exit(1 if bad else 0)

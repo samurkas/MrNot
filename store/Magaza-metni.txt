@@ -9,19 +9,26 @@ MrNot, günün görevlerini ve notlarını tek bir çalışma masasında toplar.
 
 Akşam planını anlatman yeter. Hızlı ayarlardaki Sesle planla kutucuğuna dokun ve "Yarın 19'da toplantım var, ayın 23'üne raporu bitirmem lazım" de. MrNot bunları günü ve saatiyle görev, öbür söylediklerini not yapar. İstersen önce listeyi gözden geçirirsin, istersen doğrudan kaydeder ve tek dokunuşla geri alırsın. Ses, telefonundaki konuşma tanıma hizmetiyle yazıya çevrilir.
 
-Notlarına resim, ses kaydı ve kalemle çizim ekleyebilirsin. Uzun bir notun içindeki işleri tek tek seçip göreve çevirebilirsin. Her hafta ya da her ay yaptığın işleri tekrarlayan görev olarak kaydet; tamamladığında sıradaki kendiliğinden gelir.
+Notlarına resim, ses kaydı ve kalemle çizim ekleyebilirsin. Çizim sayfasını çizgili, kareli ya da noktalı yap, önemli yeri fosforlu kalemle işaretle. Ders PDF’ini nota ekle, üstüne yaz, çizimlerinle paylaş. Uzun bir notun içindeki işleri tek tek seçip göreve çevirebilirsin. Her hafta ya da her ay yaptığın işleri tekrarlayan görev olarak kaydet; tamamladığında sıradaki kendiliğinden gelir.
 
-"Fizik finali ne zaman?" ya da "Evin Wi-Fi şifresi neydi?" diye sor. Defterine sor, cevabı kendi notlarından bulur ve hangi nottan aldığını gösterir. Uzun bir notu özetleyebilir, yazım hatalarını düzeltebilir, içindeki işleri görev olarak önerebilir. Notunda hiçbir şey sen dokunmadan değişmez.
+"Fizik finali ne zaman?" ya da "Evin Wi-Fi şifresi neydi?" diye sor. Defterine sor, cevabı kendi notlarından bulur ve hangi nottan aldığını gösterir. Uzun bir notu özetleyebilir, yazım hatalarını düzeltebilir, içindeki işleri görev olarak önerebilir. Ders notundan soru kartları hazırlar, Kendini sına ile çalışırsın; bilemediklerin yeniden sorulur. Notunda hiçbir şey sen dokunmadan değişmez.
 
 Asistan telefonunun içinde çalışır; notların ve soruların hiçbir yere gönderilmez, gizli kasana bakmaz. Yazılı cevap için 2,6 GB’lık modeli bir kez indirmen gerekir. Bunun için Android 9 ve en az 6 GB bellek ister. Modeli indirmezsen ya da telefonun uygun değilse sorduğunla ilgili notlar ve günün işleri yine listelenir. Cevapları yapay zekâ yazar ve yanlış olabilir, önemli olanı notundan kontrol et.
 
-Sildiğin not ve görevler 30 gün çöp kutusunda bekler. Defterini resimleri ve ses kayıtlarıyla birlikte tek dosyaya yedekleyebilir, yeni telefonunda geri yükleyebilirsin. Resimler ve ses kayıtları hesabına gönderilmez, telefonunda ve yedek dosyanda kalır.
+Sildiğin not ve görevler 30 gün çöp kutusunda bekler. Defterini resimleri, ses kayıtları ve PDF’leriyle birlikte tek dosyaya yedekleyebilir, yeni telefonunda geri yükleyebilirsin. Resimler, ses kayıtları, PDF’ler ve soru kartları hesabına gönderilmez, telefonunda ve yedek dosyanda kalır.
 
 Google hesabınla giriş yaparak normal notlarına ve görevlerine diğer Android cihazlarından ulaşabilirsin. İnternetin yokken de yazabilirsin. Bağlantı geri geldiğinde uygulamayı açtığında değişiklikler hesabına gönderilir.
 
 Özel notlarını cihaz kilidiyle açılan gizli kasada saklayabilirsin. Kasa bu telefonda kalır. Ana ekrana hızlı not ve görev panosu widget’larını ekleyerek defterine daha kısa yoldan ulaşabilirsin.
 
 Misafir olarak başlamak için hesap açman gerekmez. Ekibinle çalışmak istediğinde Google hesabınla giriş yap, bir ekip defteri oluştur ve arkadaşlarını Google e-posta adresleriyle davet et. Davet edilenler uygulamayı açtığında ekip kendiliğinden listelerinde görünür. Ekipte yeni not veya anket paylaşıldığında üyelere bildirim gelir. Her akşam yarının planını yapman için hatırlatma alırsın. Defterde paylaşılan notları üyeler okuyabilir, önemli olarak işaretleyebilir ve yorumlayabilir. Anketlerde kişi başına bir oy kullanılır.
+
+Sürüm notları 2.2 (tr-TR)
+Notların artık ders çalışmaya da yetiyor.
+• Defter sayfası: çizgili, kareli ya da noktalı kâğıt, fosforlu kalem ve yakınlaştırma.
+• Kendini sına: soru kartlarını kendin yaz ya da asistana hazırlat. Bilemediklerin yeniden sorulur.
+• PDF: nota ekle, üstüne yaz, çizimlerinle paylaş.
+Asistanın kartları yanlış olabilir, eklemeden önce notunla karşılaştır.
 
 Sürüm notları 2.1 (tr-TR)
 MrNot artık yurt dışında da kullanılabiliyor.
