@@ -1,5 +1,14 @@
 # MrNot
 
+[Google Play'de](https://play.google.com/store/apps/details?id=app.katman.notes) · [English](#english)
+
+<p>
+<img src="store/2.0/2-masa.png" alt="Çalışma masası / Desk" width="23%">
+<img src="store/2.0/5-notlar.png" alt="Notlar / Notes" width="23%">
+<img src="store/2.0/6-gorevler.png" alt="Görevler / Tasks" width="23%">
+<img src="store/2.0/1-sor.png" alt="Defterine sor / Ask your notebook" width="23%">
+</p>
+
 Notlarını, görevlerini ve ekip defterlerini tek bir çalışma masasında toplayan Android uygulaması.
 
 **Sürüm:** 2.0.0 (sürüm kodu 14) · **Paket:** `app.katman.notes` · **Android 8.0+** (minSdk 26, targetSdk 36)
@@ -114,3 +123,20 @@ Firebase ve Google Play adımları için [YAYIN-KILAVUZU.md](YAYIN-KILAVUZU.md) 
 
 - Gizlilik politikası: https://mrnot-dd4e8.web.app/gizlilik
 - Hesap silme: https://mrnot-dd4e8.web.app/hesap-silme
+
+---
+
+## English
+
+MrNot is an Android app that keeps notes, tasks and shared team notebooks on one desk. It is on [Google Play](https://play.google.com/store/apps/details?id=app.katman.notes).
+
+- **Notes and tasks:** colours, labels, due dates, priorities, repeating tasks, reminders you can complete or snooze from the notification. Notes also take pictures, voice recordings and drawings.
+- **Offline first:** write without a connection; notes and tasks sync to your Google account later. Pictures and recordings stay on the phone and in the backup file.
+- **Smart suggestions on the phone:** a small Turkish BERT model (12 MB) reads "tomorrow at 7" style phrases and suggests the day, time and label. It runs in plain Java on the device.
+- **Ask your notebook:** an optional on-device language model (Gemma 4 E2B through llama.cpp, 2.6 GB download) answers questions from your own notes and shows which note the answer came from. Nothing is sent anywhere.
+- **Private vault:** encrypted notes opened with the device lock. They stay on this phone and the assistant never reads them.
+- **Team notebooks:** shared notes, comments and polls, with access controlled by Firestore security rules.
+
+**Built with:** Java, a WebView interface in JavaScript, C++ (llama.cpp), Firebase Authentication, Cloud Firestore and WorkManager. Logic, interface and security rules have their own tests in `tests/`.
+
+**Build:** JDK 17+ and Android SDK 36, then `gradlew assembleRelease`. Signing keys are not in this repository.
