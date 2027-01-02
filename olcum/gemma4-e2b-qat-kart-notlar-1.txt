@@ -1,36 +1,69 @@
 gemma4-e2b-qat: unsloth/gemma-4-E2B-it-qat-GGUF gemma-4-E2B-it-qat-UD-Q4_K_XL.gguf 2620370976 bayt e531007218dfab990486a5de7676a6932d6ea8dea233d1f698d7c21cf8a16889 sürüm 66a399f68ddd113b06dff02fca9523e55465d11d ['license:apache-2.0']
-istek 18, ortalama giriş 432 çıkış 46 birim, ortanca 5.6 sn, en uzun 7 sn (GitHub sunucusu, 4 işlemci), bellek 4094 MB
+istek 10, ortalama giriş 415 çıkış 193 birim, ortanca 16.7 sn, en uzun 22 sn (GitHub sunucusu, 4 işlemci), bellek 4127 MB
 
 == kart-notlar.txt
-## hücre bio vize tur 1: cevap, modelin yazdığı 1, gösterilen 1
-  + Ribozom ne yapar? → protein sentezi
-## hücre bio vize tur 2: olmadi, modelin yazdığı 2, gösterilen 0
-  - Ribozom ne yapar? → protein sentezi   [ribozom = protein sentezi, zarsız organel]
-  - Ribozom ne yapar? → protein sentezi   [ribozom = protein sentezi, zarsız organel]
-## Devre teorisi tur 1: cevap, modelin yazdığı 1, gösterilen 1
+## hücre bio vize tur 1: cevap, modelin yazdığı 6, gösterilen 4
+  + Ribozom nedir? → protein sentezi, zarsız organel
+  + Golgi organelinin görevi nedir? → paketleme ve salgı
+  + Lizozom ne taşır? → sindirim enzimleri
+  + Kloroplast nerede bulunur? → sadece bitkide
+  - Mitokondri çift zarlı mıdır? → Evet   [mitokondri çift zarlı, kendi DNAsı var, ATP üretir]
+  - Ribozom her hücrede var mıdır? → var   [hoca dedi ki: ribozom her hücrede var kesin çıkar!!]
+## hücre bio vize tur 2: cevap, modelin yazdığı 3, gösterilen 2
+  + Mitokondrinin özellikleri nelerdir? → çift zarlı, kendi DNAsı var, ATP üretir
+  + Fotosentez nerede gerçekleşir? → sadece bitkide
+  - Golgi'nin görevi nedir? → paketleme ve salgı   [golgi: paketleme ve salgı]
+## Devre teorisi tur 1: cevap, modelin yazdığı 6, gösterilen 6
   + Ohm yasası nedir? → V = I.R
-## Devre teorisi tur 2: olmadi, modelin yazdığı 2, gösterilen 0
-  - Ohm yasası nedir? → V = I.R   [Ohm yasası V = I.R]
-  - Ohm yasası nedir? → V = I.R   [Ohm yasası V = I.R]
-## İngilizce kelime tur 1: cevap, modelin yazdığı 1, gösterilen 1
+  + Kirchhoff akım yasası neyi ifade eder? → bir düğüme giren akımların toplamı çıkanların toplamına eşittir
+  + Kirchhoff gerilim yasası neyi ifade eder? → kapalı çevrede gerilimlerin toplamı sıfırdır
+  + 4 ohm ve 6 ohm seri dirençlerin toplamı kaçtır? → 10 ohm
+  + Kondansatör DC'de kararlı durumda nasıl davranır? → açık devre, bobin kısa devre gibi davranır
+  + Türkiye'de şebeke gerilimi ve frekansı nedir? → 230 V 50 Hz
+## Devre teorisi tur 2: yok, modelin yazdığı 0, gösterilen 0
+## İngilizce kelime tur 1: cevap, modelin yazdığı 6, gösterilen 4
   + reluctant kelimesinin anlamı nedir? → isteksiz
-## İngilizce kelime tur 2: olmadi, modelin yazdığı 2, gösterilen 0
+  + thorough kelimesinin anlamı nedir? → ayrıntılı, eksiksiz
+  + scarce kelimesinin anlamı nedir? → kıt, az bulunan
+  + cautious kelimesinin anlamı nedir? → dikkatli, tedbirli
+  - to postpone fiilinin anlamı nedir? → ertelemek   [to postpone - ertelemek]
+  - to reveal fiilinin anlamı nedir? → açığa çıkarmak   [to reveal - açığa çıkarmak]
+## İngilizce kelime tur 2: olmadi, modelin yazdığı 12, gösterilen 0
   - reluctant kelimesinin anlamı nedir? → isteksiz   [reluctant - isteksiz]
+  - thorough kelimesinin anlamı nedir? → ayrıntılı, eksiksiz   [thorough - ayrıntılı, eksiksiz]
+  - to postpone fiilinin anlamı nedir? → ertelemek   [to postpone - ertelemek]
+  - scarce kelimesinin anlamı nedir? → kıt, az bulunan   [scarce - kıt, az bulunan]
+  - to reveal fiilinin anlamı nedir? → açığa çıkarmak   [to reveal - açığa çıkarmak]
+  - cautious kelimesinin anlamı nedir? → dikkatli, tedbirli   [cautious - dikkatli, tedbirli]
   - reluctant kelimesinin anlamı nedir? → isteksiz   [reluctant - isteksiz]
-## Ekonomi ders 3 tur 1: cevap, modelin yazdığı 1, gösterilen 1
+  - thorough kelimesinin anlamı nedir? → ayrıntılı, eksiksiz   [thorough - ayrıntılı, eksiksiz]
+  - to postpone fiilinin anlamı nedir? → ertelemek   [to postpone - ertelemek]
+  - scarce kelimesinin anlamı nedir? → kıt, az bulunan   [scarce - kıt, az bulunan]
+  - to reveal fiilinin anlamı nedir? → açığa çıkarmak   [to reveal - açığa çıkarmak]
+  - cautious kelimesinin anlamı nedir? → dikkatli, tedbirli   [cautious - dikkatli, tedbirli]
+## Ekonomi ders 3 tur 1: cevap, modelin yazdığı 5, gösterilen 5
   + Fiyat artarsa talep edilen miktar ne olur? → düşer
-## Ekonomi ders 3 tur 2: olmadi, modelin yazdığı 2, gösterilen 0
-  - Fiyat artarsa talep edilen miktar ne olur? → talep edilen miktar düşer   [Talep kanunu: fiyat artarsa talep edilen miktar düşer, diğer her şey sabitken.]
-  - Fiyat artarsa talep edilen miktar ne olur? → talep edilen miktar düşer   [fiyat artarsa talep edilen miktar düşer, diğer her şey sabitken.]
-## kimya tur 1: cevap, modelin yazdığı 1, gösterilen 1
-  + Asitlerin pH değeri kaç'den küçüktür? → 7'den küçük
-## kimya tur 2: olmadi, modelin yazdığı 2, gösterilen 0
-  - Asitlerin pH değeri kaç'den küçüktür? → 7'den küçük   [Asitlerin pH değeri 7'den küçük, bazların 7'den büyük.]
-  - Asitlerin pH değeri kaç'den küçüktür? → 7'den küçük   [Asitlerin pH değeri 7'den küçük, bazların 7'den büyük.]
-## Ağ temelleri (lab) tur 1: cevap, modelin yazdığı 1, gösterilen 1
-  + OSI modelinde kaç katman vardır? → 7 katman
-## Ağ temelleri (lab) tur 2: olmadi, modelin yazdığı 2, gösterilen 0
-  - OSI modelinde kaç katman vardır? → 7 katman   [OSI 7 katman: fiziksel, veri bağı, ağ, taşıma, oturum, sunum, uygulama]
-  - OSI modelinde kaç katman vardır? → 7 katman   [OSI 7 katman: fiziksel, veri bağı, ağ, taşıma, oturum, sunum, uygulama]
-Toplam: modelin yazdığı 18, gösterilen 6, kartsız tur 6. Eksik istek 0
+  + Giffen malı neyin istisnasıdır? → fiyatı artınca daha çok alınır
+  + Esneklik 1'den büyükse talep nasıl olur? → esnek
+  + Fırsat maliyeti nedir? → vazgeçilen en iyi seçeneğin değeri
+  + Enflasyon ne ile ölçülür? → TÜFE
+## Ekonomi ders 3 tur 2: yok, modelin yazdığı 0, gösterilen 0
+## kimya tur 1: cevap, modelin yazdığı 5, gösterilen 5
+  + Asitlerin pH değeri kaçtan küçüktür? → 7
+  + Saf suyun pH değeri kaç derecede 7'dir? → 25 derece
+  + Turnusol kağıdı asitte hangi renktedir? → kırmızı
+  + Mol sayısı n nasıl hesaplanır? → n = m / MA
+  + Avogadro sayısı kaçtır? → 6,02 x 10^23
+  - Asitlerin pH değeri kaç'den küçüktür? → 7   [Asitlerin pH değeri 7'den küçük, bazların 7'den büyük.]
+## kimya tur 2: cevap, modelin yazdığı 1, gösterilen 1
+  + Soy gazların son katmanlarında kaç elektron vardır? → 8 elektron
+## Ağ temelleri (lab) tur 1: cevap, modelin yazdığı 5, gösterilen 5
+  + OSI modelinin kaç katmanı vardır? → 7 katman
+  + Router hangi katmanda çalışır? → 3. katman
+  + Switch hangi katmanda çalışır? → 2. katman
+  + TCP bağlantı kurma süreci nasıl gerçekleşir? → SYN, SYN-ACK, ACK
+  + /24 ağda kaç adres kullanılabilir? → 254 adres
+## Ağ temelleri (lab) tur 2: cevap, modelin yazdığı 1, gösterilen 1
+  + DNS ne yapar? → alan adını IP adresine çevirir
+Toplam: modelin yazdığı 50, gösterilen 33, kartsız tur 3. Eksik istek 0
 

@@ -1,0 +1,70 @@
+gemma4-e2b-qat: unsloth/gemma-4-E2B-it-qat-GGUF gemma-4-E2B-it-qat-UD-Q4_K_XL.gguf 2620370976 bayt e531007218dfab990486a5de7676a6932d6ea8dea233d1f698d7c21cf8a16889 sürüm 66a399f68ddd113b06dff02fca9523e55465d11d ['license:apache-2.0']
+istek 16, ortalama giriş 405 çıkış 157 birim, ortanca 8.0 sn, en uzun 20 sn (GitHub sunucusu, 4 işlemci), bellek 4168 MB
+
+== kart-notlar2.txt
+## Kurtuluş Savaşı tur 1: cevap, modelin yazdığı 6, gösterilen 6
+  + Mustafa Kemal ne zaman Samsun'a çıktı? → 19 Mayıs 1919'da
+  + Amasya Genelgesi ne söyler? → Milletin istiklalini yine milletin azim ve kararı kurtaracaktır
+  + Erzurum Kongresi ne zaman yapıldı ve kararları ne niteliktedir? → 23 Temmuz - 7 Ağustos 1919, toplanışı bölgesel, kararları ulusal
+  + Sakarya Savaşı ne kadar sürdü ve Mustafa Kemal'e hangi unvanlar verildi? → 22 gün 22 gece sürdü, sonunda mareşal rütbesi ve gazi unvanı verildi
+  + Mudanya Ateşkesi ne zaman yapıldı ve ne alındı? → 11 Ekim 1922, savaşmadan Doğu Trakya alındı
+  + Lozan görüşmeleri ne zaman yapıldı ve kim görüşmelere gitti? → 24 Temmuz 1923 - görüşmelere İsmet Paşa gitti
+## Kurtuluş Savaşı tur 2: yok, modelin yazdığı 0, gösterilen 0
+## işletim sistemleri tur 1: cevap, modelin yazdığı 5, gösterilen 5
+  + Proses ve Thread arasındaki ilişki nedir? → Thread aynı prosesin belleğini paylaşır.
+  + Deadlock için kaç şart vardır? → 4 şart
+  + Round robin zamanlamada her prosese ne verilir? → eşit zaman dilimi
+  + Sayfalama neyi önler ve ne olabilir? → dış parçalanmayı önler ama iç parçalanma olabilir
+  + Deadlock'tan kaçınmak için kim buldu? → Dijkstra
+## işletim sistemleri tur 2: yok, modelin yazdığı 0, gösterilen 0
+## anatomi not tur 1: cevap, modelin yazdığı 3, gösterilen 3
+  + İnsan vücudunda kaç kemik vardır? → 206 kemik
+  + İnsan vücudundaki en uzun kemik hangisidir? → uyluk kemiği (femur)
+  + İnsan vücudundaki en küçük kemik hangisidir? → üzengi
+## anatomi not tur 2: cevap, modelin yazdığı 3, gösterilen 3
+  + Kalbin odacık sayısı kaçtır? → 4 odacıklı
+  + Alyuvarların ömrü yaklaşık kaç gündür? → 120 gün
+  + İnsülini kim salgılar? → pankreasın beta hücreleri
+## Edebiyat - servetifünun tur 1: cevap, modelin yazdığı 3, gösterilen 3
+  + Servetifünun dergisinin başında kim vardı? → Tevfik Fikret
+  + Batılı anlamda ilk başarılı roman yazarı kimdir? → Halit Ziya
+  + İlk psikolojik roman kimdir? → Mehmet Rauf - Eylül
+## Edebiyat - servetifünun tur 2: cevap, modelin yazdığı 1, gösterilen 1
+  + Dergi ne yüzünden kapatıldı? → Edebiyat ve Hukuk makalesi yüzünden
+## istatistik tur 1: cevap, modelin yazdığı 4, gösterilen 4
+  + Ortalama bütün değerlerin toplamı / sayısı neyden çok etkilenir? → aykırı değerden
+  + Medyan sıralı veride neyden oluşur? → ortadaki değer
+  + Normal dağılımda verinin %68'i nerede bulunur? → ortalamanın 1 standart sapma yakınında
+  + Normal dağılımda verinin %95'i nerede bulunur? → 2 standart sapma
+## istatistik tur 2: olmadi, modelin yazdığı 2, gösterilen 0
+  - p değeri 0,05'ten küçükse H0 ne olur? → H0 reddedilir   [p < 0,05 ise H0 reddedilir]
+  - p değeri 0,05'ten küçükse H0 ne olur? → H0 reddedilir   [p < 0,05 ise H0 reddedilir]
+## mukavemet dersi notu, hoca hızlı anlattı tur 1: cevap, modelin yazdığı 5, gösterilen 5
+  + Gerilmenin birimi nedir? → pascal
+  + Hooke yasasında gerilme ile şekil değişimi arasındaki ilişkiyi sağlayan katsayı nedir? → E (elastisite modülü)
+  + Çeliğin E değeri yaklaşık kaç GPa'dır? → 210 GPa
+  + Alüminyumun E değeri yaklaşık kaç GPa'dır? → 70 GPa
+  + Akma noktasından sonra ne başlar? → kalıcı şekil değişimi
+## mukavemet dersi notu, hoca hızlı anlattı tur 2: cevap, modelin yazdığı 1, gösterilen 1
+  + Poisson oranı neyi ifade eder? → enine / boyuna şekil değişimi
+## Ehliyet sınavı tur 1: cevap, modelin yazdığı 5, gösterilen 5
+  + Yerleşim yeri içinde otomobil azami hızı nedir? → 50
+  + Otoyolda otomobil azami hızı nedir? → 130
+  + 90 km/s hızla giderken takip mesafesi kaç metredir? → 45 m
+  + Kırmızı ışıkta ne yapılmalıdır? → Yaya geçidine girmeden durulur
+  + Hususi otomobilde alkol sınırı nedir? → 0,50 promil
+## Ehliyet sınavı tur 2: cevap, modelin yazdığı 1, gösterilen 1
+  + Yetişkine kalp masajı kaç bası ve kaç solunum yapılır? → 30 bası 2 solunum
+## Toplantı tur 1: cevap, modelin yazdığı 3, gösterilen 3
+  + Ne zaman Selin ile görüşülmeli? → Cuma 15:00
+  + Sunumu kim hazırlayacak? → Mert
+  + Bütçe tablosu ne zaman eksik olacak? → Pazartesiye kadar
+## Toplantı tur 2: yok, modelin yazdığı 0, gösterilen 0
+## astronomi kulübü semineri tur 1: cevap, modelin yazdığı 3, gösterilen 3
+  + Güneş Sistemi'nin en büyük gezegeni nedir? → Jüpiter
+  + Işık Güneş'ten Dünya'ya yaklaşık kaç dakikada gelir? → 8 dakika
+  + Ay'ın kendi etrafında dönüşü ile Dünya etrafında dolanması ne kadar sürer? → Aynı sürer
+## astronomi kulübü semineri tur 2: cevap, modelin yazdığı 1, gösterilen 1
+  + Samanyolu nasıl bir gökadadır? → sarmal bir gökada
+Toplam: modelin yazdığı 46, gösterilen 44, kartsız tur 4. Eksik istek 0
+

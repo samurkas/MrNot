@@ -1,32 +1,45 @@
 gemma4-e2b-qat: unsloth/gemma-4-E2B-it-qat-GGUF gemma-4-E2B-it-qat-UD-Q4_K_XL.gguf 2620370976 bayt e531007218dfab990486a5de7676a6932d6ea8dea233d1f698d7c21cf8a16889 sürüm 66a399f68ddd113b06dff02fca9523e55465d11d ['license:apache-2.0']
-istek 16, ortalama giriş 452 çıkış 55 birim, ortanca 4.7 sn, en uzun 5 sn (GitHub sunucusu, 4 işlemci), bellek 4115 MB
+istek 10, ortalama giriş 416 çıkış 153 birim, ortanca 10.6 sn, en uzun 14 sn (GitHub sunucusu, 4 işlemci), bellek 4155 MB
 
 == kart-notlar.txt
-## Osmanlı duraklama tur 1: cevap, modelin yazdığı 1, gösterilen 1
-  + Duraklama dönemi ne zaman başladı? → 1579'da Sokollu Mehmet Paşa'nın ölümüyle başladı
-## Osmanlı duraklama tur 2: olmadi, modelin yazdığı 2, gösterilen 0
-  - Duraklama dönemi ne zaman başladı? → 1579'da Sokollu Mehmet Paşa'nın ölümüyle   [Duraklama dönemi 1579'da Sokollu Mehmet Paşa'nın ölümüyle başladı]
-  - Duraklama dönemi ne zaman başladı? → 1579'da Sokollu Mehmet Paşa'nın ölümüyle başladı   [Duraklama dönemi 1579'da Sokollu Mehmet Paşa'nın ölümüyle başladı]
-## Veri yapıları 5. hafta tur 1: cevap, modelin yazdığı 1, gösterilen 1
-  + Yığın hangi mantıkla çalışır? → LIFO
-## Veri yapıları 5. hafta tur 2: olmadi, modelin yazdığı 2, gösterilen 0
-  - Yığın hangi mantıkla çalışır? → LIFO   [Yığın (stack) LIFO mantığıyla çalışır: son giren ilk çıkar. push ekler, pop çıkarır, ikisi de O(1).]
-  - Yığın hangi mantıkla çalışır? → LIFO   [Yığın (stack) LIFO mantığıyla çalışır: son giren ilk çıkar]
-## Anayasa hukuku kısa tur 1: cevap, modelin yazdığı 1, gösterilen 1
-  + TBMM kaç milletvekilinden oluşur? → 600
-## Anayasa hukuku kısa tur 2: olmadi, modelin yazdığı 2, gösterilen 0
-  - TBMM kaç milletvekilinden oluşur? → 600 milletvekilinden oluşur   [TBMM 600 milletvekilinden oluşur]
-  - TBMM kaç milletvekilinden oluşur? → 600 milletvekilinden oluşur   [TBMM 600 milletvekilinden oluşur]
-## coğrafya iklim tur 1: cevap, modelin yazdığı 1, gösterilen 1
+## Osmanlı duraklama tur 1: cevap, modelin yazdığı 4, gösterilen 4
+  + Duraklama dönemi ne zaman başladı? → 1579'da Sokollu Mehmet Paşa'nın ölümüyle
+  + Tahta hanedanın en yaşlı ve en olgun üyesi kimdir? → 1. Ahmet
+  + Zitvatorok hangi yıl Avusturya ile yapıldı? → 1606
+  + Kasr-ı Şirin hangi yılda yapıldı? → 1639
+## Osmanlı duraklama tur 2: cevap, modelin yazdığı 1, gösterilen 1
+  + Karlofça'da nereye bırakıldı? → Macaristan Avusturya'ya, Mora ve Dalmaçya Venedik'e
+## Veri yapıları 5. hafta tur 1: cevap, modelin yazdığı 5, gösterilen 5
+  + Yığın hangi mantıkla çalışır? → LIFO mantığıyla çalışır: son giren ilk çıkar.
+  + Kuyruk hangi yapıdır? → FIFO'dur.
+  + İkili arama ağacında arama dengeli ise karmaşıklığı nedir? → O(log n)
+  + AVL ağacında her düğümün sol ve sağ alt ağaç yükseklikleri farkı en çok ne olabilir? → 1 olabilir.
+  + Hash tablosunda çakışma çözmek için ne kullanılır? → zincirleme ya da açık adresleme
+## Veri yapıları 5. hafta tur 2: yok, modelin yazdığı 0, gösterilen 0
+## Anayasa hukuku kısa tur 1: cevap, modelin yazdığı 3, gösterilen 3
+  + TBMM kaç milletvekilinden oluşur ve seçimler ne sıklıkta yapılır? → 600 milletvekilinden oluşur, seçimler 5 yılda bir yapılır.
+  + Anayasa değişikliği teklifi için üye tamsayısının en az kaçı gerekir? → 200
+  + Anayasa değişikliği kabulü hangi oy aralığında halkoyuna gitmesi zorunludur? → 360-399 oy
+## Anayasa hukuku kısa tur 2: cevap, modelin yazdığı 1, gösterilen 1
+  + Anayasa Mahkemesi kaç üyeden oluşur? → 15 üyeden
+## coğrafya iklim tur 1: cevap, modelin yazdığı 4, gösterilen 4
   + Akdeniz ikliminin yazları nasıldır? → sıcak kurak
-## coğrafya iklim tur 2: olmadi, modelin yazdığı 2, gösterilen 0
-  - Akdeniz ikliminin yazları nasıldır? → sıcak kurak   [Akdeniz iklimi: yazlar sıcak kurak, kışlar ılık yağışlı.]
-  - Akdeniz ikliminin yazları nasıldır? → sıcak kurak   [Akdeniz iklimi: yazlar sıcak kurak, kışlar ılık yağışlı.]
-## psikoloji öğrenme tur 1: cevap, modelin yazdığı 1, gösterilen 1
-  + Klasik koşullanma deneyi kim tarafından yapılmıştır? → Pavlov
-## psikoloji öğrenme tur 2: olmadi, modelin yazdığı 2, gösterilen 0
-  - Klasik koşullanma deneyi kim tarafından yapılmıştır? → Pavlov   [Klasik koşullanma - Pavlov, köpek deneyi. Zil başta nötr uyarıcı, et şartsız uyarıcı, zile salya şartlı tepki.]
-  - Klasik koşullanma deneyi kim tarafından yapılmıştır? → Pavlov   [Klasik koşullanma - Pavlov, köpek deneyi. Zil başta nötr uyarıcı, et şartsız uyarıcı, zile salya şartlı tepki.]
-## Alışveriş tur 1: yok, modelin yazdığı 0, gösterilen 0
-Toplam: modelin yazdığı 15, gösterilen 5, kartsız tur 6. Eksik istek 0
+  + Akdeniz ikliminin kışları nasıldır? → ılık yağışlı
+  + Karadeniz iklimi her mevsim nasıldır? → yağışlı
+  + Karadeniz ikliminde en çok yağış hangi mevsimde olur? → sonbaharda
+## coğrafya iklim tur 2: cevap, modelin yazdığı 1, gösterilen 1
+  + Türkiye'nin en çok yağış alan ili hangisidir? → Rize
+## psikoloji öğrenme tur 1: cevap, modelin yazdığı 4, gösterilen 4
+  + Klasik koşullanma hangi deneyle ilişkilendirilir? → Pavlov, köpek deneyi
+  + Edimsel koşullanmada olumlu pekiştirme ne yapar? → davranışı artırır
+  + Sosyal öğrenmede hangi deney 1961'de yapılmıştır? → Bobo bebek deneyi
+  + Öğrenilmiş çaresizlik kim tarafından incelenmiştir? → Seligman
+## psikoloji öğrenme tur 2: yok, modelin yazdığı 0, gösterilen 0
+## Alışveriş tur 1: cevap, modelin yazdığı 2, gösterilen 1
+  + Hangi ürün bitti? → kedi maması
+  - Alışveriş listesinde hangi ürünler var? → süt, yumurta 30lu, deterjan   [süt, yumurta 30lu, deterjan]
+## Alışveriş tur 2: yok, modelin yazdığı 2, gösterilen 0
+  - Alışveriş listesinde hangi ürünler var? → süt, yumurta 30lu, deterjan   [süt, yumurta 30lu, deterjan]
+  - Hangi ürün bitti? → kedi maması   [kedi maması bitti]
+Toplam: modelin yazdığı 27, gösterilen 24, kartsız tur 3. Eksik istek 0
 
