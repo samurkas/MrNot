@@ -112,7 +112,7 @@ final class CompactDesk {
         for(int i=0;i<f.length();i++){JSONObject x=f.optJSONObject(i);String id=x.optString("id");
             if("audio".equals(x.optString("type"))){int s=x.optInt("ms")/1000;l.addView(button(Dil.t("Ses kaydını çal ({0})",s/60+":"+String.format(Locale.ROOT,"%02d",s%60)),PANEL,MINT,()->a.command("play:"+id)));gap(l,8);continue;}
             try{byte[] b=db.openMedia(id,false);BitmapFactory.Options o=new BitmapFactory.Options();o.inSampleSize=2;if(b!=null)picture(l,BitmapFactory.decodeByteArray(b,0,b.length,o));}catch(Exception|OutOfMemoryError ex){l.addView(text(Dil.t("Resim açılamadı."),14,MUTE,false));}}
-        try{JSONArray d=n.optString("draw").isEmpty()?new JSONArray():new JSONArray(n.optString("draw"));for(int i=0;i<d.length();i++)picture(l,Pictures.drawing(Drawing.strokes(d.getJSONObject(i)),Math.min(900,a.getResources().getDisplayMetrics().widthPixels)));}catch(Exception|OutOfMemoryError ex){l.addView(text(Dil.t("Çizim açılamadı."),14,MUTE,false));}
+        try{JSONArray d=n.optString("draw").isEmpty()?new JSONArray():new JSONArray(n.optString("draw"));for(int i=0;i<d.length();i++)picture(l,Pictures.drawing(Drawing.strokes(d.getJSONObject(i)),Drawing.paper(d.getJSONObject(i)),Math.min(900,a.getResources().getDisplayMetrics().widthPixels)));}catch(Exception|OutOfMemoryError ex){l.addView(text(Dil.t("Çizim açılamadı."),14,MUTE,false));}
         new AlertDialog.Builder(a).setTitle(mediaText(n)).setView(scroll).setPositiveButton(Dil.t("Kapat"),null).setOnDismissListener(x->a.command("stopSound")).show();
     }
     private void picture(LinearLayout l,Bitmap b){if(b==null)return;ImageView v=new ImageView(a);v.setImageBitmap(b);v.setAdjustViewBounds(true);l.addView(v,-1,-2);gap(l,10);}

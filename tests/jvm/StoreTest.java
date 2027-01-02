@@ -129,6 +129,10 @@ public final class StoreTest {
         int[] xy=Drawing.decode("oGoGEEDD");eq(Arrays.toString(xy),"[100, 100, 102, 102, 100, 100]","çözme");
         for(String bad:new String[]{"","A","AAA","!!","_","ggggggggA","BA"}){final String s=bad;fails("Çizim okunamadı",()->Drawing.decode(s));}
         eq(Drawing.clean("[]"),"","boş çizim");eq(Drawing.clean("[{\"v\":1,\"s\":[]}]"),"","çizgisiz çizim atılır");
+        String page="[{\"v\":1,\"p\":\"kareli\",\"h\":[[3,42,\"oGoGEEDD\"]],\"s\":[[0,6,\"oGoGEEDD\"]]}]";JSONObject back=new JSONArray(Drawing.clean(page)).getJSONObject(0);
+        eq(back.getString("p")+back.getJSONArray("h").length()+back.getJSONArray("s").length(),"kareli11","kâğıt ve fosforlu saklanır");ok(Drawing.strokes(back).get(0).mark&&!Drawing.strokes(back).get(1).mark,"fosforlu önce çizilir");
+        ok(!Drawing.clean(page.replace("kareli","<b>")).contains("<b>"),"tanınmayan kâğıt atılır");ok(!Drawing.clean(DRAW).contains("\"p\""),"eski çizim aynı kalır");
+        eq(new JSONArray(Drawing.clean("[{\"v\":1,\"h\":[[0,42,\"oGoG\"]],\"s\":[]}]")).length(),1,"yalnız fosforlu sayfa kalır");fails("Çizim okunamadı",()->Drawing.clean(page.replace("[3,42","[4,42")));
         fails("ayrıntılı",()->Drawing.clean("x".repeat(200001)));
     }
 

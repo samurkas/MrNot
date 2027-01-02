@@ -658,5 +658,14 @@
 "Yaşın nedeniyle Google hesabıyla eşitleme ve ekip defterleri kapalı. Notların ve görevlerin bu telefonda çalışmaya devam eder.": "Because of your age, Google account sync and team notebooks are off. Your notes and tasks keep working on this phone.",
 "Google hesabıyla eşitleme ve ekip defterleri için önce Play Store’da yaşını doğrula. Notların ve görevlerin bu telefonda çalışır.": "To use Google account sync and team notebooks, verify your age in the Play Store first. Your notes and tasks work on this phone.",
 "Google hesabıyla eşitleme ve ekip defterleri bulunduğun ülkede henüz açık değil. Notlarını yedek dosyasıyla başka telefona taşıyabilirsin.": "Google account sync and team notebooks aren't available in your country yet. You can move your notes to another phone with a backup file.",
-"Google hesabı ve ekipler": "Google account and teams"
+"Google hesabı ve ekipler": "Google account and teams",
+"Sarı": "Yellow",
+"Pembe": "Pink",
+"Boş": "Blank",
+"Çizgili": "Lined",
+"Kareli": "Grid",
+"Noktalı": "Dotted",
+"Kâğıt": "Paper",
+"Fosforlu kalem": "Highlighter",
+"Tam sayfa": "Full page"
 }

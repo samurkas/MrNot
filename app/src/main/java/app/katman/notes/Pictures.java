@@ -52,12 +52,16 @@ final class Pictures {
     private static byte[] jpeg(Bitmap b,int quality){ByteArrayOutputStream o=new ByteArrayOutputStream();b.compress(Bitmap.CompressFormat.JPEG,quality,o);return o.toByteArray();}
 
     /** Çizimi hafif arayüzde göstermek için resme çevirir. */
-    static Bitmap drawing(java.util.List<Drawing.Stroke> strokes,int width){
-        int[] inks={0xff1f2b26,0xff2464c4,0xffcf3f34,0xff22804f,0xffd98a12,0xff8446b8};
+    static Bitmap drawing(java.util.List<Drawing.Stroke> strokes,String paper,int width){
+        int[] inks={0xff1f2b26,0xff2464c4,0xffcf3f34,0xff22804f,0xffd98a12,0xff8446b8},marks={0x73f2cf1d,0x7363cf72,0x73ff86b6,0x7362b5f4};
         Bitmap b=Bitmap.createBitmap(width,width*Drawing.HEIGHT/Drawing.WIDTH,Bitmap.Config.ARGB_8888);Canvas c=new Canvas(b);c.drawColor(0xfff7f5ec);
         float k=width/(float)Drawing.WIDTH;c.scale(k,k);Paint p=new Paint(Paint.ANTI_ALIAS_FLAG);p.setStyle(Paint.Style.STROKE);p.setStrokeCap(Paint.Cap.ROUND);p.setStrokeJoin(Paint.Join.ROUND);
+        p.setColor(0xffb7cdc1);p.setStrokeWidth(paper.equals("noktali")?7:2);
+        if(paper.equals("cizgili"))for(int y=120;y<Drawing.HEIGHT;y+=60)c.drawLine(0,y,Drawing.WIDTH,y,p);
+        if(paper.equals("kareli")){for(int x=50;x<Drawing.WIDTH;x+=50)c.drawLine(x,0,x,Drawing.HEIGHT,p);for(int y=50;y<Drawing.HEIGHT;y+=50)c.drawLine(0,y,Drawing.WIDTH,y,p);}
+        if(paper.equals("noktali"))for(int y=50;y<Drawing.HEIGHT;y+=50)for(int x=50;x<Drawing.WIDTH;x+=50)c.drawPoint(x,y,p);
         for(Drawing.Stroke s:strokes){Path path=new Path();path.moveTo(s.xy[0],s.xy[1]);if(s.xy.length==2)path.lineTo(s.xy[0]+.1f,s.xy[1]);
-            for(int i=2;i<s.xy.length;i+=2)path.lineTo(s.xy[i],s.xy[i+1]);p.setColor(inks[s.color]);p.setStrokeWidth(s.width);c.drawPath(path,p);}
+            for(int i=2;i<s.xy.length;i+=2)path.lineTo(s.xy[i],s.xy[i+1]);p.setColor(s.mark?marks[s.color]:inks[s.color]);p.setStrokeWidth(s.width);c.drawPath(path,p);}
         return b;
     }
 }

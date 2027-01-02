@@ -188,6 +188,8 @@ function restoreKept() {
   go(k.task ? "tasks" : "notes");
   if (k.task) editorTask(d.id);
   else editorNote(d.id);
+  // 2.1'den kalan yarım yazıda çizim yalnızca çizgi listesiydi.
+  if (Array.isArray(d.draws)) d.draws = d.draws.map((x) => Array.isArray(x) ? { p: "", s: x } : x);
   draft = d;
   if (k.task) drawTask();
   else drawNote();
